@@ -1,0 +1,37 @@
+@model USR.ViewModels.Registration.MigrationViewModel
+@{
+    ViewData["Title"] = "Exception Summary";
+}
+
+@section buttons{
+    <a asp-action="Summary" asp-route-id="@Model.Id" class="btn btn-primary"><i class="fa fa-download"></i> Exceptions Summary Report</a>
+}
+
+<p>
+    <strong>Total Households with Exceptions :</strong> @Html.DisplayFor(modelItem => Model.TotalExceptions)
+</p>
+<div class="responsive-table">
+    <table class="table table-striped table-bordered table-hover" id="table-filter">
+        <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.RuleId)</th>
+            <th>@Html.DisplayNameFor(model => model.Exception)</th>
+            <th>@Html.DisplayNameFor(model => model.AffectedRecords)</th>
+            <th class="fit">Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.HouseholdSummaryExceptions)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.RuleId)</td>
+                <td>@Html.DisplayFor(modelItem => item.Exception)</td>
+                <td>@Html.DisplayFor(modelItem => item.AffectedRecords)</td>
+                <td class="text-center">
+                    <a asp-action="RelaxRule" class="fa fa-check modal-link" asp-route-id="@Model.Id" asp-route-ruleid="@item.RuleId"></a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

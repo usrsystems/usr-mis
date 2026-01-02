@@ -1,0 +1,27 @@
+﻿@model USR.Business.Models.SystemCode
+
+@{
+    ViewData["Title"] = "Create System Code";
+}
+<div class="card">
+    <div class="card-body">
+        <form asp-action="Create">
+            <div class="row">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="form-group col-md-6">
+                    <label asp-for="Code" class="control-label"></label>
+                    <input asp-for="Code" class="form-control" required />
+                    <span asp-validation-for="Code" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="Description" class="control-label"></label>
+                    <textarea asp-for="Description" class="form-control" required></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group">
+                <partial name="Common/_CreateFooter" />
+            </div>
+        </form>
+    </div>
+</div>

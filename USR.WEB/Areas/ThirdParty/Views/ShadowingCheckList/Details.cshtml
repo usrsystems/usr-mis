@@ -1,0 +1,142 @@
+﻿@model USR.ViewModels.ShadowingCheckList.EnumeratorShadowingCheckListViewModel
+@{
+    ViewBag.Title = "Enumerator Shadowing Checklist";
+}
+<style>
+    .form-group.required .control-label:after {
+        content: " *";
+        color: red;
+    }
+</style>
+<div class="card shadow-sm">
+    <section class="card-body">
+        <table class="table table-bordered table-striped table-hover align-middle">
+            <tbody>
+                <tr>
+                    <th>@Html.DisplayNameFor(m => m.ReasonForNotAgreeing)</th>
+                    <td>@(Model.QAEnumeratorShadowingCheckList?.ReasonForNotAgreeing ?? "—")</td>
+
+                    <th>@Html.DisplayNameFor(m => m.InterviewLocation)</th>
+                    <td>@(Model.QAEnumeratorShadowingCheckList?.InterviewLocation ?? "—")</td>
+                </tr>
+
+                <tr>
+                    <th>@Html.DisplayNameFor(m => m.EnumeratorIntroducedId)</th>
+                    <td>@(Model.QAEnumeratorShadowingCheckList?.EnumeratorIntroduced?.Description ?? "—")</td>
+
+                    <th>@Html.DisplayNameFor(m => m.ExplainedObjectiveId)</th>
+                    <td>@(Model.QAEnumeratorShadowingCheckList?.ExplainedObjective?.Description ?? "—")</td>
+                </tr>
+
+                <tr>
+                    <th>@Html.DisplayNameFor(m => m.AllowedQuestionsId)</th>
+                    <td>@(Model.QAEnumeratorShadowingCheckList?.AllowedQuestions?.Description ?? "—")</td>
+
+                    <th>@Html.DisplayNameFor(m => m.AnsweredQuestionsWellId)</th>
+                    <td>@(Model.QAEnumeratorShadowingCheckList?.AnsweredQuestionsWell?.Description ?? "—")</td>
+                </tr>
+
+                <tr>
+                    <th>@Html.DisplayNameFor(m => m.AppliedHouseholdDefinitionId)</th>
+                    <td>@(Model.QAEnumeratorShadowingCheckList?.AppliedHouseholdDefinition?.Description ?? "—")</td>
+
+                    <th>@Html.DisplayNameFor(m => m.HouseholdDefinition)</th>
+                    <td>@(Model.QAEnumeratorShadowingCheckList?.HouseholdDefinition ?? "—")</td>
+                </tr>
+
+                <tr>
+                    <th>@Html.DisplayNameFor(m => m.RespondentIsAdultId)</th>
+                    <td>@(Model.QAEnumeratorShadowingCheckList?.RespondentIsAdult?.Description ?? "—")</td>
+
+                    <th>@Html.DisplayNameFor(m => m.RespondentIsHouseholdMemberId)</th>
+                    <td>@(Model.QAEnumeratorShadowingCheckList?.RespondentIsHouseholdMember?.Description ?? "—")</td>
+                </tr>
+
+                <tr>
+                    <th>@Html.DisplayNameFor(m => m.UsedIDCardsForDataId)</th>
+                    <td>@(Model.QAEnumeratorShadowingCheckList?.UsedIDCardsForData?.Description ?? "—")</td>
+
+                    <th>@Html.DisplayNameFor(m => m.AskedAllQuestionsId)</th>
+                    <td>@(Model.QAEnumeratorShadowingCheckList?.AskedAllQuestions?.Description ?? "—")</td>
+                </tr>
+
+                <tr>
+                    <th>@Html.DisplayNameFor(m => m.EffortToGetPhoneNumberId)</th>
+                    <td>@(Model.QAEnumeratorShadowingCheckList?.EffortToGetPhoneNumber?.Description ?? "—")</td>
+
+                    <th>@Html.DisplayNameFor(m => m.AskedLeadingQuestionsId)</th>
+                    <td>@(Model.QAEnumeratorShadowingCheckList?.AskedLeadingQuestions?.Description ?? "—")</td>
+                </tr>
+
+                <tr>
+                    <th>@Html.DisplayNameFor(m => m.VerifiedAssetsId)</th>
+                    <td>@(Model.QAEnumeratorShadowingCheckList?.VerifiedAssets?.Description ?? "—")</td>
+
+                    <th>@Html.DisplayNameFor(m => m.PleasantThroughoutId)</th>
+                    <td>@(Model.QAEnumeratorShadowingCheckList?.PleasantThroughout?.Description ?? "—")</td>
+                </tr>
+
+                <tr>
+                    <th>@Html.DisplayNameFor(m => m.RespondentUncomfortableId)</th>
+                    <td>@(Model.QAEnumeratorShadowingCheckList?.RespondentUncomfortable?.Description ?? "—")</td>
+
+                    <th>@Html.DisplayNameFor(m => m.ReasonUncomfortable)</th>
+                    <td>@(Model.QAEnumeratorShadowingCheckList?.ReasonUncomfortable ?? "—")</td>
+                </tr>
+
+                <tr>
+                    <th>@Html.DisplayNameFor(m => m.ReadBiometricConsentScriptId)</th>
+                    <td>@(Model.QAEnumeratorShadowingCheckList?.ReadBiometricConsentScript?.Description ?? "—")</td>
+
+                    <th>@Html.DisplayNameFor(m => m.ProvidedReceiptId)</th>
+                    <td>@(Model.QAEnumeratorShadowingCheckList?.ProvidedReceipt?.Description ?? "—")</td>
+                </tr>
+
+                <tr>
+                    <th>@Html.DisplayNameFor(m => m.SatisfiedWithDataQualityId)</th>
+                    <td>@(Model.QAEnumeratorShadowingCheckList?.SatisfiedWithDataQuality?.Description ?? "—")</td>
+
+                    <th>@Html.DisplayNameFor(m => m.InterviewDurationInMinutes)</th>
+                    <td>@(Model.QAEnumeratorShadowingCheckList?.InterviewDurationInMinutes ?? 0)</td>
+                </tr>
+
+                <tr>
+                    <th>@Html.DisplayNameFor(m => m.EnumeratorAssessmentRatingId)</th>
+                    <td>@(Model.QAEnumeratorShadowingCheckList?.EnumeratorAssessmentRating?.Description ?? "—")</td>
+
+                    <th>@Html.DisplayNameFor(m => m.AskedForIDDocumentsId)</th>
+                    <td>@(Model.QAEnumeratorShadowingCheckList?.AskedForIDDocuments?.Description ?? "—")</td>
+                </tr>
+
+                <tr>
+                    <th>@Html.DisplayNameFor(m => m.GpsLongitude)</th>
+                    <td>@(Model.QAEnumeratorShadowingCheckList?.GpsLongitude ?? "—")</td>
+
+                    <th>@Html.DisplayNameFor(m => m.GpsLatitude)</th>
+                    <td>@(Model.QAEnumeratorShadowingCheckList?.GpsLatitude ?? "—")</td>
+                </tr>
+
+                <tr>
+                    <th>@Html.DisplayNameFor(m => m.GpsAltitude)</th>
+                    <td>@(Model.QAEnumeratorShadowingCheckList?.GpsAltitude ?? "—")</td>
+
+                    <th>@Html.DisplayNameFor(m => m.ShadowingDate)</th>
+                    <td>@(Model.QAEnumeratorShadowingCheckList?.ShadowingDate.ToString("yyyy-MM-dd HH:mm"))</td>
+                 </tr>
+                 <tr>
+                    <th>@Html.DisplayNameFor(m => m.AgreedToProvideInfoId)</th>
+                    <td>@(Model.QAEnumeratorShadowingCheckList?.AgreedToProvideInfo?.Description ?? "—")</td>
+
+                    <th>@Html.DisplayNameFor(m => m.SupervisorComments)</th>
+                    <td colspan="3">@(
+                        string.IsNullOrWhiteSpace(Model.QAEnumeratorShadowingCheckList?.SupervisorComments)
+                        ? "—"
+                        : Model.QAEnumeratorShadowingCheckList.SupervisorComments
+                    )</td>
+                </tr>
+
+            </tbody>
+        </table>
+
+    </section>
+</div>

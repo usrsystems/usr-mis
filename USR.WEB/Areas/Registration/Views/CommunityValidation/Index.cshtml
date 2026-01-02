@@ -1,0 +1,197 @@
+﻿@using USR.ViewModels.CommunityValidation;
+@model CvListViewModel
+
+@{
+    ViewData["Title"] = @Localizer["Community Validation Lists"];
+    var userProfile = User.FindFirst("UserProfile").Value;
+}
+@if (userProfile.Contains("HOUSEHOLD VERIFICATION:ENTRY"))
+{
+    @section buttons {
+    <a asp-action="Create" class="btn btn-primary"><i class="fa fa-plus"></i> Add New</a>
+
+    }
+}
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form asp-action="Index" class="form-paginated">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="row row-cols-1 row-cols-md-4">
+                <div class="col form-group">
+                    <label asp-for="StateId" class="control-label"></label>
+                    <select asp-for="StateId" class="form-control form-select get-regions" asp-items="ViewBag.StateId">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="RegionId" class="control-label"></label>
+                    <select asp-for="RegionId" class="form-control form-select get-districts" asp-items="ViewBag.RegionId">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="DistrictId" class="control-label"></label>
+                    <select asp-for="DistrictId" class="form-control form-select" asp-items="ViewBag.DistrictId">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="StatusId" class="control-label"></label>
+                    <select asp-for="StatusId" class="form-control form-select" asp-items="ViewBag.StatusId">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="PageSize" class="control-label"></label>
+                    <select asp-for="PageSize" class="form-control form-select" asp-items="ViewBag.PageSize">
+                    </select>
+                </div>
+                <partial name="Common/_FilterButtons" />
+            </div>
+
+
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+    </div>
+    <div class="card-body p-0">
+
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.List.Community.District.Region.StateId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.List.Community.District.RegionId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.List.Community.District)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.List.CommunityId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.List.Households)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.List.Rejected)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.List.Approved)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.List.CommunityValidation.CreatedOn)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.List.CommunityValidation.CreatedById)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.List.StatusId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.List.ApprovedOn)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.List.ApprovedById)
+                        </th>
+
+                        <th class="text-dark fw-medium bg-gray-300 fit" scope="col">@Localizer["Actions"]</th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.Lists)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Community.District.Region.State.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Community.District.Region.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Community.District.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Community.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Households)
+                            </td>
+
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Rejected)
+                            </td>
+                            <td>
+                                @if (item.Status.Code.Equals("Approved"))
+                                {
+                                    @Html.DisplayFor(modelItem => item.Approved)
+                                }
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CommunityValidation.CreatedOn)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CommunityValidation.CreatedBy.DisplayName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Status.Description)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ApprovedOn)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ApprovedBy.DisplayName)
+                            </td>
+
+
+                            <td class="text-center">
+                                <div class="dropdown">
+                                    <button class="btn btn-text btn-text-warning fs-5" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-arrow-down-square"></i></button>
+                                    <div class="dropdown-menu shadow-sm border-gray-300 py-0 mt-2">
+                                        <ul class="list-group list-group-flush">
+                                            @if (userProfile.Contains("COMMUNITY VALIDATION:VIEW"))
+                                            {
+                                                <li>
+                                                    <a asp-action="Households" asp-route-id="@item.Id"><i class="fa fa-eye"></i> View</a>
+                                                </li>
+                                            }
+                                            @if (userProfile.Contains("COMMUNITY VALIDATION:DOWNLOAD"))
+                                            {
+                                                <li>
+                                                    <a asp-action="Download" asp-route-id="@item.Id"><i class="fa fa-download"></i> Download</a>
+                                                </li>
+                                            }
+                                            @if (userProfile.Contains("COMMUNITY VALIDATION:APPROVAL") && item.Status.Description.Equals("Pending"))
+                                            {
+                                                <li>
+                                                    <a asp-action="Approve" class="modal-link" asp-route-id="@item.Id"><i class="fa fa-check"></i> Approve</a>
+                                                </li>
+                                            }
+
+                                        </ul>
+                                    </div>
+                                </div>
+
+                            </td>
+
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12">
+                    Page @(Model.Lists.PageCount < Model.Lists.PageNumber ? 0 : Model.Lists.PageNumber) of @Model.Lists.PageCount, Showing @(((Model.Lists.PageNumber - 1) * Model.Lists.PageSize) + @Model.Lists.Count) of @Model.Lists.TotalItemCount
+                    @Html.PagedListPager(Model.Lists, page => Url.Action("Index", new { page = page }))
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

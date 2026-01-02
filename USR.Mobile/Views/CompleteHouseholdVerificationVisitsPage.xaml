@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="USR.Mobile.Views.CompleteHouseholdVerificationVisitsPage"
+             xmlns:vm="clr-namespace:USR.Mobile.ViewModels"
+             x:DataType="vm:VerificationsVisitsInProgressPageViewModel"
+             xmlns:resource="clr-namespace:USR.Mobile.Translations"
+             xmlns:m="clr-namespace:USR.Mobile.Database"
+             Title="Complete Household Verification Visits">
+    <ContentPage.Content>
+        <StackLayout>
+            <SearchBar
+                x:Name="searchBar"
+                Placeholder="Search here..."
+                Margin="10"
+                Text="{Binding FilterAssignedVerificationVisistsParameter, Mode=TwoWay}"
+                SearchCommand="{Binding AssginedRefreshingCommand}" >
+            </SearchBar>
+            <RefreshView IsRefreshing="{Binding IsRefreshing}">
+                <Grid Margin="20">
+                    <CollectionView
+                ItemsSource="{Binding OngoingVerificationsvisitsRegistrations,Mode=TwoWay}"
+                RemainingItemsThreshold="20"
+                Margin="5,5,5,5"
+                SelectedItem="{Binding SelectedVerifiedRegistration,Mode=TwoWay}"
+                SelectionMode="Single"
+                EmptyView="NO  COMPLETED VERIRFICATION VISTS  FOUND" >
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="m:Registration">
+                                <SwipeView>
+                                    <StackLayout>
+                                        <Frame Padding="3" Margin="4"  BackgroundColor="#EEEEEE" HasShadow="True">
+                                            <StackLayout  Margin="10,15,10,10">
+                                                <Grid Margin="10" >
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                    </Grid.RowDefinitions>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <Label Text="Full Name:" Grid.Column="0" Grid.Row="0" HorizontalOptions="StartAndExpand" FontSize="14"  />
+                                                    <Label Text="{Binding ApplicantFullName}" Grid.Column="1" Grid.Row="0" HorizontalOptions="EndAndExpand" FontSize="14" />
+
+                                                    <Label Text="Phone Number:" Grid.Column="0" Padding="3" Grid.Row="1" HorizontalOptions="StartAndExpand" FontSize="14"  />
+                                                    <Label Text="{Binding PhoneNumber}" Padding="3" Grid.Column="1" Grid.Row="1" HorizontalOptions="EndAndExpand" FontSize="14"  />
+
+                                                    <Label Text="SRN:" Grid.Column="0" Padding="3" Grid.Row="2" HorizontalOptions="StartAndExpand" FontSize="14"  />
+                                                    <Label Text="{Binding Srn }" Padding="3" Grid.Column="1" Grid.Row="2" HorizontalOptions="EndAndExpand" FontSize="14"  />
+
+                                                    <Label Text="ID Number:" Grid.Column="0" Padding="3" Grid.Row="3" HorizontalOptions="StartAndExpand" FontSize="14"  />
+                                                    <Label Text="{Binding IdentityNumber}" Padding="3" Grid.Column="1" Grid.Row="3" HorizontalOptions="EndAndExpand" FontSize="14"  />
+                                                </Grid>
+                                            </StackLayout>
+                                            <Frame.GestureRecognizers>
+                                                <TapGestureRecognizer  Command="{Binding Source={RelativeSource AncestorType={x:Type vm:VerificationsVisitsInProgressPageViewModel}}, Path=GoToHouseholdDetailCommand}" CommandParameter="{Binding .}" />
+                                            </Frame.GestureRecognizers>
+                                        </Frame>
+                                    </StackLayout>
+                                </SwipeView>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Grid>
+            </RefreshView>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QA.Mobile.Views.Supervisor.SupervisorDataSharing"
+             xmlns:resource="clr-namespace:QA.Mobile.Translations"
+             Title="{x:Static resource:AppResources.SynchronizeEnumerator}">
+    <ContentPage.Content>
+        <ScrollView>
+            <VerticalStackLayout Margin="5" >
+                <VerticalStackLayout Padding="20" Spacing="10">
+                  <Label 
+                 Text="Paired Devices" 
+                 FontSize="24" 
+                 FontAttributes="Bold" 
+                 HorizontalOptions="Center" 
+                 TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                 <Label Text="{x:Static resource:AppResources.RegistrationSupervisorDevice}" 
+                 FontSize="16" 
+                 HorizontalOptions="Center" 
+                 TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                </VerticalStackLayout>
+                <Grid>
+                    <CollectionView
+                    ItemsSource="{Binding AllPairedDevices, Mode=TwoWay}"
+                    RemainingItemsThreshold="20"
+                    Margin="1,1,1,1"
+                    SelectionMode="Single">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <SwipeView>
+                                    <VerticalStackLayout>
+                                        <Border Padding="5" 
+                                        Margin="5"  
+                                        BackgroundColor="#EEEEEE" 
+                                        StrokeShape="RoundRectangle 10,10,10,10">
+                                            <VerticalStackLayout  Margin="1,1,1,1">
+                                                <HorizontalStackLayout Padding="5">
+                                                    <Label Text="Device Owner: " FontAttributes="Bold" FontSize="16" HorizontalOptions="Start"  />
+                                                    <Label Text="{Binding FullName}" FontAttributes="Bold" FontSize="16" HorizontalOptions="Start"  />
+                                                </HorizontalStackLayout>
+                                                <Grid Margin="5">
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                    </Grid.RowDefinitions>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <Label Text="Device Name:" FontAttributes="Bold" Grid.Column="0"  Padding="3"   Grid.Row="0" HorizontalOptions="StartAndExpand" FontSize="14"  />
+                                                    <Label Text="{Binding DeviceName}" Grid.Column="1" Grid.Row="0"  Padding="3"  HorizontalOptions="EndAndExpand" FontSize="14" />
+
+                                                    <Label Text="Bluetooth Address:" FontAttributes="Bold" Grid.Column="0" Padding="3"  Grid.Row="2" HorizontalOptions="StartAndExpand" FontSize="14"  />
+                                                    <Label Text="{Binding Address}" Grid.Column="1" Grid.Row="2" Padding="3"  HorizontalOptions="EndAndExpand" FontSize="14" />
+
+                                                    <Label Text="Device Alias:" FontAttributes="Bold" Grid.Column="0" Padding="3" Grid.Row="3" HorizontalOptions="StartAndExpand" FontSize="14"  />
+                                                    <Label Text="{Binding Alias}" Grid.Column="1" Grid.Row="3" Padding="3" HorizontalOptions="EndAndExpand" FontSize="14" />
+                                                </Grid>
+                                            </VerticalStackLayout>
+                                        </Border>
+                                    </VerticalStackLayout>
+                                </SwipeView>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>
+  

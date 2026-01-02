@@ -1,0 +1,197 @@
+﻿@{
+    Layout = "_LayoutDashboard";
+    ViewBag.Title = "My Dashboard";
+}
+
+<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 right-dashboard-panel menu-view">
+    <div id="page-title">
+        <span id="Nav-bar-mobile" class="icon-Menu visible-xs"></span>
+        <h1 class="medium">MY DASHBOARD</h1>
+    </div>
+
+    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" id="link-tiles">
+                    <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12" id="tile">
+                        <div class="tab-content" style="">
+                                <div class="heading">
+                                    <p><span class="icon-License--Downloads"></span><span id="heading-content">Dashboard Reports</span></p>
+                                </div>
+                            <div class="account-links">
+                                <ul>
+                                                    <li>
+                                                            <span class="icon-Download--Keys"></span>
+                                                        <a href="/account/downloads">Registration Dashboards </a>
+                                                    </li>
+                                                    <li>
+                                                            <span class="icon-Claim-License-Key"></span>
+                                                        <a href="/account/claim-license-key"> QA Dashboards</a>
+                                                    </li>
+                                                    <li>
+                                                            <span class="icon-Private-Patch-Downloads"></span>
+                                                        <a href="/support/directtrac/patches"> Data Sharing Dashboards </a>
+                                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12" id="tile">
+                        <div class="tab-content" style="">
+                                <div class="heading">
+                                    <p><span class="icon-Manage-Trials"></span><span id="heading-content">MANAGE TRIALS</span></p>
+                                </div>
+                            <div class="account-links">
+                                <ul>
+                                                    <li>
+                                                            <span class="icon-Trial-Download--Keys"></span>
+                                                        <a href="/account/manage-trials/downloads"> Trial Download &amp; Keys</a>
+                                                    </li>
+                                                    <li>
+                                                            <span class="icon-Start-Trials"></span>
+                                                        <a href="/account/manage-trials/start-trials"> Start Trials</a>
+                                                    </li>
+                                                    <li>
+                                                            <span class="icon-Trial-History"></span>
+                                                        <a href="/account/manage-trials/trial-history"> Trial History</a>
+                                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12" id="tile">
+                        <div class="tab-content" style="">
+                                <div class="heading">
+                                    <p><span class="icon-Purchase--renewals"></span><span id="heading-content">PURCHASE &amp; RENEWALS</span></p>
+                                </div>
+                            <div class="account-links">
+                                <ul>
+                                                    <li>
+                                                            <span class="icon-My-Orders"></span>
+                                                        <a href="/account/my-orders"> My Orders</a>
+                                                    </li>
+                                                    <li>
+                                                            <span class="icon-My-Subscriptions"></span>
+                                                        <a href="/account/my-subscriptions"> My Subscriptions</a>
+                                                    </li>
+                                                    <li>
+                                                            <span class="icon-Upcoming-Renewals"></span>
+                                                        <a href="/account/my-renewals"> Upcoming Renewals</a>
+                                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12" id="tile">
+                        <div class="tab-content" style="">
+                                <div class="heading">
+                                    <p><span class="icon-Support"></span><span id="heading-content">SUPPORT</span></p>
+                                </div>
+                            <div class="account-links">
+                                <ul>
+                                                    <li>
+                                                            <span class="icon-View-Incident-Request"></span>
+                                                        <a href="https://support.syncfusion.com/support/tickets"> View Tickets</a>
+                                                    </li>
+                                                    <li>
+                                                            <span class="icon-New-Incident-Creation"></span>
+                                                        <a href="https://support.syncfusion.com/create"> New Ticket Creation</a>
+                                                    </li>
+                                                    <li>
+                                                            <span class="icon-Community-License"></span>
+                                                        <a href="/support/directtrac/forums"> Community Forums</a>
+                                                    </li>
+                                                    <li>
+                                                            <span class="icon-Track-Features"></span>
+                                                        <a href="/support/directtrac/features"> Track Features</a>
+                                                    </li>
+                                                    <li>
+                                                            <span class="icon-Track-Bug-Reports"></span>
+                                                        <a href="/support/directtrac/issues"> Track Bug-Reports</a>
+                                                    </li>
+                                                    <li>
+                                                            <span class="icon-Download-the-SLA"></span>
+                                                        <a href="https://s3.amazonaws.com/files2.syncfusion.com/web/support/sla/28.2/syncfusion_software_support_sla.pdf"> Download the SLA</a>
+                                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12" id="tile">
+                        <div class="tab-content" style="">
+                                <div class="heading">
+                                    <p><span class="icon-My-Account"></span><span id="heading-content">MY ACCOUNT</span></p>
+                                </div>
+                            <div class="account-links">
+                                <ul>
+                                                    <li>
+                                                            <span class="icon-Profile"></span>
+                                                        <a href="/account/my-profile"> Profile</a>
+                                                    </li>
+                                                    <li>
+                                                            <span class="icon-Passkey new-label"></span>
+                                                        <a href="/account/passkey"> Passkey</a>
+                                                    </li>
+                                                    <li>
+                                                            <span class="TFA-icon"></span>
+                                                        <a href="/account/two-factor-authentication"> Two-Factor Authentication </a>
+                                                    </li>
+                                                    <li>
+                                                            <span class="icon-Change-Password"></span>
+                                                        <a href="/account/change-password"> Change Password</a>
+                                                    </li>
+                                                    <li>
+                                                            <span class="icon-Delete-Account"></span>
+                                                        <a href="/account/delete-account"> Delete Account</a>
+                                                    </li>
+                                                    <li>
+                                                            <span class="icon-Email-Preferences"></span>
+                                                        <a href="/account/email-preference"> Email Preferences</a>
+                                                    </li>
+                                                    <li>
+                                                            <span class="icon-Manage-Address"></span>
+                                                        <a href="/account/manage-address"> Manage Address</a>
+                                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12" id="tile">
+                        <div class="tab-content" style="">
+                                <div class="heading">
+                                    <p><span class="syncfusion-ecosystem-icon"></span><span id="heading-content">SYNCFUSION ECOSYSTEM</span></p>
+                                </div>
+                            <div class="account-links">
+                                <ul>
+                                                    <li>
+                                                            <span class="bold-bi-icon"></span>
+
+                                                        <a href="https://www.boldbi.com/" class="ecosystem" target="_blank"><b>Bold BI </b>|  Analytics and Dashboards</a>
+                                                    </li>
+                                                    <li>
+                                                            <span class="bold-reports-icon"></span>
+
+                                                        <a href="https://www.boldreports.com" class="ecosystem" target="_blank"><b>Bold Reports </b>|  Paginated Reports</a>
+                                                    </li>
+                                                    <li>
+                                                            <span class="bold-sign-icon"></span>
+
+                                                        <a href="https://boldsign.com" class="ecosystem" target="_blank"><b>BoldSign </b>|  eSignatures App and API</a>
+                                                    </li>
+                                                    <li>
+                                                            <span class="bold-desk-icon"></span>
+
+                                                        <a href="https://www.bolddesk.com" class="ecosystem" target="_blank"><b>BoldDesk </b>|  Support Ticket Software</a>
+                                                    </li>
+                                                    <li class="learn-more">
+                                                            <span class="information-icon"></span>
+
+
+                                                        <p>Learn more about the whole Syncfusion ecosystem and how you can benefit <a href="https://www.syncfusion.com/pages/syncfusion-ecosystem" target="_blank">here</a>.</p>
+                                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+
+    </div>
+
+</div>

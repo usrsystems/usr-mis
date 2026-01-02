@@ -1,0 +1,80 @@
+﻿@model ReportGenerateViewModel<USR.ViewModels.TrackingNumbers.RegistrationTrackingViewModel>
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    @Html.Raw("<style>@media print { .info-block { align-items: flex-start !important; } }</style>")
+    <meta charset="utf-8" />
+    <link href="~/css/export-track.css" rel="stylesheet" />
+    <link href="@($"file:///{Directory.GetCurrentDirectory().Replace("\\", "/")}/wwwroot/css/export-track.css")" rel="stylesheet" />
+</head>
+<body>
+
+    <div class="print-wrapper">
+        @if (@Model.Model.TrackingNumbers != null && Model.Model.TrackingNumbers.Any())
+        {
+            foreach (var tracking in Model.Model.TrackingNumbers)
+            {
+                <div class="slip-container">
+                    <div class="slip">
+                        <div class="slip-header">
+                            <table>
+                                <tr>
+                                    <td>
+                                       <img alt="coat of arms" height="110" src="@($"file:///{Directory.GetCurrentDirectory().Replace("\\", "/")}/wwwroot/assets/imgs/content-images/somalia-logo.png")" />
+                                    </td>
+                                    <td style="text-align:center">
+                                        <h1 style="margin:0;font-size:medium !important">Unified Social Registry<br />(Diiwaanka Midaysan ee Bulshada)<br />Ministry of Labour and Social Affairs<br />(Wasaaradda Shaqada iyo Arrimaha Bulshada)</h1>
+                                    </td>
+                                    <td style="text-align:right">
+                                        <img alt="usr logo" height="110" src="@($"file:///{Directory.GetCurrentDirectory().Replace("\\", "/")}/wwwroot/assets/imgs/content-images/usr-logo.png")" />
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <table style="width:100%; border-collapse:collapse; margin-bottom:1rem; font-size:medium !important;">
+                            <tr>
+                                <!-- Geo Info -->
+                                <td style="width:33.333%; vertical-align:top; padding-right:8px; padding-top:40px;">
+                                   @*  <div style="margin-bottom:6px;"><strong>State:</strong> @(tracking.TrackingHeader.District.Region.State.Name?.ToUpper())</div> *@
+                                    <div style="margin-bottom:6px;"><strong>Region:</strong> @(tracking.Region.ToUpper())</div>
+                                    <div style="margin-bottom:6px;"><strong>District:</strong> @(tracking.District.ToUpper())</div>
+                                </td>
+                                <!-- QR Code with Label on Top -->
+                                <td style="width:66.667%; vertical-align:top; text-align:center;">
+                                    <div style="font-weight:bold; margin-bottom:6px; font-size:14px !important; text-align:center;">
+                                    Household QR Code
+                                    </div>
+                                    <div>
+                                        @if (!string.IsNullOrEmpty(tracking.TrackingNoQRCode))
+                                        {
+                                            <img src="@tracking.TrackingNoQRCode" alt="QR Code" style="max-width:150px;" />
+                                            <h5><strong>Household No:</strong> @tracking.TrackingNo</h5>
+                                        }
+                                        else
+                                        {
+                                            <div class="text-danger">Missing QR</div>
+                                            <h5><strong>Household No:</strong> @tracking.TrackingNo</h5>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                        <!-- Bottom Row: Generated on & Tracking No -->
+                        <table style="width:100%; font-size:medium; margin-top:10px;">
+                            <tr>
+                                <td style="text-align:left;"><strong>Call on 2668 for information and complaints<br />(Wixii xog iyo cabasho ah la xiriir 2668)</strong></td>
+                                <td style="text-align:left;"><strong>Generated On:</strong> @DateTime.Now.ToString("dd MMM yyyy")</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</body>
+</html>
+
+

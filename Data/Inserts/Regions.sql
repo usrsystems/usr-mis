@@ -1,0 +1,18 @@
+INSERT INTO public.regions(id, code, name, other_name, state_id) VALUES (1, 'Awdal', 'SO11', '<Null>', NULL);
+INSERT INTO public.regions(id, code, name, other_name, state_id) VALUES (2, 'Bakool', 'SO25', '<Null>', NULL);
+INSERT INTO public.regions(id, code, name, other_name, state_id) VALUES (3, 'Banadir', 'SO22', 'Banaadir', NULL);
+INSERT INTO public.regions(id, code, name, other_name, state_id) VALUES (4, 'Bari', 'SO16', '<Null>', NULL);
+INSERT INTO public.regions(id, code, name, other_name, state_id) VALUES (5, 'Bay', 'SO24', '<Null>', NULL);
+INSERT INTO public.regions(id, code, name, other_name, state_id) VALUES (6, 'Galgaduud', 'SO19', 'Galgadud', NULL);
+INSERT INTO public.regions(id, code, name, other_name, state_id) VALUES (7, 'Gedo', 'SO26', '<Null>', NULL);
+INSERT INTO public.regions(id, code, name, other_name, state_id) VALUES (8, 'Hiraa', 'SO20', 'Hiiraa', NULL);
+INSERT INTO public.regions(id, code, name, other_name, state_id) VALUES (9, 'Lower Juba', 'SO28', 'Jubbada Hoose', NULL);
+INSERT INTO public.regions(id, code, name, other_name, state_id) VALUES (10, 'Lower Shabelle', 'SO23', 'Shabeellaha Hoose', NULL);
+INSERT INTO public.regions(id, code, name, other_name, state_id) VALUES (11, 'Middle Juba', 'SO27', 'Jubbada Dhexe', NULL);
+INSERT INTO public.regions(id, code, name, other_name, state_id) VALUES (12, 'Middle Shabelle', 'SO21', 'Shabeellaha Dhexe', NULL);
+INSERT INTO public.regions(id, code, name, other_name, state_id) VALUES (13, 'Mudug', 'SO18', '<Null>', NULL);
+INSERT INTO public.regions(id, code, name, other_name, state_id) VALUES (14, 'Nugaal', 'SO17', 'Nugal', NULL);
+INSERT INTO public.regions(id, code, name, other_name, state_id) VALUES (15, 'Sanaag', 'SO15', 'Sanag', NULL);
+INSERT INTO public.regions(id, code, name, other_name, state_id) VALUES (16, 'Sool', 'SO14', '<Null>', NULL);
+INSERT INTO public.regions(id, code, name, other_name, state_id) VALUES (17, 'Togdheer', 'SO13', 'Tog-dheer', NULL);
+INSERT INTO public.regions(id, code, name, other_name, state_id) VALUES (18, 'Woqooyi Galbeed', 'SO12', 'West Galbeed', NULL);

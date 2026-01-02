@@ -1,0 +1,631 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="QA.Mobile.Views.HouseholdMembersRegistrationDetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:resource="clr-namespace:QA.Mobile.Translations"
+    Title="{x:Static resource:AppResources.HouseholdMemberDetailTitle}">
+    <ContentPage.Content>
+        <ScrollView>
+            <VerticalStackLayout Margin="8,0,0,8" Spacing="10">
+                <Label Style="{StaticResource SubtitleStyle}" Text="{x:Static resource:AppResources.Section2AHouseholdRoster}" />
+                <Label Style="{StaticResource NormalHalfSmallStyle}" Text="{x:Static resource:AppResources.Section2AHouseholdRosterHelp}" />
+                <StackLayout IsVisible="{Binding IsEdit}">
+                    <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.MemberSerialNumber}" />
+                    <Label
+                        x:Name="SerialNumber"
+                        Margin="0,0,0,0"
+                        FlexLayout.AlignSelf="Stretch"
+                        FontAttributes="Bold"
+                        FontSize="Small"
+                        IsEnabled="False"
+                        Text="{Binding Member.SerialNumber, Mode=TwoWay}"
+                        TextColor="{AppThemeBinding Dark=Black,
+                                                    Light={StaticResource SomaliaBlue}}" />
+                </StackLayout>
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.MemberIdentityNumber}" />
+                <Label
+                    x:Name="IdenityNumber"
+                    Margin="0,0,0,0"
+                    FlexLayout.AlignSelf="Stretch"
+                    FontSize="Small"
+                    Text="{Binding Member.IdentityNumber, Mode=TwoWay}" />
+                <StackLayout
+                    x:Name="Identificationtype"
+                    Margin="0"
+                    Padding="0">
+                    <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.MemberTypeofIdenitification}" />
+                    <Label
+                        x:Name="IdentityTypeId"
+                        Margin="0,0,0,0"
+                        FlexLayout.AlignSelf="Stretch"
+                        FontSize="Small"
+                        Text="{Binding SelectedIdenityType.Description}"
+                        TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}" />
+                </StackLayout>
+                <StackLayout Margin="0" Padding="0">
+                    <Image
+                        x:Name="PhotoICC"
+                        Margin="10"
+                        HeightRequest="350"
+                        IsVisible="{Binding ICCHasPhoto}"
+                        Source="{Binding IdentificationImagePath}"
+                        VerticalOptions="FillAndExpand" />
+                </StackLayout>
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.MemberFirstName}" />
+                <Label
+                    x:Name="txtFirstName"
+                    Margin="0,0,0,0"
+                    FlexLayout.AlignSelf="Stretch"
+                    FontSize="Small"
+                    Text="{Binding Member.FirstName, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black,
+                                                Light={StaticResource SomaliaBlue}}" />
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.MiddleName}" />
+                <Label
+                    x:Name="txtMiddleName"
+                    Margin="0,0,0,0"
+                    FlexLayout.AlignSelf="Stretch"
+                    FontSize="Small"
+                    Text="{Binding Member.MiddleName, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black,
+                                                Light={StaticResource SomaliaBlue}}" />
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.LastName}" />
+                <Label
+                    x:Name="txtLastName"
+                    Margin="0,0,0,0"
+                    FlexLayout.AlignSelf="Stretch"
+                    FontSize="Small"
+                    Text="{Binding Member.LastName, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black,
+                                                Light={StaticResource SomaliaBlue}}" />
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.OtherNames}" />
+                <Label
+                    x:Name="txtFourthName"
+                    Margin="0,0,0,0"
+                    FlexLayout.AlignSelf="Stretch"
+                    FontSize="Small"
+                    Text="{Binding Member.OtherNames, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black,
+                                                Light={StaticResource SomaliaBlue}}" />
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.MemberGender}" />
+                <Label
+                    Margin="0,0,0,0"
+                    FlexLayout.AlignSelf="Stretch"
+                    FontSize="Small"
+                    Text="{Binding SelectedGender.Description}"
+                    TextColor="{AppThemeBinding Dark=Black,
+                                                Light={StaticResource SomaliaBlue}}" />
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.MemberRelationship}" />
+                <Label
+                    Margin="0,0,0,0"
+                    FlexLayout.AlignSelf="Stretch"
+                    FontSize="Small"
+                    Text="{Binding SelectedRelationship.Description}"
+                    TextColor="{AppThemeBinding Dark=Black,
+                                                Light={StaticResource SomaliaBlue}}" />
+
+                <StackLayout
+                    Margin="0"
+                    Padding="0"
+                    IsVisible="{Binding HasOtherRelationship}">
+                    <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.OtherRelationship}" />
+                    <Label
+                        Margin="0,0,0,0"
+                        FlexLayout.AlignSelf="Stretch"
+                        FontSize="Small"
+                        Text="{Binding Member.RelationshipOther, Mode=TwoWay}"
+                        TextColor="{AppThemeBinding Dark=Black,
+                                                    Light={StaticResource SomaliaBlue}}" />
+                </StackLayout>
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.IsMotherResident}" />
+                <Label
+                    Margin="0,0,0,0"
+                    FlexLayout.AlignSelf="Stretch"
+                    FontSize="Small"
+                    Text="{Binding SelectedIsMotherResident.Description}"
+                    TextColor="{AppThemeBinding Dark=Black,
+                                                Light={StaticResource SomaliaBlue}}" />
+
+                <StackLayout
+                    Margin="0"
+                    Padding="0"
+                    IsVisible="{Binding IsMotherResident}"
+                    VerticalOptions="StartAndExpand">
+                    <Label
+                        FontAttributes="Italic"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.OrderHouseholdMembers}"
+                        TextColor="{AppThemeBinding Dark=Black,
+                                                    Light={StaticResource ButtonRed}}" />
+
+                    <Label Style="{StaticResource BolHalfMediumStyle}" Text="{x:Static resource:AppResources.MotherSerialNumber}" />
+                    <ListView
+                        x:Name="Female"
+                        HeightRequest="150"
+                        IsVisible="{Binding IsEmptyMotherResident}"
+                        ItemsSource="{Binding LoadedFemaleHouseholdMembers, Mode=TwoWay}"
+                        VerticalOptions="StartAndExpand">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <ViewCell>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition />
+                                            <ColumnDefinition />
+                                        </Grid.ColumnDefinitions>
+                                        <StackLayout
+                                            Grid.Column="0"
+                                            Padding="5"
+                                            VerticalOptions="StartAndExpand">
+                                            <Label
+                                                x:Name="femalemembers"
+                                                Margin="6,5,5,5"
+                                                HorizontalOptions="Start"
+                                                IsEnabled="False"
+                                                Text="{Binding Item.MemberFullName, Mode=TwoWay}"
+                                                TextColor="Black" />
+                                        </StackLayout>
+                                        <StackLayout
+                                            Grid.Column="1"
+                                            Padding="5"
+                                            VerticalOptions="EndAndExpand">
+                                            <Switch
+                                                Margin="0,0,0,3"
+                                                HorizontalOptions="End"
+                                                IsEnabled="False"
+                                                IsToggled="{Binding IsSelected, Mode=TwoWay}"
+                                                OnColor="Orange" />
+                                        </StackLayout>
+                                    </Grid>
+                                </ViewCell>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </StackLayout>
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.IsFatherResident}" />
+                <Label
+                    Margin="0,0,0,0"
+                    FlexLayout.AlignSelf="Stretch"
+                    FontSize="Small"
+                    Text="{Binding SelectedIsFatherResident.Description}"
+                    TextColor="{AppThemeBinding Dark=Black,
+                                                Light={StaticResource SomaliaBlue}}" />
+
+                <StackLayout
+                    Margin="0"
+                    Padding="0"
+                    IsVisible="{Binding IsFatherResident}"
+                    VerticalOptions="StartAndExpand">
+                    <Label
+                        FontAttributes="Italic"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.OrderHouseholdMembers}"
+                        TextColor="{AppThemeBinding Dark=Black,
+                                                    Light={StaticResource ButtonRed}}" />
+                    <!--<Label Style="{StaticResource BolHalfMediumStyle}" Text="{x:Static resource:AppResources.FatherSerialNumber}" />
+                    <ListView
+                        x:Name="Male"
+                        HeightRequest="150"
+                        IsVisible="{Binding IsEmptyFatherResident}"
+                        ItemsSource="{Binding LoadedMaleHouseholdMembers}"
+                        VerticalOptions="StartAndExpand">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <ViewCell>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition />
+                                            <ColumnDefinition />
+                                        </Grid.ColumnDefinitions>
+                                        <StackLayout
+                                            Grid.Column="0"
+                                            Padding="5"
+                                            VerticalOptions="StartAndExpand">
+                                            <Label
+                                                x:Name="malemembers"
+                                                Margin="6,5,5,5"
+                                                HorizontalOptions="Start"
+                                                IsEnabled="False"
+                                                Text="{Binding Item.MemberFullName, Mode=TwoWay}"
+                                                TextColor="Black" />
+                                        </StackLayout>
+                                        <StackLayout
+                                            Grid.Column="1"
+                                            Padding="5"
+                                            VerticalOptions="EndAndExpand">
+                                            <Switch
+                                                Margin="0,0,0,3"
+                                                HorizontalOptions="End"
+                                                IsEnabled="False"
+                                                IsToggled="{Binding IsSelected, Mode=TwoWay}"
+                                                OnColor="Orange" />
+                                        </StackLayout>
+                                    </Grid>
+                                </ViewCell>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>-->
+                </StackLayout>
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.DateofBirth}" />
+
+                <Label
+                    x:Name="DateOfBirth"
+                    Margin="0,0,0,0"
+                    FontSize="Small"
+                    Text="{Binding DateOfBirth}"
+                    TextColor="{AppThemeBinding Dark=Black,
+                                                Light={StaticResource SomaliaBlue}}"
+                    VerticalOptions="CenterAndExpand" />
+
+                <!--<StackLayout
+                    Margin="0"
+                    Padding="0"
+                    IsVisible="{Binding IsPreganantWoman}">
+                    <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.IsPregnantMotherLactating}" />
+                    <Label
+                        Margin="0,0,0,0"
+                        FlexLayout.AlignSelf="Stretch"
+                        FontSize="Small"
+                        Text="{Binding SelectedPregnantLactating.Description}"
+                        TextColor="{AppThemeBinding Dark=Black,
+                                                    Light={StaticResource SomaliaBlue}}" />
+                </StackLayout>-->
+
+
+                <StackLayout
+                    Margin="0"
+                    Padding="0"
+                    IsVisible="{Binding IsOver12}">
+                    <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.MaritalStatus}" />
+                    <Label
+                        Margin="0,0,0,0"
+                        FlexLayout.AlignSelf="Stretch"
+                        Text="{Binding SelectedMaritalStatus.Description}"
+                        TextColor="{AppThemeBinding Dark=Black,
+                                                    Light={StaticResource SomaliaBlue}}" />
+                </StackLayout>
+
+                <StackLayout
+                    Margin="0"
+                    Padding="0"
+                    IsVisible="{Binding IsOver5}">
+                    <Label Style="{StaticResource SubtitleStyle}" Text="{x:Static resource:AppResources.Education}" />
+
+                    <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.MemberCanWrite}" />
+
+                    <Label
+                        Margin="0,0,0,0"
+                        FlexLayout.AlignSelf="Stretch"
+                        FontSize="Small"
+                        Text="{Binding SelectedMemberWrite.Description}"
+                        TextColor="{AppThemeBinding Dark=Black,
+                                                    Light={StaticResource SomaliaBlue}}" />
+                    <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.MemberCanRead}" />
+                    <Label
+                        Margin="0,0,0,0"
+                        FlexLayout.AlignSelf="Stretch"
+                        FontSize="Small"
+                        Text="{Binding SelectedMemberCanRead.Description}"
+                        TextColor="{AppThemeBinding Dark=Black,
+                                                    Light={StaticResource SomaliaBlue}}" />
+                    <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.IsAttendingSchool}" />
+                    <Label
+                        Margin="0,0,0,0"
+                        FlexLayout.AlignSelf="Stretch"
+                        FontSize="Small"
+                        Text="{Binding SelectedIsAttendingSchool.Description}"
+                        TextColor="{AppThemeBinding Dark=Black,
+                                                    Light={StaticResource SomaliaBlue}}" />
+                    <StackLayout
+                        Margin="0"
+                        Padding="0"
+                        IsVisible="{Binding IsAttendingSchool}">
+                        <Label
+                            Margin="5,0,0,5"
+                            Style="{StaticResource BolHalfMediumStyle}"
+                            Text="{x:Static resource:AppResources.CurrentSchoolLevel}" />
+
+                        <Label
+                            Margin="0,0,0,0"
+                            FlexLayout.AlignSelf="Stretch"
+                            FontSize="Small"
+                            Text="{Binding SelectedCurrentSchoolLevel.Description}"
+                            TextColor="{AppThemeBinding Dark=Black,
+                                                        Light={StaticResource SomaliaBlue}}" />
+                    </StackLayout>
+
+                    <StackLayout
+                        Margin="0"
+                        Padding="0"
+                        IsVisible="{Binding IsEverAttendedchool}">
+                        <Label
+                            Margin="5,0,0,5"
+                            Style="{StaticResource BolHalfMediumStyle}"
+                            Text="{x:Static resource:AppResources.HasAttendedSchool}" />
+                        <Label
+                            Margin="0,0,0,0"
+                            FlexLayout.AlignSelf="Stretch"
+                            FontSize="Small"
+                            Text="{Binding SelectedAttendedSchool.Description}"
+                            TextColor="{AppThemeBinding Dark=Black,
+                                                        Light={StaticResource SomaliaBlue}}" />
+                    </StackLayout>
+
+                    <StackLayout
+                        Margin="0"
+                        Padding="0"
+                        IsVisible="{Binding IsHighestEducationalLevel}">
+                        <Label
+                            Margin="5,0,0,5"
+                            Style="{StaticResource BolHalfMediumStyle}"
+                            Text="{x:Static resource:AppResources.HighSchoolLevelId}" />
+                        <Label
+                            Margin="0,0,0,0"
+                            FlexLayout.AlignSelf="Stretch"
+                            FontSize="Small"
+                            Text="{Binding SelectedHighestAttendedSchoolLevel.Description}"
+                            TextColor="{AppThemeBinding Dark=Black,
+                                                        Light={StaticResource SomaliaBlue}}" />
+                    </StackLayout>
+                </StackLayout>
+
+                <Label Style="{StaticResource SubtitleStyle}" Text="{x:Static resource:AppResources.HealthNutritionDisability}" />
+
+                <StackLayout
+                    Margin="0"
+                    Padding="0"
+                    IsVisible="{Binding IsNotOver5}">
+                    <!--<StackLayout
+                        Margin="0"
+                        Padding="0"
+                        IsVisible="{Binding IsNotOver5}">
+                        <Label Style="{StaticResource SubtitleStyle}" Text="{x:Static resource:AppResources.ChildrenPregnantWomen}" />
+                        <Label
+                            Margin="5,0,0,5"
+                            Style="{StaticResource BolHalfMediumStyle}"
+                            Text="{x:Static resource:AppResources.IsMulnutritioned}" />
+                        <Label
+                            Margin="0,0,0,0"
+                            FlexLayout.AlignSelf="Stretch"
+                            FontSize="Small"
+                            Text="{Binding SelectedMulnutritioned.Description}"
+                            TextColor="{AppThemeBinding Dark=Black,
+                                                        Light={StaticResource SomaliaBlue}}" />
+                    </StackLayout>-->
+
+                    <!--<StackLayout
+                        Margin="0"
+                        Padding="0"
+                        IsVisible="{Binding HasSufferedMalnutrition}">
+                        <Label
+                            Margin="5,0,0,5"
+                            Style="{StaticResource BolHalfMediumStyle}"
+                            Text="{x:Static resource:AppResources.HasReceivedTreatment}" />
+                        <Label
+                            Margin="0,0,0,0"
+                            FlexLayout.AlignSelf="Stretch"
+                            FontSize="Small"
+                            Text="{Binding SelectedReceivedTreatment.Description}"
+                            TextColor="{AppThemeBinding Dark=Black,
+                                                        Light={StaticResource SomaliaBlue}}" />
+                    </StackLayout>-->
+                    <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.ReceivedVaccine}" />
+                    <Label
+                        Margin="0,0,0,0"
+                        FlexLayout.AlignSelf="Stretch"
+                        FontSize="Small"
+                        Text="{Binding SelectedhasReceivedVaccine.Description}"
+                        TextColor="{AppThemeBinding Dark=Black,
+                                                    Light={StaticResource SomaliaBlue}}" />
+                </StackLayout>
+
+                <!--<StackLayout
+                    Margin="0"
+                    Padding="0"
+                    IsVisible="{Binding NeedsPrenatalCare}">
+                    <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.ReceivedPrenatalCare}" />
+                    <Label
+                        Margin="0,0,0,0"
+                        FlexLayout.AlignSelf="Stretch"
+                        FontSize="Small"
+                        Text="{Binding SelectedReceivedPrenatalCare.Description}"
+                        TextColor="{AppThemeBinding Dark=Black,
+                                                    Light={StaticResource SomaliaBlue}}" />
+                </StackLayout>-->
+
+                <Label Style="{StaticResource SubtitleStyle}" Text="{x:Static resource:AppResources.AllMembers}" />
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.HasDisability}" />
+                <Label
+                    Margin="0,0,0,0"
+                    FlexLayout.AlignSelf="Stretch"
+                    FontSize="Small"
+                    Text="{Binding SelectedHasDisability.Description}"
+                    TextColor="{AppThemeBinding Dark=Black,
+                                                Light={StaticResource SomaliaBlue}}" />
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.HasChronicillness}" />
+                <Label
+                    Margin="0,0,0,0"
+                    FlexLayout.AlignSelf="Stretch"
+                    FontSize="Small"
+                    Text="{Binding SelectedHasChronicillness.Description}"
+                    TextColor="{AppThemeBinding Dark=Black,
+                                                Light={StaticResource SomaliaBlue}}" />
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.HasHealthInsurance}" />
+                <Label
+                    Margin="0,0,0,0"
+                    FlexLayout.AlignSelf="Stretch"
+                    FontSize="Small"
+                    Text="{Binding SelectedHasHealthInsurance.Description}"
+                    TextColor="{AppThemeBinding Dark=Black,
+                                                Light={StaticResource SomaliaBlue}}" />
+
+                <StackLayout
+                    Margin="0"
+                    Padding="0"
+                    IsVisible="{Binding Is10AndOver}">
+                    <Label Style="{StaticResource SubtitleStyle}" Text="{x:Static resource:AppResources.Employment}" />
+                    <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.HasWorkedInMonth}" />
+                    <Label
+                        Margin="0,0,0,0"
+                        FlexLayout.AlignSelf="Stretch"
+                        FontSize="Small"
+                        Text="{Binding SelectedWorkedInMonth.Description}"
+                        TextColor="{AppThemeBinding Dark=Black,
+                                                    Light={StaticResource SomaliaBlue}}" />
+
+                    <StackLayout
+                        Margin="0"
+                        Padding="0"
+                        IsVisible="{Binding HasWorked30Days}">
+                        <Label
+                            Margin="5,0,0,5"
+                            Style="{StaticResource BolHalfMediumStyle}"
+                            Text="{x:Static resource:AppResources.MonthMainActivity}" />
+                        <Label
+                            Margin="0,0,0,0"
+                            FlexLayout.AlignSelf="Stretch"
+                            FontSize="Small"
+                            Text="{Binding SelectedMonthActivity.Description}"
+                            TextColor="{AppThemeBinding Dark=Black,
+                                                        Light={StaticResource SomaliaBlue}}" />
+                        <Label
+                            Margin="5,0,0,5"
+                            Style="{StaticResource BolHalfMediumStyle}"
+                            Text="{x:Static resource:AppResources.SectorId}" />
+                        <Label
+                            Margin="0,0,0,0"
+                            FlexLayout.AlignSelf="Stretch"
+                            FontSize="Small"
+                            Text="{Binding SelectedSector.Description}"
+                            TextColor="{AppThemeBinding Dark=Black,
+                                                        Light={StaticResource SomaliaBlue}}" />
+                    </StackLayout>
+
+                    <StackLayout
+                        Margin="0"
+                        Padding="0"
+                        IsVisible="{Binding OtherTypeOfSector}">
+                        <Label
+                            Margin="5,0,0,5"
+                            Style="{StaticResource BolHalfMediumStyle}"
+                            Text="{x:Static resource:AppResources.OtherTypeOfSector}" />
+                        <Label
+                            Margin="0,0,0,0"
+                            FlexLayout.AlignSelf="Stretch"
+                            FontSize="Small"
+                            Text="{Binding Member.SectorOther, Mode=TwoWay}"
+                            TextColor="{AppThemeBinding Dark=Black,
+                                                        Light={StaticResource SomaliaBlue}}" />
+
+                    </StackLayout>
+                    <StackLayout
+                        Margin="0"
+                        Padding="0"
+                        IsVisible="{Binding NotWorked30Days}">
+                        <Label
+                            Margin="5,0,0,5"
+                            Style="{StaticResource BolHalfMediumStyle}"
+                            Text="{x:Static resource:AppResources.IsJobSearching}" />
+
+                        <Label
+                            Margin="0,0,0,0"
+                            FlexLayout.AlignSelf="Stretch"
+                            FontSize="Small"
+                            Text="{Binding SelectedJobSearching.Description}"
+                            TextColor="{AppThemeBinding Dark=Black,
+                                                        Light={StaticResource SomaliaBlue}}" />
+                    </StackLayout>
+
+                </StackLayout>
+                <StackLayout>
+                    <ActivityIndicator IsRunning="{Binding IsBusy}" StyleClass="quarter" />
+                    <StackLayout IsVisible="{Binding IsEdit}" StyleClass="container">
+                        <Button
+                            Margin="10,10,10,10"
+                            BackgroundColor="{StaticResource KenyaRed}"
+                            Command="{Binding DeleteRecertificationMemberCommand}"
+                            CornerRadius="10"
+                            Text="{x:Static resource:AppResources.DeleteMember}" />
+                    </StackLayout>
+                </StackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

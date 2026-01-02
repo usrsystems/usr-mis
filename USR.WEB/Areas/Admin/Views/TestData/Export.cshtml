@@ -1,0 +1,418 @@
+﻿@model USR.Business.TestDataViewModel
+@{
+    ViewData["Title"] = "Test Data";
+    Layout = "_LayoutExport";
+    int householdCount = 1;
+}
+<style>
+    .table-bordered th, .table-bordered td {
+        padding: 5px;
+        font-size: 13px
+    }
+</style>
+@foreach (var household in Model.Households)
+{
+    <hr/>
+    <h2 class="lbl-title">Household @householdCount</h2>
+    <div class="table-responsive">
+<table class="table table-striped table-bordered">
+        <tr>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.IdentityNumber):</strong>
+                @Html.DisplayFor(model => household.IdentityNumber)
+            </td>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.IdentityType):</strong>
+                @Html.DisplayFor(model => household.IdentityType)
+            </td>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.FirstName):</strong>
+                @Html.DisplayFor(model => household.FirstName)
+            </td>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.MiddleName):</strong>
+                @Html.DisplayFor(model => household.MiddleName)
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.LastName):</strong>
+                @Html.DisplayFor(model => household.LastName)
+            </td>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.OtherNames):</strong>
+                @Html.DisplayFor(model => household.OtherNames)
+            </td>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.PhoneNumber):</strong>
+                @Html.DisplayFor(model => household.PhoneNumber)
+            </td>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.OtherPhoneNumber):</strong>
+                @Html.DisplayFor(model => household.OtherPhoneNumber)
+            </td>
+        <tr>
+        <tr>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.PhoneOwnership):</strong>
+                @Html.DisplayFor(model => household.PhoneOwnership)
+            </td>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.OtherPhoneNumber):</strong>
+                @Html.DisplayFor(model => household.OtherPhoneNumber)
+            </td>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.Address):</strong>
+                @Html.DisplayFor(model => household.Address)
+            </td>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.IsApplicantHead):</strong>
+                @Html.DisplayFor(model => household.IsApplicantHead)
+            </td>
+        <tr>
+        <tr>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.MembersCount):</strong>
+                @Html.DisplayFor(model => household.MembersCount)
+            </td>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.State):</strong>
+                @Html.DisplayFor(model => household.State)
+            </td>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.Region):</strong>
+                @Html.DisplayFor(model => household.Region)
+            </td>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.District):</strong>
+                @Html.DisplayFor(model => household.District)
+            </td>
+        <tr>
+        <tr>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.HouseType):</strong>
+                @Html.DisplayFor(model => household.HouseType)
+            </td>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.HouseOwnership):</strong>
+                @Html.DisplayFor(model => household.HouseOwnership)
+            </td>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.IsIdpHousehold):</strong>
+                @Html.DisplayFor(model => household.IsIdpHousehold)
+            </td>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.IsLivingInIdpCamp):</strong>
+                @Html.DisplayFor(model => household.IsLivingInIdpCamp)
+            </td>
+        <tr>
+        <tr>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.IsHouseholdReturnee):</strong>
+                @Html.DisplayFor(model => household.IsHouseholdReturnee)
+            </td>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.MonthsAway):</strong>
+                @Html.DisplayFor(model => household.MonthsAway)
+            </td>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.WaterSource):</strong>
+                @Html.DisplayFor(model => household.WaterSource)
+            </td>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.ElectricitySource):</strong>
+                @Html.DisplayFor(model => household.ElectricitySource)
+            </td>
+        <tr>
+        <tr>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.EnergySource):</strong>
+                @Html.DisplayFor(model => household.EnergySource)
+            </td>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.HasToiletFacility):</strong>
+                @Html.DisplayFor(model => household.HasToiletFacility)
+            </td>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.Toilet):</strong>
+                @Html.DisplayFor(model => household.Toilet)
+            </td>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.NumberOfRooms):</strong>
+                @Html.DisplayFor(model => household.NumberOfRooms)
+            </td>
+        <tr>
+        <tr>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.Income):</strong>
+                @Html.DisplayFor(model => household.Income)
+            </td>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.HasLandAccess):</strong>
+                @Html.DisplayFor(model => household.HasLandAccess)
+            </td>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.UnitOfMeasure):</strong>
+                @Html.DisplayFor(model => household.UnitOfMeasure)
+            </td>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.LandOwnership):</strong>
+                @Html.DisplayFor(model => household.LandOwnership)
+            </td>
+
+        <tr>
+        <tr>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.HasNonAgriculturalLand):</strong>
+                @Html.DisplayFor(model => household.HasNonAgriculturalLand)
+            </td>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.HasRealEstate):</strong>
+                @Html.DisplayFor(model => household.HasRealEstate)
+            </td>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.PrimarySchoolNearby):</strong>
+                @Html.DisplayFor(model => household.PrimarySchoolNearby)
+            </td>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.HealthFacilityNearBy):</strong>
+                @Html.DisplayFor(model => household.HealthFacilityNearBy)
+            </td>
+
+        <tr>
+        <tr>
+            <td>
+                <strong>@Html.DisplayNameFor(model => household.ClinicFrequency):</strong>
+                @Html.DisplayFor(model => household.ClinicFrequency)
+            </td>
+        <tr>
+        <tr>
+            <td colspan="2">
+                <div class="table-responsive">
+<table class="table table-bordered">
+                    <tr>
+                        <td class="half">
+                            <strong>
+                                How many of the  Following Types of Livestorck or Poultry does your Household Currently Raise?
+                            </strong>
+                        </td>
+                        <td><strong>Total Number</strong></td>
+                    </tr>
+                    <tr>
+                        <td>@Html.DisplayNameFor(model => household.Cattle):</td>
+                        <td>@Html.DisplayFor(model => household.Cattle)</td>
+                    </tr>
+                    <tr>
+                        <td>@Html.DisplayNameFor(model => household.GoatsSheep):</td>
+                        <td>@Html.DisplayFor(model => household.GoatsSheep)</td>
+                    </tr>
+                    <tr>
+                        <td>@Html.DisplayNameFor(model => household.Horses):</td>
+                        <td>@Html.DisplayFor(model => household.Horses)</td>
+                    </tr>
+                    <tr>
+                        <td>@Html.DisplayNameFor(model => household.Camels):</td>
+                        <td>@Html.DisplayFor(model => household.Camels)</td>
+                    </tr>
+                    <tr>
+                        <td>@Html.DisplayNameFor(model => household.Donkeys):</td>
+                        <td>@Html.DisplayFor(model => household.Donkeys)</td>
+                    </tr>
+                    <tr>
+                        <td>@Html.DisplayNameFor(model => household.Poultry):</td>
+                        <td>@Html.DisplayFor(model => household.Poultry)</td>
+                    </tr>
+                    <tr>
+                        <td>@Html.DisplayNameFor(model => household.Car):</td>
+                        <td>@Html.DisplayFor(model => household.Car)</td>
+                    </tr>
+                </table>
+</div>
+            </td>
+            <td colspan="2">
+                <div class="table-responsive">
+<table class="table table-bordered">
+                    <tr>
+                        <td class="half">
+                            <strong>
+                                Does any member  of your household own the following types of durable goods?
+                            </strong>
+                        </td>
+                        <td><strong>Total Number</strong></td>
+                    </tr>
+                    <tr>
+                        <td>@Html.DisplayNameFor(model => household.Motorcycle):</td>
+                        <td>@Html.DisplayFor(model => household.Motorcycle)</td>
+                    </tr>
+                    <tr>
+                        <td>@Html.DisplayNameFor(model => household.Truck):</td>
+                        <td>@Html.DisplayFor(model => household.Truck)</td>
+                    </tr>
+                    <tr>
+                        <td>@Html.DisplayNameFor(model => household.Tractor):</td>
+                        <td>@Html.DisplayFor(model => household.Tractor)</td>
+                    </tr>
+                    <tr>
+                        <td>@Html.DisplayNameFor(model => household.MotorizedBoat):</td>
+                        <td>@Html.DisplayFor(model => household.MotorizedBoat)</td>
+                    </tr>
+                    <tr>
+                        <td>@Html.DisplayNameFor(model => household.NonMotorizedBoat):</td>
+                        <td>@Html.DisplayFor(model => household.NonMotorizedBoat)</td>
+                    </tr>
+                </table>
+</div>
+            </td>
+        </tr>
+    </table>
+</div>
+    <h2 class="lbl-title">Member Details</h2>
+    <hr/>
+    int count = 1;
+    @foreach (var member in Model.Members.Where(i=>i.HouseholdId==household.Id))
+    {
+        <p><strong>Member @(count++)</strong></p>
+        <div class="table-responsive">
+<table class="table table-striped table-bordered">
+            <tr>
+                <td>
+                    <strong>@Html.LabelFor(model => member.IdentityType):</strong>
+                    @Html.DisplayFor(model => member.IdentityType)
+                </td>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => member.IdentityNumber):</strong>
+                    @Html.DisplayFor(model => member.IdentityNumber)
+                </td>
+
+                <td>
+                    <strong>@Html.DisplayNameFor(model => member.FirstName):</strong>
+                    @Html.DisplayFor(model => member.FirstName)
+                </td>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => member.MiddleName):</strong>
+                    @Html.DisplayFor(model => member.MiddleName)
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => member.LastName):</strong>
+                    @Html.DisplayFor(model => member.LastName)
+                </td>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => member.OtherNames):</strong>
+                    @Html.DisplayFor(model => member.OtherNames)
+                </td>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => member.Sex):</strong>
+                    @Html.DisplayFor(model => member.Sex)
+                </td>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => member.DateOfBirth):</strong>
+                    @Html.DisplayFor(model => member.DateOfBirth)
+                </td>
+
+            <tr>
+            <tr>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => member.Relationship):</strong>
+                    @Html.DisplayFor(model => member.Relationship)
+                </td>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => member.IsMotherResident):</strong>
+                    @Html.DisplayFor(model => member.IsMotherResident)
+                </td>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => member.MotherSerialNumber):</strong>
+                    @Html.DisplayFor(model => member.MotherSerialNumber)
+                </td>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => member.IsFatherResident):</strong>
+                    @Html.DisplayFor(model => member.IsFatherResident)
+                </td>
+
+            <tr>
+            <tr>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => member.FatherSerialNumber):</strong>
+                    @Html.DisplayFor(model => member.FatherSerialNumber)
+                </td>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => member.MaritalStatus):</strong>
+                    @Html.DisplayFor(model => member.MaritalStatus)
+                </td>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => member.IsPregnantLactating):</strong>
+                    @Html.DisplayFor(model => member.IsPregnantLactating)
+                </td>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => member.MemberCanWrite):</strong>
+                    @Html.DisplayFor(model => member.MemberCanWrite)
+                </td>
+            <tr>
+            <tr>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => member.MemberCanRead):</strong>
+                    @Html.DisplayFor(model => member.MemberCanRead)
+                </td>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => member.IsAttendingSchool):</strong>
+                    @Html.DisplayFor(model => member.IsAttendingSchool)
+                </td>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => member.CurrentSchoolLevel):</strong>
+                    @Html.DisplayFor(model => member.CurrentSchoolLevel)
+                </td>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => member.HasAttendedSchool):</strong>
+                    @Html.DisplayFor(model => member.HasAttendedSchool)
+                </td>
+            <tr>
+            <tr>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => member.HighestSchoolLevel):</strong>
+                    @Html.DisplayFor(model => member.HighestSchoolLevel)
+                </td>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => member.HasDisability):</strong>
+                    @Html.DisplayFor(model => member.HasDisability)
+                </td>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => member.HasChronicIllness):</strong>
+                    @Html.DisplayFor(model => member.HasChronicIllness)
+                </td>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => member.HasHealthInsurance):</strong>
+                    @Html.DisplayFor(model => member.HasHealthInsurance)
+                </td>
+            <tr>
+            <tr>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => member.HasWorkedInMonth):</strong>
+                    @Html.DisplayFor(model => member.HasWorkedInMonth)
+                </td>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => member.MonthMainActivity):</strong>
+                    @Html.DisplayFor(model => member.MonthMainActivity)
+                </td>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => member.Sector):</strong>
+                    @Html.DisplayFor(model => member.Sector)
+                </td>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => member.HasWorkedInYear):</strong>
+                    @Html.DisplayFor(model => member.HasWorkedInYear)
+                </td>
+            <tr>
+            <tr>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => member.MonthsWorked):</strong>
+                    @Html.DisplayFor(model => member.MonthsWorked)
+                </td>
+            <tr>
+        </table>
+</div>
+
+    }
+    householdCount++;
+    <div style='page-break-after: always'></div>
+}

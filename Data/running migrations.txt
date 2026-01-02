@@ -1,0 +1,36 @@
+
+1. dotnet ef migrations add ChangesTables --project "/Users/danielmburu/Documents/Projects/SomaliaUSR/USR.Business" -s "/Users/danielmburu/Documents/Projects/SomaliaUSR/USR.Web" -c ApplicationDbContext 
+
+cd "/Users/danielmburu/Documents/Projects/SomaliaUSR"
+
+1. dotnet ef migrations add Mig103 --project USR.Business -s USR.Web -c ApplicationDbContext --verbose
+
+ 
+2. dotnet ef migrations script Test102 --project USR.Business -s USR.Web -c ApplicationDbContext --verbose
+ 
+ 
+ 
+
+3.dotnet ef database update FeedbackDetailsUpdates --project USR.Business -s USR.Web -c ApplicationDbContext --verbose
+
+ 
+
+
+
+ 
+
+4.dotnet publish -r win-x64 -c Release
+
+
+
+
+ "/Users/danielmburu/Documents/Projects/USRTraining"
+ 
+ 
+ 1. dotnet ef migrations add Mig001 --project USRTraining  -c ApplicationDbContext --verbose
+ 
+ 
+ 
+dotnet ef --startup-project ../USRTraining migrations add Mig001 -c ApplicationDbContext
+ 
+ dotnet ef --startup-project ../USRTraining migrations add Mig001 -c ApplicationDbContext

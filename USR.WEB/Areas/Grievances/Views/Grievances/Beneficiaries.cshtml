@@ -1,0 +1,103 @@
+﻿@using X.Web.PagedList
+@model USR.ViewModels.Grievances.BeneficiaryFilterViewModel
+
+@{ ViewData["Title"] = "Grievances Search Households"; }
+
+<form asp-action="Beneficiaries" class="form-paginated">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="col-md-2">
+        <label asp-for="Srn" class="control-label"></label>
+        <input asp-for="Srn" class="form-control" />
+    </div>
+    <div class="col-md-2">
+        <label asp-for="Name" class="control-label"></label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <div class="col-md-2 form-group">
+         <partial name="Common/_FilterButtons"/>
+    </div>
+
+    <div class="col-md-2 form-group">
+        <label asp-for="PageSize" class="control-label"></label>
+        <select asp-for="PageSize" class="form-control" asp-items="ViewBag.PageSize">
+        </select>
+    </div>
+
+    <input type="hidden" name="Page" id="pagination-page" value="1" />
+</form>
+
+<div class="table-responsive">
+    <table class="table table-striped table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Srn)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FirstName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.OtherNames)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.LastName)
+            </th>
+            @*<th>
+                @Html.DisplayNameFor(model => model.ApplicantNationalId)
+            </th>*@
+            <th>
+                @Html.DisplayNameFor(model => model.ApplicantTelephone)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DistrictId)
+            </th>
+            @*<th class="fit">@Localizer["View"]</th>*@
+            <th class="fit">Continue</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Households)
+        {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.Srn)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.FirstName)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.OtherNames)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.LastName)
+            </td>
+            @*<td>
+                @Html.DisplayFor(model => item.IdentityNumber)
+            </td>*@
+            <td>
+                @Html.DisplayFor(model => item.PhoneNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.District.Name)
+            </td>
+
+            @*<td class="text-center">
+                <a asp-action="View" class="fa fa-eye" asp-route-id="@item.Id"></a>
+            </td>*@
+            <td class="text-center">
+                <a asp-action="Create" class="fa fa-arrow-right" asp-route-id="@item.Id"></a>
+            </td>
+        </tr>}
+    </tbody>
+</table>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        Page @(Model.Households.PageCount < Model.Households.PageNumber ? 0 : Model.Households.PageNumber) of @Model.Households.PageCount, Showing @(((Model.Households.PageNumber-1)* Model.Households.PageSize) + @Model.Households.Count) of @Model.Households.TotalItemCount
+        @Html.PagedListPager(Model.Households, page => Url.Action("Beneficiaries", new { page = page }))
+    </div>
+</div>
+<div class="row">
+    <a asp-action="Index" class="btn btn-default"><i class="fa fa-arrow-circle-left"></i> Back to List</a>
+</div>

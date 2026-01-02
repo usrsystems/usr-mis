@@ -1,0 +1,196 @@
+﻿@model DevicesListViewModel
+
+@{
+    ViewData["Title"] = Localizer["Partner Assigned Devices"];
+    var userProfile = User.FindFirst("UserProfile").Value;
+    var canEdit = userProfile.Contains("FIRM DEVICE MANAGEMENT:MODIFIER");
+    var canAssign = userProfile.Contains("FIRM DEVICE MANAGEMENT:ASSIGN");
+}
+
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form asp-action="Index" class="form-paginated">
+            <div class="row row-cols-1 row-cols-md-4">
+                <div class="col form-group">
+                    <label asp-for="Serial" class="control-label"></label>
+                    <input asp-for="Serial" class="form-control" />
+                    <span asp-validation-for="Serial" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="Serial" class="control-label"></label>
+                    <input asp-for="Serial" class="form-control" />
+                    <span asp-validation-for="Serial" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="Name" class="control-label"></label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="PageSize" class="control-label"></label>
+                    <select asp-for="PageSize" class="form-control form-select" asp-items="ViewBag.PageSize">
+                    </select>
+                    <span asp-validation-for="PageSize" class="text-danger"></span>
+                </div>
+                <partial name="Common/_FilterButtons" />
+            </div>
+
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Device.SerialNumber)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Device.Name)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Device.TypeId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DataCollectionFirmDevice.IssuedOn)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DataCollectionFirmDevice.ToBeReturnedOn)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DataCollectionFirmDevice.ReturnedOn)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.StatusId)
+                        </th>
+
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Device.IsActive)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Device.Blacklisted)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Device.LastActivityDate)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Device.DaysUnused)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            Connection
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300 fit" scope="col">
+                            Actions
+                        </th>
+
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.DataCollectionFirmDevices)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Device.SerialNumber)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Device.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Device.Type.Description)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.IssuedOn)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ToBeReturnedOn)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ReturnedOn)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Status.Description)
+                            </td>
+
+                            <td>
+                                @if (item.Device.IsActive)
+                                {
+                                    <span class="badge rounded-pill text-bg-success"> Active</span>
+
+                                }
+                                else
+                                {
+                                    <span class="badge rounded-pill text-bg-warning">In Active</span>
+                                }
+                            </td>
+
+                            <td>
+                                @if (item.Device.Blacklisted)
+                                {
+                                    <span class="badge rounded-pill text-bg-danger"> Yes</span>
+                                }
+                                else
+                                {
+                                    <span class="badge rounded-pill text-bg-success"> No</span>
+                                }
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Device.LastActivityDate)
+                            </td>
+                            @if (item.Device.DaysUnused > Model.RecommendedInactivityDays)
+                            {
+                                <td>
+                                    <span class="badge rounded-pill ">@Html.DisplayFor(modelItem => item.Device.DaysUnused) Days</span>
+                                </td>
+                                <td>
+                                    <span class="badge rounded-pill bg-danger">
+                                        <span class="broadcast-wave offline"></span> Offline
+                                    </span>
+                                </td>
+
+                            }
+                            else
+                            {
+                                <td>
+                                    <span class="badge rounded-pill text-bg-success">@Html.DisplayFor(modelItem => item.Device.DaysUnused) Days</span>
+                                </td>
+
+                                <td>
+                                    <span class="badge rounded-pill bg-success">
+                                        <span class="broadcast-wave online"></span> Online
+                                    </span>
+                                </td>
+                            }
+
+                            <td>
+                                @if (canAssign && !item.Device.Blacklisted)
+                                {
+                                    <div class="dropdown">
+                                        <button class="btn btn-text btn-text-warning fs-5" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-arrow-down-square"></i></button>
+                                        <div class="dropdown-menu shadow-sm border-gray-300 py-0 mt-2">
+                                            <ul class="list-group list-group-flush">
+                                                <li>
+                                                    <a class="dropdown-item" asp-action="Assign" asp-route-id="@item.Id"><i class="fa fa-edit"></i> Assign</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12">
+                    Page @(Model.DataCollectionFirmDevices.PageCount < Model.DataCollectionFirmDevices.PageNumber ? 0 : Model.DataCollectionFirmDevices.PageNumber) of @Model.DataCollectionFirmDevices.PageCount, Showing @(((Model.DataCollectionFirmDevices.PageNumber - 1) * Model.DataCollectionFirmDevices.PageSize) + @Model.DataCollectionFirmDevices.Count) of @Model.DataCollectionFirmDevices.TotalItemCount
+                    @Html.PagedListPager(Model.DataCollectionFirmDevices, page => Url.Action("Index", new { page = page }))
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

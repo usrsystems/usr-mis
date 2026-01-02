@@ -1,0 +1,85 @@
+﻿@model dynamic
+
+@{
+    ViewBag.Title = "Somalia USR";
+}
+<div class="container-fluid">
+    <div class="card panel-default">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6 text-center" style="padding: 20px; background-color: #f4f4f4;">
+                    <h2 class="text-center" style="font-size: 2rem; font-weight: bold; margin-bottom: 20px;">USR DATA CAPTURE TOOL</h2>
+                    <ul class="text-center" style="list-style: none; padding-left: 0;">
+                        <li style="font-size: 1.1rem; margin-bottom: 10px;">Household Registration</li>
+                        <li style="font-size: 1.1rem; margin-bottom: 10px;">Household Verification</li>
+                        <li style="font-size: 1.1rem; margin-bottom: 20px;">Household Updates</li>
+                    </ul>
+                    <div>
+                        <p style="font-size: 1.2rem; color: #555;">Capture and update household data easily with the USR Data Capture Tool.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 text-center" style="padding: 20px;">
+                    <div class="banner-buttons" style="margin-bottom: 20px;">
+                        <div class="banner-button green-button">
+                            <a href="/uploads/mobile/somalia.usr.apk" class="download-link">
+                                <img src="/uploads/mobile/download-flat.png" alt="Download" width="150" />
+                                <span style="display: block; margin-top: 10px; font-size: 1.2rem; color: #fff; font-weight: bold;">Download USR Data Collection App (Registration)</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="banner-buttons">
+                        <div class="banner-button green-button">
+                            <a href="/uploads/mobile/somalia.usr.thirdparty.apk" class="download-link">
+                                <img src="/uploads/mobile/download-flat.png" alt="Download" width="150" />
+                                <span style="display: block; margin-top: 10px; font-size: 1.2rem; color: #fff; font-weight: bold;">Download USR QA App (Third Party)</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    .container-fluid {
+        background-color: #f8f9fa;
+        padding-top: 50px;
+        padding-bottom: 50px;
+    }
+
+    .card {
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .banner-buttons .banner-button {
+        background-color: #28a745;
+        border-radius: 5px;
+        padding: 15px 20px;
+        display: inline-block;
+        text-decoration: none;
+    }
+
+        .banner-buttons .banner-button:hover {
+            background-color: #218838;
+        }
+
+    .download-link {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .text-center h2 {
+        font-size: 2rem;
+        color: #333;
+    }
+
+    .col-md-6 {
+        padding: 20px;
+    }
+
+    .clearfix {
+        clear: both;
+    }
+</style>

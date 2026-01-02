@@ -1,0 +1,43 @@
+﻿@model USR.Business.Models.ProposedMasterName
+
+@{
+    ViewData["Title"] = "Details of proposed name";
+}
+
+
+
+<div class="row">
+    <div class="col-md-12">
+        <table class="table table-bordered table-striped">
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.Name)</th>
+                <td>@Html.DisplayFor(model => model.Name)</td>
+            </tr>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.Status)</th>
+                <td>@Html.DisplayFor(model => model.Status.Description)</td>
+            </tr>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.CreatedOn)</th>
+                <td>@Html.DisplayFor(model => model.CreatedOn)</td>
+            </tr>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.CreatedBy)</th>
+                <td>@Html.DisplayFor(model => model.CreatedBy.FullName)</td>
+            </tr>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.ApprovedOn)</th>
+                <td>@Html.DisplayFor(model => model.ApprovedOn)</td>
+            </tr>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.ApprovedBy)</th>
+                <td>@Html.DisplayFor(model => model.ApprovedBy.FullName)</td>
+            </tr>
+        </table>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <partial name="Common/_BackToList"/>
+    </div>
+</div>

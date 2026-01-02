@@ -1,0 +1,146 @@
+#site-header-menu a {
+    font-size: 14px;
+    font-weight: 500;
+    font-family: "Rubik", sans-serif;
+}
+.menu, .ttm-rt-contact, .ttm-header-icon, .header-btn, .ttm-custombutton {
+    float: left;
+    margin-left: 30px;
+    font-family: "Rubik", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+}
+#site-header-menu #site-navigation .menu ul > li > a {
+    font-size: 14px;
+    font-weight: 500;
+    color: #17314B;
+    padding: 0 30px;
+}
+.ttm-header-icons .ttm-header-search-link a, .ttm-header-icons .ttm-header-search-link a:hover {
+    color: #17314B !important;
+    background: #fff !important;
+    width: auto;
+}
+.ttm-header-style-01 .fixed-header .site-branding img,.usr-logo {
+    max-height: 60px;
+}
+.b-welcome {
+    padding-top: 98px;
+    position: relative;
+    min-height: 750px;
+    background: #17314b;
+    background: -moz-linear-gradient(-45deg, #17314b 32%, #22626f 56%, #b6eee7 99%);
+    background: -webkit-linear-gradient(-45deg, #17314b 32%,#22626f 56%,#b6eee7 99%);
+    background: linear-gradient(135deg, #17314b 32%,#22626f 56%,#b6eee7 99%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#17314b', endColorstr='#b6eee7',GradientType=1 );
+    color: #fff;
+}
+.site-header-menu {
+    background-color: rgba(255,255,255,0.8);
+    height: auto;
+}
+.about-usr img {
+    -ms-border-radius: 5px;
+    border-radius: 5px;
+}
+.about-usr img.one {
+        position: relative;
+        z-index: 10;
+    }
+.about-usr img.two {
+    position: absolute;
+    left: 60px;
+    top: 300px;
+    z-index: 0;
+}
+.partner-logo img {
+    max-width: 150px;
+}
+.partner-footer {
+    background: url(../img/partners-bg.png) center center;
+}
+.ttm-page-title-row *{color: #ffffff}
+select.form-control {
+    padding: 10px 21px;
+}
+#site-header-menu #site-navigation .menu ul > li.active > a {
+    color: #4288dd
+}
+
+.ttm-header-style-01 .fixed-header .site-branding img, .usr-logo {
+    max-height: 75px;
+}
+.ttm-header-style-01 #site-header-menu .ttm-stickable-header.fixed-header #site-navigation > .menu > ul > li > a, .ttm-header-style-01 .ttm-stickable-header.fixed-header .site-branding, .ttm-header-style-01 .ttm-stickable-header.fixed-header .ttm-header-icons, .ttm-header-style-01 .ttm-stickable-header.fixed-header .ttm-header-icon, .ttm-header-style-01 .ttm-stickable-header.fixed-header .header-btn {
+    height: 100px;
+    line-height: 100px;
+}
+.banner-bg-layer {
+    background-color: rgba(24,35,51,0.6);
+    padding-top: 195px;
+    padding-bottom: 110px;
+}
+rs-sbg {
+    background-position: 0 50% !important;
+}
+
+
+.breadcrumb-wrapper * {
+    visibility: visible;
+    text-align: left;
+    line-height: 70px;
+    letter-spacing: 0px;
+    font-weight: 600 !important;
+    font-size: 40px !important;
+    border-color: rgb(110, 110, 110);
+    border-style: none;
+    margin: 0px;
+    border-radius: 0px;
+    padding: 0px;
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+    white-space: nowrap;
+    width: auto;
+    height: auto;
+    min-height: 0px;
+    min-width: 0px;
+    max-height: none;
+    max-width: none;
+    opacity: 1;
+    transform-origin: 50% 50% 0px;
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
+}
+.ttm-row {
+    padding: 40px 0;
+}
+header:not(.ttm-header-style-02) #site-header-menu #site-navigation .menu ul.dropdown > li > a:before {
+    height: 4px;
+}
+rs-arrow{display: none !important}
+.banner-body {
+    position: relative;
+    margin-top: -70px;
+    background: white;
+    z-index: 99;
+}
+.banner-body h2.title {
+    padding-top: 10px;
+}
+
+    .banner-body .col-lg-9.content-area.order-lg-2, .banner-body .col-lg-3.widget-area {
+        padding-top: 0 !important;
+        margin-top: 0 !important;
+    }
+	
+#site-header-menu #site-navigation .menu ul{float: left}
+#site-header-menu #site-navigation .menu ul li.flag img {
+    height: 25px;
+}
+#site-header-menu #site-navigation .menu ul li.flag a { padding: 0; }
+#site-header-menu #site-navigation .menu ul li.last-flag a {
+	padding: 0 30px 0 0;
+}
+#site-header-menu #site-navigation .menu ul li.last-flag a{padding-right:0;}
+#site-header-menu #site-navigation .menu ul li.english a{padding-left:30px;}
+.site-main {
+    margin-top: 235px;
+}

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:FacePassAndroid"
+             x:Class="FacePassAndroid.CameraPagePerview"
+             Title="Enroll Face"
+             BackgroundColor="Black">
+
+    <AbsoluteLayout>
+
+        <!-- Fullscreen camera -->
+        <local:CameraPreview x:Name="cameraPreview"
+                             BackgroundColor="Black"
+                             AbsoluteLayout.LayoutBounds="0,0,1,1"
+                             AbsoluteLayout.LayoutFlags="All" />
+
+        <!-- Bottom overlay bar (fixed height) -->
+        <VerticalStackLayout Padding="20"
+                             Spacing="10"
+                             VerticalOptions="End"
+                             AbsoluteLayout.LayoutBounds="0,1,1,150"
+                             AbsoluteLayout.LayoutFlags="WidthProportional,PositionProportional"
+                             BackgroundColor="#80000000">
+
+            <Label x:Name="lblStatus"
+                   Text="🔍 Looking for face..."
+                   TextColor="White"
+                   FontSize="16"
+                   HorizontalOptions="Center" />
+
+            <Button Text="❌ Cancel"
+                    TextColor="White"
+                    BackgroundColor="#FF3B30"
+                    CornerRadius="12"
+                    Clicked="OnCancelClicked" />
+        </VerticalStackLayout>
+
+    </AbsoluteLayout>
+</ContentPage>

@@ -1,0 +1,104 @@
+﻿@model USR.ViewModels.Reports.EnumeratorStatisticViewViewModel
+@{
+    ViewData["Title"] = "Enumerators Statistics";
+}
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form asp-action="RegisteredHouseholds" class="form-paginated">
+            <partial name="Common/_ExportButtons"></partial>
+            <input type="hidden" id="option" asp-for="ExportOption" value="List">
+            <div class="row row-cols-1 row-cols-md-4">
+                <div class="col form-group">
+                    <label asp-for="FullName" class="control-label"></label>
+                    <input asp-for="FullName" class="form-control" />
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="NationalIdNo" class="control-label"></label>
+                    <input asp-for="NationalIdNo" class="form-control" />
+                    <span asp-validation-for="NationalIdNo" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="PhoneNumber" class="control-label"></label>
+                    <input asp-for="PhoneNumber" class="form-control" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="Username" class="control-label"></label>
+                    <input asp-for="Username" class="form-control" />
+                    <span asp-validation-for="Username" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="PageSize" class="control-label"></label>
+                    <select asp-for="PageSize" class="form-control form-select" asp-items="ViewBag.PageSize">
+                    </select>
+                </div>
+                <partial name="Common/_FilterButtons" />
+            </div>
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.FullName)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Username)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.PhoneNumber)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Email)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.PartnerName)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.RegisteredHouseholds)
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.ThirdPartyEnumeratorStatistics)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(model => item.FullName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.Username)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.PhoneNumber)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.Email)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.PartnerName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.RegisteredHouseholds)
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer px-6 py-3 bg-white">
+            <div class="data-table-card-table-pagination">
+                <div class="row">
+                    <div class="col-md-12">
+                        Page @(Model.ThirdPartyEnumeratorStatistics.PageCount < Model.ThirdPartyEnumeratorStatistics.PageNumber ? 0 : Model.ThirdPartyEnumeratorStatistics.PageNumber) of @Model.ThirdPartyEnumeratorStatistics.PageCount, Showing @(((Model.ThirdPartyEnumeratorStatistics.PageNumber - 1) * Model.ThirdPartyEnumeratorStatistics.PageSize) + @Model.ThirdPartyEnumeratorStatistics.Count) of @Model.ThirdPartyEnumeratorStatistics.TotalItemCount
+                        @Html.PagedListPager(Model.ThirdPartyEnumeratorStatistics, page => Url.Action("EnumeratorStatistics", new { page = page }))
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

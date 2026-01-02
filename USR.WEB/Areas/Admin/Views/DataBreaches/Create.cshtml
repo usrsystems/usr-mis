@@ -1,0 +1,59 @@
+﻿@model USR.Business.Models.DataBreach
+
+@{
+    ViewData["Title"] = "Record Data Breach";
+}
+
+<div class="card">
+    <form asp-action="Create" class="card-body">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="row row-cols-1 row-cols-md-4">
+            <div class="form-group col required">
+                <label asp-for="Description" class="control-label"></label>
+                <textarea asp-for="Description" class="form-control"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            <div class="form-group col required">
+                <label asp-for="Scope" class="control-label"></label>
+                <textarea asp-for="Scope" class="form-control"></textarea>
+                <span asp-validation-for="Scope" class="text-danger"></span>
+            </div>
+            <div class="form-group col required">
+                <label asp-for="Location" class="control-label"></label>
+                <input asp-for="Location" class="form-control" />
+                <span asp-validation-for="Location" class="text-danger"></span>
+            </div>
+            <div class="form-group col required">
+                <label asp-for="CauseId" class="control-label"></label>
+                <select asp-for="CauseId" class="form-control form-select required" asp-items="ViewBag.CauseId">
+                    <option value="">Select</option>
+                </select>
+                <span asp-validation-for="CauseId" class="text-danger"></span>
+            </div>
+            <div class="form-group col">
+                <label asp-for="ActionTaken" class="control-label"></label>
+                <textarea asp-for="ActionTaken" class="form-control"></textarea>
+                <span asp-validation-for="ActionTaken" class="text-danger"></span>
+            </div>
+            <div class="form-group col">
+                <label asp-for="NotifiedOn" class="control-label"></label>
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="fa-regular fa-calendar"></i>
+                    </span>
+                    <input class="form-control no-typing date-past" asp-for="NotifiedOn" type="text" />
+                </div>
+            </div>
+            <div class="form-group col">
+                <label asp-for="NotificationMethodId" class="control-label"></label>
+                <select asp-for="NotificationMethodId" class="form-control form-select " asp-items="ViewBag.NotificationMethodId">
+                    <option value="">Select</option>
+                </select>
+                <span asp-validation-for="NotificationMethodId" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="form-group col">
+            <partial name="Common/_SaveFooter" />
+        </div>
+    </form>
+</div>

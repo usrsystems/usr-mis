@@ -1,0 +1,125 @@
+﻿@model USR.ViewModels.ThirdParty.AssignedThirdPartyEnumeratorHouseholdsVm
+
+@{
+    ViewData["Title"] = "Assigned Enumerator Households";
+    ViewData["Subtitle"] = $"Enumeration Area: {Model.ThirdPartySampleHeader.EnumerationArea.Name}";
+}
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form asp-action="AssignedEnumeratorHouseholds" class="form-paginated">
+            <div class="row row-cols-1 row-cols-md-4">
+                <div class="col form-group">
+                    <label asp-for="TeamId" class="control-label"></label>
+                    <select asp-for="TeamId" class="form-control form-select" asp-items="ViewBag.TeamId">
+                        <option value="">All</option>
+                    </select>
+                    <span asp-validation-for="TeamId" class="text-danger"></span>
+                </div>
+                <partial name="Common/_FilterButtons" />
+            </div>
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.EnumeratorName)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.TeamId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DistinctHouseholdsCount)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DownloadedHouseholds)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.SharedHouseholds)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.PendingRegistration)
+                        </th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.EnumeratorHouseholdCounts)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.FullName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.TeamName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.DistinctHouseholdsCount)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.DownloadedHouseholds)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.SharedHouseholds)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.PendingRegistration)
+                            </td>
+                            <td>
+                                <div class="dropdown min-h-0">
+                                    <button class="btn btn-text btn-text-warning fs-5" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-arrow-down-square"></i></button>
+                                    <div class="dropdown-menu min-h-0">
+                                        <ul class="list-group list-group-flush">
+                                            <li>
+                                                <a asp-action="AssignHouseholds" asp-route-id="@item.HeaderId" class="dropdown-item" asp-route-EnumerationTeamMemberId="@item.EnumerationTeamMemberId"><i class="fa fa-plus"></i> Assign Households</a>
+                                            </li>
+                                            <li>
+                                                <a asp-action="UnAssignHouseholds" asp-route-id="@item.HeaderId" class="dropdown-item" asp-route-EnumerationTeamMemberId="@item.EnumerationTeamMemberId"><i class="fa-solid fa-xmark"></i> Un-assign Households</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+                @{
+                    var totalAssignedrecords = @Model.EnumeratorHouseholdCounts.Sum(x => x.DistinctHouseholdsCount);
+                    var totalDownloded = @Model.EnumeratorHouseholdCounts.Sum(x => x.DownloadedHouseholds);
+                    var totalShared = @Model.EnumeratorHouseholdCounts.Sum(x => x.SharedHouseholds);
+                    var totalPending = @Model.EnumeratorHouseholdCounts.Sum(x => x.PendingRegistration);
+                }
+                <tfoot class="fw-bold fs-7 sticky-footer">
+                    <tr class="table-secondary">
+                        <td colspan="2" class="text-end">TOTALS:</td>
+                        <td>@totalAssignedrecords</td>
+                        <td>@totalDownloded</td>
+                        <td>@totalShared</td>
+                        <td>@totalPending</td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12 d-flex">
+                    <span class="flex-grow-1">Page @(Model.EnumeratorHouseholdCounts.PageCount < Model.EnumeratorHouseholdCounts.PageNumber ? 0 : Model.EnumeratorHouseholdCounts.PageNumber) of @Model.EnumeratorHouseholdCounts.PageCount, Showing @(((Model.EnumeratorHouseholdCounts.PageNumber - 1) * Model.EnumeratorHouseholdCounts.PageSize) + @Model.EnumeratorHouseholdCounts.Count) of @Model.EnumeratorHouseholdCounts.TotalItemCount</span>
+                    <div class="col-1 ms-5">
+                        <label asp-for="PageSize" class="control-label"></label>
+                        <select asp-for="PageSize" class="form-control form-select auto-page-size" asp-items="ViewBag.PageSize">
+                        </select>
+                        <span asp-validation-for="PageSize" class="text-danger"></span>
+                    </div>
+                    @Html.PagedListPager(Model.EnumeratorHouseholdCounts, page => Url.Action("AssignedEnumeratorHouseholds", new { id = Model.ThirdPartySampleHeader.Id, page }))
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<a asp-action="Index" asp-route-id="@Model.ThirdPartySampleHeader.Id" class="btn btn-default"><i class="fa fa-arrow-circle-left"></i> Back to List</a>

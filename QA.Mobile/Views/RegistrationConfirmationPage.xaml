@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converters="clr-namespace:QA.Mobile.Converters"
+    xmlns:resource="clr-namespace:QA.Mobile.Translations"
+    xmlns:controls="clr-namespace:QA.Mobile.Controls"
+    x:Class="QA.Mobile.Views.RegistrationConfirmationPage"
+    xmlns:sf="http://schemas.syncfusion.com/maui/toolkit"
+    xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.MAUI.Controls"
+    Title="{x:Static resource:AppResources.HouseholdConfirmations}">
+
+    <ContentPage.Content>
+        <ScrollView>
+            <VerticalStackLayout Padding="8,0,8,20" Spacing="15">
+                <Label 
+                Style="{StaticResource SubtitleStyle}"   
+                Margin="10,10,0,8" 
+                Text="{x:Static resource:AppResources.SurveyInformation}" />
+                <VerticalStackLayout x:Name="ScannerWrapper" IsVisible="{Binding HasNoTrackingNumber}">
+                    <zxing:CameraBarcodeReaderView 
+                x:Name="barcodeReader"
+                Margin="0,10,0,10"
+                HeightRequest="200"
+                IsDetecting="True" 
+                IsTorchOn="False" 
+                BarcodesDetected="CameraBarcodeReaderView_BarcodesDetected" />
+                </VerticalStackLayout>
+                <VerticalStackLayout  Margin="0,170,0,0">
+                    <sf:SfTextInputLayout 
+                    Margin="0,60,0,0" 
+                    InputViewPadding="6,5,0,5" 
+                    Hint="Household Tracking No">
+                        <Entry
+                    x:Name="txtTrackingNo"
+                    FlexLayout.AlignSelf="Stretch"
+                    Text="{Binding Registration.TrackingNo, Mode=TwoWay}"
+                    FontSize="Small"
+                    HeightRequest="40"/>
+                    </sf:SfTextInputLayout>
+                    <Label
+                 Margin="15"
+                 FontSize="Medium"
+                 HorizontalOptions="Center"
+                 Text="{x:Static resource:AppResources.TakePhotoTrackingNumber}"
+                 VerticalOptions="Center" />
+                    <Button
+                 x:Name="TakeSlipPhoto"
+                 Command="{Binding CaptureSlipPhotoCommand}"
+                 BackgroundColor="{StaticResource ButtonOrange}"
+                 CornerRadius="10"
+                 Text="Take Tracking Slip Photo"
+                 TextColor="White" />
+
+                    <Image
+                 x:Name="PhotoSlip"
+                 Margin="15"
+                 Aspect="AspectFill"
+                 HeightRequest="350"
+                 IsVisible="{Binding SlipHasPhoto}"
+                 Source="{Binding SlipPhotoImagePath, Mode=TwoWay}" />
+
+                </VerticalStackLayout>
+
+                <Button
+            Margin="0,10,0,0"
+            IsEnabled="{Binding IsNotBusy}"
+            CornerRadius="10"
+            Text="{x:Static resource:AppResources.SaveConfirmation}" 
+            Command="{Binding CompleteHouseholdCommand}"
+            BackgroundColor="{AppThemeBinding Dark=White, Light={StaticResource SomaliaOrange}}" />
+                <ActivityIndicator 
+            IsRunning="{Binding IsBusy}" 
+            StyleClass="quarter" 
+            Margin="0,10,0,0"/>
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<HorizontalStackLayout xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:forms="clr-namespace:FFImageLoading.Svg.Maui;assembly=FFImageLoading.Compat.Svg.Maui"
+             x:Class="QA.Mobile.Controls.CountryControl">
+    <Label x:Name="CountryNameLabel"
+               Margin="12,0"
+               FontSize="18"
+               VerticalOptions="Center"
+               HorizontalOptions="FillAndExpand"/>
+</HorizontalStackLayout>

@@ -1,0 +1,2 @@
+INSERT INTO public."LocalizationResources"("Author","IsHidden","FromCode","IsModified","ModificationDate","ResourceKey") 
+select 'Admin',false,true,false,'2021-06-23 07:37:06.799248',en from labels_translations

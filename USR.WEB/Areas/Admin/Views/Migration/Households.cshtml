@@ -1,0 +1,98 @@
+﻿@model USR.ViewModels.Registration.MigrationViewModel
+
+@{
+    ViewData["Title"] = "Data Migration";
+}
+@section buttons{
+    <a asp-action="Import" class="btn btn-primary"><i class="fa fa-download"></i> Import</a>
+}
+
+<div class="responsive-table">
+<table class="table">
+    <thead>
+    <tr>
+        <th>@Html.DisplayNameFor(model => model.Household.Id)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.State)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.Region)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.District)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.Village)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.RegistrationDate)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.MainMobileNo)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.MobileNoAlternative)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.HouseholdName)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.SerialNoInIndividualsSheet)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.HouseholdId)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.ApplicantIsHead)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.GpsLocationLatitude)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.GpsLocationLatitude)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.GpsLocationAltitude)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.ConsentGiven)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.NoOfMembersInHH)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.HousingHousetype)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.HousingLivingArrangement)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.HousingHHAnIdpHousehold)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.HousingHHInIdpCamp)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.HousingHHInHostCommunity)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.HousingHHReturnee)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.HousingMembersMove)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.HousingMovementMonths)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.HousingDrinkingWaterSource)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.HousingLightingSource)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.HousingEnergyCooking)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.HousingToiletPresent)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.HousingToiletType)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.HousingToiletSharedWithOtherHHs)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.HousingNoHHSharingToilet)</th>
+        <th>@Html.DisplayNameFor(model => model.Household.Key)</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model.Households)
+    {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.Id)</td>
+            <td>@Html.DisplayFor(modelItem => item.State)</td>
+            <td>@Html.DisplayFor(modelItem => item.Region)</td>
+            <td>@Html.DisplayFor(modelItem => item.District)</td>
+            <td>@Html.DisplayFor(modelItem => item.Village)</td>
+            <td>@Html.DisplayFor(modelItem => item.RegistrationDate)</td>
+            <td>@Html.DisplayFor(modelItem => item.MainMobileNo)</td>
+            <td>@Html.DisplayFor(modelItem => item.MobileNoAlternative)</td>
+            <td>@Html.DisplayFor(modelItem => item.HouseholdName)</td>
+            <td>@Html.DisplayFor(modelItem => item.SerialNoInIndividualsSheet)</td>
+            <td>@Html.DisplayFor(modelItem => item.HouseholdId)</td>
+            <td>@Html.DisplayFor(modelItem => item.ApplicantIsHead)</td>
+            <td>@Html.DisplayFor(modelItem => item.GpsLocationLatitude)</td>
+            <td>@Html.DisplayFor(modelItem => item.GpsLocationLongitude)</td>
+            <td>@Html.DisplayFor(modelItem => item.GpsLocationAltitude)</td>
+            <td>@Html.DisplayFor(modelItem => item.ConsentGiven)</td>
+            <td>@Html.DisplayFor(modelItem => item.NoOfMembersInHH)</td>
+            <td>@Html.DisplayFor(modelItem => item.HousingHousetype)</td>
+            <td>@Html.DisplayFor(modelItem => item.HousingLivingArrangement)</td>
+            <td>@Html.DisplayFor(modelItem => item.HousingHHAnIdpHousehold)</td>
+            <td>@Html.DisplayFor(modelItem => item.HousingHHInIdpCamp)</td>
+            <td>@Html.DisplayFor(modelItem => item.HousingHHInHostCommunity)</td>
+            <td>@Html.DisplayFor(modelItem => item.HousingHHReturnee)</td>
+            <td>@Html.DisplayFor(modelItem => item.HousingMembersMove)</td>
+            <td>@Html.DisplayFor(modelItem => item.HousingMovementMonths)</td>
+            <td>@Html.DisplayFor(modelItem => item.HousingDrinkingWaterSource)</td>
+            <td>@Html.DisplayFor(modelItem => item.HousingLightingSource)</td>
+            <td>@Html.DisplayFor(modelItem => item.HousingEnergyCooking)</td>
+            <td>@Html.DisplayFor(modelItem => item.HousingToiletPresent)</td>
+            <td>@Html.DisplayFor(modelItem => item.HousingToiletType)</td>
+            <td>@Html.DisplayFor(modelItem => item.HousingToiletSharedWithOtherHHs)</td>
+            <td>@Html.DisplayFor(modelItem => item.HousingNoHHSharingToilet)</td>
+            <td>@Html.DisplayFor(modelItem => item.Key)</td>
+            <td></td>
+        </tr>
+    }
+    </tbody>
+</table>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        Page @(Model.Households.PageCount < Model.Households.PageNumber ? 0 : Model.Households.PageNumber) of @Model.Households.PageCount, Showing @(((Model.Households.PageNumber-1)* Model.Households.PageSize) + @Model.Households.Count) of @Model.Households.TotalItemCount
+        @Html.PagedListPager(Model.Households, page => Url.Action("Index", new { page = page }))
+    </div>
+</div>

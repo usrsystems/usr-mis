@@ -1,0 +1,150 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@using X.Web.PagedList;
+@model USR.ViewModels.PartnerDataRequest.DataRequestHouseholdViewModel
+@inject IViewLocalizer Localizer
+
+@{
+    ViewData["Title"] = "Approved Households";
+    var userProfile = User.FindFirst("UserProfile").Value;
+}
+<form asp-action="ApprovedHouseholds" class="form-paginated" enctype="multipart/form-data">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="div-md-12">
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <label asp-for="Srn" class="control-label"></label>
+                <input asp-for="Srn" class="form-control" />
+            </div>
+            <div class="col-md-4 form-group">
+                <label asp-for="PhoneNumber" class="control-label"></label>
+                <input asp-for="PhoneNumber" class="form-control" />
+            </div>
+            <div class="col-md-4 form-group">
+                <label asp-for="StateId" class="control-label"></label>
+                <select asp-for="StateId" class="form-control  get-regions" asp-items="ViewBag.StateId">
+                    <option value="">Select State</option>
+                </select>
+            </div>
+            <div class="col-md-4 form-group">
+                <label asp-for="RegionId" class="control-label"></label>
+                <select asp-for="RegionId" class="form-control get-districts" asp-items="ViewBag.RegionId">
+                    <option value="">Select Region</option>
+                </select>
+            </div>
+            <div class="col-md-4 form-group">
+                <label asp-for="DistrictId" class="control-label"></label>
+                <select asp-for="DistrictId" class="form-control get-communities">
+                    <option value="">Select District</option>
+                </select>
+            </div>
+            <div class="col-md-4 form-group">
+                <label asp-for="CommunityId" class="control-label"></label>
+                <select asp-for="CommunityId" class="form-control">
+                    <option value="">Select Community</option>
+                </select>
+            </div>
+            <div class="col-md-4 form-group">
+                <label asp-for="PageSize" class="control-label"></label>
+                <select asp-for="PageSize" class="form-control" asp-items="ViewBag.PageSize">
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2 form-group">
+        <partial name="Common/_FilterButtons" />
+    </div>
+    <input type="hidden" name="Page" id="pagination-page" value="1" />
+</form>
+<div class="card-body p-0">
+    <div class="table-responsive">
+        <table class="data-table-card-table table mb-3">
+            <thead class="table-light fs-7 lh-18 border-gray-300">
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Id)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Srn)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.FirstName)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.MiddleName)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.LastName)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.PhoneNumber)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.WelfareScore)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.StateId)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.RegionId)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.DistrictId)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.CommunityId)
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.DataRequestHouseholds)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Id)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Household.Srn)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Household.FirstName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Household.MiddleName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Household.LastName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Household.PhoneNumber)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Household.WelfareScore)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Household.Community.District.Region.State.Name)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Household.Community.District.Region.Name)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Household.Community.District.Name)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Household.Community.Name)
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="card-footer px-6 py-3 bg-white">
+    <div class="data-table-card-table-pagination">
+        <div class="row">
+            <div class="col-md-12">
+                Page @(Model.DataRequestHouseholds.PageCount < Model.DataRequestHouseholds.PageNumber ? 0 : Model.DataRequestHouseholds.PageNumber) of @Model.DataRequestHouseholds.PageCount, Showing @(((Model.DataRequestHouseholds.PageNumber - 1) * Model.DataRequestHouseholds.PageSize) + @Model.DataRequestHouseholds.Count) of @Model.DataRequestHouseholds.TotalItemCount
+                @Html.PagedListPager(Model.DataRequestHouseholds, page => Url.Action("ApprovedHouseholds", new { page = page }))
+            </div>
+        </div>
+    </div>
+</div>

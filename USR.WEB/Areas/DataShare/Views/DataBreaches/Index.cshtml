@@ -1,0 +1,184 @@
+﻿@using X.Web.PagedList
+@model SystemTasksListViewModel
+
+@{
+    ViewData["Title"] = "Data Breaches";
+    var userProfile = User.FindFirst("UserProfile").Value;
+    var canClose = userProfile.Contains("DATA BREACH:CLOSE");
+    var canEdit = userProfile.Contains("DATA BREACH:MODIFIER");
+    string ApprovalClass (string status)
+    {
+        if (status == "New") return "text-bg-danger";
+        else if (status == "Closed") return "text-bg-success";
+        else return "text-bg-secondary";
+    }
+}
+
+@section buttons {
+    <partial name="Common/_AddButton" />
+}
+
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form asp-action="Index" class="form-paginated filter-form">
+            <div class="col-md-12">
+                <div class="panel panel-primary">
+                    <div class="panel-body">
+                        <div class="filter-cont">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <label class="form-label text-gray-800 fs-7 fw-medium lh-20 mb-2"> Description or Scope </label>
+                                    <input type="text" class="form-control" asp-for="Name" />
+                                </div>
+                                <div class="col-md-3">
+                                    <label asp-for="PageSize" class="form-label text-gray-800 fs-7 fw-medium lh-20 mb-2"></label>
+                                    <select class="form-select lh-24 bg-transparent js-select" asp-items="@ViewBag.PageSize" asp-for="PageSize">
+                                    </select>
+                                </div>
+
+
+                                <partial name="Common/_FilterButtons" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-auto"> </div>
+
+                </div>
+            </div>
+
+
+        </form>
+
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table id="table-filter" class="data-table-card-table table mb-3">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DataBreach.Description)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DataBreach.Scope)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DataBreach.Location)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DataBreach.Cause)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DataBreach.ActionTaken)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DataBreach.NotifiedOn)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DataBreach.NotificationMethodId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DataBreach.CreatedOn)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DataBreach.CreatedById)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DataBreach.ModifiedOn)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DataBreach.ModifiedById)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DataBreach.ClosedOn)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DataBreach.ClosedById)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DataBreach.StatusId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300 fit" scope="col">@Localizer["Actions"]</th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.DataBreaches)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Description)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Scope)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Location)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Cause.Description)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ActionTaken)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.NotifiedOn)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.NotificationMethod.Description)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CreatedOn)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CreatedBy.FullName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ModifiedOn)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ModifiedBy.FullName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ClosedOn)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ClosedBy.FullName)
+                            </td>
+                            <td>
+                                <span class="badge rounded-pill @ApprovalClass(item.Status.Description)">
+                                    @Html.DisplayFor(modelItem => item.Status.Description)
+                                </span>
+                            </td>
+                            <td class="fit">
+                                @if (!item.Status.Code.Equals("Closed"))
+                                {
+                                    <div class="dropdown">
+                                        <button class="btn btn-text btn-text-warning fs-5" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-arrow-down-square"></i></button>
+                                        <ul class="dropdown-menu">
+                                            <li>
+                                                <a class="dropdown-item" asp-action="Edit" asp-route-id="@item.Id"><i class="fa fa-edit"></i> @Localizer["Edit"]</a>
+                                            </li>
+
+                                            <li>
+                                                <a class="lnk-modal dropdown-item" asp-action="Close" asp-route-id="@item.Id"><i class="fa fa-check"></i> @Localizer["Close"]</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12">
+                    Page @(Model.DataBreaches.PageCount < Model.DataBreaches.PageNumber ? 0 : Model.DataBreaches.PageNumber) of @Model.DataBreaches.PageCount, Showing @(((Model.DataBreaches.PageNumber - 1) * Model.DataBreaches.PageSize) + @Model.DataBreaches.Count) of @Model.DataBreaches.TotalItemCount
+                    @Html.PagedListPager(Model.DataBreaches, page => Url.Action("Index", new { page = page }))
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

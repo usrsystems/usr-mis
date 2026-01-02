@@ -1,0 +1,15 @@
+@{
+    Layout = "~/Views/Shared/_LayoutPopupBig.cshtml";
+    ViewData["Title"] = "Auto Assign Households to Enumerators";
+    var unassignedCount = (int?)ViewBag.UnassignedCount ?? 0;
+}
+<div class="modal-body">
+    <div class="alert alert-info mb-4">
+        <strong>Unassigned Households:</strong> @unassignedCount
+    </div>
+    <form asp-action="AutoAssignHouseholdsToEnumerators" asp-route-id="@ViewBag.HeaderId" method="post" class="d-flex justify-content-end gap-2">
+        <input type="hidden" name="returnUrl" value="@Context.Request.Headers["Referer"]" />
+        <button type="submit" class="btn btn-primary" @(unassignedCount == 0 ? "disabled" : "")>Auto Assign</button>
+        <button type="button" class="btn btn-secondary" onclick="window.location.href = window.location.href">Cancel</button>
+    </form>
+</div>

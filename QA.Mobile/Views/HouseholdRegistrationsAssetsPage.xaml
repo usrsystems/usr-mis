@@ -1,0 +1,324 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QA.Mobile.Views.HouseholdRegistrationsAssetsPage"
+             xmlns:resource="clr-namespace:QA.Mobile.Translations"
+             xmlns:sf="http://schemas.syncfusion.com/maui/toolkit"
+             Title="{x:Static resource:AppResources.HouseholdAssets}">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Command="{Binding HouseholdQRCodeCommand}" Text="+ QR Code" />
+    </ContentPage.ToolbarItems>
+    <ContentPage.Content>
+        <ScrollView >
+            <VerticalStackLayout Margin="8,0,0,8" Spacing="10" Padding="5">
+                <ActivityIndicator Margin="5" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" 
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                HeightRequest="30"  
+                Scale="2.0" />
+                <Label 
+                    Text="{x:Static resource:AppResources.HasLandAccess}"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Margin="5,0,0,5"/>
+
+                <Label
+                Margin="5,0,0,5"
+                Style="{StaticResource NormalHalfSmallStyle}"
+                Text="{x:Static resource:AppResources.HasLandAccessHelp}" />
+
+                <sf:SfTextInputLayout 
+                   InputViewPadding="6,5,0,5"
+                    Hint="{x:Static resource:AppResources.SelectOption}">
+                    <Picker
+                    FlexLayout.AlignSelf="Stretch"
+                    ItemsSource="{Binding LoadedHasLandAccess}"
+                    ItemDisplayBinding="{Binding Description}"
+                    SelectedItem="{Binding SelectedHasLandAccess,Mode=TwoWay}"
+                    FontSize="Small"
+                    Title="{x:Static resource:AppResources.Select}"
+                    HeightRequest="40"/>
+                </sf:SfTextInputLayout>
+
+
+
+                <VerticalStackLayout
+                    IsVisible="{Binding HasAgricultruralLand}">
+
+                    <Label 
+                         Text="{x:Static resource:AppResources.NumberofPlots}"
+                         Style="{StaticResource BolHalfMediumStyle}"
+                         Margin="5,0,0,5"/>
+
+                    <sf:SfTextInputLayout 
+                       InputViewPadding="6,5,0,5">
+                        <Entry
+                     x:Name="NumberOfPlots"
+                     FlexLayout.AlignSelf="Stretch"
+                     Text="{Binding HouseholdCharacteristics.NumberOfPlots,Mode=TwoWay}"
+                     FontSize="Small"
+                     MaxLength="14"
+                     Keyboard="Numeric"
+                     HeightRequest="40"/>
+                    </sf:SfTextInputLayout>
+
+                    <Label 
+                   Text="{x:Static resource:AppResources.TotalPlotArea}"
+                   Style="{StaticResource BolHalfMediumStyle}"
+                   Margin="5,0,0,5"/>
+
+                    <sf:SfTextInputLayout 
+                       InputViewPadding="6,5,0,5">
+                        <Entry
+                       x:Name="TotalAreaOfPlots"
+                       FlexLayout.AlignSelf="Stretch"
+                       Text="{Binding HouseholdCharacteristics.TotalPlotsArea,Mode=TwoWay}"
+                       FontSize="Small"
+                       MaxLength="14"
+                       Keyboard="Numeric"
+                       HeightRequest="40"/>
+                    </sf:SfTextInputLayout>
+
+
+
+
+
+                    <Label 
+                    Text="{x:Static resource:AppResources.LandUnitofMeasure}"
+                     Style="{StaticResource BolHalfMediumStyle}"
+                    Margin="5,0,0,5"/>
+
+                    <sf:SfTextInputLayout 
+                     InputViewPadding="6,5,0,5"
+                    Hint="Select Option">
+                        <Picker
+                    FlexLayout.AlignSelf="Stretch"
+                    Margin="0, 0, 0, 0"
+                    ItemsSource="{Binding LoadLandUnitofMeasure}"
+                    ItemDisplayBinding="{Binding Description}"
+                    SelectedItem="{Binding SelectedUnitOfMeasure,Mode=TwoWay}"
+                    FontSize="Small"
+                    Title="{x:Static resource:AppResources.Select}"
+                    HeightRequest="40"/>
+                    </sf:SfTextInputLayout>
+
+                </VerticalStackLayout>
+
+
+
+                <Label 
+                    Text="{x:Static resource:AppResources.AccessToPastoralLand}"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Margin="5,0,0,5"/>
+
+
+                <sf:SfTextInputLayout InputViewPadding="6,5,0,5" Hint="Select Option">
+                    <Picker
+                        FlexLayout.AlignSelf="Stretch"
+                        ItemsSource="{Binding LoadedAccessPostoralLand}"
+                        ItemDisplayBinding="{Binding Description}"
+                        SelectedItem="{Binding SelectedAccessPastoralLand,Mode=TwoWay}"
+                        FontSize="Small"
+                        Title="{x:Static resource:AppResources.Select}"
+                        HeightRequest="40"/>
+                </sf:SfTextInputLayout>
+
+
+
+                <Label 
+                        Text="{x:Static resource:AppResources.AccessAnyOtherLand}"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Margin="5,0,0,5"/>
+
+                <sf:SfTextInputLayout 
+                   InputViewPadding="6,5,0,5"
+                   Hint="{x:Static resource:AppResources.SelectOption}">
+                    <Picker
+                        FlexLayout.AlignSelf="Stretch"
+                        ItemsSource="{Binding LoadedHasNonAgriculturalLand}"
+                        ItemDisplayBinding="{Binding Description}"
+                        SelectedItem="{Binding SelectedHasNonAgriculturalLand,Mode=TwoWay}"
+                        FontSize="Small"
+                        Title="{x:Static resource:AppResources.Select}"
+                        HeightRequest="40"/>
+                </sf:SfTextInputLayout>
+
+
+
+                <Label 
+                    Text="{x:Static resource:AppResources.HasRealEstate}"
+                     Style="{StaticResource BolHalfMediumStyle}"
+                    Margin="5,0,0,5"/>
+
+                <sf:SfTextInputLayout 
+                     InputViewPadding="6,5,0,5"
+                     Hint="{x:Static resource:AppResources.SelectOption}">
+                    <Picker
+                    FlexLayout.AlignSelf="Stretch"
+                    ItemsSource="{Binding LoadedHasRealEstate}"
+                    ItemDisplayBinding="{Binding Description}"
+                    SelectedItem="{Binding SelectedHasRealEstate,Mode=TwoWay}"
+                    FontSize="Small"
+                    Title="{x:Static resource:AppResources.Select}"
+                    HeightRequest="40"/>
+                </sf:SfTextInputLayout>
+
+
+                <Label 
+                    Text="{x:Static resource:AppResources.HouseholdOwnLivestock}"
+                     Style="{StaticResource BolHalfMediumStyle}"
+                    Margin="5,0,0,5"/>
+
+                <sf:SfTextInputLayout 
+                  InputViewPadding="6,5,0,5"
+                  Hint="{x:Static resource:AppResources.SelectOption}">
+                    <Picker
+                        FlexLayout.AlignSelf="Stretch"
+                        ItemsSource="{Binding LoadedHouseholdRaiseLivestock}"
+                        ItemDisplayBinding="{Binding Description}"
+                        SelectedItem="{Binding SelectedRaiseLivestock,Mode=TwoWay}"
+                        FontSize="Small"
+                        Title="{x:Static resource:AppResources.Select}"
+                        HeightRequest="40"/>
+                </sf:SfTextInputLayout>
+
+                <VerticalStackLayout IsVisible="{Binding HasLivestock}">
+                    <Label Text="{x:Static resource:AppResources.TypesofLivestocks}" 
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"/>
+                    <ListView
+                        x:Name="livestocks"
+                        Margin="5,10,5,5"
+                        ItemsSource="{Binding LoadedLivestocks,Mode=TwoWay}">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <ViewCell>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition />
+                                            <ColumnDefinition  />
+                                        </Grid.ColumnDefinitions>
+                                        <VerticalStackLayout HeightRequest="60" Padding="5" Grid.Column="0">
+                                            <Label 
+                                            Style="{StaticResource BolHalfMediumStyle}"
+                                            Margin="2"
+                                            Text="{Binding Description,Mode=TwoWay}" />
+                                        </VerticalStackLayout>
+                                        <VerticalStackLayout VerticalOptions="End"  Padding="5"  Grid.Column="1">
+                                            <sf:SfTextInputLayout InputViewPadding="8,5,0,5" HeightRequest="52">
+                                                <Entry
+                                                FlexLayout.AlignSelf="Stretch"
+                                                Text="{Binding amount,Mode=TwoWay,StringFormat='{0:0}'}"
+                                                FontSize="12"  
+                                                Keyboard="Numeric"
+                                                MaxLength="4"
+                                                Margin="0,0,0,3"
+                                                TextChanged="AmountEntry_TextChanged"
+                                                HeightRequest="40"/>
+                                            </sf:SfTextInputLayout>
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </ViewCell>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </VerticalStackLayout>
+                <VerticalStackLayout Margin="10">
+                    <Label 
+                        Text="{x:Static resource:AppResources.Durablegoods}" 
+                         Margin="5,0,0,5"
+                         Style="{StaticResource BolHalfMediumStyle}"/>
+                    <ListView
+                        Margin="0,5,0,0"
+                        x:Name="durablegoods"
+                        HeightRequest="920"
+                        ItemsSource="{Binding LoadedAllDurableGoods,Mode=TwoWay}">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <ViewCell>
+                                    <VerticalStackLayout HeightRequest="50"  Margin="0,10">
+                                        <Grid ColumnSpacing="8" RowSpacing="10">
+                                            <Grid.ColumnDefinitions >
+                                                <ColumnDefinition Width="*"   />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <VerticalStackLayout HeightRequest="60" Grid.Column="0">
+                                                <Label Style="{StaticResource BolHalfMediumStyle}"
+                                                Margin="0,3,0,3" 
+                                                HorizontalOptions="Fill"
+                                                LineBreakMode="WordWrap"
+                                                TextColor="Black"
+                                                Text="{Binding Item.Description,Mode=TwoWay}" />
+                                            </VerticalStackLayout>
+                                            <VerticalStackLayout VerticalOptions="End" Grid.Column="1">
+                                                <sf:SfTextInputLayout  Hint="Tap Here"  InputViewPadding="8,5,0,5" HeightRequest="52">
+                                                    <Switch Margin="6,4,0,6"  
+                                                    OnColor="Orange" 
+                                                    WidthRequest="100" 
+                                                    HeightRequest="100" 
+                                                    Toggled="OnSwitchToggled"
+                                                    IsToggled="{Binding IsSelected,Mode=TwoWay}" />
+                                                </sf:SfTextInputLayout>
+                                            </VerticalStackLayout>
+                                        </Grid>
+                                    </VerticalStackLayout>
+                                </ViewCell>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout  x:Name="AssetsPhotos">
+                    <Label
+                    x:Name="lblAssetPhoto"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center" />
+
+                    <Button
+                    x:Name="TakeAssetPhoto"
+                    BackgroundColor="{StaticResource ButtonOrange}"
+                    Command="{Binding CaptureAssetPhotoCommand}"
+                    CornerRadius="10"
+                    Text="Take Asset Photo"
+                    TextColor="White" />
+                    <Image
+                    x:Name="AssetPhoto"
+                    Margin="15"
+                    Aspect="AspectFill"
+                    HeightRequest="350"
+                    IsVisible="{Binding HasAssetPhoto}"
+                    Source="{Binding AssetImagePath, Mode=TwoWay}" />
+                </VerticalStackLayout>
+
+                <ActivityIndicator Scale="2.0" HeightRequest="30" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+                <Grid RowDefinitions="Auto,Auto" Padding="5,0"  Margin="2,3,3,3">
+                    <Grid ColumnDefinitions="Auto,*"  Grid.Row="1" Margin="0,0,0,20">
+                        <Button Grid.Column="0"
+                            Text="{x:Static resource:AppResources.Previous}"
+                            CornerRadius="18"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            Command="{Binding BacktoSourceOfIncomemand}"
+                            BackgroundColor="{StaticResource SomaliaOrange}"
+                            WidthRequest="200"
+                            BorderWidth="0">
+                        </Button>
+                        <Button Grid.Column="1"
+                            Text="{x:Static resource:AppResources.NextSection}"
+                            BackgroundColor="{StaticResource SomaliaBlue}"
+                            Command="{Binding SaveHouseHoldAssetsCommand}"
+                            WidthRequest="200"
+                            CornerRadius="18"
+                            FontAttributes="Bold"
+                            TextColor="White"
+                            BorderColor="Silver"
+                            Margin="100,0,3,0"
+                            HeightRequest="50"
+                            BorderWidth="0">
+                        </Button>
+                    </Grid>
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

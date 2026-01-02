@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto">
+
+<head>
+    <!-- Required Meta Tags -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Title -->
+    <title>USR</title>
+
+    <!-- Color Mode  -->
+    <script type="module" src="./assets/js/color-modes.js"></script>
+
+    <!-- Font Stylesheet Links Start  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+    <!-- Font Stylesheet Links End  -->
+
+    <!-- Vendors' Stylesheet Start -->
+    <link rel="stylesheet" href="./vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="./vendor/swiper/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="./vendor/selectize.js/dist/css/selectize.bootstrap5.css" />
+    <link rel="stylesheet" href="./vendor/intl-tel-input/build/css/intlTelInput.min.css" />
+    <link rel="stylesheet" href=./vendor/dropzone/dist/basic.css>
+    <link rel="stylesheet" href=./vendor/dropzone/dist/dropzone.css>
+    <!-- Vendors' Stylesheet End -->
+
+    <!-- USR's Bootstrap Theme Stylesheet -->
+    <link rel="stylesheet" href=./assets/css/core-styles.css>
+
+
+</head>
+
+<body>
+    <!-- Page Wrapper Start -->
+    <main class="page-wrapper">
+        <header class="page-header position-fixed end-0 top-0 bottom-0 position-xl-relative z-1">
+            <div class="container-xl h-100">
+                <div class="d-flex flex-wrap flex-column flex-xl-row align-items-xl-center justify-content-xl-between pt-6 pb-2">
+                    <div class="page-header__logo col-md-3 mb-2 mb-md-0 d-none d-xl-block">
+                        <a href="#" class="d-inline-flex">
+                            <img src="./assets/imgs/design-assets/usr-logo.svg" alt="USR">
+                        </a>
+                    </div>
+
+                     <ul class="page-header__nav nav flex-column flex-xl-row col-12 col-md-auto mb-2 justify-content-center mb-md-0 text-center text-xl-start">
+                        <li><a href="index.html" class="nav-link lh-24">Home</a></li>
+                         <li><a href="track-household-metrics.html" class="nav-link lh-24">Dashboards</a></li>
+                        <li><a href="news.html" class="nav-link lh-24">Updates</a></li>
+                        <li><a href="register-as-a-partner.html" class="nav-link lh-24">Partners</a></li>
+                        <li><a href="track-and-register-complaints.html" class="nav-link lh-24">Complaints</a></li>
+
+                    </ul>
+
+                    <div class="page-header__cta d-grid d-xl-flex align-items-center justify-content-xl-end flex-xl-row col-xl-3 mt-6 mt-xl-0">
+                        <a href="#" class="btn btn-primary">Login</a>
+
+                        <div class="dropdown d-grid d-xl-block">
+                            <a class="btn btn-outline-gray-400 text-gray-800 dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                EN
+                            </a>
+
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">EN</a></li>
+                                <li><a class="dropdown-item" href="#">SOM</a></li>
+
+                            </ul>
+                        </div>
+
+                        <div class="dropdown d-grid d-xl-block">
+                            <button class="btn btn-outline-gray-400 text-gray-800 dropdown-toggle d-flex align-items-center justify-content-center" id="color-mode-theme" type="button" aria-expanded="false" data-bs-toggle="dropdown" data-bs-display="static" aria-label="Toggle theme (auto)">
+
+                                <span id="color-mode-theme-text">Toggle theme</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="color-mode-theme-text">
+                                <li>
+                                    <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light" aria-pressed="false">
+
+                                        Light
+
+                                    </button>
+                                </li>
+                                <li>
+                                    <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark" aria-pressed="false">
+
+                                        Dark
+
+                                    </button>
+                                </li>
+                                <li>
+                                    <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="auto" aria-pressed="true">
+
+                                        Auto
+
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <header class="page-header-mobile d-xl-none ">
+            <div class="container">
+                <div class="d-flex pt-6 pb-2 align-items-center">
+                    <div class="page-header-mobile__logo">
+                        <a href="#" class="d-inline-flex">
+                            <img src="./assets/imgs/design-assets/usr-logo.svg" alt="USR">
+                        </a>
+                    </div>
+
+                    <div class="page-header-mobile__nav-toggle ms-auto">
+                        <button class="side-menu-close bg-transparent fs-3 text-white" type="button">
+                            <i class="bi bi-x"></i>
+                        </button>
+                        <button class="side-menu-open bg-transparent fs-3 text-white" type="button">
+                            <i class="bi bi-justify"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="page-wrapper-sections">
+
+            <section class="page-feature-1 pt-24 pb-16">
+                <div class="container">
+                    <div class="page-feature-1__header text-center mx-auto mb-16">
+                        <h2 class="text-primary fs-6 lh-30 mb-3">Dashboards</h2>
+                        <h3 class="fs-1 lh-60">Registrations</h3>
+                    </div>
+
+
+                    <div class="page-feature-1__body position-relative overflow-hidden rounded-4">
+                        <figure class="page-feature-1__body__img bg-img w-100 h-100 position-absolute start-0 top-0 z-1">
+                            <img src="./assets/imgs/content-images/feature-1-banner.jpg" alt="">
+                        </figure>
+
+                        <div class="page-feature-1__body__content row flex-column flex-md-row position-relative z-2">
+
+                            <div class="col">
+                                <div class="page-feature-1__body__content__item page-feature-1__body__content__item--active  py-8 px-6 h-100 text-center text-white border border-white rounded-4 d-flex flex-column align-items-center ">
+                                    <figure class="page-feature-1__body__content__item__icon mb-3">
+                                        <img src="./assets/imgs/content-images/home-icon.svg" class="img-fluid">
+                                    </figure>
+
+                                    <div class="page-feature-1__body__content__item__text">
+
+                                        <p class="page-feature-1__body__content__item__text__info mb-0">Registered Households</p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col">
+                                <div class="page-feature-1__body__content__item py-8 px-6 h-100 text-center text-white border border-white rounded-4 d-flex flex-column align-items-center ">
+                                    <figure class="page-feature-1__body__content__item__icon mb-3">
+                                        <img src="./assets/imgs/content-images/briefcase-icon.svg" class="img-fluid">
+                                    </figure>
+
+                                    <div class="page-feature-1__body__content__item__text">
+
+                                        <p class="page-feature-1__body__content__item__text__info mb-0">Welfare & Employment</p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col">
+                                <div class="page-feature-1__body__content__item py-8 px-6 h-100 text-center text-white border border-white rounded-4 d-flex flex-column align-items-center ">
+                                    <figure class="page-feature-1__body__content__item__icon mb-3">
+                                        <img src="./assets/imgs/content-images/book-open-icon.svg" class="img-fluid">
+                                    </figure>
+
+                                    <div class="page-feature-1__body__content__item__text">
+
+                                        <p class="page-feature-1__body__content__item__text__info mb-0">Education and Health</p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col">
+                                <div class="page-feature-1__body__content__item py-8 px-6 h-100 text-center text-white border border-white rounded-4 d-flex flex-column align-items-center ">
+                                    <figure class="page-feature-1__body__content__item__icon mb-3">
+                                        <img src="./assets/imgs/content-images/unlock-icon.svg" class="img-fluid">
+                                    </figure>
+
+                                    <div class="page-feature-1__body__content__item__text">
+
+                                        <p class="page-feature-1__body__content__item__text__info mb-0">Access to service</p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col">
+                                <div class="page-feature-1__body__content__item py-8 px-6 h-100 text-center text-white border border-white rounded-4 d-flex flex-column align-items-center ">
+                                    <figure class="page-feature-1__body__content__item__icon mb-3">
+                                        <img src="./assets/imgs/content-images/dollar-sign-icon.svg" class="img-fluid">
+                                    </figure>
+
+                                    <div class="page-feature-1__body__content__item__text">
+
+                                        <p class="page-feature-1__body__content__item__text__info mb-0">Housing Asset</p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col">
+                                <div class="page-feature-1__body__content__item py-8 px-6 h-100 text-center text-white border border-white rounded-4 d-flex flex-column align-items-center ">
+                                    <figure class="page-feature-1__body__content__item__icon mb-3">
+                                        <img src="./assets/imgs/content-images/sad-face-icon.svg" class="img-fluid">
+                                    </figure>
+
+                                    <div class="page-feature-1__body__content__item__text">
+
+                                        <p class="page-feature-1__body__content__item__text__info mb-0">Grievances</p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <section class="page-feature-11 mb-16">
+                <div class="container">
+
+                    <div class="page-feature-11__body">
+                        <div class="data-cards-collection">
+                            <div class="row">
+                                <div class="col-md-6 col-lg-4">
+                                    <div class="data-card card h-100">
+                                        <div class="card-body p-6">
+                                            <div class="data-card-header mb-6">
+                                                <h3 class="data-card-header-title text-gray-900 fw-semibold lh-24 fs-6 mb-0">
+                                                    Complaints</h3>
+
+                                                <a role="button" class="text-gray-600 ms-auto" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                                        <path d="M10.0003 10.834C10.4606 10.834 10.8337 10.4609 10.8337 10.0007C10.8337 9.54041 10.4606 9.16732 10.0003 9.16732C9.54009 9.16732 9.16699 9.54041 9.16699 10.0007C9.16699 10.4609 9.54009 10.834 10.0003 10.834Z" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M10.0003 5.00065C10.4606 5.00065 10.8337 4.62755 10.8337 4.16732C10.8337 3.70708 10.4606 3.33398 10.0003 3.33398C9.54009 3.33398 9.16699 3.70708 9.16699 4.16732C9.16699 4.62755 9.54009 5.00065 10.0003 5.00065Z" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M10.0003 16.6673C10.4606 16.6673 10.8337 16.2942 10.8337 15.834C10.8337 15.3737 10.4606 15.0007 10.0003 15.0007C9.54009 15.0007 9.16699 15.3737 9.16699 15.834C9.16699 16.2942 9.54009 16.6673 10.0003 16.6673Z" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                </a>
+
+                                                <div class="dropdown-menu">
+                                                    <form action="">
+                                                        <ul class="dropdown-menu-actions list-unstyled mb-0">
+                                                            <li class="mb-0">
+                                                                <div class="dropdown-menu-action d-flex align-items-center text-gray-800">
+
+                                                                    <div class="form-check">
+                                                                        <input class="form-check-input" type="radio" name="complaintsGraphTypes" id="complaintsBarGraph">
+                                                                        <label class="form-check-label fw-medium fs-7 lh-20" for="complaintsBarGraph">
+                                                                            Bar Graph
+                                                                        </label>
+                                                                    </div>
+                                                                </div>
+                                                            </li>
+                                                            <li class="mb-0">
+                                                                <div class="dropdown-menu-action d-flex align-items-center text-gray-800">
+
+                                                                    <div class="form-check">
+                                                                        <input class="form-check-input" type="radio" name="complaintsGraphTypes" id="complaintsPieChart">
+                                                                        <label class="form-check-label fw-medium fs-7 lh-20" for="complaintsPieChart">
+                                                                            Pie Chart
+                                                                        </label>
+                                                                    </div>
+                                                                </div>
+                                                            </li>
+                                                            <li class="mb-0">
+                                                                <div class="dropdown-menu-action d-flex align-items-center text-gray-800">
+
+                                                                    <div class="form-check">
+                                                                        <input class="form-check-input" type="radio" name="complaintsGraphTypes" id="complaintsLineGraph">
+                                                                        <label class="form-check-label fw-medium fs-7 lh-20" for="complaintsLineGraph">
+                                                                            Line Graph
+                                                                        </label>
+                                                                    </div>
+                                                                </div>
+                                                            </li>
+                                                            <li class="mb-0">
+                                                                <div class="dropdown-menu-action d-flex align-items-center text-gray-800">
+
+                                                                    <div class="form-check">
+                                                                        <input class="form-check-input" type="radio" name="complaintsGraphTypes" id="complaintsColumn">
+                                                                        <label class="form-check-label fw-medium fs-7 lh-20" for="complaintsColumn">
+                                                                            Column
+                                                                        </label>
+                                                                    </div>
+                                                                </div>
+                                                            </li>
+                                                        </ul>
+                                                    </form>
+                                                </div>
+
+                                            </div>
+
+                                            <div class="data-card-body">
+                                                <img src="./assets/imgs/content-images/pie-chart-example.svg" class="w-100 h-auto">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 col-lg-4">
+                                    <div class="data-card card h-100">
+                                        <div class="card-body p-6">
+                                            <div class="data-card-header mb-6">
+                                                <h3 class="data-card-header-title text-gray-900 fw-semibold lh-24 fs-6 mb-0">
+                                                    Beneficiaries</h3>
+
+                                                <a role="button" class="text-gray-600 ms-auto" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                                        <path d="M10.0003 10.834C10.4606 10.834 10.8337 10.4609 10.8337 10.0007C10.8337 9.54041 10.4606 9.16732 10.0003 9.16732C9.54009 9.16732 9.16699 9.54041 9.16699 10.0007C9.16699 10.4609 9.54009 10.834 10.0003 10.834Z" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M10.0003 5.00065C10.4606 5.00065 10.8337 4.62755 10.8337 4.16732C10.8337 3.70708 10.4606 3.33398 10.0003 3.33398C9.54009 3.33398 9.16699 3.70708 9.16699 4.16732C9.16699 4.62755 9.54009 5.00065 10.0003 5.00065Z" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M10.0003 16.6673C10.4606 16.6673 10.8337 16.2942 10.8337 15.834C10.8337 15.3737 10.4606 15.0007 10.0003 15.0007C9.54009 15.0007 9.16699 15.3737 9.16699 15.834C9.16699 16.2942 9.54009 16.6673 10.0003 16.6673Z" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                </a>
+
+                                                <div class="dropdown-menu">
+                                                    <ul class="dropdown-menu-actions list-unstyled mb-0">
+                                                        <li class="mb-0">
+                                                            <a href="#" class="dropdown-menu-action d-flex align-items-center text-gray-800">
+                                                                <span class="me-2">
+                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                                                        <path d="M10.3866 7.99995C10.3866 9.31995 9.31995 10.3866 7.99995 10.3866C6.67995 10.3866 5.61328 9.31995 5.61328 7.99995C5.61328 6.67995 6.67995 5.61328 7.99995 5.61328C9.31995 5.61328 10.3866 6.67995 10.3866 7.99995Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                                        <path d="M7.9999 13.5138C10.3532 13.5138 12.5466 12.1271 14.0732 9.72714C14.6732 8.78714 14.6732 7.20714 14.0732 6.26714C12.5466 3.86714 10.3532 2.48047 7.9999 2.48047C5.64656 2.48047 3.45323 3.86714 1.92656 6.26714C1.32656 7.20714 1.32656 8.78714 1.92656 9.72714C3.45323 12.1271 5.64656 13.5138 7.9999 13.5138Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                                    </svg>
+                                                                </span>
+                                                                <span class="fw-medium fs-7 lh-20">View
+                                                                    Project</span>
+                                                            </a>
+                                                        </li>
+                                                        <li class="mb-0">
+                                                            <a href="#" class="dropdown-menu-action d-flex align-items-center text-gray-800">
+                                                                <span class="me-2">
+                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                                                        <path d="M5.33333 10V11.3333M8 7.33333V11.3333M10.6667 4.66667V11.3333M5.2 14H10.8C11.9201 14 12.4802 14 12.908 13.782C13.2843 13.5903 13.5903 13.2843 13.782 12.908C14 12.4802 14 11.9201 14 10.8V5.2C14 4.0799 14 3.51984 13.782 3.09202C13.5903 2.71569 13.2843 2.40973 12.908 2.21799C12.4802 2 11.9201 2 10.8 2H5.2C4.0799 2 3.51984 2 3.09202 2.21799C2.71569 2.40973 2.40973 2.71569 2.21799 3.09202C2 3.51984 2 4.0799 2 5.2V10.8C2 11.9201 2 12.4802 2.21799 12.908C2.40973 13.2843 2.71569 13.5903 3.09202 13.782C3.51984 14 4.0799 14 5.2 14Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                                    </svg>
+                                                                </span>
+                                                                <span class="fw-medium fs-7 lh-20">Analysis</span>
+                                                            </a>
+                                                        </li>
+
+                                                        <li class="mb-0">
+                                                            <a href="#" class="dropdown-menu-action d-flex align-items-center text-gray-800">
+                                                                <span class="me-2">
+                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                                                        <g clip-path="url(#clip0_61_153765)">
+                                                                            <path d="M12.0007 5.33398L7.41732 10.0007L5.33398 7.87944" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                                            <path d="M8.66667 13.9993C12.3486 13.9993 15.3333 11.0146 15.3333 7.33268C15.3333 3.65078 12.3486 0.666016 8.66667 0.666016C4.98477 0.666016 2 3.65078 2 7.33268C2 11.0146 4.98477 13.9993 8.66667 13.9993Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                                        </g>
+                                                                        <defs>
+                                                                            <clipPath id="clip0_61_153765">
+                                                                                <rect width="16" height="16" fill="transparent" />
+                                                                            </clipPath>
+                                                                        </defs>
+                                                                    </svg>
+                                                                </span>
+                                                                <span class="fw-medium fs-7 lh-20">Approve</span>
+                                                            </a>
+                                                        </li>
+
+                                                        <li class="mb-0">
+                                                            <a href="#" class="dropdown-menu-action d-flex align-items-center text-gray-800">
+                                                                <span class="me-2">
+                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                                                        <g clip-path="url(#clip0_61_153773)">
+                                                                            <path d="M8.00065 14.6673C11.6825 14.6673 14.6673 11.6825 14.6673 8.00065C14.6673 4.31875 11.6825 1.33398 8.00065 1.33398C4.31875 1.33398 1.33398 4.31875 1.33398 8.00065C1.33398 11.6825 4.31875 14.6673 8.00065 14.6673Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                                            <path d="M10 6L6 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                                            <path d="M6 6L10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                                        </g>
+                                                                        <defs>
+                                                                            <clipPath id="clip0_61_153773">
+                                                                                <rect width="16" height="16" fill="transparent" />
+                                                                            </clipPath>
+                                                                        </defs>
+                                                                    </svg>
+                                                                </span>
+                                                                <span class="fw-medium fs-7 lh-20">Reject</span>
+                                                            </a>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+
+                                            </div>
+
+                                            <div class="data-card-body">
+                                                <img src="./assets/imgs/content-images/line-and-bar-chart-example.svg" class="w-100 h-auto">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 col-lg-4">
+
+                                    <div class="data-card card h-100">
+                                        <div class="card-body p-6">
+                                            <div class="data-card-header mb-6">
+                                                <h3 class="data-card-header-title text-gray-900 fw-medium lh-20 fs-6 mb-0">
+                                                    Beneficiaries</h3>
+
+                                                <a role="button" class="text-gray-600 ms-auto" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                                        <path d="M10.0003 10.834C10.4606 10.834 10.8337 10.4609 10.8337 10.0007C10.8337 9.54041 10.4606 9.16732 10.0003 9.16732C9.54009 9.16732 9.16699 9.54041 9.16699 10.0007C9.16699 10.4609 9.54009 10.834 10.0003 10.834Z" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M10.0003 5.00065C10.4606 5.00065 10.8337 4.62755 10.8337 4.16732C10.8337 3.70708 10.4606 3.33398 10.0003 3.33398C9.54009 3.33398 9.16699 3.70708 9.16699 4.16732C9.16699 4.62755 9.54009 5.00065 10.0003 5.00065Z" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M10.0003 16.6673C10.4606 16.6673 10.8337 16.2942 10.8337 15.834C10.8337 15.3737 10.4606 15.0007 10.0003 15.0007C9.54009 15.0007 9.16699 15.3737 9.16699 15.834C9.16699 16.2942 9.54009 16.6673 10.0003 16.6673Z" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                </a>
+
+                                                <div class="dropdown-menu">
+                                                    <ul class="dropdown-menu-actions list-unstyled mb-0">
+                                                        <li class="mb-0">
+                                                            <a href="#" class="dropdown-menu-action d-flex align-items-center text-gray-800">
+                                                                <span class="me-2">
+                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                                                        <path d="M10.3866 7.99995C10.3866 9.31995 9.31995 10.3866 7.99995 10.3866C6.67995 10.3866 5.61328 9.31995 5.61328 7.99995C5.61328 6.67995 6.67995 5.61328 7.99995 5.61328C9.31995 5.61328 10.3866 6.67995 10.3866 7.99995Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                                        <path d="M7.9999 13.5138C10.3532 13.5138 12.5466 12.1271 14.0732 9.72714C14.6732 8.78714 14.6732 7.20714 14.0732 6.26714C12.5466 3.86714 10.3532 2.48047 7.9999 2.48047C5.64656 2.48047 3.45323 3.86714 1.92656 6.26714C1.32656 7.20714 1.32656 8.78714 1.92656 9.72714C3.45323 12.1271 5.64656 13.5138 7.9999 13.5138Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                                    </svg>
+                                                                </span>
+                                                                <span class="fw-medium fs-7 lh-20">View
+                                                                    Project</span>
+                                                            </a>
+                                                        </li>
+                                                        <li class="mb-0">
+                                                            <a href="#" class="dropdown-menu-action d-flex align-items-center text-gray-800">
+                                                                <span class="me-2">
+                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                                                        <path d="M5.33333 10V11.3333M8 7.33333V11.3333M10.6667 4.66667V11.3333M5.2 14H10.8C11.9201 14 12.4802 14 12.908 13.782C13.2843 13.5903 13.5903 13.2843 13.782 12.908C14 12.4802 14 11.9201 14 10.8V5.2C14 4.0799 14 3.51984 13.782 3.09202C13.5903 2.71569 13.2843 2.40973 12.908 2.21799C12.4802 2 11.9201 2 10.8 2H5.2C4.0799 2 3.51984 2 3.09202 2.21799C2.71569 2.40973 2.40973 2.71569 2.21799 3.09202C2 3.51984 2 4.0799 2 5.2V10.8C2 11.9201 2 12.4802 2.21799 12.908C2.40973 13.2843 2.71569 13.5903 3.09202 13.782C3.51984 14 4.0799 14 5.2 14Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                                    </svg>
+                                                                </span>
+                                                                <span class="fw-medium fs-7 lh-20">Analysis</span>
+                                                            </a>
+                                                        </li>
+
+                                                        <li class="mb-0">
+                                                            <a href="#" class="dropdown-menu-action d-flex align-items-center text-gray-800">
+                                                                <span class="me-2">
+                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                                                        <g clip-path="url(#clip0_61_153765)">
+                                                                            <path d="M12.0007 5.33398L7.41732 10.0007L5.33398 7.87944" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                                            <path d="M8.66667 13.9993C12.3486 13.9993 15.3333 11.0146 15.3333 7.33268C15.3333 3.65078 12.3486 0.666016 8.66667 0.666016C4.98477 0.666016 2 3.65078 2 7.33268C2 11.0146 4.98477 13.9993 8.66667 13.9993Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                                        </g>
+                                                                        <defs>
+                                                                            <clipPath id="clip0_61_153765">
+                                                                                <rect width="16" height="16" fill="transparent" />
+                                                                            </clipPath>
+                                                                        </defs>
+                                                                    </svg>
+                                                                </span>
+                                                                <span class="fw-medium fs-7 lh-20">Approve</span>
+                                                            </a>
+                                                        </li>
+
+                                                        <li class="mb-0">
+                                                            <a href="#" class="dropdown-menu-action d-flex align-items-center text-gray-800">
+                                                                <span class="me-2">
+                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                                                        <g clip-path="url(#clip0_61_153773)">
+                                                                            <path d="M8.00065 14.6673C11.6825 14.6673 14.6673 11.6825 14.6673 8.00065C14.6673 4.31875 11.6825 1.33398 8.00065 1.33398C4.31875 1.33398 1.33398 4.31875 1.33398 8.00065C1.33398 11.6825 4.31875 14.6673 8.00065 14.6673Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                                            <path d="M10 6L6 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                                            <path d="M6 6L10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                                        </g>
+                                                                        <defs>
+                                                                            <clipPath id="clip0_61_153773">
+                                                                                <rect width="16" height="16" fill="transparent" />
+                                                                            </clipPath>
+                                                                        </defs>
+                                                                    </svg>
+                                                                </span>
+                                                                <span class="fw-medium fs-7 lh-20">Reject</span>
+                                                            </a>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+
+                                            </div>
+
+                                            <div class="data-card-body">
+                                                <div class="stat-data flex-row">
+                                                    <span class="stat-data-number  text-gray-900">
+                                                        90K
+                                                    </span>
+
+                                                    <div class="stat-data-change-wrap ms-auto negative">
+                                                        <div class="stat-data-change me-2">
+                                                            <span class="stat-data-change-icon">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                                                    <g clip-path="url(#clip0_734_3523)">
+                                                                        <path d="M18.3334 14.1663L11.7762 7.60915C11.4462 7.27914 11.2812 7.11413 11.0909 7.05231C10.9236 6.99792 10.7433 6.99792 10.5759 7.05231C10.3856 7.11413 10.2206 7.27914 9.8906 7.60915L7.60956 9.8902C7.27954 10.2202 7.11454 10.3852 6.92426 10.447C6.75689 10.5014 6.5766 10.5014 6.40923 10.447C6.21896 10.3852 6.05395 10.2202 5.72394 9.8902L1.66675 5.83301M18.3334 14.1663H12.5001M18.3334 14.1663V8.33301" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                                                    </g>
+                                                                    <defs>
+                                                                        <clipPath id="clip0_734_3523">
+                                                                            <rect width="20" height="20" fill="white" />
+                                                                        </clipPath>
+                                                                    </defs>
+                                                                </svg>
+                                                            </span>
+                                                            20%
+                                                        </div>
+                                                        <span class="stat-data-change-text">
+                                                            vs last month
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                <img src="./assets/imgs/content-images/line-chart-down-example.svg" class="w-100 h-auto mt-5">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 col-lg-4">
+                                    <div class="data-card card h-100">
+                                        <div class="card-body p-6">
+                                            <div class="data-card-header mb-6">
+                                                <h3 class="data-card-header-title text-gray-900 fw-medium lh-20 fs-6 mb-0">
+                                                    Amount Disbursed</h3>
+
+                                                <a role="button" class="text-gray-600 ms-auto" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                                        <path d="M10.0003 10.834C10.4606 10.834 10.8337 10.4609 10.8337 10.0007C10.8337 9.54041 10.4606 9.16732 10.0003 9.16732C9.54009 9.16732 9.16699 9.54041 9.16699 10.0007C9.16699 10.4609 9.54009 10.834 10.0003 10.834Z" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M10.0003 5.00065C10.4606 5.00065 10.8337 4.62755 10.8337 4.16732C10.8337 3.70708 10.4606 3.33398 10.0003 3.33398C9.54009 3.33398 9.16699 3.70708 9.16699 4.16732C9.16699 4.62755 9.54009 5.00065 10.0003 5.00065Z" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M10.0003 16.6673C10.4606 16.6673 10.8337 16.2942 10.8337 15.834C10.8337 15.3737 10.4606 15.0007 10.0003 15.0007C9.54009 15.0007 9.16699 15.3737 9.16699 15.834C9.16699 16.2942 9.54009 16.6673 10.0003 16.6673Z" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                </a>
+
+                                                <div class="dropdown-menu">
+                                                    <ul class="dropdown-menu-actions list-unstyled mb-0">
+                                                        <li class="mb-0">
+                                                            <a href="#" class="dropdown-menu-action d-flex align-items-center text-gray-800">
+                                                                <span class="me-2">
+                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                                                        <path d="M10.3866 7.99995C10.3866 9.31995 9.31995 10.3866 7.99995 10.3866C6.67995 10.3866 5.61328 9.31995 5.61328 7.99995C5.61328 6.67995 6.67995 5.61328 7.99995 5.61328C9.31995 5.61328 10.3866 6.67995 10.3866 7.99995Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                                        <path d="M7.9999 13.5138C10.3532 13.5138 12.5466 12.1271 14.0732 9.72714C14.6732 8.78714 14.6732 7.20714 14.0732 6.26714C12.5466 3.86714 10.3532 2.48047 7.9999 2.48047C5.64656 2.48047 3.45323 3.86714 1.92656 6.26714C1.32656 7.20714 1.32656 8.78714 1.92656 9.72714C3.45323 12.1271 5.64656 13.5138 7.9999 13.5138Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                                    </svg>
+                                                                </span>
+                                                                <span class="fw-medium fs-7 lh-20">View
+                                                                    Project</span>
+                                                            </a>
+                                                        </li>
+                                                        <li class="mb-0">
+                                                            <a href="#" class="dropdown-menu-action d-flex align-items-center text-gray-800">
+                                                                <span class="me-2">
+                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                                                        <path d="M5.33333 10V11.3333M8 7.33333V11.3333M10.6667 4.66667V11.3333M5.2 14H10.8C11.9201 14 12.4802 14 12.908 13.782C13.2843 13.5903 13.5903 13.2843 13.782 12.908C14 12.4802 14 11.9201 14 10.8V5.2C14 4.0799 14 3.51984 13.782 3.09202C13.5903 2.71569 13.2843 2.40973 12.908 2.21799C12.4802 2 11.9201 2 10.8 2H5.2C4.0799 2 3.51984 2 3.09202 2.21799C2.71569 2.40973 2.40973 2.71569 2.21799 3.09202C2 3.51984 2 4.0799 2 5.2V10.8C2 11.9201 2 12.4802 2.21799 12.908C2.40973 13.2843 2.71569 13.5903 3.09202 13.782C3.51984 14 4.0799 14 5.2 14Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                                    </svg>
+                                                                </span>
+                                                                <span class="fw-medium fs-7 lh-20">Analysis</span>
+                                                            </a>
+                                                        </li>
+
+                                                        <li class="mb-0">
+                                                            <a href="#" class="dropdown-menu-action d-flex align-items-center text-gray-800">
+                                                                <span class="me-2">
+                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                                                        <g clip-path="url(#clip0_61_153765)">
+                                                                            <path d="M12.0007 5.33398L7.41732 10.0007L5.33398 7.87944" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                                            <path d="M8.66667 13.9993C12.3486 13.9993 15.3333 11.0146 15.3333 7.33268C15.3333 3.65078 12.3486 0.666016 8.66667 0.666016C4.98477 0.666016 2 3.65078 2 7.33268C2 11.0146 4.98477 13.9993 8.66667 13.9993Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                                        </g>
+                                                                        <defs>
+                                                                            <clipPath id="clip0_61_153765">
+                                                                                <rect width="16" height="16" fill="transparent" />
+                                                                            </clipPath>
+                                                                        </defs>
+                                                                    </svg>
+                                                                </span>
+                                                                <span class="fw-medium fs-7 lh-20">Approve</span>
+                                                            </a>
+                                                        </li>
+
+                                                        <li class="mb-0">
+                                                            <a href="#" class="dropdown-menu-action d-flex align-items-center text-gray-800">
+                                                                <span class="me-2">
+                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                                                        <g clip-path="url(#clip0_61_153773)">
+                                                                            <path d="M8.00065 14.6673C11.6825 14.6673 14.6673 11.6825 14.6673 8.00065C14.6673 4.31875 11.6825 1.33398 8.00065 1.33398C4.31875 1.33398 1.33398 4.31875 1.33398 8.00065C1.33398 11.6825 4.31875 14.6673 8.00065 14.6673Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                                            <path d="M10 6L6 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                                            <path d="M6 6L10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                                        </g>
+                                                                        <defs>
+                                                                            <clipPath id="clip0_61_153773">
+                                                                                <rect width="16" height="16" fill="transparent" />
+                                                                            </clipPath>
+                                                                        </defs>
+                                                                    </svg>
+                                                                </span>
+                                                                <span class="fw-medium fs-7 lh-20">Reject</span>
+                                                            </a>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+
+                                            </div>
+
+                                            <div class="data-card-body">
+                                                <div class="stat-data">
+                                                    <span class="stat-data-number text-gray-900">
+                                                        $1789.2
+                                                    </span>
+
+                                                    <div class="stat-data-change-wrap positive">
+                                                        <div class="stat-data-change me-2">
+                                                            <span class="stat-data-change-icon">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                                                    <g clip-path="url(#clip0_734_1656)">
+                                                                        <path d="M18.3334 5.83301L11.7762 12.3902C11.4462 12.7202 11.2812 12.8852 11.0909 12.947C10.9236 13.0014 10.7433 13.0014 10.5759 12.947C10.3856 12.8852 10.2206 12.7202 9.8906 12.3902L7.60956 10.1091C7.27954 9.77914 7.11454 9.61413 6.92426 9.5523C6.75689 9.49792 6.5766 9.49792 6.40923 9.5523C6.21896 9.61413 6.05395 9.77914 5.72394 10.1091L1.66675 14.1663M18.3334 5.83301H12.5001M18.3334 5.83301V11.6663" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                                                    </g>
+                                                                    <defs>
+                                                                        <clipPath id="clip0_734_1656">
+                                                                            <rect width="20" height="20" fill="white" />
+                                                                        </clipPath>
+                                                                    </defs>
+                                                                </svg>
+                                                            </span>
+                                                            17%
+                                                        </div>
+                                                        <span class="stat-data-change-text">
+                                                            vs last month
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                <img src="./assets/imgs/content-images/line-chart-example.svg" class="w-100 h-auto mt-5">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 col-lg-4">
+                                    <div class="data-card card h-100">
+                                        <div class="card-body p-6">
+                                            <div class="data-card-header mb-6">
+                                                <h3 class="data-card-header-title text-gray-900 fw-semibold lh-24 fs-6 mb-0">
+                                                    Households</h3>
+
+                                                <a role="button" class="text-gray-600 ms-auto" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                                        <path d="M10.0003 10.834C10.4606 10.834 10.8337 10.4609 10.8337 10.0007C10.8337 9.54041 10.4606 9.16732 10.0003 9.16732C9.54009 9.16732 9.16699 9.54041 9.16699 10.0007C9.16699 10.4609 9.54009 10.834 10.0003 10.834Z" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M10.0003 5.00065C10.4606 5.00065 10.8337 4.62755 10.8337 4.16732C10.8337 3.70708 10.4606 3.33398 10.0003 3.33398C9.54009 3.33398 9.16699 3.70708 9.16699 4.16732C9.16699 4.62755 9.54009 5.00065 10.0003 5.00065Z" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M10.0003 16.6673C10.4606 16.6673 10.8337 16.2942 10.8337 15.834C10.8337 15.3737 10.4606 15.0007 10.0003 15.0007C9.54009 15.0007 9.16699 15.3737 9.16699 15.834C9.16699 16.2942 9.54009 16.6673 10.0003 16.6673Z" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                </a>
+
+                                                <div class="dropdown-menu">
+                                                    <form action="">
+                                                        <ul class="dropdown-menu-actions list-unstyled mb-0">
+                                                            <li class="mb-0">
+                                                                <div class="dropdown-menu-action d-flex align-items-center text-gray-800">
+
+                                                                    <div class="form-check">
+                                                                        <input class="form-check-input" type="radio" name="householdsGraphTypes" id="householdsBarGraph">
+                                                                        <label class="form-check-label fw-medium fs-7 lh-20" for="householdsBarGraph">
+                                                                            Bar Graph
+                                                                        </label>
+                                                                    </div>
+                                                                </div>
+                                                            </li>
+                                                            <li class="mb-0">
+                                                                <div class="dropdown-menu-action d-flex align-items-center text-gray-800">
+
+                                                                    <div class="form-check">
+                                                                        <input class="form-check-input" type="radio" name="householdsGraphTypes" id="householdsPieChart">
+                                                                        <label class="form-check-label fw-medium fs-7 lh-20" for="householdsPieChart">
+                                                                            Pie Chart
+                                                                        </label>
+                                                                    </div>
+                                                                </div>
+                                                            </li>
+                                                            <li class="mb-0">
+                                                                <div class="dropdown-menu-action d-flex align-items-center text-gray-800">
+
+                                                                    <div class="form-check">
+                                                                        <input class="form-check-input" type="radio" name="householdsGraphTypes" id="householdsLineGraph">
+                                                                        <label class="form-check-label fw-medium fs-7 lh-20" for="householdsLineGraph">
+                                                                            Line Graph
+                                                                        </label>
+                                                                    </div>
+                                                                </div>
+                                                            </li>
+                                                            <li class="mb-0">
+                                                                <div class="dropdown-menu-action d-flex align-items-center text-gray-800">
+
+                                                                    <div class="form-check">
+                                                                        <input class="form-check-input" type="radio" name="householdsGraphTypes" id="householdsColumn">
+                                                                        <label class="form-check-label fw-medium fs-7 lh-20" for="householdsColumn">
+                                                                            Column
+                                                                        </label>
+                                                                    </div>
+                                                                </div>
+                                                            </li>
+                                                        </ul>
+                                                    </form>
+                                                </div>
+
+                                            </div>
+
+                                            <div class="data-card-body">
+                                                <img src="./assets/imgs/content-images/pie-chart-example-2.svg" class="w-100 h-auto">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <footer class="page-footer">
+                <div class="container">
+                    <div class="d-flex flex-column flex-sm-row align-items-center justify-content-between py-12 border-top border-gray-300">
+                        <a href="#" class="d-inline-flex page-footer-logo">
+                            <img src="./assets/imgs/design-assets/usr-logo.svg" alt="USR">
+                        </a>
+
+                        <p class="text-gray-600 mt-12 mt-sm-0">&copy; 2024 MOLSA All Rights Reserved.</p>
+                    </div>
+                </div>
+
+            </footer>
+
+        </div>
+    </main>
+    <!-- Page Wrapper End -->
+
+    <!-- Vendors' JS Script Start -->
+    <script src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
+    <script src="./vendor/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="./vendor/selectize.js/dist/js/selectize.min.js"></script>
+    <script src="./vendor/intl-tel-input/build/js/intlTelInput.min.js"></script>
+    <script src="./vendor/intl-tel-input/build/js/utils.js"></script>
+    <script src="./vendor/dropzone/dist/dropzone-min.js"></script>
+    <!-- Vendors' JS Script End -->
+
+    <!-- Baxnaano JS Script's Start -->
+    <script src="./assets/js/main.bundle.js"></script>
+    <!-- Baxnaano JS Script's End -->
+
+</body>
+
+</html>

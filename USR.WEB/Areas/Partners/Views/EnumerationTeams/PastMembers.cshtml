@@ -1,0 +1,150 @@
+﻿@model USR.ViewModels.Registration.PastEnumerationTeamMembersVm
+@{
+    ViewBag.Title = $"Team \"{Model.Team.TeamName}\"";
+}
+<ul class="nav nav-tabs mb-4">
+    <li class="nav-item">
+        <a class="nav-link" asp-action="Details" asp-route-id="@Model.Team.Id">Details</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" asp-action="Members" asp-route-id="@Model.Team.Id">Members</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" asp-action="AddMembers" asp-route-id="@Model.Team.Id">Partner Members</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link active" aria-current="page">Past Members</a>
+    </li>
+</ul>
+<div class="data-table-card card overflow-hidden">
+    <form class="card-header bg-white">
+        <div class="row row-cols-1 row-cols-md-4 align-items-end">
+            <div class="col form-group">
+                <label asp-for="RoleId" class="control-label"></label>
+                <select asp-for="RoleId" class="form-control form-select" asp-items="ViewBag.RoleId">
+                    <option value="">Select</option>
+                </select>
+                <span asp-validation-for="RoleId" class="text-danger"></span>
+            </div>
+            <div class="col form-group">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="col form-group">
+                <label asp-for="PhoneNumber" class="control-label"></label>
+                <input asp-for="PhoneNumber" class="form-control" />
+                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+            </div>
+            <div class="col form-group">
+                <label asp-for="Username" class="control-label"></label>
+                <input asp-for="Username" class="form-control" />
+                <span asp-validation-for="Username" class="text-danger"></span>
+            </div>
+            <div class="col form-group">
+                <label asp-for="Email" class="control-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="form-group col">
+                <label asp-for="StartDate" class="control-label"></label><span class="text-red font-bold">*</span>
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="fa fa-regular fa-calendar"></i>
+                    </span>
+                    <input type="text" asp-for="StartDate" autocomplete="off" class="form-control no-typing date-picker date-past" required />
+                </div>
+                <span asp-validation-for="StartDate" class="text-danger"></span>
+            </div>
+            <div class="form-group col">
+                <label asp-for="EndDate" class="control-label"></label><span class="text-red font-bold">*</span>
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="fa fa-regular fa-calendar"></i>
+                    </span>
+                    <input type="text" asp-for="EndDate" autocomplete="off" class="form-control no-typing date-picker date-past" required />
+                </div>
+                <span asp-validation-for="EndDate" class="text-danger"></span>
+            </div>
+            <div class="col form-group">
+                <label asp-for="PageSize" class="control-label"></label>
+                <select asp-for="PageSize" class="form-control form-select" asp-items="ViewBag.PageSize">
+                </select>
+                <span asp-validation-for="PageSize" class="text-danger"></span>
+            </div>
+            <partial name="Common/_FilterButtons" />
+        </div>
+        <input type="hidden" name="Page" id="pagination-page" value="1" />
+    </form>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(Model => Model.PastMembers.FirstOrDefault().Enumerator.RoleId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(Model => Model.PastMembers.FirstOrDefault().Enumerator.Username)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(Model => Model.PastMembers.FirstOrDefault().Enumerator.FullName)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(Model => Model.PastMembers.FirstOrDefault().Enumerator.Email)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            Start Date
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            End Date
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.PastMembers)
+                    {
+                        <tr>
+                            <td>
+                                @if (item.Enumerator.Role.Name == "Enumerator")
+                                {
+                                    <span class="badge rounded-pill text-bg-info">   @Html.DisplayFor(modelItem => item.Enumerator.Role.Name)</span>
+                                }
+                                else
+                                {
+                                    <span class="badge rounded-pill text-bg-secondary">  @Html.DisplayFor(modelItem => item.Enumerator.Role.Name)</span>
+                                }
+
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Enumerator.Username)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Enumerator.FullName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Enumerator.Email)
+                            </td>
+                            <td>
+                                @item.CreatedOn?.ToString("yyyy/MM/dd hh:mm tt")
+                            </td>
+                            <td>
+                                @item.ModifiedOn?.ToString("yyyy/MM/dd hh:mm tt")
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12">
+                    Page @(Model.PastMembers.PageCount < Model.PastMembers.PageNumber ? 0 : Model.PastMembers.PageNumber) of @Model.PastMembers.PageCount, Showing @(((Model.PastMembers.PageNumber - 1) * Model.PastMembers.PageSize) + @Model.PastMembers.Count) of @Model.PastMembers.TotalItemCount
+                    @Html.PagedListPager(Model.PastMembers, page => Url.Action("Index", new { page = page }))
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,48 @@
+﻿@model USR.ViewModels.ThirdParty.ThirdPartyViewModel
+
+@{
+    ViewBag.Title = $"Generate Random Samples";
+    Layout = "_LayoutPopup";
+}
+<form enctype="multipart/form-data" asp-action="GenerateSampleConfirmed">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="form-group row">
+                    <div class="col-sm-6">
+                        <label asp-for="ThirdPartySampleHeader.Partner.PartnerName" class="control-label"></label>
+                        <input asp-for="ThirdPartySampleHeader.Partner.PartnerName" class="form-control" disabled />
+                    </div>
+                    <div class="col-sm-6">
+                        <label asp-for="ThirdPartySampleHeader.Percentage" class="control-label"></label>
+                        <input asp-for="ThirdPartySampleHeader.Percentage" class="form-control" disabled />
+                    </div>
+                    <div class="col-sm-6">
+                        <label asp-for="ThirdPartySampleHeader.CreatedById" class="control-label"></label>
+                        <input asp-for="ThirdPartySampleHeader.CreatedBy.FullName" class="form-control" disabled />
+                    </div>
+                    <div class="col-sm-6">
+                        <label asp-for="ThirdPartySampleHeader.ApprovedById" class="control-label"></label>
+                        <input asp-for="ThirdPartySampleHeader.ApprovedBy.FullName" class="form-control" disabled />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <div class="form-group row">
+            <div class="col d-flex justify-content-between">
+                <a asp-action="Index" class="btn btn-default">
+                    <i class="fa fa-step-backward"></i> Back to List
+                </a>
+                <button type="submit" id="buttonSave" class="btn btn-primary fs-7 lh-20">
+                    <i class="fa fa-paper-plane"></i>
+                    Generate
+                </button>
+            </div>
+        </div>
+
+    </div>
+</form>

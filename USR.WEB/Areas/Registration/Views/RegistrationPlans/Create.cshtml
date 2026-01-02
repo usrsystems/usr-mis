@@ -1,0 +1,314 @@
+﻿@model USR.ViewModels.Registration.CreateRegistrationPlanVm
+
+@{
+    ViewData["Title"] = "Create Registration Plan";
+}
+
+<div style="min-height:100vh">
+    <div class="card">
+        <div class="card-body">
+            <form asp-action="Create" method="post" id="CreatePlan">
+                <div asp-validation-summary="All" class="text-danger"></div>
+                <div class="row row-cols-1 row-cols-md-3">
+                    <div class="form-group col required">
+                        <label asp-for="Name" class="control-label"></label>
+                        <span class="text-red font-bold">*</span>
+                        <input asp-for="Name" class="form-control required" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col required">
+                        <label asp-for="StartDate" class="control-label"></label>
+                        <span class="text-red font-bold">*</span>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fa-regular fa-calendar"></i>
+                            </span>
+                            <input type="text" asp-for="StartDate" autocomplete="off" class="form-control required no-typing date-future" />
+                        </div>
+                        <span asp-validation-for="StartDate" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col required">
+                        <label asp-for="EndDate" class="control-label"></label>
+                        <span class="text-red font-bold">*</span>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fa-regular fa-calendar"></i>
+                            </span>
+                            <input type="text" asp-for="EndDate" autocomplete="off" class="form-control required no-typing date-future" />
+                        </div>
+                        <span asp-validation-for="EndDate" class="text-danger"></span>
+                    </div>
+
+                    @* <div class="form-group col required">
+                        <label asp-for="StateIds" class="control-label"></label>
+                        <span class="text-red font-bold">*</span>
+                        <select asp-for="StateIds" multiple class="form-control form-select multiple" id="options-select" asp-items="ViewBag.StateIds"></select>
+                        <span asp-validation-for="StateIds" class="text-danger"></span>
+                    </div> *@
+
+                    <div class="form-group col required col-5">
+                        <label asp-for="ClusterIds" class="control-label"></label>
+                        <span class="text-red font-bold">*</span>
+                        <select multiple asp-for="ClusterIds" class="form-control form-select multiple" id="options-select" asp-items="ViewBag.ClusterIds"></select>
+                    </div>
+                </div>
+                <template id="optionTemplate">
+                    <div id="__id__" class="row row-cols-4">
+                        <div class="form-group col required">
+                            <label class="control-label">Cluster</label>
+                            <input type="number" name="Clusters[__index__].Id" value="__id__" autocomplete="off" class="form-control" hidden />
+                            <input type="text" id="cluster-label-__id__" disabled value="__name__" autocomplete="off" class="form-control disabled" />
+                        </div>
+                        <div class="form-group col required">
+                            <label class="control-label">Start Date</label>
+                            <span class="text-red font-bold">*</span>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fa-regular fa-calendar"></i>
+                                </span>
+                                <input type="date" name="Clusters[__index__].StartDate" value="__startDate__" autocomplete="off" class="form-control required no-typing date-future" required onchange="selectedOptions[__index__].startDate=this.value" />
+                            </div>
+                        </div>
+                        <div class="form-group col required">
+                            <label class="control-label">End Date</label>
+                            <span class="text-red font-bold">*</span>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fa-regular fa-calendar"></i>
+                                </span>
+                                <input type="date" name="Clusters[__index__].EndDate" value="__endDate__" autocomplete="off" class="form-control required no-typing date-future" required onchange="selectedOptions[__index__].endDate=this.value" />
+                            </div>
+                        </div>
+                       @*  <div class="form-group">
+                            <label class="control-label">Plan Suggestion</label>
+                            <input type="text" name="Clusters[__index__].Households" value="__households__" autocomplete="off" class="form-control disabled" required onchange="selectedOptions[__index__].households=this.value" disabled />
+                        </div> *@
+                    </div>
+                </template>
+
+                <h6 class="mt-2 mb-0 text-primary">Cluster Timelines</h6>
+                <hr class="mt-0" />
+                <div class="d-flex flex-column gap-2 mb-2" id="options-inputs-container"></div>
+
+                <template id="optionStateTemplate">
+                    <div id="__id__">
+                        <input type="hidden" name="States[__index__].ClusterId" value="__clusterid__" />
+                        <div class="row row-cols-4 align-items-end">
+                            <div class="form-group col required">
+                                <label class="control-label">State</label>
+                                <input type="number" name="States[__index__].Id" value="__id__" autocomplete="off" class="form-control" hidden />
+                                <input type="text" id="state-label-__id__" disabled value="__name__" autocomplete="off" class="form-control disabled" />
+                            </div>
+                            <div class="form-group col required">
+                                <label class="control-label">Data Collection Service Provider</label>
+                                <select name="States[__index__].PartnerId" class="form-control form-select partner"></select>
+                            </div>
+                            <div class="form-group col required">
+                                <label class="control-label">QA Service Provider</label>
+                                <select name="States[__index__].QAPartnerId" class="form-control form-select qa-partner"></select>
+                            </div>
+                            <div class="form-group col required">
+                                <label class="control-label">Start Date</label>
+                                <span class="text-red font-bold">*</span>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fa-regular fa-calendar"></i>
+                                    </span>
+                                    <input type="date" name="States[__index__].StartDate" value="__startDate__" autocomplete="off" class="form-control required no-typing date-future" required onchange="selectedOptions[__index__].startDate=this.value" />
+                                </div>
+                            </div>
+                            <div class="form-group col required">
+                                <label class="control-label">End Date</label>
+                                <span class="text-red font-bold">*</span>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fa-regular fa-calendar"></i>
+                                    </span>
+                                    <input type="date" name="States[__index__].EndDate" value="__endDate__" autocomplete="off" class="form-control required no-typing date-future" required onchange="selectedOptions[__index__].endDate=this.value" />
+                                </div>
+                            </div>
+                        </div>
+                        <hr />
+                    </div>
+                </template>
+
+                <h6 class="mt-2 mb-0 text-primary">State Timelines</h6>
+                <hr class="mt-0" />
+                <div class="d-flex flex-column gap-2 mb-2 px-4" id="options-state-inputs-container"></div>
+
+                <partial name="Common/_SaveFooter" />
+            </form>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script type="text/javascript">
+        let selectedOptions = []; // Array of { id, name }
+        $(document).ready(function () {
+            $selectElement = $("#options-select");
+            function syncOptionsInputsWithSelect() {
+                $selectElement.find("option").each(function () {
+                    if ($(this).is(":selected")) {
+                        // checked and not in the list add it
+                        if (selectedOptions.find(i => i.id === $(this).val()) === undefined) {
+                            selectedOptions.push({ id: $(this).val(), name: $(this).text() });
+                        }
+                    } else {
+                        // unchecked and in the list
+                        const itemIndex = selectedOptions.findIndex(i => i.id === $(this).val())
+                        if (itemIndex !== -1) {
+                            selectedOptions.splice(itemIndex, 1);
+                        }
+                    }
+                });
+                const $optionsContainer = $("#options-inputs-container");
+                const $optionsStateContainer = $("#options-state-inputs-container");
+                // Rebuild option inputs
+                $optionsContainer.empty();
+                $optionsStateContainer.empty();
+                const template = document.getElementById("optionTemplate");
+                var LoopStates = 0;
+                for (const [index, item] of selectedOptions.entries()) {
+                     $.ajax({
+                            url: "/Data/GetClusterHouseholds/" + item.id, // Adjust this endpoint
+                            dataType: "json",
+                            success: function (json) {
+
+                                let householdsMessage;
+
+                                if (json[0] && json[0].clusterhouseholdpolution > 0) {
+                                    const householdCount = Math.floor(json[0].clusterhouseholdpolution);
+                                    const daysNeeded = Math.floor(householdCount / 80);
+
+                                    householdsMessage = `For: ${householdCount}, 1 Team needs (${daysNeeded}) Days.`;
+                                } else {
+                                    householdsMessage = "No households found";
+                                }
+                                // Find the specific element for this item and update households
+
+                                var PlanStartDate = document.getElementById('StartDate').value;
+                                
+
+
+                                $optionsContainer.append(template.content.cloneNode(true).firstElementChild.outerHTML.replace(/__index__/g, index)
+                                    .replace(/__id__/g, item.id)
+                                    .replace(/__name__/g, item.name)
+                                    .replace(/__startDate__/g, item.startDate ?? PlanStartDate)
+                                    .replace(/__endDate__/g, item.endDate ?? "")
+                                    //.replace(/__households__/g, householdsMessage ?? "")
+                                );
+
+                                examineFormControls("CreatePlan");
+
+                            },
+                            error: function (xhr, ajaxOptions, thrownError) {
+                                console.error("Error loading households for cluster " + item.id + ": " + thrownError);
+
+                            }
+                        });
+                
+
+                //Extract thrownError States partners toolbar preload 
+                    const templateState = document.getElementById("optionStateTemplate");
+                    let partnerOptions = @Html.Raw(Json.Serialize(ViewBag.PartnerId));
+                    let qaPartnerOptions = @Html.Raw(Json.Serialize(ViewBag.QAPartnerId));
+                    let clusterstates = @Html.Raw(Json.Serialize(ViewBag.ClusterStates));
+                    // Rebuild option inputs
+
+
+                    const itemId = parseInt(item.id, 10); // Parse item.id once before the loop
+
+                    for (let i = 0; i < clusterstates.length; i++) {
+                        const cluster = clusterstates[i]; // Access the current cluster using the index
+                         if (cluster.clusterId === itemId) {
+                            $optionsStateContainer.append(
+                                templateState.content.cloneNode(true).firstElementChild.outerHTML
+                                    .replace(/__index__/g, LoopStates)
+                                    .replace(/__clusterid__/g, cluster.clusterId)
+                                    .replace(/__id__/g, cluster.stateId)
+                                    .replace(/__name__/g, cluster.stateName)
+                                    .replace(/__startDate__/g, item.startDate ?? "")
+                                    .replace(/__endDate__/g, item.endDate ?? "")
+                            );
+                            LoopStates += 1; // Increment LoopStates
+                        }
+                    }
+
+
+                $("select.partner").each(function () {
+                    var select = $(this);
+                    select.append(new Option("None Selected", ""));
+                    for (const partner of partnerOptions) {
+                        select.append(new Option(partner.partnerName, partner.id, false, false));
+                    }
+                });
+
+                $("select.qa-partner").each(function () {
+                    var select = $(this);
+                    select.append(new Option("None Selected", ""));
+                    for (const partner of qaPartnerOptions) {
+                        select.append(new Option(partner.partnerName, partner.id, false, false));
+                    }
+                });
+
+                $('.date-future').flatpickr({
+                    format: 'YYYY/MM/DD',
+                    useCurrent: false,
+                    minDate: new Date().toISOString().split('T')[0]
+                });
+
+                }
+
+
+            }
+
+            syncOptionsInputsWithSelect();
+            $selectElement.on("change", syncOptionsInputsWithSelect);
+        });
+
+        function examineFormControls(formId) {
+          // Get the form element
+          const form = document.getElementById(formId);
+
+          // Check if form exists
+          if (!form) {
+            console.error('Form not found');
+            return;
+          }
+
+          // Get all form controls
+          const controls = form.elements;
+
+          // Loop through all controls
+          for (let i = 0; i < controls.length; i++) {
+            const control = controls[i];
+
+            // // Log control information (you can modify this part)
+            console.log('Control found:', {
+              name: control.name,
+              type: control.type,
+              tagName: control.tagName,
+              value: control.value,
+              id: control.id,
+              className: control.className
+            });
+
+            // Example: Add a class to all text inputs
+           if (control.type === 'date' && control.name.toLowerCase().includes('date')) {
+              // Clear existing classes and set the required ones
+              control.className = 'form-control required no-typing date-future';
+
+              console.log('Applied to:', control.name, 'Classes:', control.className);
+            }
+
+           
+            // Add more conditions as needed
+          }
+        }
+
+        // Usage: examineFormControls('yourFormId');
+    </script>
+}
+
+

@@ -1,0 +1,286 @@
+﻿@using X.Web.PagedList;
+@model USR.ViewModels.Grievances.GrievancesListViewModel
+
+@{
+    ViewData["Title"] = "Grievances Home";
+    var userProfile = User.FindFirst("UserProfile").Value;
+    var canView = userProfile.Contains("GRIEVANCES MANAGEMENT:VIEW");
+    var canCreate = userProfile.Contains("GRIEVANCES MANAGEMENT:ENTRY");
+    var canModify = userProfile.Contains("GRIEVANCES MANAGEMENT:MODIFIER");
+    var daysDiff = 0;
+}
+
+@section buttons {
+
+    @if (canCreate)
+    {
+        <a asp-action="search" class="btn btn-primary"><i class="fa fa-plus"></i>  Create Household Grievance</a>
+        <a asp-action="Consent" asp-route-id="0" class="btn btn-primary modal-link"><i class="fa fa-plus"></i>  Create General Grievance</a>
+    }
+
+}
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form asp-action="Index" class="form-paginated">
+            <div class="row row-cols-1 row-cols-md-3">
+                <div class="col form-group">
+                    <label asp-for="GrievanceNumber" class="control-label"></label>
+                    <input asp-for="GrievanceNumber" class="form-control" />
+                </div>
+                <div class="col form-group">
+                    <label asp-for="ReceiverName" class="control-label"></label>
+                    <input asp-for="ReceiverName" class="form-control" />
+                </div>
+                <div class="col form-group">
+                    <label asp-for="ReceiverAddress" class="control-label"></label>
+                    <input asp-for="ReceiverAddress" class="form-control" type="email" />
+                </div>
+                <div class="col form-group">
+                    <label asp-for="ReceiverTelephone" class="control-label"></label>
+                    <input asp-for="ReceiverTelephone" class="form-control" />
+                </div>
+                <div class="col form-group">
+                    <label asp-for="DistrictId" class="control-label"></label>
+                    <select asp-for="DistrictId" class="form-control form-select" asp-items="ViewBag.DistrictId">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="GrievanceCategoryId" class="control-label"></label>
+                    <select asp-for="GrievanceCategoryId" class="form-control form-select" asp-items="ViewBag.GrievanceCategoryId">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="StatusId" class="control-label"></label>
+                    <select asp-for="StatusId" class="form-control form-select" asp-items="ViewBag.StatusId">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="GrievanceStatusId" class="control-label"></label>
+                    <select asp-for="GrievanceStatusId" class="form-control form-select" asp-items="ViewBag.GrievanceStatusId">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="IsHousehold" class="control-label"></label>
+                    <select asp-for="IsHousehold" class="form-control form-select" asp-items="ViewBag.IsHouseholdId">
+                        <option value="">Select</option>
+                        <option value="1">General</option>
+                        <option value="2">Household</option>
+                    </select>
+                </div>
+                <div class="col form-group">
+                    <label class="control-label">Grievance Source</label>
+                    <select asp-for="SexId" class="form-control form-select" asp-items="ViewBag.IsHouseholdId">
+                        <option value="">Select</option>
+                        <option value="1">Web</option>
+                        <option value="2">MIS</option>
+                    </select>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="Srn" class="control-label"></label>
+                    <input asp-for="Srn" class="form-control" />
+                </div>
+                <div class="col form-group">
+                    <label asp-for="PageSize" class="control-label"></label>
+                    <select asp-for="PageSize" class="form-control form-select" asp-items="ViewBag.PageSize">
+                    </select>
+                </div>
+                <partial name="Common/_FilterButtons" />
+            </div>
+
+
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.GrievanceNumber)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DateReceived)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.ReceiverName)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.ReceiverAddress)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.ReceiverTelephone)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DistrictId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.GrievanceCategoryId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.StatusId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.GrievanceStatusId)
+                        </th>
+                        <th>
+                            SLA Days
+                        </th>
+                        <th>
+                            Meets SLA?
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300 fit" scope="col">
+                            Tracking
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300 fit" scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.Grievances)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(model => item.GrievanceNumber)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.DateReceived)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.ReceiverName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.ReceiverAddress)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.ReceiverTelephone)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.District.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.GrievanceCategory.Name)
+                            </td>
+                            <td>
+                                @if (item.Status != null && item.Status.Code == "A")
+                                {
+                                    <span class="badge rounded-pill text-bg-success"> @Html.DisplayFor(model => item.Status.Description)</span>
+                                }
+                                else
+                                {
+                                    <span class="badge rounded-pill text-bg-warning"> @Html.DisplayFor(model => item.Status.Description)</span>
+                                }
+                            </td>
+                            <td>
+                                @if (item.GrievanceStatus.Code == "Open" || item.GrievanceStatus.Code == "Follow Up" || item.GrievanceStatus.Code == "Pending")
+                                {
+                                    <span class="badge rounded-pill" style="background-color: darkorange; display: inline-block;">@Html.DisplayFor(model => item.GrievanceStatus.Description)</span>
+                                }
+                                @if (item.GrievanceStatus.Code == "Escalated")
+                                {
+                                    <span class="badge rounded-pill" style="background-color: yellow; display: inline-block;">@Html.DisplayFor(model => item.GrievanceStatus.Description)</span>
+                                }
+                                @if (item.GrievanceStatus.Code == "Resolved" || item.GrievanceStatus.Code == "Feedback")
+                                {
+                                    <span class="badge rounded-pill" style="background-color: green; display: inline-block;">@Html.DisplayFor(model => item.GrievanceStatus.Description)</span>
+                                }
+                                @if (item.GrievanceStatus.Code == "Rejected")
+                                {
+                                    <span class="badge rounded-pill" style="background-color: red; display: inline-block;">@Html.DisplayFor(model => item.GrievanceStatus.Description)</span>
+                                }
+                                @if (item.GrievanceStatus.Code == "Closed")
+                                {
+                                    <span class="badge rounded-pill" style="background-color: blue; display: inline-block;">@Html.DisplayFor(model => item.GrievanceStatus.Description)</span>
+                                }
+
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.GrievanceCategory.SLA) Days
+                            </td>
+                            <td class="bold @(((item.DateClosed ?? DateTime.Today).Day - item.DateReceived.Day) < item.GrievanceCategory.SLA ? "text-success" : "text-danger")">
+                                @if (item.DateClosed != null)
+                                {
+                                    daysDiff = (item.DateClosed.Value - item.DateReceived).Days;
+                                }
+                                else
+                                {
+                                    daysDiff = (DateTime.Today - item.DateReceived).Days;
+                                }
+                                <span> @(daysDiff < item.GrievanceCategory.SLA ? "Yes" : "No")   </span>
+                                <span class="bold @(daysDiff < item.GrievanceCategory.SLA ? "text-danger" : "text-success")">
+                                </span>
+                            </td>
+                            <td>
+                                <div id="traffic-light">
+                                    @if (item.GrievanceStatus.Code == "Open" || item.GrievanceStatus.Code == "Follow Up" || item.GrievanceStatus.Code == "Pending")
+                                    {
+                                        <span style="height: 25px; width: 25px; background-color: #aaa; border-radius: 50%; display: inline-block;"></span>
+                                    }
+                                    @if (item.GrievanceStatus.Code == "Escalated")
+                                    {
+                                        <span style="height: 25px; width: 25px; background-color: yellow; border-radius: 50%; display: inline-block;"></span>
+                                    }
+                                    @if (item.GrievanceStatus.Code == "Resolved" || item.GrievanceStatus.Code == "Feedback")
+                                    {
+                                        <span style="height: 25px; width: 25px; background-color: green; border-radius: 50%; display: inline-block;"></span>
+                                    }
+                                    @if (item.GrievanceStatus.Code == "Rejected")
+                                    {
+                                        <span style="height: 25px; width: 25px; background-color: red; border-radius: 50%; display: inline-block;"></span>
+                                    }
+                                    @if (item.GrievanceStatus.Code == "Closed")
+                                    {
+                                        <span style="height: 25px; width: 25px; background-color: blue; border-radius: 50%; display: inline-block;"></span>
+                                    }
+                                </div>
+                            </td>
+                            <td>
+                                <div class="dropdown">
+                                    <button class="btn btn-text btn-text-warning fs-5" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-arrow-down-square"></i></button>
+                                    <div class="dropdown-menu shadow-sm border-gray-300 py-0 mt-2">
+                                        <ul class="list-group list-group-flush">
+                                            @if (item.ApprovedById == null && canModify)
+                                            {
+                                                <li>
+                                                    <a class="dropdown-item" asp-action="Edit" asp-route-id="@item.Id"><i class="fa fa-edit"></i> Edit</a>
+                                                </li>
+                                            }
+                                            @if (canView)
+                                            {
+                                                <li>
+                                                    <a class="dropdown-item" asp-action="Details" asp-route-id="@item.Id"><i class="fa fa-eye"></i> View</a>
+                                                </li>
+                                            }
+                                            @if (canView)
+                                            {
+                                                <li>
+                                                    <a class="dropdown-item" asp-action="ComplaintFormPrint" asp-area="grievances" asp-controller="Grievances" asp-route-id="@item.Id"><i class="fa fa-print"></i> Print</a>
+                                                </li>
+                                            }
+                                        </ul>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+
+            <div class="row">
+                <div class="col-md-12">
+                    Page @(Model.Grievances.PageCount < Model.Grievances.PageNumber ? 0 : Model.Grievances.PageNumber) of @Model.Grievances.PageCount, Showing @(((Model.Grievances.PageNumber - 1) * Model.Grievances.PageSize) + @Model.Grievances.Count) of @Model.Grievances.TotalItemCount
+                    @Html.PagedListPager(Model.Grievances, page => Url.Action("Index", new { page = page }))
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

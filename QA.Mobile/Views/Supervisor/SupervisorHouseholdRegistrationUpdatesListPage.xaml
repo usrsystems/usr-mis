@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+            xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            x:Class="QA.Mobile.Views.Supervisor.SupervisorHouseholdRegistrationUpdatesListPage"
+            xmlns:dg="clr-namespace:Maui.DataGrid;assembly=Maui.DataGrid"
+            xmlns:resource="clr-namespace:QA.Mobile.Translations" 
+            Title="{x:Static resource:AppResources.HouseholdRegistrationUpdates}"
+            x:Name="Main">
+
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout>
+                <SearchBar
+                x:Name="searchBaringprogress"
+                Text="{Binding FilterCompleteParameter, Mode=TwoWay}"
+                Placeholder="{x:Static resource:AppResources.SearchHouseholds}"
+                SearchCommand="{Binding SearchCommand}"
+                FontSize="Small">
+                </SearchBar>
+                <RefreshView IsRefreshing="{Binding IsRefreshing}">
+                    <Grid Margin="20">
+                        <CollectionView
+                            ItemsSource="{Binding CompletedHouseholdRegistrations,Mode=TwoWay}"
+                            SelectedItem="{Binding SelectedHouseholdRegistration,Mode=TwoWay}"
+                            SelectionMode="Single"
+                            RemainingItemsThreshold="20"
+                            EmptyView="{x:Static resource:AppResources.HouseholdRegistrationUpdates}">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <SwipeView>
+                                        <StackLayout>
+                                            <Border Padding="3" Margin="4"  BackgroundColor="#EEEEEE" StrokeThickness="2">
+                                                <StackLayout  Margin="5,5,5,5" HorizontalOptions="FillAndExpand">
+                                                    <Grid Margin="5">
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="*"/>
+                                                            <RowDefinition Height="*"/>
+                                                            <RowDefinition Height="*"/>
+                                                            <RowDefinition Height="*"/>
+                                                            <RowDefinition Height="*"/>
+                                                            <RowDefinition Height="*"/>
+                                                            <RowDefinition Height="*"/>
+                                                            <RowDefinition Height="*"/>
+                                                            <RowDefinition Height="*"/>
+                                                        </Grid.RowDefinitions>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <Label Text="First Name:" FontAttributes="Bold" Grid.Column="0"  Padding="3"   Grid.Row="0" HorizontalOptions="StartAndExpand" FontSize="14"  />
+                                                        <Label Text="{Binding FirstName}" Grid.Column="1" Grid.Row="0"  Padding="3"  HorizontalOptions="EndAndExpand" FontSize="14" />
+
+                                                        <Label Text="Middle Name:" FontAttributes="Bold" Grid.Column="0" Padding="3"  Grid.Row="2" HorizontalOptions="StartAndExpand" FontSize="14"  />
+                                                        <Label Text="{Binding MiddleName}" Grid.Column="1" Grid.Row="2" Padding="3"  HorizontalOptions="EndAndExpand" FontSize="14" />
+
+                                                        <Label Text="Last Name:" FontAttributes="Bold" Grid.Column="0" Padding="3" Grid.Row="3" HorizontalOptions="StartAndExpand" FontSize="14"  />
+                                                        <Label Text="{Binding LastName}" Grid.Column="1" Grid.Row="3" Padding="3" HorizontalOptions="EndAndExpand" FontSize="14" />
+
+                                                        <Label Text="Fourth Name:" FontAttributes="Bold" Grid.Column="0" Padding="3" Grid.Row="4" HorizontalOptions="StartAndExpand" FontSize="14"  />
+                                                        <Label Text="{Binding OtherNames}" Grid.Column="1" Padding="3" Grid.Row="4" HorizontalOptions="EndAndExpand" FontSize="14" />
+
+
+                                                        <Label Text="Phone Number:" FontAttributes="Bold" Grid.Column="0" Padding="3" Grid.Row="5" HorizontalOptions="StartAndExpand" FontSize="14"  />
+                                                        <Label Text="{Binding PhoneNumber}" Padding="3" Grid.Column="1" Grid.Row="5" HorizontalOptions="EndAndExpand" FontSize="14"  />
+
+                                                        <Label Text="Address:" FontAttributes="Bold" Grid.Column="0" Padding="3" Grid.Row="6" HorizontalOptions="StartAndExpand" FontSize="14"  />
+                                                        <Label Text="{Binding Address}" Padding="3" Grid.Column="1" Grid.Row="6" HorizontalOptions="EndAndExpand" FontSize="14"  />
+
+                                                        <Label Text="ID Number:" FontAttributes="Bold" Grid.Column="0" Padding="3" Grid.Row="7" HorizontalOptions="StartAndExpand" FontSize="14"  />
+                                                        <Label Text="{Binding IdentityNumber}" Padding="3" Grid.Column="1" Grid.Row="7" HorizontalOptions="EndAndExpand" FontSize="14"  />
+
+                                                        <Label Text="Village Name:"  FontAttributes="Bold" Grid.Column="0" Padding="3" Grid.Row="8" HorizontalOptions="StartAndExpand" FontSize="14"  />
+                                                        <Label Text="{Binding Community.Name}" Padding="3" Grid.Column="1" Grid.Row="8" HorizontalOptions="EndAndExpand" FontSize="14"  />
+                                                    </Grid>
+                                                </StackLayout>
+                                            </Border>
+                                        </StackLayout>
+                                    </SwipeView>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </Grid>
+                </RefreshView>
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

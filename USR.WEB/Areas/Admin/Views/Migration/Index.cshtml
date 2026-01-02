@@ -1,0 +1,50 @@
+﻿
+@using X.Web.PagedList
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model USR.ViewModels.Registration.MigrationViewModel
+
+@{
+    ViewData["Title"] = "Data Migration";
+}
+@section buttons{
+    <a asp-action="Import" class="btn btn-primary"><i class="fa fa-download"></i> Import</a>
+    <a asp-action="Welfare" class="btn btn-primary"><i class="fa fa-download"></i> Run Welfare Computation</a>
+}
+<div class="row">
+    <div class="col-md-12">
+        <div class="responsive-table" >
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.Import.Id)</th>
+                    <th>@Html.DisplayNameFor(model => model.Import.FileTypeId)</th>
+                    <th>@Html.DisplayNameFor(model => model.Import.CreatedById)</th>
+                    <th>@Html.DisplayNameFor(model => model.Import.CreatedOn)</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var item in Model.Imports)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.Id)</td>
+                        <td>@Html.DisplayFor(modelItem => item.FileType.Description)</td>
+                        <td>@Html.DisplayFor(modelItem => item.CreatedBy.DisplayName)</td>
+                        <td>@Html.DisplayFor(modelItem => item.CreatedOn)</td>
+                        <td class="text-center">
+                            <a asp-action="Imports" class="fa fa-eye" asp-route-id="@item.Id"></a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        Page @(Model.Imports.PageCount < Model.Imports.PageNumber ? 0 : Model.Imports.PageNumber) of @Model.Imports.PageCount, Showing @(((Model.Imports.PageNumber-1)* Model.Imports.PageSize) + @Model.Imports.Count) of @Model.Imports.TotalItemCount
+        @Html.PagedListPager(Model.Imports, page => Url.Action("Index", new { page = page }))
+    </div>
+</div>

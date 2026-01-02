@@ -1,0 +1,126 @@
+﻿@model PartnerUserViewModel
+@{
+    ViewBag.Title = "User account details";
+    var userProfile = User.FindFirst("UserProfile").Value;
+    var canApprove = userProfile.Contains("THIRD PARTY USERS:APPROVAL");
+}
+<div class="card">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-12">
+                <table class="data-table-card-table table table-bordered  table-hover">
+                    <tbody>
+                        <tr>
+                            <th> User Group</th>
+                            <td> @Html.DisplayFor(model => model.User.Role.Name) </td>
+                            <th> @Html.DisplayNameFor(model => model.User.ExpiryDate) </th>
+                            <td> @Html.DisplayFor(model => model.User.ExpiryDate) </td>
+                        </tr>
+                        <tr>
+                            <th> @Html.DisplayNameFor(model => model.User.FirstName) </th>
+                            <td> @Html.DisplayFor(model => model.User.FirstName) </td>
+                            <th> @Html.DisplayNameFor(model => model.User.MiddleName) </th>
+                            <td> @Html.DisplayFor(model => model.User.MiddleName) </td>
+                        </tr>
+                        <tr>
+                            <th> @Html.DisplayNameFor(model => model.User.LastName) </th>
+                            <td> @Html.DisplayFor(model => model.User.LastName) </td>
+                            <th> @Html.DisplayNameFor(model => model.User.FourthName) </th>
+                            <td> @Html.DisplayFor(model => model.User.FourthName) </td>
+
+                        </tr>
+                        <tr>
+                            <th> @Html.DisplayNameFor(model => model.User.NationalIdNo) </th>
+                            <td> @Html.DisplayFor(model => model.User.NationalIdNo) </td>
+                            <th> @Html.DisplayNameFor(model => model.User.PhoneNumber) </th>
+                            <td> @Html.DisplayFor(model => model.User.PhoneNumber) </td>
+                        </tr>
+                        <tr>
+
+                            <th> @Html.DisplayNameFor(model => model.User.CreatedOn) </th>
+                            <td> @Html.DisplayFor(model => model.User.CreatedOn) </td>
+                            <th> @Html.DisplayNameFor(model => model.User.CreatedById) </th>
+                            <td> @Html.DisplayFor(model => model.User.CreatedBy.FullName) </td>
+
+                        </tr>
+                        @if (Model.User.DistrictId != null)
+                        {
+                            <tr>
+                                <th> @Html.DisplayNameFor(model => model.User.District.Region.StateId) </th>
+                                <td> @Html.DisplayFor(model => model.User.District.Region.State.Name) </td>
+                                <th> @Html.DisplayNameFor(model => model.User.District.RegionId) </th>
+                                <td> @Html.DisplayFor(model => model.User.District.Region.Name) </td>
+                            </tr>
+                            <tr>
+                                <th> @Html.DisplayNameFor(model => model.User.DistrictId) </th>
+                                <td> @Html.DisplayFor(model => model.User.District.Name) </td>
+
+                                @if (Model.User.RegistrationPointId != null)
+                                {
+                                    <th> @Html.DisplayNameFor(model => model.User.RegistrationPointId) </th>
+                                    <td> @ViewBag.RegistrationCentre </td>
+                                }
+                                else
+                                {
+                                    <td colspan="2">   </td>
+                                }
+                            </tr>
+
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="col-md-12">
+            <div class="table-responsive">
+                <table class="data-table-card-table table table-bordered table-hover">
+                    <tbody>
+                        <tr>
+                            <th> @Html.DisplayNameFor(model => model.User.ApprovedById) </th>
+                            <td> @Html.DisplayFor(model => model.User.ApprovedBy.FullName) </td>
+                            <th> @Html.DisplayNameFor(model => model.User.ApprovedOn) </th>
+                            <td> @Html.DisplayFor(model => model.User.ApprovedOn) </td>
+                        </tr>
+                        <tr>
+                            <th> <span> Is Account Active? </span> </th>
+                            <td> @Html.DisplayFor(model => model.User.IsActive)</td>
+                            <th> <span> Access Failed Count </span> </th>
+                            <td> @Html.DisplayFor(model => model.User.AccessFailedCount) </td>
+                        </tr>
+                        <tr>
+                            <th> @Html.DisplayNameFor(model => model.User.ActivityDate) </th>
+                            <td> @Html.DisplayFor(model => model.User.ActivityDate) </td>
+                            <th> @Html.DisplayNameFor(model => model.User.LoginDate) </th>
+                            <td> @Html.DisplayFor(model => model.User.LoginDate) </td>
+                        </tr>
+                        <tr>
+                            <th>Last Password Change Date</th>
+                            <td> @Html.DisplayFor(model => model.User.PasswordChangedOn) </td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <th> @Html.DisplayNameFor(model => model.PartnerUser.IsActive) </th>
+                            <td> @Html.DisplayFor(model => model.PartnerUser.IsActive) </td>
+                            <th> @Html.DisplayNameFor(model => model.PartnerUser.IsAdmin) </th>
+                            <td> @Html.DisplayFor(model => model.PartnerUser.IsAdmin) </td>
+                        </tr>
+                        <tr>
+                            <th> @Html.DisplayNameFor(model => model.PartnerUser.Email) </th>
+                            <td> @Html.DisplayFor(model => model.PartnerUser.Email) </td>
+                            <th> @Html.DisplayNameFor(model => model.PartnerUser.Telephone) </th>
+                            <td> @Html.DisplayFor(model => model.PartnerUser.Telephone) </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2">
+                    <a asp-action="Index" class="btn btn-white pull-left fs-7 lh-20 me-3"><i class="fa fa-chevron-circle-left"></i> @Localizer["Back"]</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

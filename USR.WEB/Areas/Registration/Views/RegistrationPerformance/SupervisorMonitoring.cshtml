@@ -1,0 +1,181 @@
+﻿@model USR.ViewModels.PerformanceTracking.SupervisorHouseholdsMonitoringViewModel
+@{
+    ViewData["Title"] ="Supervisor Monitoring";
+}
+@section buttons {
+
+    <a class="btn btn-primary" asp-action="Index" asp-area="Registration" asp-controller="ShadowingCheckList">
+        <i class="fa fa-tablet"></i> Enumerator Shadowing Checklist
+    </a>
+}
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form asp-action="SupervisorMonitoring" class="form-paginated">
+            <div class="row row-cols-1 row-cols-md-4">
+                <div class="col form-group">
+                    <label asp-for="PartnerId" class="control-label"></label>
+                    <select asp-for="PartnerId" class="form-control form-select" asp-items="ViewBag.PartnerId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="PartnerId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="EnumeratorName" class="control-label"></label>
+                    <input asp-for="EnumeratorName" class="form-control" />
+                    <span asp-validation-for="EnumeratorName" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="EnumerationAreaId" class="control-label"></label>
+                    <select asp-for="EnumerationAreaId" class="form-control form-select" asp-items="ViewBag.EnumerationAreaId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="EnumerationAreaId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="PageSize" class="control-label"></label>
+                    <select asp-for="PageSize" class="form-control form-select" asp-items="ViewBag.PageSize">
+                    </select>
+                    <span asp-validation-for="PageSize" class="text-danger"></span>
+                </div>
+                <partial name="Common/_FilterButtons" />
+            </div>
+
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+
+    </div>
+    <div class="card-body p-0">
+
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.EnumeratorName)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.AppVersion)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.TotalApprovedHouseholds)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.TotalDeclinedHouseholds)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.TotalHouseholdsPendingReviews)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.TotalRejectedHouseholds)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.SurveyedYesterday)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.SupervisedToday)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.SurveyedToday)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.SubmittedToday)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.TotalSubmittedHouseholds)
+                        </th>
+                        <th class="text-danger fw-medium bg-gray-300" scope="col">
+                            Pending Submissions
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.SyncedOn)
+                        </th>
+
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.SupervisorHouseholds)
+                    {
+                        var pendingSubmissions = item.TotalApprovedHouseholds + item.TotalHouseholdsPendingReviews + item.TotalRejectedHouseholds;
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.EnumeratorName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.AppVersion)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.TotalApprovedHouseholds)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.TotalDeclinedHouseholds)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.TotalHouseholdsPendingReviews)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.TotalRejectedHouseholds)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.SurveyedYesterday)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.SupervisedToday)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.SurveyedToday)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.SubmittedToday)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.TotalSubmittedHouseholds)
+                            </td>
+                            <td class="text-danger fw-bold">@pendingSubmissions</td>
+                            <td>
+                                @item.SyncedOn
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+                @{
+                    var totalApproved = @Model.SupervisorHouseholds.Sum(x => x.TotalApprovedHouseholds);
+                    var totalDeclined = @Model.SupervisorHouseholds.Sum(x => x.TotalDeclinedHouseholds);
+                    var totalPending = @Model.SupervisorHouseholds.Sum(x => x.TotalHouseholdsPendingReviews);
+                    var totalRejected = @Model.SupervisorHouseholds.Sum(x => x.TotalRejectedHouseholds);
+                    var totalSubmitted = @Model.SupervisorHouseholds.Sum(x => x.TotalSubmittedHouseholds);
+                    var totalSurveyedYesterday = @Model.SupervisorHouseholds.Sum(x => x.SurveyedYesterday);
+                    var totalSupervisedToday = @Model.SupervisorHouseholds.Sum(x => x.SupervisedToday);
+                    var totalSurveyedToday = @Model.SupervisorHouseholds.Sum(x => x.SurveyedToday);
+                    var totalSubmittedToday = @Model.SupervisorHouseholds.Sum(x => x.SubmittedToday);
+                    var totalPendingSubmissions = totalApproved + totalPending + totalRejected;
+                }
+                <tfoot class="fw-bold fs-7 sticky-footer">
+                    <tr class="table-secondary">
+                        <td colspan="2" class="text-end">TOTALS:</td>
+                        <td>@totalApproved</td>
+                        <td>@totalDeclined</td>
+                        <td>@totalPending</td>
+                        <td>@totalRejected</td>
+                        <td>@totalSurveyedYesterday</td>
+                        <td>@totalSupervisedToday</td>
+                        <td>@totalSurveyedToday</td>
+                        <td>@totalSubmittedToday</td>
+                        <td>@totalSubmitted</td>
+                        <td class="text-danger fw-bold">@totalPendingSubmissions</td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12">
+                    Page @(Model.SupervisorHouseholds.PageCount < Model.SupervisorHouseholds.PageNumber ? 0 : Model.SupervisorHouseholds.PageNumber) of @Model.SupervisorHouseholds.PageCount, Showing @(((Model.SupervisorHouseholds.PageNumber - 1) * Model.SupervisorHouseholds.PageSize) + @Model.SupervisorHouseholds.Count) of @Model.SupervisorHouseholds.TotalItemCount
+                    @Html.PagedListPager(Model.SupervisorHouseholds, page => Url.Action("SupervisorMonitoring", new { page = page }))
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

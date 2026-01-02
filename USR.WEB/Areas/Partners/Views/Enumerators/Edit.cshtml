@@ -1,0 +1,138 @@
+﻿@model USR.ViewModels.Enumerators.CreateEnumeratorViewModel
+
+@{
+    ViewBag.Title = "Edit Enumerator / Supervisors";
+}
+
+<div class="col-md-12">
+    <div class="row">
+        <form class="form-horizontal" asp-action="Edit" method="post">
+            <input asp-for="EnumeratorId" type="hidden" />
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="row">
+                <div class="form-group col-md-6 required">
+                    <label asp-for="RoleId" class="control-label"></label>
+                    <select asp-for="RoleId" class="form-control form-select" asp-items="ViewBag.RoleId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="RoleId" class="text-danger"></span>
+                </div>
+                <div class="form-group col required accesstype">
+                    <label asp-for="UserTypeId" class="control-label"></label>
+                    <select asp-for="UserTypeId" class="form-control form-select" asp-items="ViewBag.UserTypeId">
+                    </select>
+                    <span asp-validation-for="UserTypeId" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-6 required">
+                    <label asp-for="ExpiryDate" class="control-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-regular fa-calendar"></i>
+                        </span>
+                        <input type="text" asp-for="ExpiryDate" autocomplete="off" class="form-control required no-typing date-future" />
+                    </div>
+                    <span asp-validation-for="ExpiryDate" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-6 required">
+                    <label asp-for="FirstName" class="control-label"></label>
+                    <input asp-for="FirstName" class="form-control" />
+                    <span asp-validation-for="FirstName" class="text-danger"></span>
+                </div>
+
+                <div class="form-group col-md-6 required">
+                    <label asp-for="MiddleName" class="control-label"></label>
+                    <input asp-for="MiddleName" class="form-control" />
+                    <span asp-validation-for="MiddleName" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="LastName" class="control-label"></label>
+                    <input asp-for="LastName" class="form-control" />
+                    <span asp-validation-for="LastName" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="IdNumber" class="control-label"></label>
+                    <input asp-for="IdNumber" class="form-control" />
+                    <span asp-validation-for="IdNumber" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-6 required">
+                    <label asp-for="PhoneNumber" class="control-label"></label>
+                    <input asp-for="PhoneNumber" class="form-control required" placeholder='e.g. 0912345678' />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+
+                <div class="form-group col-md-6 required">
+                    <label asp-for="Email" class="control-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="form-group col-md-6 required">
+                    <label asp-for="StateId" class="control-label"></label>
+                    <select asp-for="StateId" class="form-control form-select get-regions" asp-items="ViewBag.StateId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="StateId" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-6 required">
+                    <label asp-for="RegionId" class="control-label"></label>
+                    <select asp-for="RegionId" class="form-control form-select get-districts" asp-items="ViewBag.RegionId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="RegionId" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-6 required">
+                    <label asp-for="DistrictId" class="control-label"></label>
+                    <select asp-for="DistrictId" class="form-control form-select get-centres" asp-items="ViewBag.DistrictId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="DistrictId" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-6 required">
+                    <label asp-for="RegistrationCentreId" class="control-label"></label>
+                    <select asp-for="RegistrationCentreId" class="form-control filter-list form-select  get-thirdpartysupervisors" asp-items="ViewBag.RegistrationCentreId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="RegistrationCentreId" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-6 SupervisorId  required">
+                    <label asp-for="SupervisorId" class="control-label"></label>
+                    <select asp-for="SupervisorId" class="form-control filter-list form-select select" asp-items="ViewBag.SupervisorId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="SupervisorId" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group col-md-12">
+                <a asp-action="Index" class="btn btn-white pull-left fs-7 lh-20 me-3"><i class="fa fa-chevron-circle-left"></i>Back</a>
+                <button type="submit" class="btn btn-primary pull-right fs-7 lh-20">
+                    <i class="glyphicon glyphicon-ok-sign"></i> Save
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+@section scripts
+{
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            checkRules();
+        });
+        $(document).on("change", "#RoleId", function (e) {
+            checkRules();
+        });
+        function checkRules() {
+            var str = $("#RoleId option:selected").text();
+
+            if (str.indexOf("Enumerator") >= 0) {
+                $('#SupervisorId').addClass('required');
+                $('.SupervisorId').removeClass('hidden');
+                $('#SupervisorId').rules('add', { required: true });
+            } else {
+                $('#SupervisorId').removeClass('required');
+                $('#SupervisorId').rules('remove', 'required');
+                $('.SupervisorId').addClass('hidden');
+            }
+        }
+    </script>
+}

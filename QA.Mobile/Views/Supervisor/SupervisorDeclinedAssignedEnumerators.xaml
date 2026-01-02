@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QA.Mobile.Views.Supervisor.SupervisorDeclinedAssignedEnumerators"
+             xmlns:resource="clr-namespace:QA.Mobile.Translations"
+             Title="{x:Static resource:AppResources.EnumeratorHouseholdsPendingReviews}">
+    <ScrollView>
+        <VerticalStackLayout>
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" 
+            VerticalOptions="Center"
+            HorizontalOptions="Center"
+            HeightRequest="30"  
+            Scale="2.0" />
+            <CollectionView 
+            ItemsSource="{Binding AllEnumerators,Mode=TwoWay}"
+            Margin="10"
+            SelectedItem="{Binding SelectedEnumerator, Mode=TwoWay}"
+            SelectionMode="Single">
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout Orientation="Vertical" Span="1"/>
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border 
+                            Stroke="#DDDDDD"
+                            StrokeThickness="1"
+                            BackgroundColor="White"
+                            StrokeShape="RoundRectangle 12"
+                            Margin="5"
+                            Padding="12">
+                            <VerticalStackLayout Spacing="8">
+                                <Label 
+                                    Text="{Binding FullName}" 
+                                    FontSize="16"
+                                    FontAttributes="Bold"
+                                    TextColor="Black"/>
+
+                                <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                                    <Label 
+                                    Text="{x:Static resource:AppResources.HouseholdsPendingreviews}"
+                                    FontSize="12"
+                                    TextColor="Gray"
+                                    VerticalOptions="Center"
+                                    Grid.Column="0"/>
+                                    <Border 
+                                    WidthRequest="50"
+                                    HeightRequest="50"
+                                    StrokeShape="Ellipse"
+                                    BackgroundColor="#2E7D32"
+                                    HorizontalOptions="End"
+                                    VerticalOptions="Center"
+                                    Grid.Column="1">
+                                        <Label 
+                                    Text="{Binding TotalHouseholds}" 
+                                    FontSize="16"
+                                    FontAttributes="Bold"
+                                    TextColor="White"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"/>
+                                    </Border>
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,78 @@
+﻿@model USR.Business.Models.Device
+
+@{
+    ViewData["Title"] = "Add New Device";
+}
+
+<div class="card">
+    <div class="card-body">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="row row-cols-1 row-cols-md-2">
+                <div class="form-group col">
+                    <label asp-for="SerialNumber" class="control-label"></label>
+                    <span class="glyphicon glyphicon-info-sign" aria-hidden="true" data-toggle="popover"
+                          title="How to get your serial number" data-content="On your phone, dial enter *#06#. Enter the Serial Number of your device"></span>
+                    <input asp-for="SerialNumber" class="form-control" required />
+                    <span asp-validation-for="SerialNumber" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="Name" class="control-label"></label>
+                    <input asp-for="Name" class="form-control" required />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="OperatingSystemType" class="control-label"></label>
+                    <input asp-for="OperatingSystemType" class="form-control" required />
+                    <span asp-validation-for="OperatingSystemType" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="BrandName" class="control-label"></label>
+                    <input asp-for="BrandName" class="form-control" required />
+                    <span asp-validation-for="BrandName" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="BluetoothAddress" class="control-label"></label>
+                    <input asp-for="BluetoothAddress" class="form-control" required />
+                    <span asp-validation-for="BluetoothAddress" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="ModelName" class="control-label"></label>
+                    <input asp-for="ModelName" class="form-control" required />
+                    <span asp-validation-for="ModelName" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="APILevelId" class="control-label"></label>
+                    <select asp-for="APILevelId" class="form-control form-select" asp-items="ViewBag.APILevelId" required></select>
+                    <span asp-validation-for="APILevelId" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="TypeId" class="control-label"></label>
+                    <select asp-for="TypeId" class="form-control form-select" asp-items="ViewBag.TypeId" required></select>
+                    <span asp-validation-for="TypeId" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="Number" class="control-label"></label>
+                    <span class="glyphicon glyphicon-info-sign" aria-hidden="true" data-toggle="popover"
+                          title="How to get your device number" data-content="On your phone, dial enter *#06#. Enter the IMEI of your sim"></span>
+                    <input asp-for="Number" class="form-control" />
+                    <span asp-validation-for="Number" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="Remarks" class="control-label"></label>
+                    <input asp-for="Remarks" class="form-control" />
+                    <span asp-validation-for="Remarks" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="IsActive" class="control-label"></label>
+                    <div class="checkbox-cont">
+                        <label>
+                            <input asp-for="IsActive" />
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <partial name="Common/_SaveFooter" />
+        </form>
+    </div>
+</div>

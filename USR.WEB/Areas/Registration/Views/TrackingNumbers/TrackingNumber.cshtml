@@ -1,0 +1,180 @@
+﻿@using USR.ViewModels.TrackingNumbers
+@model RegistrationTrackingViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <style>
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .print-wrapper {
+            font-size: 0;
+        }
+
+            .print-wrapper .slip-container {
+                display: inline-block;
+                vertical-align: top;
+                width: 49%;
+                margin: 0.5%;
+                padding: 10px;
+                box-sizing: border-box;
+                page-break-inside: avoid;
+            }
+
+                .print-wrapper .slip-container:nth-child(6n+1) {
+                    page-break-before: always;
+                }
+
+        .info-block {
+            display: flex;
+            align-items: stretch;
+            width: 100%;
+        }
+
+        .qr-code {
+            max-width: 150px;
+            height: 150px;
+            border: 1px solid #ccc;
+            padding: 5px;
+        }
+
+
+
+        .page {
+            border: 1px solid #ccc;
+            padding: 10px;
+            height: 100%;
+        }
+
+        .slip {
+            border: 1px solid #ccc;
+            padding: 1rem;
+            background: #fff;
+        }
+
+        .slip-header table {
+            width: 100%;
+            font-family: Calibri, sans-serif;
+        }
+
+        .geo-row {
+            margin-bottom: 0.5rem;
+            font-family: Arial, sans-serif;
+        }
+
+        .geo-col {
+            flex: 1;
+            padding-right: 10px;
+        }
+
+
+        .generated-on {
+            font-size: 0.8rem;
+            color: #555;
+            margin-top: 1rem;
+        }
+
+        .vertical-cut-line {
+            width: 0;
+            border-left: 1.5px dotted #999;
+            height: 100%;
+            position: absolute;
+            left: 50%;
+            top: 0;
+            z-index: 2;
+        }
+
+            .vertical-cut-line::before {
+                content: "✂";
+                position: absolute;
+                top: 50%;
+                left: -0.7rem;
+                transform: translateY(-50%);
+                background: #fff;
+                padding: 0 0.2rem;
+                font-size: 1.2rem;
+            }
+
+        /* Page break after every 6 slips */
+        .print-wrapper .slip-container:nth-child(6n + 1) {
+            page-break-before: always;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="print-wrapper">
+        @if (@Model.TrackingNumbers != null && Model.TrackingNumbers.Any())
+        {
+            foreach (var tracking in Model.TrackingNumbers)
+            {
+                <div class="slip-container">
+                    <div class="slip">
+                        <div class="slip-header">
+                            <table>
+                                <tr>
+                                    <td><img height="110" src="@Configuration["HostingSettings:SystemLink"]/assets/imgs/content-images/somalia-logo.png" /></td>
+                                    <td style="text-align:center">
+                                        <h1 style="margin:0;font-size:medium !important">Unified Social Registry<br />Ministry of Labour and Social Affairs</h1>
+                                        <h3 style="margin:0;font-size:medium !important">@tracking.TrackingNo</h3>
+                                    </td>
+                                    <td style="text-align:right"><img height="110" src="@Configuration["HostingSettings:SystemLink"]/assets/imgs/content-images/usr-logo.png" /></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="info-block">
+                            <!-- LEFT SIDE -->
+                            <div style="width: 50%; padding-right: 10px; display: flex; flex-direction: column; justify-content: center;">
+                                <div class="geo-row">
+                                    <div class="geo-col" style="font-size:medium !important">
+                                        <strong>State:</strong> @(tracking.TrackingHeader?.District?.Region?.State?.Name ?? "&nbsp;")
+                                    </div>
+                                </div>
+                                <div class="geo-row">
+                                    <div class="geo-col" style="font-size:medium !important">
+                                        <strong>Region:</strong> @(tracking.TrackingHeader?.District?.Region?.Name ?? "&nbsp;")
+                                    </div>
+                                </div>
+                                <div class="geo-row">
+                                    <div class="geo-col" style="font-size:medium !important">
+                                        <strong>District:</strong> @(tracking.TrackingHeader?.District?.Name ?? "&nbsp;")
+                                    </div>
+                                </div>
+                                <div class="geo-row">
+                                    <div class="geo-col" style="font-size:medium !important">
+                                        <strong>Tracking No:</strong> @tracking.TrackingNo
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- RIGHT SIDE -->
+                            <div style="width: 50%; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                                @if (!string.IsNullOrEmpty(tracking.TrackingNoQRCode))
+                                {
+                                    <img src="@tracking.TrackingNoQRCode" class="qr-code" alt="QR Code" />
+                                }
+                                else
+                                {
+                                    <div class="text-danger">Missing QR</div>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="generated-on">Generated on: @DateTime.Now.ToString("dd MMM yyyy hh:mm tt")</div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</body>
+</html>
+
+
+

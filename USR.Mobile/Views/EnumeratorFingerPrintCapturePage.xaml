@@ -1,0 +1,445 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="USR.Mobile.Views.EnumeratorFingerPrintCapturePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:resource="clr-namespace:USR.Mobile.Translations"
+    xmlns:viewModels="clr-namespace:USR.Mobile.ViewModels"
+    Title="Enroll FingerPrints">
+    <ScrollView>
+        <VerticalStackLayout Padding="10" Spacing="10">
+            <AbsoluteLayout HeightRequest="190" WidthRequest="500">
+                <Label
+                    Padding="0"
+                    FontAttributes="Bold"
+                    FontSize="18"
+                    HorizontalTextAlignment="Center"
+                    Text="{x:Static resource:AppResources.Righthand}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource Gray}}"
+                    WidthRequest="500" />
+
+                <Border
+                    AbsoluteLayout.LayoutBounds="20, 30, 80, 100"
+                    HorizontalOptions="Center"
+                    StrokeThickness="4">
+                    <Image
+                        HeightRequest="100"
+                        Source="{Binding RightThumbFingerImagePath,Mode=TwoWay}"
+                        WidthRequest="75" />
+                </Border>
+                <Border
+                    AbsoluteLayout.LayoutBounds="120, 30, 80, 100"
+                    HorizontalOptions="Center"
+                    StrokeThickness="4">
+                    <Image
+                        HeightRequest="100"
+                        Source="{Binding RightIndexFingerImagePath,Mode=TwoWay}"
+                        WidthRequest="75" />
+                </Border>
+                <Border
+                    AbsoluteLayout.LayoutBounds="220, 30, 80, 100"
+                    HorizontalOptions="Center"
+                    StrokeThickness="4">
+                    <Image
+                        HeightRequest="100"
+                        Source="{Binding RightMiddleFingerImagePath,Mode=TwoWay}"
+                        WidthRequest="75" />
+                </Border>
+                <Border
+                    AbsoluteLayout.LayoutBounds="320, 30, 80, 100"
+                    HorizontalOptions="Center"
+                    StrokeThickness="4">
+                    <Image
+                        HeightRequest="100"
+                        Source="{Binding RightRingFingerImagePath,Mode=TwoWay}"
+                        WidthRequest="75" />
+                </Border>
+                <Border
+                    AbsoluteLayout.LayoutBounds="420, 30, 80, 100"
+                    HorizontalOptions="Center"
+                    StrokeThickness="4">
+                    <Image
+                        HeightRequest="100"
+                        Source="{Binding RightPinkyFingerImagePath,Mode=TwoWay}"
+                        WidthRequest="75" />
+                </Border>
+                <Button
+                    AbsoluteLayout.LayoutBounds="20, 110, 80, 100"
+                    Command="{Binding RemoveRightThumbFingerPrintCommand}"
+                    CommandParameter="Right_Thumb"
+                    IsEnabled="{Binding IsRemoveRightThumbEnabled}"
+                    Style="{StaticResource ButtonRemoveFp}"
+                    Text="Remove" />
+                <Button
+                    AbsoluteLayout.LayoutBounds="120, 110, 80, 100"
+                    Command="{Binding RemoveRightIndexFingerPrintCommand}"
+                    CommandParameter="Right_Index"
+                    IsEnabled="{Binding IsRemoveRightIndexEnabled}"
+                    Style="{StaticResource ButtonRemoveFp}"
+                    Text="Remove" />
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="220, 110, 80, 100"
+                    Command="{Binding RemoveRightMiddleFingerPrintCommand}"
+                    CommandParameter="Right_Middle"
+                    IsEnabled="{Binding IsRemoveRightMiddleEnabled}"
+                    Style="{StaticResource ButtonRemoveFp}"
+                    Text="Remove" />
+                <Button
+                    AbsoluteLayout.LayoutBounds="320, 110, 80, 100"
+                    Command="{Binding RemoveRightRingFingerPrintCommand}"
+                    CommandParameter="Right_Ring"
+                    IsEnabled="{Binding IsRemoveRightRingEnabled}"
+                    Style="{StaticResource ButtonRemoveFp}"
+                    Text="Remove" />
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="420, 110, 80, 100"
+                    Command="{Binding RemoveRightPinkyFingerPrintCommand}"
+                    CommandParameter="Right_Pinky"
+                    IsEnabled="{Binding IsRemoveRightPinkyEnabled}"
+                    Style="{StaticResource ButtonRemoveFp}"
+                    Text="Remove" />
+            </AbsoluteLayout>
+
+            <AbsoluteLayout
+                BackgroundColor="Transparent"
+                HeightRequest="500"
+                WidthRequest="500">
+                <Image
+                    AbsoluteLayout.LayoutBounds="0, 0, 1, 1"
+                    AbsoluteLayout.LayoutFlags="All"
+                    Aspect="AspectFit"
+                    Source="right_hand.svg" />
+                <Button
+                    AbsoluteLayout.LayoutBounds="60, 245, 45, 45"
+                    AbsoluteLayout.LayoutFlags="None"
+                    BackgroundColor="{StaticResource Gray300}"
+                    Command="{Binding CaptureRightThumbCommand}"
+                    CornerRadius="20"
+                    FontSize="20"
+                    Text="1">
+                    <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                        <Style.Triggers>
+                            <DataTrigger TargetType="Button" Binding="{Binding IsRemoveRightThumbEnabled }" Value="True">
+                                <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                    </Button.Style>
+                </Button>
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="165, 75, 45, 45"
+                    AbsoluteLayout.LayoutFlags="None"
+                    BackgroundColor="{StaticResource Gray300}"
+                    Command="{Binding CaptureRightIndexCommand}"
+                    CornerRadius="20"
+                    FontSize="20"
+                    Text="2" >
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding IsRemoveRightIndexEnabled }" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="255,35, 45, 45"
+                    AbsoluteLayout.LayoutFlags="None"
+                    BackgroundColor="{StaticResource Gray300}"
+                    Command="{Binding CaptureRightMiddleCommand}"
+                    CornerRadius="20"
+                    FontSize="20"
+                    Text="3" >
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding IsRemoveRightMiddleEnabled }" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="325,75, 45, 45"
+                    AbsoluteLayout.LayoutFlags="None"
+                    BackgroundColor="{StaticResource Gray300}"
+                    Command="{Binding CaptureRightRingCommand}"
+                    CornerRadius="20"
+                    FontSize="20"
+                   Text="4">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding IsRemoveRightRingEnabled }" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="398, 160, 45, 45"
+                    AbsoluteLayout.LayoutFlags="None"
+                    BackgroundColor="{StaticResource Gray300}"
+                    Command="{Binding CaptureRightPinkyCommand}"
+                    CornerRadius="20"
+                    FontSize="20"
+                     Text="5">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding IsRemoveRightPinkyEnabled }" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+
+
+            </AbsoluteLayout>
+
+            <AbsoluteLayout HeightRequest="190" WidthRequest="500">
+                <Label
+                    Padding="0"
+                    FontAttributes="Bold"
+                    FontSize="18"
+                    HorizontalTextAlignment="Center"
+                    Text="{x:Static resource:AppResources.Lefthand}"
+                    TextColor="{AppThemeBinding Dark=Black,
+                                                Light={StaticResource Gray}}"
+                    WidthRequest="500" />
+                <Border
+                    AbsoluteLayout.LayoutBounds="20, 30, 80, 100"
+                    HorizontalOptions="Center"
+                    StrokeThickness="4">
+                    <Image
+                        HeightRequest="100"
+                        Source="{Binding LeftPinkyFingerImagePath,Mode=TwoWay}"
+                        WidthRequest="75" />
+                </Border>
+                <Border
+                    AbsoluteLayout.LayoutBounds="120, 30, 80, 100"
+                    HorizontalOptions="Center"
+                    StrokeThickness="4">
+                    <Image
+                        HeightRequest="100"
+                        Source="{Binding LeftRingFingerImagePath,Mode=TwoWay}"
+                        WidthRequest="75" />
+                </Border>
+                <Border
+                    AbsoluteLayout.LayoutBounds="220, 30, 80, 100"
+                    HorizontalOptions="Center"
+                    StrokeThickness="4">
+                    <Image
+                        HeightRequest="100"
+                        Source="{Binding LeftMiddleFingerImagePath,Mode=TwoWay}"
+                        WidthRequest="75" />
+                </Border>
+                <Border
+                    AbsoluteLayout.LayoutBounds="320, 30, 60, 100"
+                    HorizontalOptions="Center"
+                    StrokeThickness="4">
+                    <Image
+                        HeightRequest="100"
+                        Source="{Binding LeftIndexFingerImagePath,Mode=TwoWay}"
+                        WidthRequest="75" />
+                </Border>
+                <Border
+                    AbsoluteLayout.LayoutBounds="420, 30, 60, 100"
+                    HorizontalOptions="Center"
+                    StrokeThickness="4">
+                    <Image
+                        HeightRequest="100"
+                        Source="{Binding LeftThumbFingerImagePath,Mode=TwoWay}"
+                        WidthRequest="75" />
+                </Border>
+
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="20, 110, 80, 100"
+                    Command="{Binding RemoveLeftPinkyFingerPrintCommand}"
+                    CommandParameter="Left_Pinky"
+                    IsEnabled="{Binding IsRemoveLeftPinkyEnabled}"
+                    Style="{StaticResource ButtonRemoveFp}"
+                    Text="Remove" />
+                <Button
+                    AbsoluteLayout.LayoutBounds="120, 110, 80, 100"
+                    Command="{Binding RemoveLeftRingFingerPrintCommand}"
+                    CommandParameter="Left_Ring"
+                    IsEnabled="{Binding IsRemoveLeftRingEnabled}"
+                    Style="{StaticResource ButtonRemoveFp}"
+                    Text="Remove" />
+                <Button
+                    AbsoluteLayout.LayoutBounds="220, 110, 80, 100"
+                    Command="{Binding RemoveLeftMiddleFingerPrintCommand}"
+                    CommandParameter="Left_Middle"
+                    IsEnabled="{Binding IsRemoveLeftMiddleEnabled}"
+                    Style="{StaticResource ButtonRemoveFp}"
+                    Text="Remove" />
+                <Button
+                    AbsoluteLayout.LayoutBounds="320, 110, 60, 100"
+                    Command="{Binding RemoveLeftIndexFingerPrintCommand}"
+                    CommandParameter="Left_Index"
+                    IsEnabled="{Binding IsRemoveLeftIndexEnabled}"
+                    Style="{StaticResource ButtonRemoveFp}"
+                    Text="Remove" />
+                <Button
+                    AbsoluteLayout.LayoutBounds="420, 110, 60, 100"
+                    Command="{Binding RemoveLeftThumbFingerPrintCommand}"
+                    CommandParameter="Left_Thumb"
+                    IsEnabled="{Binding IsRemoveLeftThumbEnabled}"
+                    Style="{StaticResource ButtonRemoveFp}"
+                    Text="Remove" />
+
+
+            </AbsoluteLayout>
+
+            <AbsoluteLayout
+                BackgroundColor="Transparent"
+                HeightRequest="500"
+                WidthRequest="500">
+
+                <Image
+                    AbsoluteLayout.LayoutBounds="0, 0, 1, 1"
+                    AbsoluteLayout.LayoutFlags="All"
+                    Aspect="AspectFit"
+                    Source="left_hand.svg" />
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="395, 240, 45, 45"
+                    AbsoluteLayout.LayoutFlags="None"
+                    BackgroundColor="{StaticResource Gray300}"
+                    Command="{Binding CaptureLeftThumbCommand}"
+                    CornerRadius="20"
+                    FontSize="20"
+                    Text="1">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button"
+                                    Binding="{Binding IsRemoveLeftThumbEnabled }" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="295, 70, 45, 45"
+                    AbsoluteLayout.LayoutFlags="None"
+                    BackgroundColor="{StaticResource Gray300}"
+                    Command="{Binding CaptureLeftIndexCommand}"
+                    CornerRadius="20"
+                    FontSize="20"
+                     Text="2" >
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button"
+                     Binding="{Binding IsRemoveLeftIndexEnabled }" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="202,30, 45, 45"
+                    AbsoluteLayout.LayoutFlags="None"
+                    BackgroundColor="{StaticResource Gray300}"
+                    Command="{Binding CaptureLeftMiddleCommand}"
+                    CornerRadius="20"
+                   FontSize="20"
+                   Text="3" >
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding IsRemoveLeftMiddleEnabled }" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+                
+                <Button
+                    AbsoluteLayout.LayoutBounds="130,75, 45, 45"
+                    AbsoluteLayout.LayoutFlags="None"
+                    BackgroundColor="{StaticResource Gray300}"
+                    Command="{Binding CaptureLeftRingCommand}"
+                    CornerRadius="20"
+                    FontSize="20"
+                    Text="4">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding IsRemoveLeftRingEnabled }" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                 </Button>
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="60, 160, 45, 45"
+                    AbsoluteLayout.LayoutFlags="None"
+                    BackgroundColor="{StaticResource Gray300}"
+                    Command="{Binding CaptureLeftPinkyCommand}"
+                    CornerRadius="20"
+                    FontSize="20"
+                    Text="5">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button"  Binding="{Binding IsRemoveLeftPinkyEnabled }" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+                
+            </AbsoluteLayout>
+            <HorizontalStackLayout>
+                <Button
+                    BackgroundColor="{StaticResource KenyaGreen}"
+                    BorderWidth="0"
+                    Command="{Binding SaveEnumeratorFingerPrintsCommand}"
+                    CornerRadius="5"
+                    FontAttributes="Bold"
+                    HeightRequest="40"
+                    Text="Save and Upload"
+                    TextColor="White"
+                    WidthRequest="150" />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

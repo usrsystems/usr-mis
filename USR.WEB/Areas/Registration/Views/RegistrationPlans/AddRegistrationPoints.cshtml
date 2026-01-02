@@ -1,0 +1,164 @@
+﻿@model USR.ViewModels.Registration.RegistrationCentreAddViewModel
+
+@{
+    int count = 0;
+    var userProfile = User.FindFirst("UserProfile").Value;
+}
+@section buttons
+{
+    @if (userProfile.Contains("REGISTRATION POINTS:ENTRY"))
+    {
+        <a asp-controller="RegistrationPoints" asp-action="Create" class="btn btn-primary">
+            <i class="fa fa-plus"></i> Create New
+        </a>
+    }
+}
+
+<form asp-action="Index" class="form-paginated">
+    <div class="row row-cols-1 row-cols-md-12">
+        <div class="col-md-4">
+            <label asp-for="Name" class="control-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Code" class="control-label"></label>
+            <input asp-for="Code" class="form-control" />
+            <span asp-validation-for="Code" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="StateId" class="control-label"></label>
+            <select asp-for="StateId" class="form-control form-select get-regions" asp-items="ViewBag.StateId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="StateId" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="RegionId" class="control-label"></label>
+            <select asp-for="RegionId" class="form-control form-select get-districts" asp-items="ViewBag.RegionId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="RegionId" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="DistrictId" class="control-label"></label>
+            <select asp-for="DistrictId" class="form-control form-select get-communities" asp-items="ViewBag.DistrictId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="DistrictId" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="CommunityId" class="control-label"></label>
+            <select asp-for="CommunityId" class="form-control form-select" asp-items="ViewBag.CommunityId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="CommunityId" class="text-danger"></span>
+        </div>
+
+        <input asp-for="EndDate" class="form-control" type="hidden" />
+        <input asp-for="StartDate" class="form-control" type="hidden"  />
+    </div>
+    <div class="col-md-4 form-group">
+        <partial name="Common/_FilterButtons" />
+    </div>
+
+    <input type="hidden" name="Page" id="pagination-page" value="1" />
+</form>
+
+
+<div class="alert alert-info">
+    <strong>Registration points dates</strong> Start and end dates must be between <strong>@Model.StartDate?.ToString("D")</strong> and <strong>@Model.EndDate?.ToString("D")</strong>
+</div>
+
+<form asp-action="RegistrationPointsSave" class="save-form">
+    <input type="hidden" asp-for="Id" />
+    <input asp-for="EndDate" class="form-control" type="hidden" />
+    <input asp-for="StartDate" class="form-control" type="hidden"  />
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                <tr>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.Centre.District.Region.StateId)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Centre.DistrictId)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Centre.CommunityId)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Centre.SupervisorId)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Centre.Name)
+                    </th>
+                    <th class="fit">
+                        @Html.DisplayNameFor(model => model.Target)
+                    </th>
+                    <th class="fit">
+                        @Html.DisplayNameFor(model => model.StartDate)
+                    </th>
+                    <th class="fit">
+                        @Html.DisplayNameFor(model => model.EndDate)
+                    </th>
+                    <th class="fit">
+                        <input type="checkbox" id="check-all" />
+                    </th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var item in Model.Centres)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.State)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.District)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Community)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Supervisor)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Name)
+                        </td>
+                        <td>
+                            <input type="hidden" value="0" name="Periods[@count].Id" />
+                            <input asp-for="Name" type="number" id="@item.CentreId" name="Periods[@count].Target" class="form-control" />
+                        </td>
+                        <td><input type="text" id="Periods_[@count].StartDate" name="Periods[@count].StartDate" class="form-control start-date date-future" /></td>
+                        <td><input type="text" id="Periods_[@count]_EndDate" name="Periods[@count].EndDate" class="form-control end-date date-future" /></td>
+                        <td class="text-center fit">
+                            <input type="checkbox" id="@item.CentreId" class="ben-checkbox" name="Periods[@count].CentreId" value="@item.CentreId" />
+                        </td>
+                    </tr>
+                    count++;
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <hr />
+    <div class="col-md-12">
+        <div class="row">
+            <partial name="Common/_SaveFooter" />
+        </div>
+    </div>
+</form>
+
+
+@section scripts
+{
+    <script type="text/javascript">
+
+
+    </script>
+
+}

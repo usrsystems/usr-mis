@@ -1,0 +1,222 @@
+﻿@model USR.ViewModels.Reports.EnumeratorStatisticViewViewModel
+@{
+    ViewData["Title"] = "Households Size Report";
+}
+
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form asp-action="EnumeratorHouseholdsSizeSummary" class="form-paginated">
+            <partial name="Common/_ExportButtons"></partial>
+            <input type="hidden" id="option" asp-for="ExportOption" value="List">
+            <div class="row row-cols-1 row-cols-md-4">
+                <div class="col form-group">
+                    <label asp-for="ReportGroupTypeId" class="control-label"></label>
+                    <select asp-for="ReportGroupTypeId" class="form-control form-select" asp-items="ViewBag.ReportGroupTypeId">
+                    </select>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="FullName" class="control-label"></label>
+                    <input asp-for="FullName" class="form-control" />
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="NationalIdNo" class="control-label"></label>
+                    <input asp-for="NationalIdNo" class="form-control" />
+                    <span asp-validation-for="NationalIdNo" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="PhoneNumber" class="control-label"></label>
+                    <input asp-for="PhoneNumber" class="form-control" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="Username" class="control-label"></label>
+                    <input asp-for="Username" class="form-control" />
+                    <span asp-validation-for="Username" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="PageSize" class="control-label"></label>
+                    <select asp-for="PageSize" class="form-control form-select" asp-items="ViewBag.PageSize">
+                    </select>
+                </div>
+                <partial name="Common/_FilterButtons" />
+            </div>
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+    </div>
+
+
+    <div class="card-body p-0">
+        @if (Model.EnumeratorHouseholdsSizeSummary != null)
+        {
+                <div class="table-responsive">
+                    <table class="data-table-card-table table mb-0">
+                        <thead class="table-light fs-7 lh-18 border-gray-300">
+                            <tr>
+                                <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.EnumeratorHouseholdSizeSummary.EnumeratorName)
+                                </th>
+                                <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.EnumeratorHouseholdSizeSummary.PartnerName)
+                                </th>
+                                <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.EnumeratorHouseholdSizeSummary.TotalHouseholds)
+                                </th>
+                                <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.EnumeratorHouseholdSizeSummary.TotalHouseholdMembers)
+                                </th>
+                                <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.EnumeratorHouseholdSizeSummary.AverageHouseholdSize)
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="fs-7 lh-20">
+                        @foreach (var item in Model.EnumeratorHouseholdsSizeSummary)
+                        {
+                                    <tr>
+                                        <td>
+                                    @Html.DisplayFor(model => item.EnumeratorName)
+                                        </td>
+                                        <td>
+                                    @Html.DisplayFor(model => item.PartnerName)
+                                        </td>
+                                        <td>
+                                    @Html.DisplayFor(model => item.TotalHouseholds)
+                                        </td>
+                                        <td>
+                                    @Html.DisplayFor(model => item.TotalHouseholdMembers)
+                                        </td>
+                                        <td>
+                                    @if (item.AverageHouseholdSize > 2)
+                                    {
+                                                    <span class="badge rounded-pill label-trafficgreen">
+                                            @Html.DisplayFor(model => item.AverageHouseholdSize)
+                                                    </span>
+                                    }
+                                    else
+                                    {
+                                                    <span class="badge rounded-pill label-trafficred">
+                                            @Html.DisplayFor(model => item.AverageHouseholdSize)
+                                                    </span>
+                                    }
+                                        </td>
+                                    </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer px-6 py-3 bg-white">
+                    <div class="data-table-card-table-pagination">
+                        <div class="row">
+                            <div class="col-md-12">
+                                Page @(Model.EnumeratorHouseholdsSizeSummary.PageCount < Model.EnumeratorHouseholdsSizeSummary.PageNumber ? 0 : Model.EnumeratorHouseholdsSizeSummary.PageNumber) of @Model.EnumeratorHouseholdsSizeSummary.PageCount, Showing @(((Model.EnumeratorHouseholdsSizeSummary.PageNumber - 1) * Model.EnumeratorHouseholdsSizeSummary.PageSize) + @Model.EnumeratorHouseholdsSizeSummary.Count) of @Model.EnumeratorHouseholdsSizeSummary.TotalItemCount
+                            @Html.PagedListPager(Model.EnumeratorHouseholdsSizeSummary, page => Url.Action("EnumeratorHouseholdsSizeSummary", new { page = page }))
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        }
+        @if (Model.EnumeratorHouseholdsSizeDetails != null)
+        {
+                <div class="table-responsive">
+                    <table class="data-table-card-table table mb-0">
+                        <thead class="table-light fs-7 lh-18 border-gray-300">
+                            <tr>
+                                <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.EnumeratorHouseholdSizeDetails.EnumeratorName)
+                                </th>
+                                <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.EnumeratorHouseholdSizeDetails.Srn)
+                                </th>
+                                <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.EnumeratorHouseholdSizeDetails.ApplicantName)
+                                </th>
+                                <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.EnumeratorHouseholdSizeDetails.IdentityNumber)
+                                </th>
+                                <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.EnumeratorHouseholdSizeDetails.HouseholdSize)
+                                </th>
+                                <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.EnumeratorHouseholdSizeDetails.PhoneNumber)
+                                </th>
+                                <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.EnumeratorHouseholdSizeDetails.State)
+                                </th>
+                                <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.EnumeratorHouseholdSizeDetails.Region)
+                                </th>
+                                <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.EnumeratorHouseholdSizeDetails.District)
+                                </th>
+                                <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.EnumeratorHouseholdSizeDetails.Community)
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="fs-7 lh-20">
+                        @foreach (var item in Model.EnumeratorHouseholdsSizeDetails)
+                        {
+                                    <tr>
+                                        <td>
+                                    @Html.DisplayFor(model => item.EnumeratorName)
+                                        </td>
+                                        <td>
+                                    @Html.DisplayFor(model => item.Srn)
+                                        </td>
+                                        <td>
+                                    @Html.DisplayFor(model => item.ApplicantName)
+                                        </td>
+                                        <td>
+                                    @Html.DisplayFor(model => item.IdentityNumber)
+                                        </td>
+                                        <td>
+                                    @if (item.HouseholdSize > 2)
+                                    {
+                                                    <span class="badge rounded-pill label-trafficgreen">
+                                            @Html.DisplayFor(model => item.HouseholdSize)
+                                                    </span>
+                                    }
+                                    else
+                                    {
+                                                    <span class="badge rounded-pill label-trafficred">
+                                            @Html.DisplayFor(model => item.HouseholdSize)
+                                                    </span>
+                                    }
+                                        </td>
+                                        <td>
+                                    @Html.DisplayFor(model => item.PhoneNumber)
+                                        </td>
+                                        <td>
+                                    @Html.DisplayFor(model => item.State)
+                                        </td>
+                                        <td>
+                                    @Html.DisplayFor(model => item.Region)
+                                        </td>
+                                        <td>
+                                    @Html.DisplayFor(model => item.District)
+                                        </td>
+                                        <td>
+                                    @Html.DisplayFor(model => item.Community)
+                                        </td>
+                                    </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer px-6 py-3 bg-white">
+                    <div class="data-table-card-table-pagination">
+                        <div class="row">
+                            <div class="col-md-12">
+                                Page @(Model.EnumeratorHouseholdsSizeDetails.PageCount < Model.EnumeratorHouseholdsSizeDetails.PageNumber ? 0 : Model.EnumeratorHouseholdsSizeDetails.PageNumber) of @Model.EnumeratorHouseholdsSizeDetails.PageCount, Showing @(((Model.EnumeratorHouseholdsSizeDetails.PageNumber - 1) * Model.EnumeratorHouseholdsSizeDetails.PageSize) + @Model.EnumeratorHouseholdsSizeDetails.Count) of @Model.EnumeratorHouseholdsSizeDetails.TotalItemCount
+                            @Html.PagedListPager(Model.EnumeratorHouseholdsSizeDetails, page => Url.Action("EnumeratorHouseholdsSizeSummary", new { page = page }))
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        }
+    </div>
+</div>
+<div class="d-flex flex-row justify-content-between align-items-center">
+    <partial name="Common/_BackToList"></partial>
+</div>

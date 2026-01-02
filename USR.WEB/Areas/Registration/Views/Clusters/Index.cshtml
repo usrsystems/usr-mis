@@ -1,0 +1,142 @@
+﻿@model USR.ViewModels.Registration.ClusterListVm
+
+@{
+    ViewData["Title"] = "Clusters";
+    Layout = "_Layout";
+    var userProfile = User.FindFirst("UserProfile").Value;
+    string StatusColorCode(string status)
+    {
+        if (status == "Active") return "text-bg-success";
+        else return "text-bg-danger";
+    }
+}
+
+@section Buttons
+{
+    <a asp-action="InactiveClusters" class="btn btn-outline-dark">Inactive Clusters</a>
+    @if (userProfile.Contains("CLUSTERS:ENTRY"))
+    {
+        <partial name="Common/_AddButton" />
+    }
+}
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form asp-action="Index" class="form-paginated">
+            <div class="row row-cols-1 row-cols-md-4 align-items-end">
+                <div class="col form-group">
+                    <label asp-for="ClusterName" class="control-label"></label>
+                    <input asp-for="ClusterName" class="form-control" />
+                    <span asp-validation-for="ClusterName" class="text-danger"></span>
+                </div>
+                <partial name="Common/_FilterButtons" />
+            </div>
+
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+    </div>
+    <div class="card-body p-0">
+
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Clusters.FirstOrDefault().ClusterName)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Clusters.FirstOrDefault().NumberOfDistricts)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Clusters.FirstOrDefault().NumberOfCommunities)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Clusters.FirstOrDefault().Status)
+                        </th>
+                        @* <th>
+                            @Html.DisplayNameFor(model => model.Clusters.FirstOrDefault().CreatedOn)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Clusters.FirstOrDefault().CreatedBy)
+                        </th> *@
+                        @if (userProfile.Contains("CLUSTERS:MODIFIER"))
+                        {
+                            <th>Actions</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.Clusters) {
+                        <tr>
+                            <td>
+                                <a class="dropdown-item link" asp-action="Details" asp-route-id="@item.Id" > @Html.DisplayFor(modelItem => item.ClusterName)</a>
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.NumberOfDistricts)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.NumberOfCommunities)
+                            </td>
+                            <td>
+                                <span class="badge rounded-pill @StatusColorCode(item.Status)">
+                                    @Html.DisplayFor(modelItem => item.Status)
+                                </span>
+
+                            </td>
+                            @* <td>
+                                @Html.DisplayFor(modelItem => item.CreatedOn)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CreatedBy.DisplayName)
+                            </td> *@
+                            @if (userProfile.Contains("CLUSTERS:MODIFIER"))
+                            {
+                                <td>
+                                    <a class="dropdown-item modal-link" asp-action="Edit" asp-route-id="@item.Id"><i class="fa fa-edit"></i> Edit</a>
+
+                                    @* <div class="dropdown min-h-0">
+                                        <button class="btn btn-text btn-text-warning fs-5" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-arrow-down-square"></i></button>
+                                        <div class="dropdown-menu shadow-sm border-gray-300 py-0 mt-2">
+                                            <ul class="list-group list-group-flush">
+                                                @if (userProfile.Contains("CLUSTERS:ENTRY"))
+                                                {
+                                                    <li>
+                                                        <a class="dropdown-item modal-link" asp-action="Edit" asp-route-id="@item.Id"><i class="fa fa-edit"></i> Edit</a>
+                                                    </li>
+                                                }
+                                                <li>
+                                                    <a class="dropdown-item" asp-action="Details" asp-route-id="@item.Id"><i class="fa-solid fa-list"></i> Details & States</a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" asp-action="ClusterDistricts" asp-route-id="@item.Id"><i class="fa-solid fa-list"></i> Districts</a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" asp-action="ClusterCommunities" asp-route-id="@item.Id"><i class="fa-solid fa-list"></i> Communities</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div> *@
+                                </td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12 d-flex">
+                    <span class="flex-grow-1">Page @(Model.Clusters.PageCount < Model.Clusters.PageNumber ? 0 : Model.Clusters.PageNumber) of @Model.Clusters.PageCount, Showing @(((Model.Clusters.PageNumber - 1) * Model.Clusters.PageSize) + @Model.Clusters.Count) of @Model.Clusters.TotalItemCount</span>
+                    <div class="col-1 ms-5">
+                        <label asp-for="PageSize" class="control-label"></label>
+                        <select asp-for="PageSize" class="form-control form-select auto-page-size" asp-items="ViewBag.PageSize">
+                        </select>
+                        <span asp-validation-for="PageSize" class="text-danger"></span>
+                    </div>
+                    @Html.PagedListPager(Model.Clusters, page => Url.Action("Index", new { page = page, pageSize = ViewBag.PageSize }))
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

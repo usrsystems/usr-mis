@@ -1,0 +1,142 @@
+﻿@model USR.ViewModels.IBR.BeneficiaryEnrollmentViewModel
+@{
+    ViewData["Title"] = "Enrolled Beneficiaries";
+}
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form asp-action="EnrolledBeneficiaries" class="form-paginated">
+            <partial name="Common/_ExportButtons"></partial>
+            <input type="hidden" id="option" asp-for="ExportOption" value="List">
+            <div class="row row-cols-1 row-cols-md-4">
+                <div class="col form-group">
+                    <label asp-for="Programme" class="control-label"></label>
+                    <input asp-for="Programme" class="form-control" />
+                    <span asp-validation-for="Programme" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="BenePhoneNumber" class="control-label"></label>
+                    <input asp-for="BenePhoneNumber" class="form-control" />
+                    <span asp-validation-for="BenePhoneNumber" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="BeneficiaryNo" class="control-label"></label>
+                    <input asp-for="BeneficiaryNo" class="form-control" />
+                    <span asp-validation-for="BeneficiaryNo" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="RegistrationDate" class="control-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-regular fa-calendar"></i>
+                        </span>
+                        <input asp-for="RegistrationDate" type="text" autocomplete="off" class="form-control dob-txt no-typing date-picker" />
+                    </div>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="EnrolmentDate" class="control-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-regular fa-calendar"></i>
+                        </span>
+                        <input asp-for="EnrolmentDate" type="text" autocomplete="off" class="form-control dob-txt no-typing date-picker" />
+                    </div>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="PageSize" class="control-label"></label>
+                    <select asp-for="PageSize" class="form-control form-select" asp-items="ViewBag.PageSize">
+                    </select>
+                </div>
+                <partial name="Common/_FilterButtons" />
+            </div>
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Srn)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.FirstName)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.LastName)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.MiddleName)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.BeneficiaryNo)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.EnrolmentDate)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Programme)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.District)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.EnrolmentStatus)
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.BeneficiaryEnrollments)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(model => item.Srn)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.FirstName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.MiddleName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.LastName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.BeneficiaryNo)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.EnrolmentDate)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.Programme)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.District)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.EnrolmentStatus)
+                            </td>
+                        </tr>
+                    }
+                    @if (!Model.BeneficiaryEnrollments.Any())
+                    {
+                        <tr>
+                            <td class="dataTables_empty" colspan="15">No data found.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer px-6 py-3 bg-white">
+            <div class="data-table-card-table-pagination">
+                <div class="row">
+                    <div class="col-md-12">
+                        Page @(Model.BeneficiaryEnrollments.PageCount < Model.BeneficiaryEnrollments.PageNumber ? 0 : Model.BeneficiaryEnrollments.PageNumber) of @Model.BeneficiaryEnrollments.PageCount, Showing @(((Model.BeneficiaryEnrollments.PageNumber - 1) * Model.BeneficiaryEnrollments.PageSize) + @Model.BeneficiaryEnrollments.Count) of @Model.BeneficiaryEnrollments.TotalItemCount
+                        @Html.PagedListPager(Model.BeneficiaryEnrollments, page => Url.Action("EnrolledBeneficiaries", new { page = page }))
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<partial name="Common/_BackToList"></partial>

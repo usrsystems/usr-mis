@@ -1,0 +1,76 @@
+﻿@model USR.ViewModels.Registration.EditPlanStateVm
+@{
+    Layout = "_LayoutPopupBig";
+    ViewBag.Title = "Edit Registration Plan State";
+}
+<form asp-route-id="@Model.RegistrationPlanState.Id" method="post">
+    <div class="modal-body">
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <div class="alert alert-warning mt-2 mb-2" role="alert">
+            Changing a the service provider will reset the field work plan.
+        </div>
+        <div class="row row-cols-1 row-cols-md-4 align-items-end">
+            <div class="form-group col required">
+                <label asp-for="RegistrationPlanState.State" class="control-label"></label>
+                <input asp-for="RegistrationPlanState.State.Name" class="form-control required" disabled />
+            </div>
+            <div class="form-group col required">
+                <label asp-for="StartDate" class="control-label"></label>
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="fa-regular fa-calendar"></i>
+                    </span>
+                    <input type="text" asp-for="StartDate" autocomplete="off" class="form-control required no-typing  date-future" />
+                </div>
+                <span asp-validation-for="StartDate" class="text-danger"></span>
+            </div>
+            <div class="form-group col required">
+                <label asp-for="EndDate" class="control-label"></label>
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="fa-regular fa-calendar"></i>
+                    </span>
+                    <input type="text" asp-for="EndDate" autocomplete="off" class="form-control required no-typing  date-future" />
+                </div>
+                <span asp-validation-for="EndDate" class="text-danger"></span>
+            </div>
+            <div class="form-group col required">
+                <label asp-for="PartnerId" class="control-label"></label>
+                <select asp-for="PartnerId" class="form-control form-select" asp-items="ViewBag.PartnerId">
+                    <option value="">None Selected</option>
+                </select>
+                <span asp-validation-for="PartnerId" class="text-danger"></span>
+            </div>
+            <div class="form-group col required">
+                <label asp-for="QAPartnerId" class="control-label"></label>
+                <select asp-for="QAPartnerId" class="form-control form-select" asp-items="ViewBag.QAPartnerId">
+                    <option value="">None Selected</option>
+                </select>
+                <span asp-validation-for="QAPartnerId" class="text-danger"></span>
+            </div>
+            <div class="form-group col required">
+                <label asp-for="StatusId" class="control-label"></label>
+                <select asp-for="StatusId" class="form-control form-select" asp-items="ViewBag.StatusId"></select>
+                <span asp-validation-for="StatusId" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <div class="d-flex justify-content-between align-items-center " style="width: 100%;">
+            <a asp-action="States" asp-route-id="@Model.RegistrationPlanState.RegistrationPlanId" class="btn btn-default btn-white">
+                <i class="fa fa-step-backward"></i> Back to States
+            </a>
+            <button type="submit" id="buttonSave" class="btn btn-primary fs-7 lh-20">
+                <i class="fa fa-paper-plane"></i>
+                Save
+            </button>
+        </div>
+    </div>
+</form>
+
+@section scripts {
+
+    <!-- Include Bootstrap Multiselect (if needed) -->
+    <script type="text/javascript" src="~/js/bootstrap-multiselect.js"></script>
+    <link rel="stylesheet" href="~/css/bootstrap-multiselect.css" type="text/css" />
+}

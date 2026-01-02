@@ -1,0 +1,46 @@
+﻿@model  USR.ViewModels.Registration.MemberListViewModel
+@{
+    ViewBag.Title = $"Household Member FingerPrints";
+    Layout = "~/Views/Shared/_LayoutPopupBig.cshtml";
+}
+<div class="modal-body">
+    <div class="row">
+        <input name="id" value="true" type="hidden" />
+        <div class="col-md-12">
+            <h2 class="lbl-title">Member Finger Prints</h2>
+            <table class="table table-striped table-bordered">
+                <thead>
+                    <tr>
+                        <th>
+                            @Html.DisplayNameFor(model => model.FingerTye)
+                        </th>
+                        <th>@Localizer["View"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.HouseholdMemberFingerPrints)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.FingerType.Description)
+                            </td>
+                            <td class="fit">
+                                <a class="fa fa-eye lnk-modal" asp-action="MemberDetails" asp-route-id="@item.Id" asp-route-householdId="@ViewBag.HouseHoldId"></a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+    <div class="next">
+        <button type="button" class="btn btn-default" data-bs-dismiss="modal">Close</button>
+    </div>
+</div>
+<style>
+    .modal-dialog.wider {
+        max-width: 60% !important;
+    }
+</style>

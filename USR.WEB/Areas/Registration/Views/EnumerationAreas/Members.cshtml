@@ -1,0 +1,154 @@
+﻿@model USR.ViewModels.Registration.RemoveEnumerationTeamMembersViewModel
+@{
+    ViewBag.Title = $"Team \"{Model.Team.TeamName}\"";
+}
+@* <ul class="nav nav-tabs mb-4">
+    <li class="nav-item">
+        <a class="nav-link" asp-action="Details" asp-route-id="@Model.Team.Id">Details</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link active" aria-current="page">Members</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" asp-action="AddMembers" asp-route-id="@Model.Team.Id">Partner Members</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" asp-action="PastMembers" asp-route-id="@Model.Team.Id">Past Members</a>
+    </li>
+</ul> *@
+@section buttons {
+
+
+   <partial name="Common/_AddPartnerMember" />
+
+}
+
+
+<form class="data-table-card card overflow-hidden" asp-action="RemoveMembers" asp-route-id="@Model.Team.Id" method="post">
+    <div class="card-header bg-white">
+        <div class="d-flex flex-row align-items-center justify-content-between mt-1 mb-3">
+            <div class="text-muted">
+                <span id="SelectedRecordsNumber">0</span> record(s) selected
+            </div>
+            <button type="submit" class="btn btn-primary" id="SubmitSelectedRecords">Remove Selected Members</button>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            <div class="form-check ms-1">
+                                <input type="checkbox" name="SelectAll" class="form-check-input" value="" />
+                            </div>
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(Model => Model.Team.Members.FirstOrDefault().Enumerator.RoleId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(Model => Model.Team.Members.FirstOrDefault().Enumerator.Username)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(Model => Model.Team.Members.FirstOrDefault().Enumerator.FullName)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(Model => Model.Team.Members.FirstOrDefault().Enumerator.Email)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(Model => Model.Team.Members.FirstOrDefault().Enumerator.IsActive)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(Model => Model.Team.Members.FirstOrDefault().Enumerator.ExpiryDate)
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @if (Model.Team.Members != null && Model.Team.Members.Any())
+                    {
+                        @foreach (var item in Model.Team.Members)
+                        {
+                            @if (item.Enumerator != null)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="form-check">
+                                            <input type="checkbox" name="SelectedRecordIds" class="form-check-input" value="@item.Id" />
+                                        </div>
+                                    </td>
+                                    <td>
+                                        @if (item.Enumerator.Role.Name == "Enumerator")
+                                        {
+                                            <span class="badge rounded-pill text-bg-info">   @Html.DisplayFor(modelItem => item.Enumerator.Role.Name)</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge rounded-pill text-bg-secondary">  @Html.DisplayFor(modelItem => item.Enumerator.Role.Name)</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Enumerator.Username)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Enumerator.FullName)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Enumerator.Email)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Enumerator.IsActive)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Enumerator.ExpiryDate)
+                                    </td>
+                                </tr>
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="form-check">
+                                            <input type="checkbox" name="SelectedRecordIds" class="form-check-input" value="@item.Id" />
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge rounded-pill text-bg-primary">   @Html.DisplayFor(modelItem => item.ApplicationUser.Role.Name)</span>
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ApplicationUser.UserName)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ApplicationUser.FullName)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ApplicationUser.Email)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ApplicationUser.IsActive)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ApplicationUser.ExpiryDate)
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    }
+                    else
+                    {
+                        <tr><td colspan="8" class="text-center">No team members found.</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="col-md-2">
+                
+                <a asp-controller="enumerationareas" asp-action="teams" asp-route-id="@Context.Session.GetString("eId")" asp-route-TeamType="DataCollection" class="btn btn-white pull-left fs-7 lh-20 me-3">
+                    <i class="fa fa-chevron-circle-left"></i> @Localizer["Back"]
+                </a>
+            </div>
+        </div>
+    </div>
+</form>

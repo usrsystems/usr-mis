@@ -1,0 +1,24 @@
+﻿
+<script type="text/javascript">
+    $(document).ready(function () {
+        check();
+        $('#TypeId').on('change',function() {
+            check();
+        });
+    });
+    function check() {
+        if ($('#TypeId').val() === 'National') {
+            $('.state').hide();
+            $('.region').hide();
+            $('.district').hide();
+            $('.point').hide();
+        }
+        else {
+            $('.state').show();
+            $('.region').show();
+            $('.district').show();
+            $('.point').show();
+        }
+    }
+</script>
+

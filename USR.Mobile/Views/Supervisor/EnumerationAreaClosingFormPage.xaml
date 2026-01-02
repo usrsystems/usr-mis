@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="USR.Mobile.Views.Supervisor.EnumerationAreaClosingFormPage"
+             xmlns:resource="clr-namespace:USR.Mobile.Translations"
+             xmlns:sf="http://schemas.syncfusion.com/maui/toolkit"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             Title="{x:Static resource:AppResources.EnumerationAreaClosingForm}">
+    <ContentPage.Content>
+        <ScrollView>
+            <VerticalStackLayout Margin="2,0,0,2" Padding="0,20,0,20" Spacing="5">
+
+                <Label
+              Margin="5,0,0,5"
+              Style="{StaticResource BolHalfMediumStyle}"
+              Text="{x:Static resource:AppResources.EnumerationClosureAreaName}" />
+                <sf:SfTextInputLayout IsEnabled="False"  InputViewPadding="6,5,0,5">
+                    <Entry
+                      FlexLayout.AlignSelf="Stretch"
+                      FontSize="Small"
+                      HeightRequest="40"
+                      Text="{Binding EnumerationAreaClosure.EnumerationAreaName, Mode=TwoWay}" />
+                </sf:SfTextInputLayout>
+
+                <Label
+                 Margin="5,0,0,5"
+                 Style="{StaticResource BolHalfMediumStyle}"
+                 Text="{x:Static resource:AppResources.EstimatedPopulation}"  />
+                <sf:SfTextInputLayout IsEnabled="False" InputViewPadding="6,5,0,5">
+                    <Entry
+                 FlexLayout.AlignSelf="Stretch"
+                 FontSize="Small"
+                  Text="{Binding EnumerationAreaClosure.EstimatedPopulation}"
+                 HeightRequest="40"/>
+                </sf:SfTextInputLayout>
+
+                <Label
+                 Margin="5,0,0,5"
+                 Style="{StaticResource BolHalfMediumStyle}"
+                 Text="{x:Static resource:AppResources.EstimatedPopulationPercentage}" />
+                <sf:SfTextInputLayout  IsEnabled="False" InputViewPadding="6,5,0,5">
+                    <Entry
+                     FlexLayout.AlignSelf="Stretch"
+                     FontSize="Small"
+                     Text="{Binding EnumerationAreaClosure.PercentagePopulation}"
+                     HeightRequest="40"/>
+                </sf:SfTextInputLayout>
+                
+                <Label
+                Margin="5,0,0,5"
+                Style="{StaticResource BolHalfMediumStyle}"
+                Text="{x:Static resource:AppResources.SurveyedPopulation}" />
+                <sf:SfTextInputLayout IsEnabled="False" InputViewPadding="6,5,0,5">
+                    <Entry
+                      FlexLayout.AlignSelf="Stretch"
+                      FontSize="Small"
+                      Text="{Binding EnumerationAreaClosure.RegisterdPopulation}"
+                      HeightRequest="40"/>
+                </sf:SfTextInputLayout>
+
+                <Label
+                Margin="5,0,0,5"
+                Style="{StaticResource BolHalfMediumStyle}"
+                Text="{x:Static resource:AppResources.EAClosureSupervisorName}" />
+                <sf:SfTextInputLayout IsEnabled="False" InputViewPadding="6,5,0,5">
+                    <Entry
+                      FlexLayout.AlignSelf="Stretch"
+                      FontSize="Small"
+                      Text="{Binding EnumerationAreaClosure.SupervisorName}"
+                      HeightRequest="40"/>
+                </sf:SfTextInputLayout>
+
+
+                <Label
+              Margin="5,0,0,5"
+              Style="{StaticResource BolHalfMediumStyle}"
+              Text="{x:Static resource:AppResources.VillageHeadFirstName}" />
+                <sf:SfTextInputLayout InputViewPadding="6,5,0,5">
+                    <Entry
+                   FlexLayout.AlignSelf="Stretch"
+                   FontSize="Small"
+                   Text="{Binding EnumerationAreaClosure.VillageCommitteeHeadFirstName}"
+                   HeightRequest="40"/>
+                </sf:SfTextInputLayout>
+
+
+                <Label
+             Margin="5,0,0,5"
+             Style="{StaticResource BolHalfMediumStyle}"
+             Text="{x:Static resource:AppResources.VillageHeadSecondName}" />
+                <sf:SfTextInputLayout InputViewPadding="6,5,0,5">
+                    <Entry
+                     FlexLayout.AlignSelf="Stretch"
+                     FontSize="Small"
+                     Text="{Binding EnumerationAreaClosure.VillageCommitteeHeadSecondName}"
+                     HeightRequest="40"/>
+                </sf:SfTextInputLayout>
+
+                
+                <Label
+              Margin="5,0,0,5"
+              Style="{StaticResource BolHalfMediumStyle}"
+              Text="{x:Static resource:AppResources.VillageHeadThirdName}" />
+                <sf:SfTextInputLayout InputViewPadding="6,5,0,5">
+                    <Entry
+                  FlexLayout.AlignSelf="Stretch"
+                  FontSize="Small"
+                  Text="{Binding EnumerationAreaClosure.VillageCommitteeHeadThirdName}"
+                  HeightRequest="40"/>
+                </sf:SfTextInputLayout>
+                
+                <Label
+              Margin="5,0,0,5"
+              Style="{StaticResource BolHalfMediumStyle}"
+              Text="{x:Static resource:AppResources.VillageHeadFourthName}" />
+                <sf:SfTextInputLayout InputViewPadding="6,5,0,5">
+                    <Entry
+                    FlexLayout.AlignSelf="Stretch"
+                    FontSize="Small"
+                    Text="{Binding EnumerationAreaClosure.VillageCommitteeHeadFourthName}"
+                    HeightRequest="40"/>
+                </sf:SfTextInputLayout>
+                
+
+                <Label
+              Margin="5,0,0,5"
+              Style="{StaticResource BolHalfMediumStyle}"
+              Text="{x:Static resource:AppResources.VillageHeadNationalIdNumber}" />
+                <sf:SfTextInputLayout InputViewPadding="6,5,0,5">
+                    <Entry
+                 FlexLayout.AlignSelf="Stretch"
+                 FontSize="Small"
+                 Text="{Binding EnumerationAreaClosure.VillageCommitteeHeadIdNumber}"
+                 HeightRequest="40"/>
+                </sf:SfTextInputLayout>
+                
+
+                <Label
+               Margin="5,0,0,5"
+               Style="{StaticResource BolHalfMediumStyle}"
+               Text="{x:Static resource:AppResources.VillageHeadPhoneNumber}" />
+                <sf:SfTextInputLayout InputViewPadding="6,5,0,5">
+                    <Entry
+                      FlexLayout.AlignSelf="Stretch"
+                      FontSize="Small"
+                      Text="{Binding EnumerationAreaClosure.VillageCommitteeHeadPhoneNumber}"
+                      HeightRequest="40"/>
+                </sf:SfTextInputLayout>
+                
+                <Button
+               Padding="5,5,5,5"
+               Margin="5,5,5,5"
+               BackgroundColor="{StaticResource SomaliaBlue}"
+               BorderWidth="0"
+               CornerRadius="30"
+               FontAttributes="Bold"
+               HeightRequest="40"
+               Command="{Binding CloseEnumerationAreaCommand}"
+               Text="Close Enumeration Area"
+               TextColor="White" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

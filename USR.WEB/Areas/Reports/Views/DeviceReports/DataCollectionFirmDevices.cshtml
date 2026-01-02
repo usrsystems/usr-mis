@@ -1,0 +1,154 @@
+@model USR.ViewModels.Enumerators.DataCollectionFirmDevicesViewModel
+
+@{
+    ViewData["Title"] = "Service Providers Assigned Devices";
+}
+<div class="card">
+    <div class="card-header bg-white">
+        <form class="form-paginated">
+            <partial name="Common/_ExportButtons"></partial>
+            <input type="hidden" id="option" asp-for="ExportOption" value="List">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="row row-cols-1 row-cols-md-3">
+                <div class="col form-group">
+                    <label asp-for="PartnerId" class="control-label"></label>
+                    <select asp-for="PartnerId" class="form-select" asp-items="ViewBag.PartnerId">
+                        <option value="">All</option>
+                    </select>
+                    <span asp-validation-for="PartnerId" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="DeviceSerialNumber" class="control-label"></label>
+                    <input asp-for="DeviceSerialNumber" class="form-control" />
+                    <span asp-validation-for="DeviceSerialNumber" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="Name" class="control-label"></label>
+                    <input asp-for="Name" class="form-control" />
+                </div>
+                <div class="form-group col">
+                    <label asp-for="StateId" class="control-label"></label>
+                    <select asp-for="StateId" class="form-control form-select get-regions" asp-items="ViewBag.StateId">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="RegionId" class="control-label"></label>
+                    <select asp-for="RegionId" class="form-control form-select get-districts" asp-items="ViewBag.RegionId">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="DistrictId" class="control-label"></label>
+                    <select asp-for="DistrictId" class="form-control form-select" asp-items="ViewBag.DistrictId">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="PageSize" class="control-label"></label>
+                    <select asp-for="PageSize" class="form-control form-select" asp-items="ViewBag.PageSize">
+                    </select>
+                </div>
+                <partial name="Common/_FilterButtons" />
+            </div>
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+    </div>
+    <div class="card-body p-3">
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                           Firm Name
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DataCollectionFirmDevice.Device.Name)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DataCollectionFirmDevice.Device.SerialNumber)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DataCollectionFirmDevice.Device.TypeId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DataCollectionFirmDevice.IssuedOn)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DataCollectionFirmDevice.ToBeReturnedOn)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DataCollectionFirmDevice.ReturnedOn)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DataCollectionFirmDevice.CreatedOn)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DataCollectionFirmDevice.CreatedBy)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DataCollectionFirmDevice.StatusId)
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.DataCollectionFirmDevices)
+                    {
+                                <tr>
+                                    <td>
+                                @Html.DisplayFor(modelItem => item.Partner.PartnerName)
+                                    </td>
+                                    <td>
+                                @Html.DisplayFor(modelItem => item.Device.Name)
+                                    </td>
+                                    <td>
+                                @Html.DisplayFor(modelItem => item.Device.SerialNumber)
+                                    </td>
+                                    <td>
+                                @Html.DisplayFor(modelItem => item.Device.Type.Description)
+                                    </td>
+                                    <td>
+                                @Html.DisplayFor(modelItem => item.IssuedOn)
+                                    </td>
+                                    <td>
+                                @Html.DisplayFor(modelItem => item.ToBeReturnedOn)
+                                    </td>
+                                    <td>
+                                @Html.DisplayFor(modelItem => item.ReturnedOn)
+                                    </td>
+                                    <td>
+                                @Html.DisplayFor(modelItem => item.CreatedOn)
+                                    </td>
+                                    <td>
+                                @Html.DisplayFor(modelItem => item.CreatedBy.DisplayName)
+                                    </td>
+                                     <td>
+                                @if (item.Status.Code == "Returned")
+                                {
+                                    <span class="badge rounded-pill text-bg-success">@Html.DisplayFor(modelItem => item.Status.Description)</span>
+                                }
+                                else
+                                {
+                                    <span class="badge rounded-pill text-bg-info">@Html.DisplayFor(modelItem => item.Status.Description)</span>
+                                }
+                                    </td>
+                                </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12">
+                    Page @(Model.DataCollectionFirmDevices.PageCount < Model.DataCollectionFirmDevices.PageNumber ? 0 : Model.DataCollectionFirmDevices.PageNumber) of @Model.DataCollectionFirmDevices.PageCount, Showing @(((Model.DataCollectionFirmDevices.PageNumber - 1) * Model.DataCollectionFirmDevices.PageSize) + @Model.DataCollectionFirmDevices.Count) of @Model.DataCollectionFirmDevices.TotalItemCount
+                    @Html.PagedListPager(Model.DataCollectionFirmDevices, page => Url.Action("Index", new { page = page }))
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<a asp-area="reports" asp-controller="reports" asp-action="Index" class="btn btn-default">
+    <i class="fa fa-arrow-circle-left me-2"></i>@Localizer["Back to List"]
+</a>

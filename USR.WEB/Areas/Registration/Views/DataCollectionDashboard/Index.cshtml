@@ -1,0 +1,92 @@
+﻿@model USR.ViewModels.Registration.RegDashboardViewModel
+
+@{
+    ViewData["Title"] = "Enumerator Level Registrations";
+}
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+
+        <partial name="_Form" />
+    </div>
+    <div class="card-body p-0">
+
+        @if (Model.EnumeratorStats != null)
+        {
+            <div class="card-body p-3">
+                <div class="table-responsive">
+                    <table class="data-table-card-table table mb-0">
+                        <thead class="table-light fs-7 lh-18 border-gray-300">
+                            <tr>
+                                <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                    @Html.DisplayNameFor(model => model.EnumeratorStat.UserName)
+                                </th>
+                                <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                    @Html.DisplayNameFor(model => model.EnumeratorStat.FullName)
+                                </th>
+                                <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                    @Html.DisplayNameFor(model => model.EnumeratorStat.EnumerationAreaName)
+                                </th>
+                                <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                    @Html.DisplayNameFor(model => model.EnumeratorStat.TimeSpan)
+                                </th>
+                                <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                    @Html.DisplayNameFor(model => model.EnumeratorStat.Days)
+                                </th>
+                                <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                    @Html.DisplayNameFor(model => model.EnumeratorStat.Count)
+                                </th>
+                                <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                    @Html.DisplayNameFor(model => model.EnumeratorStat.Average)
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="fs-7 lh-20">
+                            @foreach (var item in Model.EnumeratorStats)
+                            {
+                                <tr>
+                                    <td>
+                                        @Html.DisplayFor(model => item.UserName)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(model => item.FullName)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(model => item.EnumerationAreaName)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(model => item.TimeSpan)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(model => item.Days)
+                                    </td>
+
+                                    <td>
+                                        @Html.DisplayFor(model => item.Count)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(model => item.Average)
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="4">@Html.DisplayNameFor(model => Model.Total)</td>
+                                <td>@Html.DisplayFor(model => Model.Total)</td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        }
+        else
+        {
+
+
+        }
+    </div>
+</div>
+@section scripts {
+    <partial name="_Script" />
+}

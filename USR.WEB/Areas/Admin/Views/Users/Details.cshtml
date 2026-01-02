@@ -1,0 +1,164 @@
+﻿@using USR.Services.Extensions
+@model USR.Business.Models.ApplicationUser
+@{ ViewBag.Title = "User Details";
+    var userProfile = User.FindFirst("UserProfile").Value;
+    var canApprove = userProfile.Contains("USERS:APPROVAL");
+    }
+<div class="row">
+    <div class="col-md-6">
+        <table class="table table-bordered table-hover">
+            <tbody>
+                <tr>
+                    <th> User Group</th>
+                    <td> @Html.DisplayFor(model => model.Role.Name) </td>
+                </tr>
+                <tr>
+                    <th> @Html.DisplayNameFor(model => model.ExpiryDate) </th>
+                    <td> @Html.DisplayFor(model => model.ExpiryDate) </td>
+                </tr>
+                <tr>
+                    <th> @Html.DisplayNameFor(model => model.FirstName) </th>
+                    <td> @Html.DisplayFor(model => model.FirstName) </td>
+                </tr>
+                <tr>
+                    <th> @Html.DisplayNameFor(model => model.MiddleName) </th>
+                    <td> @Html.DisplayFor(model => model.MiddleName) </td>
+                </tr>
+                <tr>
+                    <th> @Html.DisplayNameFor(model => model.LastName) </th>
+                    <td> @Html.DisplayFor(model => model.LastName) </td>
+                </tr>
+                <tr>
+                    <th> @Html.DisplayNameFor(model => model.NationalIdNo) </th>
+                    <td> @Html.DisplayFor(model => model.NationalIdNo) </td>
+                </tr>
+            <tr>
+                <th> @Html.DisplayNameFor(model => model.PhoneNumber) </th>
+                <td> @Html.DisplayFor(model => model.PhoneNumber) </td>
+            </tr>
+            @if (Model.DistrictId!=null)
+            {
+                <tr>
+                    <th> @Html.DisplayNameFor(model => model.District.Region.StateId) </th>
+                    <td> @Html.DisplayFor(model => model.District.Region.State.Name) </td>
+                </tr>
+                <tr>
+                    <th> @Html.DisplayNameFor(model => model.District.RegionId) </th>
+                    <td> @Html.DisplayFor(model => model.District.Region.Name) </td>
+                </tr>
+                <tr>
+                    <th> @Html.DisplayNameFor(model => model.DistrictId) </th>
+                    <td> @Html.DisplayFor(model => model.District.Name) </td>
+                </tr>
+                @if (Model.RegistrationPointId != null)
+                {
+                    <tr>
+                        <th> @Html.DisplayNameFor(model => model.RegistrationPointId) </th>
+                        <td> @ViewBag.RegistrationCentre </td>
+                    </tr>
+                }
+
+            }
+            <tr>
+                <th> @Html.DisplayNameFor(model => model.CreatedOn) </th>
+                <td> @Html.DisplayFor(model => model.CreatedOn) </td>
+            </tr>
+
+
+            </tbody>
+        </table>
+</div>
+    </div>
+    <div class="col-md-6">
+        <div class="table-responsive">
+  <table class="table table-bordered table-hover">
+            <tbody>
+
+                <tr>
+                    <th> @Html.DisplayNameFor(model => model.ApprovedById) </th>
+                    <td> @Html.DisplayFor(model => model.ApprovedBy.FullName) </td>
+                </tr>
+                <tr>
+                    <th> @Html.DisplayNameFor(model => model.ApprovedOn) </th>
+                    <td> @Html.DisplayFor(model => model.ApprovedOn) </td>
+                </tr>
+                <tr>
+                    <th> <span> Is Account Active? </span> </th>
+                    <td> @Html.DisplayFor(model => model.IsActive)</td>
+                </tr>
+                <tr>
+                    <th> <span> Access Failed Count </span> </th>
+                    <td> @Html.DisplayFor(model => model.AccessFailedCount) </td>
+            </tr>
+            <tr>
+                <th> @Html.DisplayNameFor(model => model.ActivityDate) </th>
+                    <td> @Html.DisplayFor(model => model.ActivityDate) </td>
+            </tr> <tr>
+                <th> @Html.DisplayNameFor(model => model.LoginDate) </th>
+                <td> @Html.DisplayFor(model => model.LoginDate) </td>
+            </tr>
+            <tr>
+                <th>Last Password Change Date</th>
+                <td> @Html.DisplayFor(model => model.PasswordChangedOn) </td>
+            </tr>
+</table>
+    </div>
+</div>
+
+@if (Model.Role?.Name != "System")
+{
+    <div class="row">
+        <div class="col-md-12">
+            <div class="col-md-2">
+                <a asp-action="Index" class="btn btn-white pull-left fs-7 lh-20 me-3"><i class="fa fa-chevron-circle-left"></i> @Localizer["Back"]</a>
+            </div>
+
+
+         @*   @if (Model.Id != User.GetUserId())
+            {
+                if (Model.IsActive)
+                {
+                    if (Model.LockoutEnabled && Model.LockoutEnd > DateTime.UtcNow)
+                    {
+                        <div class="col-md-2">
+                            <form asp-action="UnLock" asp-route-id="@Model.Id" class="form-inline">
+                                <input type="submit" value="Unlock" onclick="return confirm('Are you sure you want to Unlock the account?');" class="btn btn-primary col-md-12" />
+                            </form>
+                        </div>
+                    }
+                }
+                if (Model.IsActive)
+                {
+                    <div class="col-md-2">
+                        <form asp-action="Deactivate" asp-route-id="@Model.Id" class="form-inline">
+                            <input type="submit" value="Deactivate" onclick="return confirm('Are you sure you want to Deactivate the account?');" class="btn btn-primary col-md-12" />
+                        </form>
+                    </div>
+                }
+                if (Model.IsActive)
+                {
+                    if (Model.LoginDate == null)
+                    {
+                        <div class="col-md-2">
+                            <a class="btn btn-primary" asp-action="ResendActivationEmail" asp-route-id="@Model.Id"><i class="fa fa-recycle"></i> Resend Activation Email</a>
+                        </div>
+                    }
+                }
+                if (!Model.IsActive && Model.IsApproved)
+                {
+                    <div class="col-md-2">
+                        <form asp-action="Activate" asp-route-id="@Model.Id" class="form-inline">
+                            <input type="submit" value="Activate" onclick="return confirm('Are you sure you want to Activate this Account?');" class="btn btn-primary col-md-12" />
+                        </form>
+                    </div>
+                }
+                if (!Model.IsApproved && canApprove)
+                {
+                <div class="col-md-2">
+                    <a asp-action="Approve" class="modal-link btn btn-primary col-md-12" asp-route-id="@Model.Id"><i class="fa fa-check"></i> Approve</a>
+                </div>
+                }
+            }*@
+        </div>
+    </div>
+}

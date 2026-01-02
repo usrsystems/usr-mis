@@ -1,0 +1,257 @@
+﻿@model USR.ViewModels.PartnerDataRequest.DataRequestViewModel
+
+@{
+    var title = $"Approve Data Request - {Model.Partner.PartnerName}";
+    ViewData["Title"] = @title;
+
+    var userProfile = User.FindFirst("UserProfile").Value;
+    var canApprove = userProfile.Contains("DATA REQUESTS:APPROVAL");
+}
+<div class="form-group row">
+    <div class="col-sm-4">
+        <label asp-for="Partner.PartnerName" class="control-label"></label>
+        <input asp-for="Partner.PartnerName" class="form-control" disabled />
+    </div>
+    <div class="col-sm-4">
+        <label asp-for="DataRequest.CreatedOn" class="control-label"></label>
+        <input asp-for="DataRequest.CreatedOn" class="form-control" disabled />
+    </div>
+    <div class="col-sm-4">
+        <label asp-for="DataRequest.Status.Description" class="control-label"></label>
+        <input asp-for="DataRequest.Status.Description" class="form-control" disabled />
+    </div>
+    <div class="col-sm-4">
+        <label asp-for="DataUrgencyId" class="control-label"></label>
+        <input asp-for="DataRequest.DataUrgency.Description" class="form-control" disabled />
+    </div>
+    <div class="col-sm-4">
+        <label asp-for="ExludePreviousHouseholdsId" class="control-label"></label>
+        <input asp-for="DataRequest.ExludePreviousHouseholds.Description" class="form-control" disabled />
+    </div>
+    <div class="col-sm-4">
+        <label asp-for="WelfareScoreExpressionId" class="control-label"></label>
+        <input asp-for="DataRequest.WelfareScoreExpression.Code" class="form-control" disabled />
+    </div>
+    <div class="col-sm-4">
+        <label asp-for="TargetHouseholds" class="control-label"></label>
+        <input asp-for="DataRequest.TargetHouseholds" class="form-control" disabled />
+    </div>
+    <div class="col-sm-4">
+        <label asp-for="WelfareScore" class="control-label"></label>
+        <input asp-for="DataRequest.WelfareScore" class="form-control" disabled />
+    </div>
+    <div class="col-sm-4">
+        <label asp-for="WelfareScore2" class="control-label"></label>
+        <input asp-for="DataRequest.WelfareScore2" class="form-control" disabled />
+    </div>
+    <div class="col-sm-4">
+        <label asp-for="DataTypeId" class="control-label"></label>
+        <input asp-for="DataRequest.DataType.Description" class="form-control" disabled />
+    </div>
+    <div class="col-sm-4">
+        <label asp-for="DataFormatId" class="control-label"></label>
+        <input asp-for="DataRequest.DataFormat.Description" class="form-control" disabled />
+    </div>
+    <div class="col-sm-4">
+        <label asp-for="CRFFormatTypeId" class="control-label"></label>
+        <input asp-for="DataRequest.CRFFormatType.Description" class="form-control" disabled />
+    </div>
+</div>
+<div class="form-group row">
+    <div class="col-sm-8">
+        <label asp-for="ApprovalRemarks" class="control-label"></label>
+        <textarea asp-for="DataRequest.StatusChangeRemarks" class="form-control" disabled></textarea>
+    </div>
+</div>
+
+<div class="row"><h6>Data Request GeoLocations</h6></div>
+<hr />
+<div class="data-table-card card overflow-hidden">
+
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table id="table-filter" class="data-table-card-table table mb-3">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                <thead>
+                    <tr>
+                        <th>
+                            State Name
+                        </th>
+                        <th>
+                            Region Name
+                        </th>
+                        <th>
+                            District Name
+                        </th>
+                        <th>
+                            Village Name
+                        </th>
+                </thead>
+                <tbody>
+                        @foreach (var item in Model.DataRequestGeolocations)
+                        {
+                        <tr>
+                            <td>
+                                    @Html.DisplayFor(modelItem => item.State)
+                            </td>
+                            <td>
+                                    @Html.DisplayFor(modelItem => item.Region)
+                            </td>
+                            <td>
+                                    @Html.DisplayFor(modelItem => item.District)
+                            </td>
+                            <td>
+                                    @Html.DisplayFor(modelItem => item.Community)
+                            </td>
+                        </tr>
+                        }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<hr />
+<form asp-action="Approval">
+    @if (Model.DataRequestFields.Count > 0)
+    {
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table id="table-filter" class="data-table-card-table table mb-3">
+                    <thead class="table-light fs-7 lh-18 border-gray-300">
+                        <tr>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Id)
+                            </th>
+                            <th>
+                                Requested Field Name
+                            </th>
+                            <th>
+                                Field Approved
+                            </th>
+                            <th>
+                                Approve Fields
+                                <input type="checkbox" id="select_all_fields" />&nbsp;&nbsp;
+
+                            </th>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.DataRequestFields)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Id)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.FieldName)
+                                </td>
+                                <td>
+                                    @(item.IsAllowed == true ? "Yes" : "No")
+                                </td>
+                                <td align="center">
+                                    <input name="SelectedColumns[]" type="checkbox" id="@item.FieldName" class="checkbox" value="@item.Id">
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    }
+    <hr />
+    @if (Model?.DataRequest?.Status?.Code == "Pending" && canApprove)
+    {
+        <div class="form-group row">
+            <div class="col-md-12 pull-right">
+                <div class="card panel-default">
+                    <div class="card-body">
+                        <div class="card-heading">
+                            <h4 class="card-title">
+                                Approve Data Request
+                            </h4>
+                        </div>
+                        <input type="hidden" asp-for="Id" />
+                        <div class="row">
+                            <div class="form-group col-sm-4">
+                                <label asp-for="WelfareScoreExpressionId" class="control-label"></label>
+                                <select asp-for="WelfareScoreExpressionId" id="WelfareScoreExpressionId" name="WelfareScoreExpressionId" class="form-control form-select" asp-items="ViewBag.WelfareScoreExpressionId">
+                                    <option value=" ">Select Score Experssion</option>
+                                </select>
+                                <span asp-validation-for="WelfareScoreExpressionId" class="text-danger"></span>
+                            </div>
+                            <div class="form-group col-sm-4 d-none" id="WelfareScoresdiv">
+                                <label asp-for="WelfareScore" class="control-label"></label>
+                                <input asp-for="WelfareScore" id="WelfareScore" name="WelfareScore" class="form-control" />
+                                <span asp-validation-for="WelfareScore" class="text-danger"></span>
+                            </div>
+                            <div class="form-group col-sm-4 d-none" id="WelfareScore2div">
+                                <label asp-for="WelfareScore2" class="control-label"></label>
+                                <input asp-for="WelfareScore2" id="WelfareScore2" name="WelfareScore2" class="form-control" />
+                                <span asp-validation-for="WelfareScore2" class="text-danger"></span>
+                            </div>
+                            <div class="form-group col-sm-4">
+                                <label asp-for="TargetHouseholds" class="control-label"></label>
+                                <input asp-for="TargetHouseholds" id="TargetHouseholds" name="TargetHouseholds" class="form-control" />
+                                <span asp-validation-for="TargetHouseholds" class="text-danger"></span>
+                            </div>
+                            <div class="form-group col-sm-4 required">
+                                <label asp-for="StatusId" class="control-label"></label>
+                                <select asp-for="StatusId" class="form-control required" required asp-items="ViewBag.StatusId">
+                                    <option value=" ">Select Status</option>
+                                </select>
+                                <span asp-validation-for="StatusId" class="text-danger"></span>
+                            </div>
+                            <div class="form-group col-sm-12 required">
+                                <label asp-for="StatusChangeRemarks" class="control-label"></label>
+                                <textarea asp-for="StatusChangeRemarks" class="form-control required" required></textarea>
+                                <span asp-validation-for="StatusChangeRemarks" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-group padding-top-30">
+            <partial name="Common/_SaveFooter" />
+        </div>
+    }
+</form>
+@section Scripts {
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#select_all_fields').on('click', function () {
+                if (this.checked) {
+                    $('.checkbox').each(function () {
+                        this.checked = true;
+                    });
+                } else {
+                    $('.checkbox').each(function () {
+                        this.checked = false;
+                    });
+                }
+            });
+
+            $('.checkbox').on('click', function () {
+                if ($('.checkbox:checked').length == $('.checkbox').length) {
+                    $('#select_all_fields').prop('checked', true);
+                } else {
+                    $('#select_all_fields').prop('checked', false);
+                }
+            });
+
+            $(document).on("change", "#WelfareScoreExpressionId",
+                function (e) {
+                    var working = "<span id ='spin' ><i class='fa fa-spinner fa-spin fa-3x fa-fw'></i></span>";
+                    var datatype = $('#WelfareScoreExpressionId').find(":selected").text();
+                    // Show the WelfareScoresdiv always
+                    $('#WelfareScoresdiv').removeClass('d-none');
+                    // Check the value of datatype
+                    if (datatype == "Between") {
+                        $('#WelfareScore2div').removeClass('d-none'); // Show WelfareScore2div
+                    } else {
+                        $('#WelfareScore2div').addClass('d-none'); // Hide WelfareScore2div
+                    }
+                });
+        });
+    </script>
+}

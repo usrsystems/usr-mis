@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage Padding="10"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QA.Mobile.Views.LogoutPage"
+             xmlns:resource="clr-namespace:QA.Mobile.Translations"
+             Title="{x:Static resource:AppResources.LogoutofUSR}" 
+            Shell.NavBarIsVisible="False">
+
+    <ContentPage.Content>
+        <VerticalStackLayout Padding="20" Spacing="20">
+            <Image Source="molsalogo.png"  HorizontalOptions="Center" VerticalOptions="Center"/>
+            <Label Text="{x:Static resource:AppResources.LogoutInstructions}"
+               FontSize="14"
+               HorizontalOptions="Center"
+               TextColor="Gray"
+               Padding="5"
+               VerticalOptions="Center"/>
+            <VerticalStackLayout Padding="10" Spacing="15">
+                <Button 
+                    Command="{Binding LogOutCommand}"
+                    Text="Logout of USR Mobile App"
+                    BackgroundColor="{StaticResource SomaliaDarkOrange}"
+                    TextColor="White"
+                    CornerRadius="30"
+                    HeightRequest="50"
+                    FontSize="18"
+                    HorizontalOptions="Fill"/>
+
+                <Button 
+                    Command="{Binding CancelLogoutCommand}"
+                    Text="Cancel"
+                    BackgroundColor="{StaticResource SomaliaOrange}"
+                    TextColor="White"
+                    CornerRadius="30"
+                    HeightRequest="50"
+                    FontSize="18"
+                    HorizontalOptions="Fill"/>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ContentPage.Content>
+</ContentPage>

@@ -1,0 +1,100 @@
+﻿@model USR.ViewModels.Enumerators.CreateEnumeratorDevicesViewModel
+@{
+    ViewData["Title"] = "Assign Device";
+}
+<style>
+    legend {
+        font-size: 11px;
+        padding-left: 10px
+    }
+</style>
+
+<div class="card">
+    <div class="card-body mb-3">
+        <form asp-action="ConfirmDeviceAssigned">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="row row-cols-1 row-cols-4 align-items-end">
+                <div class="form-group col required">
+                    <label asp-for="UserTypeId" class="control-label"></label>
+                    <select asp-for="UserTypeId" class="form-control filter-list form-select required" asp-items="ViewBag.UserTypeId" aria-hidden="false" required>
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="UserTypeId" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="PartnerId" class="control-label"></label>
+                    <select asp-for="PartnerId" class="form-control filter-list form-select get-registrationplans required" required asp-items="ViewBag.PartnerId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="PartnerId" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="RegistrationPlanId" class="control-label"></label>
+                    <select asp-for="RegistrationPlanId" class="form-control filter-list form-select get-plan-states required" required asp-items="ViewBag.RegistrationPlanId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="RegistrationPlanId" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="StateId" class="control-label"></label>
+                    <select asp-for="StateId" class="form-control filter-list form-select get-plan-districts required" required asp-items="ViewBag.StateId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="StateId" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="DistrictId" class="control-label"></label>
+                    <select asp-for="DistrictId" class="form-control filter-list form-select get-enumeration-areas required" required asp-items="ViewBag.DistrictId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="DistrictId" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="EnumerationAreaId" class="control-label"></label>
+                    <select asp-for="EnumerationAreaId" class="form-control filter-list form-select get-enumerators-without-devices required" required asp-items="ViewBag.EnumerationAreaId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="EnumerationAreaId" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="EnumeratorId" class="control-label"></label>
+                    <select asp-for="EnumeratorId" class="form-control filter-list form-select required" required asp-items="ViewBag.EnumeratorId">
+                        <option value="">Select Enumerator</option>
+                    </select>
+                    <span asp-validation-for="EnumeratorId" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="DeviceId" class="control-label"></label>
+                    <select asp-for="DeviceId" class="form-control filter-list form-select required" required asp-items="ViewBag.DeviceId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="DeviceId" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="IssuedOn" class="control-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-regular fa-calendar"></i>
+                        </span>
+                        <input type="text" asp-for="IssuedOn" autocomplete="off" required class="form-control required no-typing date-picker" />
+                    </div>
+                    <span asp-validation-for="IssuedOn" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="ToBeReturnedOn" class="control-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-regular fa-calendar"></i>
+                        </span>
+                        <input type="text" asp-for="ToBeReturnedOn" autocomplete="off" required class="form-control required no-typing date-future" />
+                    </div>
+                    <span asp-validation-for="ToBeReturnedOn" class="text-danger"></span>
+                </div>
+            </div>
+            <partial name="Common/_SaveFooter" />
+        </form>
+    </div>
+</div>
+
+
+

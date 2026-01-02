@@ -1,0 +1,22 @@
+@{var userProfile = User.FindFirst("UserProfile").Value;} 
+<div class="wizard-navbar">
+    <ul class="wizard-steps">
+        <li><a class="home" asp-action="Index" asp-controller="Dashboard" asp-area="Admin"><span class="wz-number">A</span> <span class="wz-label">@Localizer["At A Glance"]</span></a></li>
+        @if (userProfile.Contains("DASHBOARDS:HOUSEHOLDS"))
+        {
+            <li><a class="households" asp-action="Index" asp-controller="Households" asp-area="Dashboards"><span class="wz-number">B</span> <span class="wz-label">@Localizer["Enrolled Households"]</span></a></li>
+        }
+        @if (userProfile.Contains("DASHBOARDS:GRIEVANCES"))
+        {
+            <li><a class="grievances" asp-action="Index" asp-controller="Grievances" asp-area="Dashboards"><span class="wz-number">C</span> <span class="wz-label">@Localizer["Payments"]</span></a></li>
+        }
+        @if (userProfile.Contains("DASHBOARDS:MAPS"))
+        {
+            <li><a class="maps" asp-action="Index" asp-controller="Maps" asp-area="Dashboards"><span class="wz-number">D</span> <span class="wz-label">@Localizer["Changes"]</span></a></li>
+        }
+        @if (userProfile.Contains("DASHBOARDS:MAPS"))
+        {
+            <li><a class="maps" asp-action="Index" asp-controller="Maps" asp-area="Dashboards"><span class="wz-number">E</span> <span class="wz-label">@Localizer["Household Exits"]</span></a></li>
+        }
+    </ul>
+</div>

@@ -1,0 +1,3 @@
+ALTER SEQUENCE communities_id_seq RESTART WITH 1044
+
+SELECT nextval('communities_id_seq');

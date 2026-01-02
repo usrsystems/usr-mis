@@ -1,0 +1,47 @@
+﻿@model USR.ViewModels.Enumerators.ServiceProviderDocumentsViewModel
+
+@{
+    ViewData["Title"] = "Upload Service Provider Document";
+    Layout = "_LayoutPopupBig";
+
+    var userProfile = User.FindFirst("UserProfile").Value;
+    var canApprove = userProfile.Contains("PARTNERS:APPROVAL");
+}
+
+<style>
+    .form-group.required .control-label:after {
+        content: " *";
+        color: red;
+    }
+</style>
+
+<div class="modal-body">
+    <form asp-action="UploadDocument" method="post" enctype="multipart/form-data" asp-route-id="@Model.Partner.Id">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="row row-cols-1 row-cols-md-2">
+            <div class="col form-group">
+                <label asp-for="DocumentTypeCode" class="control-label"></label>
+                <select asp-for="DocumentTypeCode" class="form-control form-select required" asp-items="ViewBag.DocumentTypes" required>
+                </select>
+                <span asp-validation-for="DocumentTypeCode" class="text-danger"></span>
+            </div>
+            <div class="col form-group">
+                <label asp-for="Document" class="control-label"></label>
+                <input asp-for="Document" type="file" class="form-control required" required />
+                <span asp-validation-for="Document" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="model-footer">
+            <div class="col d-flex justify-content-between">
+                <a asp-action="Details" asp-route-id="@Model.Partner.Id" class="btn btn-default">
+                    <i class="fa fa-step-backward"></i> Back to Details
+                </a>
+                <button type="submit" id="buttonSave" class="btn btn-primary fs-7 lh-20">
+                    <i class="fa fa-paper-plane"></i>
+                    Save
+                </button>
+            </div>
+        </div>
+    </form>
+</div>

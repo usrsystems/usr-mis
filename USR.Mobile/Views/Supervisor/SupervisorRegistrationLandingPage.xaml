@@ -1,0 +1,187 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="USR.Mobile.Views.Supervisor.SupervisorRegistrationLandingPage"
+             xmlns:resource="clr-namespace:USR.Mobile.Translations"
+             Title="{x:Static resource:AppResources.HouseholdRegistrations}">
+    <ScrollView>
+        <VerticalStackLayout Margin="0,20,0,0" Spacing="80" Padding="10">
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" 
+               VerticalOptions="Center"
+               HorizontalOptions="Center"
+               HeightRequest="30"  
+               Scale="2.0" />
+
+            <Border Stroke="#CCCCCC"
+            StrokeThickness="1"
+            BackgroundColor="White"
+            Padding="10"
+            Margin="10"
+            StrokeShape="RoundRectangle 10,10,10,10"
+            HorizontalOptions="FillAndExpand">
+
+                <VerticalStackLayout Spacing="12">
+                    <!-- Section Header -->
+                    <Label Text="{x:Static resource:AppResources.HouseholdsReviewed}" FontSize="20"
+               FontAttributes="Bold"
+               TextColor="Black"
+               Padding="5,0" />
+
+                    <!-- Household Registrations -->
+                    <Border Padding="10"
+                BackgroundColor="{StaticResource ButtonDarkOrange}"
+                Stroke="#DDDDDD"
+                HeightRequest="{OnPlatform Android=90, iOS=100, WinUI=120}"
+                HorizontalOptions="FillAndExpand">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding LoadPendingRegistrationsCommand}" />
+                        </Border.GestureRecognizers>
+
+                        <Grid HorizontalOptions="FillAndExpand" VerticalOptions="CenterAndExpand">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="3*" />
+                                <ColumnDefinition Width="1*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Label Grid.Column="0"
+                       Text="{x:Static resource:AppResources.RegistrationsPendingReviews}"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       VerticalTextAlignment="Center"
+                       HorizontalOptions="StartAndExpand"
+                       TextColor="White" />
+
+                            <Label Grid.Column="1"
+                       Text="{Binding PendingRecordsCount}"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       VerticalTextAlignment="Center"
+                       HorizontalOptions="EndAndExpand"
+                       TextColor="White" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Declined Household Registrations -->
+                    <Border Padding="10"
+                BackgroundColor="{StaticResource ButtonSomaliaOrange}"
+                Stroke="#DDDDDD"
+                HeightRequest="{OnPlatform Android=90, iOS=100, WinUI=120}"
+                HorizontalOptions="FillAndExpand">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding LoadDeclinedRegistrationsCommand}" />
+                        </Border.GestureRecognizers>
+
+                        <Grid HorizontalOptions="FillAndExpand" VerticalOptions="CenterAndExpand">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="3*" />
+                                <ColumnDefinition Width="1*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Label Grid.Column="0"
+                       Text="{x:Static resource:AppResources.DeclinedHouseholds}"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       VerticalTextAlignment="Center"
+                       HorizontalOptions="StartAndExpand"
+                       TextColor="White" />
+
+                            <Label Grid.Column="1"
+                       Text="{Binding DeclinedRecordsCount}"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       VerticalTextAlignment="Center"
+                       HorizontalOptions="EndAndExpand"
+                       TextColor="White" />
+                        </Grid>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+
+            <Border Stroke="#CCCCCC"
+              StrokeThickness="1"
+              BackgroundColor="White"
+              Padding="10"
+              Margin="10"
+              StrokeShape="RoundRectangle 10,10,10,10"
+              HorizontalOptions="FillAndExpand">
+
+                <VerticalStackLayout Spacing="12">
+                    <!-- Section Header -->
+                    <Label Text="{x:Static resource:AppResources.ReviewedHouseholds}" FontSize="20"
+                     FontAttributes="Bold"
+                     TextColor="Black"
+                     Padding="5,0" />
+                    <!-- Household Registrations -->
+                    <Border Padding="10"
+                      BackgroundColor="{StaticResource KenyaGreen}"
+                      Stroke="#DDDDDD"
+                      HeightRequest="{OnPlatform Android=90, iOS=100, WinUI=120}"
+                      HorizontalOptions="FillAndExpand">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding LoadCompleteRegistrationsCommand}" />
+                        </Border.GestureRecognizers>
+
+                        <Grid HorizontalOptions="FillAndExpand" VerticalOptions="CenterAndExpand">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="3*" />
+                                <ColumnDefinition Width="1*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Label Grid.Column="0"
+                 Text="{x:Static resource:AppResources.ApprovedHouseholdRegistrations}"
+                 FontSize="18"
+                 FontAttributes="Bold"
+                 VerticalTextAlignment="Center"
+                 HorizontalOptions="StartAndExpand"
+                 TextColor="White" />
+
+                            <Label Grid.Column="1"
+                 Text="{Binding CompletedRecordsCount}"
+                 FontSize="20"
+                 FontAttributes="Bold"
+                 VerticalTextAlignment="Center"
+                 HorizontalOptions="EndAndExpand"
+                 TextColor="White" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Rejected Household Registrations -->
+                    <Border Padding="10"
+                      BackgroundColor="OrangeRed"
+                      Stroke="#DDDDDD"
+                      HeightRequest="{OnPlatform Android=90, iOS=100, WinUI=120}"
+                      HorizontalOptions="FillAndExpand">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding LoadRejectedRegistrationsCommand}" />
+                        </Border.GestureRecognizers>
+
+                        <Grid HorizontalOptions="FillAndExpand" VerticalOptions="CenterAndExpand">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="3*" />
+                                <ColumnDefinition Width="1*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Label Grid.Column="0"
+                 Text="{x:Static resource:AppResources.RejectedHouseholRegistrations}"
+                 FontSize="18"
+                 FontAttributes="Bold"
+                 VerticalTextAlignment="Center"
+                 HorizontalOptions="StartAndExpand"
+                 TextColor="White" />
+
+                            <Label Grid.Column="1"
+                 Text="{Binding RejectedRecordsCount}"
+                 FontSize="20"
+                 FontAttributes="Bold"
+                 VerticalTextAlignment="Center"
+                 HorizontalOptions="EndAndExpand"
+                 TextColor="White" />
+                        </Grid>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

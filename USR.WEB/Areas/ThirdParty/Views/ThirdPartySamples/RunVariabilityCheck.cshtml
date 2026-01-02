@@ -1,0 +1,52 @@
+﻿@using Microsoft.AspNetCore.Mvc.TagHelpers
+@using USR.ViewModels.ThirdParty
+@using USR.ViewModels.VariabilityCheck
+@using X.Web.PagedList
+@model VariabilityCheckViewModel
+@{
+    ViewBag.Title = $"Run Variability Check";
+    Layout = "_LayoutPopup";
+}
+<form enctype="multipart/form-data" asp-action="RunVariabilityCheckConfirmed">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="SampleHeaderId" />
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="form-group row">
+                    <div class="col-sm-6">
+                        <label class="control-label"> State</label>
+                        <input asp-for="ThirdPartySampleHeaders.EnumerationArea.RegistrationPlanDistrict.District.Region.State.Name" class="form-control" disabled />
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="control-label"> Region</label>
+                        <input asp-for="ThirdPartySampleHeaders.EnumerationArea.RegistrationPlanDistrict.District.Region.Name" class="form-control" disabled />
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="control-label"> District</label>
+                        <input asp-for="ThirdPartySampleHeaders.EnumerationArea.RegistrationPlanDistrict.District.Name" class="form-control" disabled />
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="control-label">Enumeration Area Name</label>
+                        <input asp-for="ThirdPartySampleHeaders.EnumerationArea.Name" class="form-control" disabled />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <div class="form-group row">
+            <div class="col d-flex justify-content-between">
+                <a asp-action="Index" class="btn btn-default">
+                    <i class="fa fa-step-backward"></i> Back to List
+                </a>
+                <button type="submit" id="buttonSave" class="btn btn-primary fs-7 lh-20">
+                    <i class="fa fa-paper-plane"></i>
+                    Run Variability Check
+                </button>
+            </div>
+        </div>
+
+    </div>
+</form>

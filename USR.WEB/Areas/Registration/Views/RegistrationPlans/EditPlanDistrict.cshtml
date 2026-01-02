@@ -1,0 +1,136 @@
+﻿@model USR.ViewModels.Registration.EditPlanDistrictVm
+@{
+    Layout = "_LayoutPopupBig";
+    var isInitialPlan = Model.RegistrationPlanDistrict.StartDate == null;
+    ViewBag.Title = "Update Registration Plan District";
+}
+<form asp-route-id="@Model.RegistrationPlanDistrict.Id" method="post">
+    <div class="modal-body">
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <div class="row row-cols-1 row-cols-md-4 align-items-end">
+            <div class="form-group col required">
+                <label class="control-label">Name</label>
+                <input asp-for="RegistrationPlanDistrict.District.Name" class="form-control" disabled />
+            </div>
+            @if (isInitialPlan)
+            {
+                <div class="form-group col required">
+                    <label asp-for="StartDate" class="control-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-regular fa-calendar"></i>
+                        </span>
+                        <input type="text" asp-for="StartDate" autocomplete="off" class="form-control required no-typing date-future" />
+                    </div>
+                    <span asp-validation-for="StartDate" class="text-danger"></span>
+                </div>
+                <div class="form-group col required">
+                    <label asp-for="EndDate" class="control-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-regular fa-calendar"></i>
+                        </span>
+                        <input type="text" asp-for="EndDate" autocomplete="off" class="form-control required no-typing date-future" />
+
+                    </div>
+                    <span asp-validation-for="EndDate" class="text-danger"></span>
+                </div>
+                <div class="form-group col required">
+                    <label asp-for="HouseholdPopulation" class="control-label"></label>
+                    <input asp-for="HouseholdPopulation" class="form-control" onblur="ValidatePopulation()" />
+                    <span asp-validation-for="HouseholdPopulation" class="text-danger"></span>
+
+                </div>
+            }
+            else
+            {
+                <div class="form-group col required">
+                    <label asp-for="ProposedStartDate" class="control-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-regular fa-calendar"></i>
+                        </span>
+                        <input type="text" asp-for="ProposedStartDate" autocomplete="off" class="form-control required no-typing date-future" />
+                    </div>
+                    <span asp-validation-for="ProposedStartDate" class="text-danger"></span>
+                </div>
+                <div class="form-group col required">
+                    <label asp-for="ProposedEndDate" class="control-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-regular fa-calendar"></i>
+                        </span>
+                        <input type="text" asp-for="ProposedEndDate" autocomplete="off" class="form-control required no-typing date-future" />
+
+                    </div>
+                    <span asp-validation-for="ProposedEndDate" class="text-danger"></span>
+                </div>
+                <div class="form-group col required">
+                    <label asp-for="ProposedHouseholdPopulation" class="control-label"></label>
+                    <input asp-for="ProposedHouseholdPopulation" class="form-control" onblur="ValidatePopulation(false)" />
+                    <span asp-validation-for="ProposedHouseholdPopulation" class="text-danger"></span>
+
+                </div>
+            }
+
+            <div class="form-group col required">
+                <label asp-for="StatusId" class="control-label"></label>
+                <select asp-for="StatusId" class="form-control form-select" asp-items="ViewBag.StatusId"></select>
+                <span asp-validation-for="StatusId" class="text-danger"></span>
+            </div>
+            @if (!isInitialPlan)
+            {
+                <div class="form-group col required">
+                    <label asp-for="Comments" class="control-label"></label>
+                    <div class="input-group">
+                        <input type="text" asp-for="Comments" autocomplete="off" class="form-control required" />
+                    </div>
+                    <span asp-validation-for="Comments" class="text-danger"></span>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="modal-footer">
+        <div class="d-flex justify-content-between align-items-center " style="width: 100%;">
+            <a asp-action="Districts"
+            asp-route-id="@Model.RegistrationPlanDistrict.RegistrationPlanState.Id" 
+            class="btn btn-default btn-white">
+                <i class="fa fa-step-backward"></i> Back to Districts
+            </a>
+            <button type="submit" id="buttonSave" class="btn btn-primary fs-7 lh-20">
+                <i class="fa fa-paper-plane"></i>
+                Save
+            </button>
+        </div>
+    </div>
+   
+
+</form>
+<input type="hidden" id="hdnPopulation" value="@ViewBag.planPopulation" />
+
+
+
+@section scripts {
+    <script type="text/javascript" src="~/js/bootstrap-multiselect.js"></script>
+    <link rel="stylesheet" href="~/css/bootstrap-multiselect.css" type="text/css" />
+    <script>
+        function ValidatePopulation(initialPlan = true) {
+
+            const householdCount = document.querySelector(initialPlan ? '[name="HouseholdPopulation"]' : '[name="ProposedHouseholdPopulation"]').value;
+  
+            const communityPopulation = document.getElementById('hdnPopulation').value;
+            //alert(communityPopulation);
+
+            if(householdCount > 0 && communityPopulation>0)
+            {
+                // Calculate percentage deviation
+                const percentageDeviation = ((householdCount - communityPopulation) / communityPopulation) * 100;
+
+                // Display the result
+                Swal.fire("Percentage Deviation between cluster households population and district household population is: " + percentageDeviation.toFixed(2) + "%");
+
+            }
+
+        }
+    </script>
+}

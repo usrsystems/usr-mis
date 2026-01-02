@@ -1,0 +1,109 @@
+﻿@using USR.Business.Models
+@using Microsoft.AspNetCore.Mvc.Localization
+@using USR.Business.Models
+@inject IViewLocalizer Localizer
+
+@model IEnumerable<PartnerUser>
+
+@{
+    ViewData["Title"] = "Partner Users";
+
+    var userProfile = User.FindFirst("UserProfile").Value;
+    var canApprove = userProfile.Contains("THIRD PARTY USERS:APPROVAL");
+    var canCreate = userProfile.Contains("THIRD PARTY USERS:CREATE");
+}
+
+@if (canCreate)
+{
+    @section buttons {
+        <a asp-action="CreatePartnerUser" class="btn btn-primary"><i class="fa fa-plus"></i> Create New</a>
+    }
+}
+
+<div class="card-body p-0">
+    <div class="table-responsive">
+        <table id="table-filter" class="data-table-card-table table mb-3">
+            <thead class="table-light fs-7 lh-18 border-gray-300">
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Email)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.FirstName)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.SecondName)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.ThirdName)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.IsAdmin)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.IsActive)
+                    </th>
+                    @if (canApprove)
+                    {
+                            <th class="text-center">Approve</th>
+                    }
+                    <th class="text-center">Edit</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                        <tr>
+                            <td>
+                            @Html.DisplayFor(modelItem => item.Email)
+                            </td>
+                            <td>
+                            @Html.DisplayFor(modelItem => item.FirstName)
+                            </td>
+                            <td>
+                            @Html.DisplayFor(modelItem => item.SecondName)
+                            </td>
+                            <td>
+                            @Html.DisplayFor(modelItem => item.ThirdName)
+                            </td>
+                            <td>
+                            @if (item.IsAdmin)
+                            {
+                                        <span>YES</span>
+                            }
+                            else
+                            {
+                                        <span>NO</span>
+                            }
+                            </td>
+                            <td>
+                            @if (item.IsActive)
+                            {
+                                        <span>YES</span>
+                            }
+                            else
+                            {
+                                        <span>NO</span>
+                            }
+                            </td>
+                        @if (canApprove)
+                        {
+                                    <td class="text-center">
+                                @if (item.IsActive == false)
+                                {
+                                                <a asp-action="ApprovePartnerUser" class="fa fa-thumbs-up" asp-route-id="@item.Id"></a>
+                                }
+                                    </td>
+                        }
+                            <td class="text-center">
+                                <a asp-action="EditPartnerUser" asp-route-id="@item.Id" class="fa fa-pencil"></a>
+                            </td>
+                        </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="form-group col-md-12">
+    <a asp-action="Index" class="btn btn-default pull-left"><i class="fa fa-step-backward"></i> Back to List</a>
+</div>

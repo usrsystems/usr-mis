@@ -1,0 +1,122 @@
+﻿@using X.Web.PagedList
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model USR.ViewModels.Registration.MigrationViewModel
+@{
+    ViewData["Title"] = "Data Migration";
+    string ApprovalClass (string status)
+    {
+        if (status == "Approved") return "text-bg-success";
+        else if (status == "Pending") return "text-bg-warning";
+        else if (status == "Rejected") return "text-bg-danger";
+        else return "text-bg-secondary";
+    }
+}
+@section buttons {
+    <a asp-action="Sync" class="btn btn-primary"><i class="fa fa-refresh"></i> Synchronize Database</a>
+    <a asp-action="Welfare" class="btn btn-primary"><i class="fa fa-refresh"></i> Run Welfare Computation</a>
+    <a asp-action="Import" class="btn btn-primary"><i class="fa fa-upload"></i> Import</a>
+
+}
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <p><strong>Clean Unique Households:</strong> @Html.DisplayFor(modelItem => Model.Clean)  &nbsp;&nbsp;&nbsp;<strong> Households With Exceptions:</strong> @Html.DisplayFor(modelItem => Model.TotalExceptions)</p>
+    </div>
+    <div class="card-body p-0">
+        <div class="responsive-table">
+            <table class="data-table-card-table table mb-3">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">@Html.DisplayNameFor(model => model.Import.Id)</th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">@Html.DisplayNameFor(model => model.Import.FileTypeId)</th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">@Html.DisplayNameFor(model => model.Import.Records)</th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">@Html.DisplayNameFor(model => model.Import.WithExceptions)</th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">@Html.DisplayNameFor(model => model.Import.Clean)</th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">@Html.DisplayNameFor(model => model.Import.CRFVersion)</th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">@Html.DisplayNameFor(model => model.Import.Phase)</th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">@Html.DisplayNameFor(model => model.Import.StatusId)</th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">@Html.DisplayNameFor(model => model.Import.CreatedById)</th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">@Html.DisplayNameFor(model => model.Import.CreatedOn)</th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">@Html.DisplayNameFor(model => model.Import.ApprovedById)</th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">@Html.DisplayNameFor(model => model.Import.ApprovedOn)</th>
+                        <th class="text-dark fw-medium bg-gray-300 fit" scope="col">View</th>
+                        <th class="text-dark fw-medium bg-gray-300 fit" scope="col">Exceptions Summary</th>
+                        <th class="text-dark fw-medium bg-gray-300 fit" scope="col">Exceptions Details</th>
+                        <th class="text-dark fw-medium bg-gray-300 fit" scope="col">Download <br />Unique Clean</th>
+                        <th class="text-dark fw-medium bg-gray-300 fit" scope="col">Download <br />Exceptions</th>
+                        <th class="text-dark fw-medium bg-gray-300 fit" scope="col">Approve</th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.Imports)
+                    {
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => item.Id)</td>
+                            <td>@Html.DisplayFor(modelItem => item.FileType.Description)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Records)</td>
+                            <td>@Html.DisplayFor(modelItem => item.WithExceptions)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Clean)</td>
+                            <td>@Html.DisplayFor(modelItem => item.CRFVersion)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Phase)</td>
+                            <td>
+                                <span class="badge rounded-pill @ApprovalClass(item.Status.Description)">
+                                    @Html.DisplayFor(modelItem => item.Status.Description)
+                                </span>
+                            </td>
+                            <td>@Html.DisplayFor(modelItem => item.CreatedBy.DisplayName)</td>
+                            <td>@Html.DisplayFor(modelItem => item.CreatedOn)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ApprovedBy.DisplayName)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ApprovedOn)</td>
+                            <td class="text-center">
+                                <a asp-action="Details" class="fa fa-eye" asp-route-id="@item.Id"></a>
+                            </td>
+                            @if (item.FileType.Description == "Household Members")
+                            {
+                                <td class="text-center">
+                                    <a asp-action="HouseholdMembersSummaryExceptions" class="fa fa-eye" asp-route-id="@item.Id"></a>
+                                </td>
+                            }
+                            else
+                            {
+                                <td class="text-center">
+                                    <a asp-action="HouseholdSummaryExceptions" class="fa fa-eye" asp-route-id="@item.Id"></a>
+                                </td>
+                            }
+
+                            <td class="text-center">
+                                <a asp-action="Report" class="fa fa-eye" asp-route-id="@item.Id"></a>
+                            </td>
+                            <td class="text-center">
+                                <a asp-action="DownloadClean" class="fa fa-download" asp-route-id="@item.Id"></a>
+                            </td>
+                            <td class="text-center">
+                                <a asp-action="DownloadExceptions" class="fa fa-download" asp-route-id="@item.Id"></a>
+                            </td>
+
+                            <td class="text-center">
+                                @if (item.Status.Description.Equals("Pending"))
+                                {
+                                    <a asp-action="Approve" class="fa fa-check modal-link" asp-route-id="@item.Id"></a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12">
+                    Page @(Model.Imports.PageCount < Model.Imports.PageNumber ? 0 : Model.Imports.PageNumber) of @Model.Imports.PageCount, Showing @(((Model.Imports.PageNumber - 1) * Model.Imports.PageSize) + @Model.Imports.Count) of @Model.Imports.TotalItemCount
+
+                    <div class="pull-right">
+                        @Html.PagedListPager(Model.Imports, page => Url.Action("Index", new { page = page }))
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,40 @@
+﻿@model USR.ViewModels.Registration.PmtProgressVm
+@{
+    ViewData["Title"] = "PMT Computation Progress";
+}
+<div class="row">
+
+    <div class="col-md-6">
+        <table class="table table-bordered">
+            <tr>
+                <td> <strong>Total</strong></td>
+                <td>
+                    @Html.DisplayFor(modelItem => Model.Total)
+                </td>
+            </tr>
+            <tr>
+                <td> <strong>Done</strong></td>
+                <td>
+                    @Html.DisplayFor(modelItem => Model.Done)
+                </td>
+            </tr>
+            <tr>
+                <td> <strong>Remaining</strong></td>
+                <td>
+                    @Html.DisplayFor(modelItem => Model.Remaining)
+                </td>
+            </tr>
+        </table>
+        <div class="modal-footer">
+            <a href="~/admin/datamigration/pmtprogress" class="btn btn-primary float-end pull-right">Refresh</a>
+        </div>
+    </div>
+</div>
+
+
+@section scripts{
+
+
+    <script type="text/javascript"></script>
+
+}

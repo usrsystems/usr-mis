@@ -1,0 +1,240 @@
+﻿@{
+    ViewData["Title"] = "Additional Reports";
+}
+<div class="page-content-body">
+    <div class="row justify-content-center justify-content-md-start">
+        <div class="col-md-6 d-flex">
+            <div class="card mt-3 w-100 equal-height">
+                <div class="card-body">
+                    <h3 class="h5 lh-28 mb-3 fw-semibold text-center text-gray-900">Household Registration Reports</h3>
+                    <ul class="list-group">
+                        <li class="list-group-item d-flex align-items-center">
+                            <i class="bi bi-file-earmark-text me-3" style="font-size: 1.5rem;"></i>
+                            <div class="d-flex justify-content-between w-100">
+                                <span>Registered Households Report</span>
+                                <a asp-action="RegisteredHouseholds" class="badge bg-success rounded-pill text-decoration-none">View</a>
+                            </div>
+                        </li>
+                        <li class="list-group-item d-flex align-items-center">
+                            <i class="bi bi-file-earmark-bar-graph me-3" style="font-size: 1.5rem;"></i>
+                            <div class="d-flex justify-content-between w-100">
+                                <span>Enumerators Analysis</span>
+                                <a asp-action="EnumeratorStatistics" class="badge bg-success rounded-pill text-decoration-none">View</a>
+                            </div>
+                        </li>
+                        <li class="list-group-item d-flex align-items-center">
+                            <i class="bi bi-file-earmark-bar-graph me-3" style="font-size: 1.5rem;"></i>
+                            <div class="d-flex justify-content-between w-100">
+                                <span>Enumerators Households Summary</span>
+                                <a asp-action="EnumeratorHouseholdsSizeSummary" class="badge bg-success rounded-pill text-decoration-none">View</a>
+                            </div>
+                        </li>
+                        <li class="list-group-item d-flex align-items-center">
+                            <i class="bi bi-file-earmark-pdf me-3" style="font-size: 1.5rem;"></i>
+                            <div class="d-flex justify-content-between w-100">
+                                <span>Households With Welfare Score Report</span>
+                                <a asp-action="HouseholdsWithPMT" class="badge bg-success rounded-pill text-decoration-none">View</a>
+                            </div>
+                        </li>
+                        <li class="list-group-item d-flex align-items-center">
+                            <i class="bi bi-file-earmark-excel me-3" style="font-size: 1.5rem;"></i>
+                            <div class="d-flex justify-content-between w-100">
+                                <span>Registration Estimates Report</span>
+                                <a asp-action="RegistrationEstimates" class="badge bg-success rounded-pill text-decoration-none">View</a>
+                            </div>
+                        </li>
+                        <li class="list-group-item d-flex align-items-center">
+                            <i class="bi bi-file-earmark-excel me-3" style="font-size: 1.5rem;"></i>
+                            <div class="d-flex justify-content-between w-100">
+                                <span> Productivity Report</span>
+                                <a asp-action="ProductivityReport" class="badge bg-success rounded-pill text-decoration-none">View</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 d-flex">
+            <div class="card mt-3 w-100 equal-height">
+                <div class="card-body">
+                    <h3 class="h5 lh-28 mb-3 fw-semibold text-center text-gray-900">DCT Reports</h3>
+                    <ul class="list-group">
+                        <li class="list-group-item d-flex align-items-center">
+                            <i class="bi bi-file-earmark-text me-3" style="font-size: 1.5rem;"></i>
+                            <div class="d-flex justify-content-between w-100">
+                                <span>Device Positions Report</span>
+                                <a asp-controller="devicereports" asp-action="index" class="badge bg-success rounded-pill text-decoration-none">View</a>
+                            </div>
+                        </li>
+                        <li class="list-group-item d-flex align-items-center">
+                            <i class="bi bi-file-earmark-text me-3" style="font-size: 1.5rem;"></i>
+                            <div class="d-flex justify-content-between w-100">
+                                <span>Data Collection Firm Devices Report</span>
+                                <a asp-controller="devicereports" asp-action="datacollectionfirmdevices" class="badge bg-success rounded-pill text-decoration-none">View</a>
+                            </div>
+                        </li>
+                        <li class="list-group-item d-flex align-items-center">
+                            <i class="bi bi-file-earmark-text me-3" style="font-size: 1.5rem;"></i>
+                            <div class="d-flex justify-content-between w-100">
+                                <span>DCT Devices Report</span>
+                                <a asp-controller="devicereports" asp-action="enumeratordevices" class="badge bg-success rounded-pill text-decoration-none">View</a>
+                            </div>
+                        </li>
+                        <li class="list-group-item d-flex align-items-center">
+                            <i class="bi bi-file-earmark-text me-3" style="font-size: 1.5rem;"></i>
+                            <div class="d-flex justify-content-between w-100">
+                                <span>Enumerator Analysis Report</span>
+                                <a asp-action="enumeratorstatistics" class="badge bg-success rounded-pill text-decoration-none">View</a>
+                            </div>
+                        </li>
+                        <li class="list-group-item d-flex align-items-center">
+                            <i class="bi bi-file-earmark-text me-3" style="font-size: 1.5rem;"></i>
+                            <div class="d-flex justify-content-between w-100">
+                                <span>Enumerator Households Summary</span>
+                                <a asp-action="enumeratorhouseholdssizesummary" class="badge bg-success rounded-pill text-decoration-none">View</a>
+                            </div>
+                        </li>
+                        <li class="list-group-item d-flex align-items-center">
+                            <i class="bi bi-file-earmark-excel me-3" style="font-size: 1.5rem;"></i>
+                            <div class="d-flex justify-content-between w-100">
+                                <span>DCT Productivity Report</span>
+                                <a asp-action="Index" asp-controller="ProductivityReport" asp-area="Performance" class="badge bg-success rounded-pill text-decoration-none">View</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 d-flex">
+            <div class="card mt-3 w-100 equal-height">
+                <div class="card-body">
+                    <h3 class="h5 lh-28 mb-3 fw-semibold text-center text-gray-900">Grievance Reports</h3>
+                    <ul class="list-group">
+                        <li class="list-group-item d-flex align-items-center">
+                            <i class="bi bi-file-earmark-text me-3" style="font-size: 1.5rem;"></i>
+                            <div class="d-flex justify-content-between w-100">
+                                <span>Grievances Report</span>
+                                <a asp-area="reports" asp-controller="grievances" asp-action="additional" class="badge bg-success rounded-pill text-decoration-none">View</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 d-flex">
+            <div class="card mt-3 w-100 equal-height">
+                <div class="card-body">
+                    <h3 class="h5 lh-28 mb-3 fw-semibold text-center text-gray-900">Third Party Registration Reports</h3>
+                    <ul class="list-group">
+                        <li class="list-group-item d-flex align-items-center">
+                            <i class="bi bi-file-earmark-text me-3" style="font-size: 1.5rem;"></i>
+                            <div class="d-flex justify-content-between w-100">
+                                <span>Registered Households Report</span>
+                                <a asp-action="RegisteredHouseholds" asp-controller="ThirdPartyReports" class="badge bg-success rounded-pill text-decoration-none">View</a>
+                            </div>
+                        </li>
+                        <li class="list-group-item d-flex align-items-center">
+                            <i class="bi bi-file-earmark-bar-graph me-3" style="font-size: 1.5rem;"></i>
+                            <div class="d-flex justify-content-between w-100">
+                                <span>Enumerators Analysis</span>
+                                <a asp-action="EnumeratorStatistics" asp-controller="ThirdPartyReports" class="badge bg-success rounded-pill text-decoration-none">View</a>
+                            </div>
+                        </li>
+                        <li class="list-group-item d-flex align-items-center">
+                            <i class="bi bi-file-earmark-excel me-3" style="font-size: 1.5rem;"></i>
+                            <div class="d-flex justify-content-between w-100">
+                                <span>Registration Estimates Report</span>
+                                <a asp-action="RegistrationEstimates" asp-controller="ThirdPartyReports" class="badge bg-success rounded-pill text-decoration-none">View</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 d-flex">
+            <div class="card mt-3 w-100 equal-height">
+                <div class="card-body">
+                    <h3 class="h5 lh-28 mb-3 fw-semibold text-center text-gray-900">Data Request Reports</h3>
+                    <ul class="list-group">
+                        <li class="list-group-item d-flex align-items-center">
+                            <i class="bi bi-file-earmark-text me-3" style="font-size: 1.5rem;"></i>
+                            <div class="d-flex justify-content-between w-100">
+                                <span>Data Request Shared Households Report</span>
+                                <a asp-action="DataRequestSharedHouseholds" class="badge bg-success rounded-pill text-decoration-none">View</a>
+                            </div>
+                        </li>
+                        <li class="list-group-item d-flex align-items-center">
+                            <i class="bi bi-file-earmark-bar-graph me-3" style="font-size: 1.5rem;"></i>
+                            <div class="d-flex justify-content-between w-100">
+                                <span>Households Pending Sharing Report</span>
+                                <a asp-action="HouseholdsPendingSharing" class="badge bg-success rounded-pill text-decoration-none">View</a>
+                            </div>
+                        </li>
+                        <li class="list-group-item d-flex align-items-center">
+                            <i class="bi bi-file-earmark-pdf me-3" style="font-size: 1.5rem;"></i>
+                            <div class="d-flex justify-content-between w-100">
+                                <span>Households Shared Pending Feedback</span>
+                                <a asp-action="HouseholdsSharedPendingFeedBack" class="badge bg-success rounded-pill text-decoration-none">View</a>
+                            </div>
+                        </li>
+                        <li class="list-group-item d-flex align-items-center">
+                            <i class="bi bi-file-earmark-pdf me-3" style="font-size: 1.5rem;"></i>
+                            <div class="d-flex justify-content-between w-100">
+                                <span>Households Shared With Feedback</span>
+                                <a asp-action="HouseholdsSharedWithFeedBack" class="badge bg-success rounded-pill text-decoration-none">View</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 d-flex">
+            <div class="card mt-3 w-100 equal-height">
+                <div class="card-body">
+                    <h3 class="h5 lh-28 mb-3 fw-semibold text-center text-gray-900">Integrated Beneficiary Registry Reports</h3>
+                    <ul class="list-group">
+                        <li class="list-group-item d-flex align-items-center">
+                            <i class="bi bi-file-earmark-text me-3" style="font-size: 1.5rem;"></i>
+                            <div class="d-flex justify-content-between w-100">
+                                <span>Enrolled Beneficiaries Report</span>
+                                <a asp-controller="IBRReports" asp-action="EnrolledBeneficiaries" class="badge bg-success rounded-pill text-decoration-none">View</a>
+                            </div>
+                        </li>
+                        <li class="list-group-item d-flex align-items-center">
+                            <i class="bi bi-file-earmark-bar-graph me-3" style="font-size: 1.5rem;"></i>
+                            <div class="d-flex justify-content-between w-100">
+                                <span>Exited Beneficiaries</span>
+                                <a asp-controller="IBRReports" asp-action="ExitedBeneficiaries" class="badge bg-success rounded-pill text-decoration-none">View</a>
+                            </div>
+                        </li>
+                        <li class="list-group-item d-flex align-items-center">
+                            <i class="bi bi-file-earmark-pdf me-3" style="font-size: 1.5rem;"></i>
+                            <div class="d-flex justify-content-between w-100">
+                                <span>Beneficiary Payments Report </span>
+                                <a asp-controller="IBRReports" asp-action="BeneficiaryPayments" class="badge bg-success rounded-pill text-decoration-none">View</a>
+                            </div>
+                        </li>
+                        <li class="list-group-item d-flex align-items-center">
+                            <i class="bi bi-file-earmark-pdf me-3" style="font-size: 1.5rem;"></i>
+                            <div class="d-flex justify-content-between w-100">
+                                <span>Beneficiary Analysis Report </span>
+                                <a asp-controller="IBRReports" asp-action="BeneficiaryAnalysis" class="badge bg-success rounded-pill text-decoration-none">View</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .equal-height {
+        display: flex;
+        flex-direction: column;
+    }
+
+        .equal-height .card-body {
+            flex-grow: 1;
+        }
+</style>

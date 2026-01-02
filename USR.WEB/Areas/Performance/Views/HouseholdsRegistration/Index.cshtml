@@ -1,0 +1,85 @@
+﻿@model USR.ViewModels.PerformanceTracking.RegPerformanceViewModel
+
+@{
+    ViewData["Title"] = "Households Registrations";
+}
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <partial name="_Form" />
+    </div>
+    <div class="card-body p-0">
+
+        @if (Model.HouseholdsByCommunitys != null)
+        {
+            <div class="table-responsive">
+                <table id="table-sort" class="data-table-card-table table mb-0">
+                    <thead class="table-light fs-7 lh-18 border-gray-300">
+                        <tr>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.HouseholdsByCommunity.State)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.HouseholdsByCommunity.Region)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.HouseholdsByCommunity.District)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.HouseholdsByCommunity.Community)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.HouseholdsByCommunity.Registered)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                View
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="fs-7 lh-20">
+                        @foreach (var item in Model.HouseholdsByCommunitys)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(model => item.State)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(model => item.Region)
+                                </td>
+
+                                <td>
+                                    @Html.DisplayFor(model => item.District)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(model => item.Community)
+                                </td>
+
+                                <td>
+                                    @Html.DisplayFor(model => item.Registered)
+                                </td>
+                                <td class="text-center">
+                                    <a asp-action="HouseholdsDetails" class="fa fa-eye" asp-route-CommunityId="@item.CommunityId"></a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        }
+        else
+        {
+
+
+        }
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12">
+                    Page @(Model.HouseholdsByCommunitys.PageCount < Model.HouseholdsByCommunitys.PageNumber ? 0 : Model.HouseholdsByCommunitys.PageNumber) of
+                    @Model.HouseholdsByCommunitys.PageCount, Showing @(((Model.HouseholdsByCommunitys.PageNumber - 1) * Model.HouseholdsByCommunitys.PageSize) + @Model.HouseholdsByCommunitys.Count) of @Model.HouseholdsByCommunitys.TotalItemCount @Html.PagedListPager(Model.HouseholdsByCommunitys, page => Url.Action("Index", new { page = page }))
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

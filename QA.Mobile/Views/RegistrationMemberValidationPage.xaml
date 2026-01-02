@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage   xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                xmlns:resource="clr-namespace:QA.Mobile.Translations"
+                xmlns:sf="http://schemas.syncfusion.com/maui/toolkit"
+                x:Class="QA.Mobile.Views.RegistrationMemberValidationPage"
+                Title="{x:Static resource:AppResources.HouseholdConfirmations}"
+                Padding="10">
+    <ScrollView>
+        <VerticalStackLayout Margin="2,0,0,2" Spacing="15">
+            <Label Text="{x:Static resource:AppResources.RandomQuestionNote}" 
+                   FontSize="16" FontAttributes="Bold"  HorizontalTextAlignment="Center"/>
+            <VerticalStackLayout x:Name="QuestionsStack" Padding="10" Spacing="20" />
+
+
+            <VerticalStackLayout StyleClass="StandardSpacing, StandardPadding" >
+                <Button 
+                        IsEnabled="{Binding IsNotBusy}"
+                        BackgroundColor="{x:StaticResource SomaliaOrange}"
+                        Text="{x:Static resource:AppResources.ConfirmHouseholdDetail}" 
+                        Clicked="OnSubmitClicked">
+                </Button>
+                <ActivityIndicator x:Name="Loader" 
+                        IsRunning="{Binding IsBusy}" 
+                        Scale="2.0" 
+                        HeightRequest="30"  
+                        StyleClass="quarter" />
+                <Label Text="{Binding Message}" 
+                           IsVisible="{Binding IsBusy}" 
+                           VerticalOptions="Center"  
+                           HorizontalOptions="Center" 
+                           StyleClass="three-quarter" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

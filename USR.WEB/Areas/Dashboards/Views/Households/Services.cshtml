@@ -1,0 +1,242 @@
+﻿@model USR.ViewModels.Dashboards.HouseholdsDashboardsViewModel
+
+@{ ViewData["Title"] = "Access  to services"; }
+
+<div id="container">
+    <div class="row">
+        <div class="col-md-12">
+            <partial name="Common/_DashboardsMenu" />
+        </div>
+    </div>
+    <div class="row m-tb-30">
+        <partial name="_FilterForm"/>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card panel-primary">
+                <div class="card-body">
+                    <div class="chart col-md-12" id="primary-school">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card panel-primary">
+                <div class="card-body">
+                    <div class="chart col-md-12" id="health-facility">
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-4">
+        <div class="col-md-10 col-md-offset-1">
+            <div class="card panel-primary">
+                <div class="card-body">
+                    <div class="chart col-md-12" id="visits">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+      
+    </div>
+
+
+</div>
+
+
+@section scripts
+{
+    <partial name="_HighCharts"/>
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            var data = JSON.parse($('#data').val());
+            householdsChart(data);
+
+            function householdsChart(data) {
+                Highcharts.chart('primary-school', {
+                    chart: {
+                        type: 'pie'
+                    },
+                    exporting: {
+                        showTable: true
+                    },
+                    title: {
+                        text: 'Primary school (non-Qur’anic) located within a 30 minute walk'
+                    },
+                    colors: colors,
+                    tooltip: {
+                        pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>'
+                    },
+
+                    plotOptions: {
+                        pie: {
+                            allowPointSelect: true,
+                            showInLegend: true,
+                            cursor: 'pointer',
+                            dataLabels: {
+                                enabled: true,
+                                format: '<b>{point.name}</b>: {point.percentage:.1f} %',
+                                style: {
+                                    color: (Highcharts.theme && Highcharts.theme.contrastTextColor) || 'black'
+                                }
+                            }
+                        }
+                    },
+                    series: [{
+                        name: 'Total',
+                        colorByPoint: true,
+                        data: [
+                            {
+                                name: 'Yes',
+                                y: data.rs.PrimarySchoolYes
+                            },
+                            {
+                                name: 'No',
+                                y: data.rs.PrimarySchoolNo
+                            }
+                        ]
+                    }]
+                });
+                Highcharts.chart('health-facility', {
+                    chart: {
+                        type: 'pie'
+                    },
+                    exporting: {
+                        showTable: true
+                    },
+                    title: {
+                        text: 'Health facility located within 5 km from your house'
+                    },
+                    colors: colors,
+                    tooltip: {
+                        pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>'
+                    },
+
+                    plotOptions: {
+                        pie: {
+                            allowPointSelect: true,
+                            showInLegend: true,
+                            cursor: 'pointer',
+                            dataLabels: {
+                                enabled: true,
+                                format: '<b>{point.name}</b>: {point.percentage:.1f} %',
+                                style: {
+                                    color: (Highcharts.theme && Highcharts.theme.contrastTextColor) || 'black'
+                                }
+                            }
+                        }
+                    },
+                    series: [{
+                        name: 'Total',
+                        colorByPoint: true,
+                        data: [
+                            {
+                                name: 'Yes',
+                                y: data.rs.PrimarySchoolYes
+                            },
+                            {
+                                name: 'No',
+                                y: data.rs.PrimarySchoolNo
+                            }
+                        ]
+                    }]
+                });
+
+               Highcharts.chart('visits', {
+                    chart: {
+                        type: 'column',styledMode: true,
+                    },
+                    exporting: {
+                        showTable: true
+                    },
+                    title: {
+                        text: 'Village visits by a mobile clinic/health provider unit',
+                        style: {
+                            fontWeight: 'bold',
+                            fontSize: '14px'
+                        }
+                    },
+                    colors: colors,
+                    xAxis: {
+                        crosshair: true,
+                        categories: ['No.']
+                    },
+                    yAxis: {
+                        min: 0,
+                        //// max: max,
+                        labels: {
+                            formatter: function () {
+                                return this.value;
+                            }
+                        },
+                        title: {
+                            text: ''
+                        },
+                        stackLabels: {
+                            enabled: true,
+                            style: {
+                                fontWeight: 'bold',
+                                color: (Highcharts.theme && Highcharts.theme.textColor) || 'gray'
+                            }
+                        }
+                    },
+                    legend: {
+                        align: 'center',
+                        //x: -30,
+                        verticalAlign: 'bottom',
+                        y: 5,
+                        floating: false,
+                        backgroundColor: (Highcharts.theme && Highcharts.theme.background2) || 'white',
+                        borderColor: '#CCC',
+                        borderWidth: 1,
+                        shadow: false
+                    },
+                    tooltip: {
+                        headerFormat: ' ',
+                        pointFormat: '<b>{series.name}</b>: {point.y}'
+                    },
+                    plotOptions: {
+                        column: {
+                            pointWidth: 65,
+                            cursor: 'pointer',
+                            dataLabels: {
+                                enabled: true,
+                                color: (Highcharts.theme && Highcharts.theme.dataLabelsColor) || 'gray',
+                            }
+                        }
+                    },
+                    series: [{
+                        name: 'Monthly',
+                        data: [data.rs.Monthly]
+                    }, {
+                        name: 'Once in 2-4 months',
+                        data: [data.rs.Once24]
+                    }, {
+                        name: 'Twice a year',
+                        data: [data.rs.Twice]
+                    }, {
+                        name: 'Once a year',
+                        data: [data.rs.Yearly]
+                    }, {
+                        name: 'Less than once a year',
+                        data: [data.rs.YearLess]
+                    }, {
+                        name: 'Never',
+                        data: [data.rs.Never]
+                    }
+
+                    ]
+                });
+}
+
+
+});
+
+    </script>
+}

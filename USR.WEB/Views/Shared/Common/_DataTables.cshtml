@@ -1,0 +1,28 @@
+﻿<link rel="stylesheet" href="~/css/buttons.dataTables.css" />
+<link rel="stylesheet" href="~/css/dataTables.bootstrap.min.css" />
+<script src="~/Scripts/datatables/jquery.dataTables.min.js"></script>
+<script src="~/Scripts/datatables/dataTables.bootstrap.min.js"></script>
+<script src="~/Scripts/datatables/dataTables.buttons.min.js"></script>
+<script src="~/Scripts/datatables/jszip/jszip.min.js"></script>
+<script src="~/Scripts/datatables/pdfmake/pdfmake.min.js"></script>
+<script src="~/Scripts/datatables/pdfmake/vfs_fonts.js"></script>
+<script src="~/Scripts/datatables/buttons.html5.js"></script>
+<script src="~/js/sweetalert2@11.js"></script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#table-filter,.table-filter').DataTable({
+            // dom: 'lBfrtip',
+            dom: 'lfrtip',
+
+            "pageLength": 10,
+            "order": [],
+            "ordering": false,
+            "oLanguage": {
+                "oPaginate": {
+                    "sPrevious": "<i class='fa fa-angle-double-left'></i>",
+                    "sNext": "<i class='fa fa-angle-double-right'></i>"
+                }
+            },
+        });
+    });
+</script>

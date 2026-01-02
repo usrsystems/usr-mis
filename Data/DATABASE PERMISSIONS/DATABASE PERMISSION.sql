@@ -1,0 +1,25 @@
+CREATE LOGIN LesothoSystemAdmin
+WITH PASSWORD = 'L3s0th0!Adm#92x',
+     CHECK_POLICY = ON;
+GO
+
+
+USE LESOTHOMOGYSDMISSA;
+GO
+
+CREATE USER LesothoMISAdmin FOR LOGIN LesothoAdmin;
+GO
+
+ALTER ROLE db_datareader ADD MEMBER LesothoMISAdmin;
+ALTER ROLE db_datawriter ADD MEMBER LesothoMISAdmin;
+
+
+DENY VIEW ANY DATABASE TO LesothoAdmin;
+
+
+
+USE LESOTHOMOGYSD;
+GO
+
+CREATE USER MOGYSADMIN FOR LOGIN LesothoSystemAdmin;
+GO

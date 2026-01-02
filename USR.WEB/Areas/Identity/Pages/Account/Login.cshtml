@@ -1,0 +1,182 @@
+﻿@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Log in";
+    var isTestEnv = Configuration["Settings:Environment"] == "Development";
+    var bannerText = isTestEnv ? "🚧TEST USR MIS" : "✅ PRODUCTION USR MIS";
+    var bannerColor = isTestEnv ? "bg-danger" : "bg-success";
+    Layout = "_LayoutLogin";
+}
+<section class="login-section position-relative">
+    <figure class="bg-img position-absolute start-0 top-0 bottom-0 w-100 z-1">
+        <img src="~/front/assets/imgs/recent-assets/children_playing.jpg" alt="USR MOLSA">
+    </figure>
+    <div class="row g-0 justify-content-end position-relative z-2">
+        <div class="login-section-form-col col-md-7 min-vh-100">
+            <div class="login-section-form-col-in h-100 p-5 p-md-8  d-flex flex-column">
+
+                <div class="login-section-form-wrap m-auto text-center">
+
+                    <a href="/" class="d-block mb-8">
+                        <img src="~/front/assets/imgs/design-assets/usr-logo.svg" alt="USR MOLSA" class="img-fluid" />
+                    </a>
+                    <div class="container-fluid @bannerColor py-2 mb-3">
+                        <div class="row">
+                            <div class="col text-center">
+                                <span class="text-white fw-semibold fs-4">@bannerText</span>
+                            </div>
+                        </div>
+                    </div>
+                    <h1 class="text-gray-900 h3 fw-semibold mb-3">@ViewBag.Title</h1>
+                    <div class="mb-8">
+                        <p>Welcome back! Please enter your details.</p>
+                    </div>
+
+                    <form id="login-form" class="login-section-form js-form-validate text-start" asp-route-returnurl="@ViewData["ReturnUrl"]" method="post">
+                        <input type="hidden" name="ReturnUrl" value="@ViewData["ReturnUrl"]" />
+                        <div asp-validation-summary="All" class="text-danger"></div>
+                        <div class="mb-4">
+                            <label for="loginEmail" class="form-label fs-7 text-gray-800">Email</label>
+                            <div class="form-control-wrap">
+                                <input type="email" class="form-control" id="loginEmail" placeholder="Enter your email" required asp-for="Input.Email" autocomplete="email" />
+                            </div>
+                            <span asp-validation-for="Input.Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-2">
+                            <label for="loginPassword" class="form-label fs-7 text-gray-800">Password</label>
+                            <div class="form-control-wrap">
+                                <input type="password" class="form-control" id="Password" placeholder="Enter your password" required asp-for="Input.Password" autocomplete="current-password" />
+                            </div>
+                            <span asp-validation-for="Input.Password" class="text-danger"></span>
+                        </div>
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" value="" id="show-password">
+                            <small>
+                                <label class="form-check-label" for="flexCheckDefault">
+                                    Show Password
+                                </label>
+                            </small>
+                        </div>
+
+                        <div class="input-group mb-6">
+                            <div class="input-group-prepend">
+                                <img id="captcha-spinner" src="~/front/assets/imgs/content-images/iphone-spinner.svg" alt="Refresh page to load Captcha code" height="70" width="70">
+                            </div>
+                            <div class="input-group-prepend">
+                                <img id="captcha-code" src="~/get-captcha-image" alt="Refresh page to load Captcha code" width="272" height="70">
+                            </div>
+                            <input asp-for="Input.CaptchaCode" id="CaptchaCode" placeholder="Type captcha code here" class="form-control" />
+                            <a role="button" id="captcha-refresh" class="input-group-append refresh">
+                                <span class="input-group-text"><i class="fa fa-refresh"></i></span>
+                            </a>
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <span asp-validation-for="Input.CaptchaCode" class="text-danger"></span>
+                            <span class="text-danger">@ViewBag.CaptchaErrorMessage </span>
+                        </div>
+
+                        <input type="hidden" id="recaptcha-response" name="RecaptchaResponse" />
+
+                        <div class="mb-6 d-flex justify-content-between">
+                            <a class="link-primary link-underline-opacity-0 fw-semibold fs-7 lh-20" id="forgot-password" asp-page="./ForgotPassword">
+                                <label asp-for="Input.ForgotPassword" class="control-label"></label>
+                            </a>
+                            <a asp-area="" asp-controller="Partners" asp-action="Create" class="link-primary link-underline-opacity-0 fw-semibold fs-7 lh-20">
+                                <label asp-for="Input.PartnerRegister" class="control-label"></label>
+                            </a>
+                        </div>
+
+                        <div class="d-grid">
+                            <button class="btn btn-primary js-submit-btn" type="submit" id="submit">Sign In</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="dropdown d-flex justify-content-end">
+                    <button class="btn btn-lg btn-outline-gray-900 text-gray-800 bg-transparent dropdown-toggle d-flex align-items-center justify-content-center" id="color-mode-theme" type="button" aria-expanded="false" data-bs-toggle="dropdown" data-bs-display="static" aria-label="Toggle theme (auto)">
+
+                        <span class="theme-icon-active">
+                            <i class="text-gray-800"></i>
+                        </span>
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="color-mode-theme-text">
+                        <li>
+                            <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light" aria-pressed="false">
+
+
+                                <span class="me-3 fs-6 color-mode-theme-item-icon">
+                                    <i class="bi bi-brightness-high"></i>
+                                </span>
+                                <span class="fw-medium fs-7 lh-20 color-mode-theme-item-text">Light</span>
+
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark" aria-pressed="false">
+
+                                <span class="me-3 fs-6 color-mode-theme-item-icon">
+                                    <i class="bi bi-moon"></i>
+                                </span>
+                                <span class="fw-medium fs-7 lh-20 color-mode-theme-item-text">Dark</span>
+
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="auto" aria-pressed="true">
+
+                                <span class="me-3 fs-6 color-mode-theme-item-icon">
+                                    <i class="bi bi-laptop"></i>
+                                </span>
+                                <span class="fw-medium fs-7 lh-20 color-mode-theme-item-text">Auto</span>
+
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#show-password').on('click', function () {
+                var type = $('#Password').attr('type');
+                if (type === "password" && $('#show-password').is(':checked')) {
+                    $('#Password').prop('type', 'text');
+                } else {
+                    $('#Password').prop('type', 'password');
+                }
+            });
+            const $captchaImg = $("#captcha-code");
+            const $captchaSpinner = $('#captcha-spinner');
+
+            // Initially hide spinner if image already loaded or cached
+            if ($captchaImg[0].complete && $captchaImg[0].naturalHeight !== 0) {
+                $captchaSpinner.hide();
+            }
+            $('#captcha-refresh').on('click', function (e) {
+                e.preventDefault();
+                $captchaSpinner.show();
+                $captchaImg.hide().attr("src", "/get-captcha-image?timestamp=" + new Date().getTime());
+                
+            });
+            $('#login-form').submit(function () {
+                $('#loading-spinner').show().fadeTo("fast", 0.6);
+            })
+            $captchaImg.off('load').on('load', function () {
+                $captchaSpinner.hide();
+                $(this).fadeIn();
+            });
+            $captchaImg.on('error', function () {
+                $captchaSpinner.hide();
+                $captchaImg.removeAttr("src").attr("alt", "Failed to load captcha");
+            });
+        });
+    </script>
+}

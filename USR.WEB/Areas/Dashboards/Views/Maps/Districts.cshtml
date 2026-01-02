@@ -1,0 +1,100 @@
+﻿@{ ViewData["Title"] = "Maps"; }
+<link href="~/css/dashboard.css" rel="stylesheet" />
+<div id="container">
+    <div class="row">
+        <div class="col-md-12">
+            <partial name="Common/_DashboardsMenu" />
+        </div>
+    </div>
+    <div class="row m-tb-30">
+        <partial name="_FilterForm" />
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card panel-primary">
+                <div class="card-body">
+                    <div class="chart col-md-12" id="vaccination">
+                        <div id="map-container"></div>
+                        <input type="hidden" id="geojson" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts
+{
+    <script src="https://code.highcharts.com/maps/highmaps.js"></script>
+    <script src="https://code.highcharts.com/modules/data.js"></script>
+    <script src="https://code.highcharts.com/maps/modules/exporting.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('.btn-filter-dashboard').on('click', getData);
+            var root = $('#RootUrl').val();
+            setTimeout(function () {
+                $('#PeriodId').val('@ViewBag.CurrentPeriodId');
+                $('#IndicatorId').val('@ViewBag.CurrentIndicatorId');
+
+                $.getJSON('/gis/SO_Districts_1991.json', function (geojson) {
+                    $('#geojson').val(JSON.stringify(geojson));
+                    getData(); // Fetch chart data once geojson is ready
+                });
+            }, 100);
+        });
+
+        // Optional: Add error handler for robustness
+        function ajaxError(xhr, status, error) {
+            console.error('AJAX Error:', status, error);
+            alert('Something went wrong while loading the map data.');
+        }
+
+        function getData() {
+            $.post('Maps/Districts', {
+                'Id': 1
+            })
+            .done(function (data) {
+                console.log("Data received:", data);
+                setTimeout(function () {
+                    BeneficiariesMaps(data);
+                }, 10);
+            })
+            .fail(ajaxError);
+        }
+
+        function BeneficiariesMaps(data) {
+            Highcharts.mapChart('map-container', {
+                title: {
+                    text: 'Registered Households'
+                },
+                mapNavigation: {
+                    enabled: true
+                },
+                tooltip: {
+                    headerFormat: '',
+                    pointFormat: '{point.properties.District}<br>No. of Households: {point.value}'
+                },
+                colorAxis: {
+                    minColor: '#d9f0a3',
+                    maxColor: '#005a32'
+                },
+                series: [{
+                    data: data,
+                    mapData: JSON.parse($('#geojson').val()),
+                    joinBy: ["Dis_code", "code"],
+                    name: 'District Data',
+                    states: {
+                        hover: {
+                            color: '#a4edba'
+                        }
+                    },
+                    dataLabels: {
+                        enabled: true,
+                        format: '{point.properties.Region}<br />{point.value}'
+                    }
+                }]
+            });
+        }
+    </script>
+}

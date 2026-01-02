@@ -1,0 +1,92 @@
+﻿@using System.Data
+@model USR.ViewModels.Registration.MigrationImportViewModel
+@{
+    ViewData["Title"] = "Import";
+}
+
+<form asp-action="Import" enctype="multipart/form-data">
+    <div class="form-horizontal">
+        @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+        <div class="form-group">
+            <div class="row">
+                <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="FileTypeId" class="control-label">File Type</label>
+                    <select asp-for="FileTypeId" class="form-control form-select " asp-items="ViewBag.FileTypeId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="FileTypeId" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                        <input type="file" class="form-control" name="uploadfile" />
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="FileName" class="control-label"></label>
+                        <input asp-for="FileName" class="form-control" />
+                        <span asp-validation-for="FileName" class="text-danger"></span>
+                    </div>
+                <div class="form-group">
+                        <button type="submit" class="btn btn-primary pull-right fs-7 lh-20">
+                        <i class="glyphicon glyphicon-ok-sign"></i> Process file
+                    </button>
+                </div>
+                    <div class="col-md-12">
+                        <p>&nbsp;</p>
+                        <hr/>
+                        <partial name="Common/_BackToList"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+@if (Model != null && Model.Table != null)
+{
+
+    <div class="scrollable">
+        <p>&nbsp;</p>
+        <table class="table table-responsive table-bordered table-striped">
+            <thead>
+                <tr>
+                    @foreach (DataColumn column in Model.Table.Columns)
+                    {
+                        <th>
+                            @(column.ColumnName.Length > 16 ? column.ColumnName.Substring(0, 15) + "..." : column.ColumnName)
+                        </th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (DataRow row in Model.Table.Rows)
+                {
+                    <tr>
+                        @foreach (DataColumn col in Model.Table.Columns)
+                        {
+                            <td>@row[col.ColumnName]</td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <p>&nbsp;</p>
+    <label class="control-label col-md-2 padding-top-10">Total Records to be imported: </label>
+    <div class="col-md-2">
+        <input type="text" disabled="disabled" class="form-control" asp-for="Rows" />
+    </div>
+
+    <form asp-action="ImportSave" enctype="multipart/form-data">
+        <div class="form-group save-imports">
+            <div class="col-md-12">
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="FilePath" />
+                <input type="hidden" asp-for="FileName" />
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="FileTypeId" />
+
+                <input type="submit" value="Save" class="btn btn-primary btn-create pull-right"/>
+            </div>
+        </div>
+    </form>
+}

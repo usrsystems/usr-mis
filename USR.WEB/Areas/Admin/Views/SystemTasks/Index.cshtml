@@ -1,0 +1,91 @@
+﻿@model SystemTasksListViewModel
+@{
+    ViewData["Title"] = "System Tasks";
+}
+@section buttons {
+    <partial name="Common/_AddButton" />
+}
+
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form asp-action="Index" class="form-paginated filter-form">
+            <div class="col-md-12">
+                <div class="panel panel-primary">
+                    <div class="panel-body">
+                        <div class="filter-cont">
+                            <div class="row row-cols-1 row-cols-md-3">
+                                <div class="form-group col">
+                                    <label class="form-label text-gray-800 fs-7 fw-medium lh-20 mb-2"> Task Name </label>
+                                    <input type="text" class="form-control" asp-for="Name" />
+                                </div>
+                                <div class="form-group col">
+                                    <label asp-for="PageSize" class="form-label text-gray-800 fs-7 fw-medium lh-20 mb-2"></label>
+                                    <select class="form-select form-group" asp-items="@ViewBag.PageSize" asp-for="PageSize">
+                                    </select>
+                                </div>
+                                <input type="hidden" name="Page" id="pagination-page" value="1" />
+                                <partial name="Common/_FilterButtons" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-auto"> </div>
+
+                </div>
+            </div>
+
+
+        </form>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table id="table-filter" class="data-table-card-table table mb-3">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                <tr>
+                    <th class="text-dark fw-medium bg-gray-300" scope="col">Id</th>
+                    <th class="text-dark fw-medium bg-gray-300" scope="col">
+                        @Html.DisplayNameFor(model => model.SystemTask.Parent)
+                    </th>
+                    <th class="text-dark fw-medium bg-gray-300" scope="col">
+                        @Html.DisplayNameFor(model => model.SystemTask.Name)
+                    </th>
+                    <th class="text-dark fw-medium bg-gray-300" scope="col">Order</th>
+                    <th class="text-dark fw-medium bg-gray-300 fit" scope="col">@Localizer["Edit"]</th>
+                </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                @foreach (var item in Model.SystemTasks)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Parent.Name)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Name)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Order)
+                        </td>
+                        <td>
+                            @Html.ActionLink(" ", "Edit", new { id = item.Id }, new { @class = "fa fa-pencil" })
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer px-6 py-3 bg-white">
+            <div class="data-table-card-table-pagination">
+                <div class="row">
+                    <div class="col-md-12">
+                        Page @(Model.SystemTasks.PageCount < Model.SystemTasks.PageNumber ? 0 : Model.SystemTasks.PageNumber) of @Model.SystemTasks.PageCount, Showing @(((Model.SystemTasks.PageNumber - 1) * Model.SystemTasks.PageSize) + @Model.SystemTasks.Count) of @Model.SystemTasks.TotalItemCount
+
+                        <div class="pull-right">
+                            @Html.PagedListPager(Model.SystemTasks, page => Url.Action("Index", new { page = page }))
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

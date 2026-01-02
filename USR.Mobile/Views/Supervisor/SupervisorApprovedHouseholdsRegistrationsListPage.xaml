@@ -1,0 +1,191 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="USR.Mobile.Views.Supervisor.SupervisorApprovedHouseholdsRegistrationsListPage"
+             xmlns:m="clr-namespace:USR.Mobile.Database"
+              xmlns:resource="clr-namespace:USR.Mobile.Translations"
+             xmlns:sf="http://schemas.syncfusion.com/maui/toolkit"
+             Title="{x:Static resource:AppResources.ApprovedHouseholdsRegistrations}">
+    <ContentPage.Content>
+        <VerticalStackLayout>
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" 
+              VerticalOptions="Center"
+              HorizontalOptions="Center"
+              HeightRequest="30"  
+              Scale="2.0" />
+            <sf:SfTextInputLayout 
+                Hint="{x:Static resource:AppResources.SearchHousehold}"
+                ContainerType="Outlined"
+                OutlineCornerRadius="8">
+                <SearchBar x:Name="searchBar"
+                Placeholder="{x:Static resource:AppResources.SearchHousehold}"
+                Text="{Binding FilterApprovedParameter, Mode=TwoWay}"
+                SearchCommand="{Binding SearchCommand}"/>
+            </sf:SfTextInputLayout>
+            <!-- Instructional Note -->
+            <Label 
+                  Text="{x:Static resource:AppResources.TapToViewHousehold}" 
+                  TextColor="DarkRed" 
+                  FontAttributes="Bold" 
+                  FontSize="14" 
+                  Padding="10,5" />
+            <Grid Margin="1,5,2,1">
+                <CollectionView
+                    ItemsSource="{Binding ApprovedHouseholdRegistrations, Mode=TwoWay}"
+                    RemainingItemsThreshold="20"
+                    Margin="5"
+                    SelectionMode="Single"
+                    EmptyView="{x:Static resource:AppResources.ApprovedHouseholds}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="m:Registration">
+                            <SwipeView>
+                                <VerticalStackLayout>
+                                    <Border
+                                        Margin="5"
+                                        Padding="5"
+                                        BackgroundColor="#EEEEEE"
+                                        StrokeShape="RoundRectangle 10,10,10,10">
+                                        <VerticalStackLayout Margin="1,1,1,1">
+                                            <HorizontalStackLayout HorizontalOptions="End">
+                                                <ImageButton
+                                                AbsoluteLayout.LayoutBounds="1,1,AutoSize,AutoSize"
+                                                AbsoluteLayout.LayoutFlags="PositionProportional"
+                                                BackgroundColor="Transparent"
+                                                CornerRadius="25"
+                                                HorizontalOptions="End"
+                                                MinimumHeightRequest="5"
+                                                MinimumWidthRequest="5"
+                                                Source="eye.png"
+                                                VerticalOptions="Start" />
+                                            </HorizontalStackLayout>
+                                            <Grid
+                                                Margin="2"
+                                                Padding="2"
+                                                ColumnSpacing="30"
+                                                RowSpacing="10">
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="Auto" />
+                                                </Grid.RowDefinitions>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+
+                                                <!--  Row 0  -->
+                                                <VerticalStackLayout
+                                                    Grid.Row="0"
+                                                    Grid.Column="0"
+                                                    Spacing="2">
+                                                    <Label
+                                                    FontAttributes="Bold"
+                                                    FontSize="13"
+                                                    Text="First Name" />
+                                                    <Label FontSize="14" Text="{Binding FirstName}" />
+                                                </VerticalStackLayout>
+
+                                                <VerticalStackLayout
+                                                    Grid.Row="0"
+                                                    Grid.Column="1"
+                                                    Spacing="2">
+                                                    <Label
+                                                        FontAttributes="Bold"
+                                                        FontSize="13"
+                                                        Text="Middle Name" />
+                                                    <Label FontSize="14" Text="{Binding MiddleName}" />
+                                                </VerticalStackLayout>
+
+                                                <!--  Row 1  -->
+                                                <VerticalStackLayout
+                                                    Grid.Row="1"
+                                                    Grid.Column="0"
+                                                    Spacing="2">
+                                                    <Label
+                                                        FontAttributes="Bold"
+                                                        FontSize="13"
+                                                        Text="Last Name" />
+                                                    <Label FontSize="14" Text="{Binding LastName}" />
+                                                </VerticalStackLayout>
+
+                                                <VerticalStackLayout
+                                                    Grid.Row="1"
+                                                    Grid.Column="1"
+                                                    Spacing="2">
+                                                    <Label
+                                                    FontAttributes="Bold"
+                                                    FontSize="13"
+                                                    Text="Fourth Name" />
+                                                    <Label FontSize="14" Text="{Binding OtherNames}" />
+                                                </VerticalStackLayout>
+
+                                                <!--  Row 2  -->
+                                                <VerticalStackLayout
+                                                    Grid.Row="2"
+                                                    Grid.Column="0"
+                                                    Spacing="2">
+                                                    <Label
+                                                    FontAttributes="Bold"
+                                                    FontSize="13"
+                                                    Text="Phone Number" />
+                                                    <Label FontSize="14" Text="{Binding PhoneNumber}" />
+                                                </VerticalStackLayout>
+
+                                                <VerticalStackLayout
+                                                    Grid.Row="2"
+                                                    Grid.Column="1"
+                                                    Spacing="2">
+                                                    <Label
+                                                     FontAttributes="Bold"
+                                                     FontSize="13"
+                                                     Text="Address" />
+                                                    <Label FontSize="14" Text="{Binding Address}" />
+                                                </VerticalStackLayout>
+
+                                                <!--  Row 3  -->
+                                                <VerticalStackLayout
+                                                    Grid.Row="3"
+                                                    Grid.Column="0"
+                                                    Spacing="2">
+                                                    <Label
+                                                    FontAttributes="Bold"
+                                                    FontSize="13"
+                                                    Text="ID Number" />
+                                                    <Label FontSize="14" Text="{Binding IdentityNumber}" />
+                                                </VerticalStackLayout>
+
+                                                <VerticalStackLayout
+                                                    Grid.Row="3"
+                                                    Grid.Column="1"
+                                                    Spacing="2">
+                                                    <Label
+                                                     FontAttributes="Bold"
+                                                     FontSize="13"
+                                                     Text="Village Name" />
+                                                    <Label FontSize="14" Text="{Binding Community.Name}" />
+                                                </VerticalStackLayout>
+                                                <VerticalStackLayout
+                                                     Grid.Row="4"
+                                                     Grid.Column="0"
+                                                     Spacing="2">
+                                                    <Label
+                                                      FontAttributes="Bold"
+                                                      FontSize="13"
+                                                      Text="Enumerator Name" />
+                                                    <Label FontSize="14" Text="{Binding Enumerator.FullName}" />
+                                                </VerticalStackLayout>
+                                            </Grid>
+
+                                        </VerticalStackLayout>
+                                    </Border>
+                                </VerticalStackLayout>
+                            </SwipeView>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
+        </VerticalStackLayout>
+    </ContentPage.Content>
+</ContentPage>

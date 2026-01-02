@@ -1,0 +1,23 @@
+﻿1. Go to Terminal
+2.keytool -genkey -v -keystore key.keystore -alias USRAlias -keyalg RSA -keysize 2048 -validity 100000
+3.Password: @Admin890
+4. Check this link for detailed process=>https://www.telerik.com/blogs/publishing-dotnet-maui-app-android
+5.FirstName & Middlename => Development Pathways
+6. Organizational Unit =>Digital Technology
+7.Organizations Name => Development Pathways
+8. City=>Nairobi
+9.State=> Nairobi
+10.Country =>KE
+11. Yes
+
+<PropertyGroup Condition="$(TargetFramework.Contains('-android')) and '$(Configuration)' == 'Release'">
+	<AndroidKeyStore>True</AndroidKeyStore>
+	<AndroidSigningKeyStore>key.keystore</AndroidSigningKeyStore>
+	<AndroidSigningKeyAlias>USRAlias</AndroidSigningKeyAlias>xs
+	<AndroidSigningKeyPass>@Admin890</AndroidSigningKeyPass>
+    <AndroidSigningStorePass>@Admin890</AndroidSigningStorePass>
+</PropertyGroup>
+
+ dotnet publish -f:net7.0-android -c:Release
+
+dotnet publish -f:net7.0-android -c:Release -p:RuntimeIdentifiers=android-arm64  /p:AndroidSigningKeyPass=@Admin890 /p:AndroidSigningStorePass=@Admin890

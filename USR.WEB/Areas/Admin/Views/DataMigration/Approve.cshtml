@@ -1,0 +1,59 @@
+﻿
+@model USR.ViewModels.Registration.MigrationViewModel
+
+@{
+    var title = @Localizer["Approve Imported data"];
+    ViewData["Title"] = @title;
+    var userProfile = User.FindFirst("UserProfile").Value;
+    var canRemove = userProfile.Contains("HOUSEHOLDS:APPROVAL");
+    Layout = "_LayoutPopup";
+}
+
+<div class="form-group">
+    @if (canRemove)
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <tr>
+                    <td> <strong> @Html.DisplayNameFor(modelItem => Model.Import.FileTypeId)</strong></td>
+                    <td>
+                        @Html.DisplayFor(modelItem => Model.Import.FileType.Description)
+                    </td>
+                </tr>
+                <tr>
+                    <td> <strong> @Html.DisplayNameFor(modelItem => Model.Import.Records)</strong></td>
+                    <td>
+                        @Html.DisplayFor(modelItem => Model.Import.Records)
+                    </td>
+                </tr>
+                <tr>
+                    <td> <strong> @Html.DisplayNameFor(modelItem => Model.Import.WithExceptions)</strong></td>
+                    <td>
+                        @Html.DisplayFor(modelItem => Model.Import.WithExceptions)
+                    </td>
+                </tr>
+                <tr>
+                    <td> <strong> @Html.DisplayNameFor(modelItem => Model.Import.Clean)</strong></td>
+                    <td>
+                        @Html.DisplayFor(modelItem => Model.Import.Clean)
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="alert alert-warning" role="alert">
+            Note: Approving with import the records into USR Database
+        </div>
+        <form asp-action="ApproveConfirmed">
+            <input type="hidden" asp-for="@Model.Id" />
+            <div class="form-group padding-top-30">
+                <partial name="Common/_SaveFooterModal" />
+            </div>
+        </form>
+    }
+    else
+    {
+        <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-bs-dismiss="modal">Close</button>
+        </div>
+    }
+</div>

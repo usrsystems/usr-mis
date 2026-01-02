@@ -1,0 +1,152 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QA.Mobile.Views.HouseholdRegistrationServices"
+             xmlns:resource="clr-namespace:QA.Mobile.Translations"
+              xmlns:sf="http://schemas.syncfusion.com/maui/toolkit"
+              Title="{x:Static resource:AppResources.AccesstoServices}">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Command="{Binding HouseholdQRCodeCommand}" Text="+ QR Code" />
+    </ContentPage.ToolbarItems>
+    <ContentPage.Content   >
+        <ScrollView >
+            <VerticalStackLayout Margin="8,0,0,8" Spacing="10" Padding="5">
+                <ActivityIndicator Margin="5" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" 
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                HeightRequest="30"  
+                Scale="2.0" />                
+                <Label 
+                    Text="{x:Static resource:AppResources.PrimarySchoolNearbyId}"
+                     Style="{StaticResource BolHalfMediumStyle}"
+                    Margin="5,0,0,5"/>
+
+                <sf:SfTextInputLayout 
+                    InputViewPadding="6,5,0,5"
+                    Hint="{x:Static resource:AppResources.SelectOption}">
+                    <Picker
+                     FlexLayout.AlignSelf="Stretch"
+                     ItemsSource="{Binding LoadedPrimarySchoolWalkingTime}"
+                     ItemDisplayBinding="{Binding Description}"
+                     SelectedItem="{Binding SelectedTimeWalkedNearestPrimarySchool,Mode=TwoWay}"
+                     FontSize="Small"
+                     Title="{x:Static resource:AppResources.Select}"
+                    HeightRequest="40"/>
+                </sf:SfTextInputLayout>
+
+
+
+                <Label 
+                    Text="{x:Static resource:AppResources.QuaranicPrimarySchool}"
+                     Style="{StaticResource BolHalfMediumStyle}"
+                    Margin="5,0,0,5"/>
+
+                <sf:SfTextInputLayout 
+                   InputViewPadding="6,5,0,5"
+                   Hint="{x:Static resource:AppResources.SelectOption}">
+                    <Picker
+                     FlexLayout.AlignSelf="Stretch"
+                     ItemsSource="{Binding LoadedQuranicPrimarySchoolNearby}"
+                     ItemDisplayBinding="{Binding Description}"
+                     SelectedItem="{Binding SelectedQuranicPrimarySchoolNearby,Mode=TwoWay}"
+                     FontSize="Small"
+                     Title="{x:Static resource:AppResources.Select}"
+                    HeightRequest="40"/>
+                </sf:SfTextInputLayout>
+
+                <Label 
+                    Text="{x:Static resource:AppResources.HealthFacilityTravelTimeId}"
+                     Style="{StaticResource BolHalfMediumStyle}"
+                    Margin="5,0,0,5"/>
+
+                <sf:SfTextInputLayout 
+                    InputViewPadding="6,5,0,5"
+                    Hint="{x:Static resource:AppResources.SelectOption}">
+                    <Picker
+                     FlexLayout.AlignSelf="Stretch"
+                     ItemsSource="{Binding LoadedHealthFacilityTravelTime}"
+                     ItemDisplayBinding="{Binding Description}"
+                     SelectedItem="{Binding SelectedHealthFacilityTime,Mode=TwoWay}"
+                     FontSize="Small"
+                    Title="{x:Static resource:AppResources.Select}"
+                    HeightRequest="40"/>
+                </sf:SfTextInputLayout>
+
+                <Label 
+                    Text="{x:Static resource:AppResources.HealthFacilityDistance}"
+                     Style="{StaticResource BolHalfMediumStyle}"
+                    Margin="5,0,0,5"/>
+
+                <sf:SfTextInputLayout 
+                   InputViewPadding="6,5,0,5"
+                    ErrorText="Distance cannot be zero">
+                    <Entry
+                    x:Name="HealthFacilityDistanceMobile"
+                    Text="{Binding HouseholdService.HealthFacilityDistance,Mode=TwoWay}"
+                    TextChanged="NearestFacilityDistance_TextChanged"
+                    FlexLayout.AlignSelf="Stretch"
+                    Keyboard="Numeric" 
+                    FontSize="Small"
+                    MaxLength="4"
+                    HeightRequest="40"/>
+                </sf:SfTextInputLayout>
+
+
+                <VerticalStackLayout
+                    x:Name="HealthFrequencyVisit"
+                    IsVisible="{Binding HealthFacilityNearby }">
+                    <Label 
+                    Text="{x:Static resource:AppResources.ClinicFrequencyId}"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Margin="5,0,0,5"/>
+
+                    <sf:SfTextInputLayout 
+                        InputViewPadding="6,5,0,5"
+                        Hint="{x:Static resource:AppResources.SelectOption}">
+                        <Picker
+                        FlexLayout.AlignSelf="Stretch"
+                        ItemsSource="{Binding LoadedClinicFrequency}"
+                        ItemDisplayBinding="{Binding Description}"
+                        SelectedItem="{Binding SelectedClinicFrequency,Mode=TwoWay}"
+                        FontSize="Small"
+                        Title="{x:Static resource:AppResources.Select}"
+                        HeightRequest="40"/>
+                    </sf:SfTextInputLayout>
+                </VerticalStackLayout>
+                <ActivityIndicator
+                    Scale="2.0"
+                    HeightRequest="30"
+                    IsRunning="{Binding IsBusy}"
+                    IsVisible="{Binding IsBusy}" />
+
+                <Grid RowDefinitions="Auto,Auto" Padding="5,0">
+                    <Grid ColumnDefinitions="Auto,*"  Grid.Row="1" Margin="3,0,3,20">
+                        <Button Grid.Column="0"
+                                Text="{x:Static resource:AppResources.Previous}"
+                                CornerRadius="18"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                Command="{Binding BacktoAssetsCommand}"
+                                BackgroundColor="{StaticResource SomaliaOrange}"
+                                WidthRequest="200"
+                                BorderWidth="0">
+                        </Button>
+                        <Button Grid.Column="1"
+                                Text="Save Household"
+                                BackgroundColor="{StaticResource SomaliaBlue}"
+                                Command="{Binding SaveHouseHoldServicesCommand}"
+                                WidthRequest="200"
+                                CornerRadius="18"
+                                FontAttributes="Bold"
+                                TextColor="White"
+                                BorderColor="Silver"
+                                Margin="100,0,10,0"
+                                HeightRequest="50"
+                                BorderWidth="0">
+                        </Button>
+                    </Grid>
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

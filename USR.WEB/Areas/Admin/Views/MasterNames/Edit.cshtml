@@ -1,0 +1,53 @@
+﻿@model USR.Business.Models.MasterName
+
+@{
+    ViewData["Title"] = "Update Names";
+
+}
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="CreatedById" />
+            <input type="hidden" asp-for="CreatedOn" />
+            <input type="hidden" asp-for="ParentId" />
+            <div class="form-group col">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group col">
+                <label asp-for="LanguageId" class="control-label"></label>
+                <select asp-for="LanguageId" class="form-control form-select filter-list required" asp-items="ViewBag.LanguageId"></select>
+            </div>
+            <div class="form-group col">
+                <label asp-for="GenderId" class="control-label"></label>
+                <select asp-for="GenderId" class="form-control form-select filter-list required" asp-items="ViewBag.SexId"></select>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="IsActive" /> @Html.DisplayNameFor(model => model.IsActive)
+                </label>
+            </div>
+            <div class="form-group">
+                <partial name="Common/_SaveFooter" />
+            </div>
+        </form>
+    </div>
+
+    <div class="col-md-8">
+        <div class="alert alert-info">
+            <p><strong> Important Notice </strong>    </p>
+            <p>
+                The names should not be duplicated. To remove a name from the list, you can deactivate it by unchecking the 'Is Active' checkbox.
+            </p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

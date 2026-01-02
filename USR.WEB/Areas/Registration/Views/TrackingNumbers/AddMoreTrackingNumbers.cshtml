@@ -1,0 +1,25 @@
+﻿@model USR.ViewModels.TrackingNumbers.RegistrationTrackingViewModel
+@{
+    ViewBag.Title = $"Add More Tracking Numbers";
+    Layout = "_LayoutPopup";
+}
+<form enctype="multipart/form-data" asp-action="AddMoreTrackingNumbers">
+    @Html.AntiForgeryToken()
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="row row-cols-1 row-cols-md-12 align-items-end">
+                    <input value="@Model.Id" hidden />
+                    <div class="form-group col required">
+                        <label asp-for="NoOfTrackingNumbers" class="control-label"></label>
+                        <input asp-for="NoOfTrackingNumbers" class="form-control required" />
+                        <span asp-validation-for="NoOfTrackingNumbers" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <partial name="Common/_SaveButton" />
+    </div>
+</form>

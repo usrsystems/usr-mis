@@ -1,0 +1,39 @@
+﻿@model USR.ViewModels.Dashboards.HouseholdsDashboardsViewModel
+
+<form asp-action="Index" class="form-paginated filter-form mb-6">
+    <div class="col-md-12 ">
+        <div class="card panel-primary">
+            <div class="card-body">
+                <div class="filter-cont">
+                    <div class="row row-cols-1 row-cols-md-4 row-gap-1">
+                        <div class="col form-group">
+                            <label asp-for="Category" class="control-label"></label>
+                            <select asp-for="Category" class="form-control form-select required" asp-items="ViewBag.Category">
+                            </select>
+                        </div>
+                        <div class="col form-group">
+                            <label asp-for="StateId" class="control-label"></label>
+                            <select asp-for="StateId" class="form-control form-select get-regions" asp-items="ViewBag.StateId">
+                                <option value="">All</option>
+                            </select>
+                        </div>
+                        <div class="col form-group">
+                            <label asp-for="RegionId" class="control-label"></label>
+                            <select asp-for="RegionId" class="form-control form-select get-districts" asp-items="ViewBag.RegionId">
+                                <option value="">All</option>
+                            </select>
+                        </div>
+                        <div class="col form-group">
+                            <label asp-for="DistrictId" class="control-label"></label>
+                            <select asp-for="DistrictId" class="form-control form-select" asp-items="ViewBag.DistrictId">
+                                <option value="">All</option>
+                            </select>
+                        </div>
+                        <partial name="Common/_FilterButtons" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<input type="hidden" value="@ViewBag.Data" id="data"/>

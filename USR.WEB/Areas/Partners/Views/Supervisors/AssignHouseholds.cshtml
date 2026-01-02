@@ -1,0 +1,30 @@
+﻿@model USR.ViewModels.ThirdParty.ThirdPartyViewModel
+
+@{
+    ViewBag.Title = $"Assign Households";
+    Layout = "_LayoutPopup";
+}
+<form enctype="multipart/form-data" asp-action="AssignHouseholds">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <div class="modal-body md-">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="form-group row">
+                    <div class="col-md-12">
+                        <label asp-for="ApplicantFullName" class="control-label"></label>
+                        <input asp-for="Enumerator.FullName" class="form-control" disabled />
+                    </div>
+                    <div class="col-md-12 required">
+                        <label asp-for="NoOfHouseholds" class="control-label"></label>
+                        <input asp-for="NoOfHouseholds" class="form-control required" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-bs-dismiss="modal">Dismiss</button>
+        <button type="submit" class="btn btn-primary pull-right fs-7 lh-20"> Assign Households</button>
+    </div>
+</form>

@@ -1,0 +1,141 @@
+﻿@model USR.ViewModels.Account.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Add User Account";
+
+    var userProfile = User.FindFirst("UserProfile").Value;
+    var isPartner = User.GetPartnerId() != null;
+}
+
+<div class="card">
+    <form asp-action="Create" class="card-body">
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <div class="row row-cols-1 row-cols-md-4">
+            <div class="form-group col required">
+                <label asp-for="FirstName" class="control-label"></label>
+                <input asp-for="FirstName" class="form-control" />
+                <span asp-validation-for="FirstName" class="text-danger"></span>
+            </div>
+            <div class="form-group col">
+                <label asp-for="MiddleName" class="control-label"></label>
+                <input asp-for="MiddleName" class="form-control" />
+                <span asp-validation-for="MiddleName" class="text-danger"></span>
+            </div>
+            <div class="form-group col required">
+                <label asp-for="LastName" class="control-label"></label>
+                <input asp-for="LastName" class="form-control" />
+                <span asp-validation-for="LastName" class="text-danger"></span>
+            </div>
+            <div class="form-group col required">
+                <label asp-for="FourthName" class="control-label"></label>
+                <input asp-for="FourthName" class="form-control" />
+                <span asp-validation-for="FourthName" class="text-danger"></span>
+            </div>
+            <div class="form-group col required">
+                <label asp-for="PhoneNumber" class="control-label"></label>
+                <input asp-for="PhoneNumber" class="form-control required" placeholder='e.g. 0912345678' />
+                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+            </div>
+            <div class="form-group col">
+                <label asp-for="NationalIdNo" class="control-label"></label>
+                <input asp-for="NationalIdNo" class="form-control" />
+                <span asp-validation-for="NationalIdNo" class="text-danger"></span>
+            </div>
+            <div class="form-group col required">
+                <label asp-for="DateOfBirth" class="control-label"></label>
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="fa-regular fa-calendar"></i>
+                    </span>
+                    <input type="text" asp-for="DateOfBirth" autocomplete="off" class="form-control required no-typing date-past" />
+                </div>
+                <span asp-validation-for="DateOfBirth" class="text-danger block"></span>
+            </div>
+            <div class="form-group col required">
+                <label asp-for="Email" class="control-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="form-group col required">
+                <label asp-for="RoleCode" class="control-label"></label>
+                <select asp-for="RoleCode" class="form-select filter-list required" asp-items="ViewBag.Roles">
+                    <option value="">Select</option>
+                </select>
+                <span asp-validation-for="RoleCode" class="text-danger"></span>
+            </div>
+            <div class="form-group geo state col">
+                <label asp-for="StateId" class="control-label"></label>
+                <select asp-for="StateId" class="form-control form-select get-regions" asp-items="ViewBag.StateId">
+                    <option value="">All</option>
+                </select>
+                <span asp-validation-for="StateId" class="text-danger"></span>
+            </div>
+            <div class="form-group geo region col">
+                <label asp-for="RegionId" class="control-label"></label>
+                <select asp-for="RegionId" class="form-control form-select get-districts" asp-items="ViewBag.RegionId">
+                    <option value="">All</option>
+                </select>
+                <span asp-validation-for="RegionId" class="text-danger"></span>
+            </div>
+            <div class="form-group geo district col">
+                <label asp-for="DistrictId" class="control-label"></label>
+                <select asp-for="DistrictId" class="form-control form-select" asp-items="ViewBag.DistrictId">
+                    <option value="">All</option>
+                </select>
+                <span asp-validation-for="DistrictId" class="text-danger"></span>
+            </div>
+            @* <div class="form-group col required">
+                <label asp-for="PartnerId" class="control-label"></label>
+                <select asp-for="PartnerId" class="form-select required" asp-items="ViewBag.PartnerId">
+                    <option value="">None Selected</option>
+                </select>
+                <span asp-validation-for="PartnerId" class="text-danger"></span>
+            </div> *@
+            @if (!isPartner)
+            {
+                <div class="form-group col required">
+                    <label asp-for="PartnerId" class="control-label"></label>
+                    <select asp-for="PartnerId" class="form-select required" asp-items="ViewBag.PartnerId">
+                        <option value="">None Selected</option>
+                    </select>
+                    <span asp-validation-for="PartnerId" class="text-danger"></span>
+                </div>
+            }
+        </div>
+        <div class="form-group col">
+            <partial name="Common/_SaveFooter" />
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @if (!isPartner)
+    {
+        <script type="text/javascript">
+            const partnerUsers = @Html.Raw(Json.Serialize(ViewBag.PartnerUsers));
+            const $roleName = $("#RoleCode");
+            const $targetField = $("#PartnerId");
+
+            function toggleField() {
+                const selectedRole = $roleName.val();
+                console.log("selected role", selectedRole);
+
+                if (partnerUsers.includes(selectedRole)) {
+                    // Show and require field
+                    $targetField.prop("disabled", false);
+                    $targetField.attr("required", true);
+                } else {
+                    // Hide and remove required
+                    $targetField.prop("disabled", true);
+                    $targetField.val("");
+                    $targetField.removeAttr("required");
+                }
+            }
+
+            toggleField();
+
+            // Run on change
+            $roleName.on("change", toggleField);
+        </script>
+    }
+}

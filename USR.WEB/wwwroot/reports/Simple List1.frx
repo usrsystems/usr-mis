@@ -1,0 +1,134 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report ScriptLanguage="CSharp" ReportInfo.Created="07/19/2021 10:24:07" ReportInfo.Modified="07/19/2021 10:47:27" ReportInfo.CreatorVersion="2021.3.0.0">
+  <Styles Name="Standard">
+    <Style Name="Title" Font="Arial, 12pt, style=Bold"/>
+    <Style Name="Header" Font="Arial, 10pt, style=Bold"/>
+    <Style Name="Group" Font="Arial, 10pt, style=Bold"/>
+    <Style Name="Data" Font="Arial, 10pt"/>
+    <Style Name="Footer" Font="Arial, 10pt"/>
+    <Style Name="EvenRows" Fill.Color="WhiteSmoke" Font="Arial, 10pt"/>
+  </Styles>
+  <Dictionary>
+    <PostgresDataConnection Name="Connection" ConnectionString="rijcmlqTL7WjK+rZi8N9Ib7LbkXFcn4MHPWpefGtiyniG6sKAf7KsOroWoAp/LLgsN6OeBPsZrxSuDPt1Qwr3ih3tz365USFrGrMukMJQhwHvv0oVWPU3eUOWBE7rUAYSoFnvYG">
+      <TableDataSource Name="public_households" DataType="System.Int32" Enabled="true" TableName="public.&quot;households&quot;">
+        <Column Name="id" DataType="System.Int32"/>
+        <Column Name="srn" DataType="System.String"/>
+        <Column Name="registration_period_id" DataType="System.Int32"/>
+        <Column Name="district_id" DataType="System.Int32"/>
+        <Column Name="identity_type_id" DataType="System.Int32"/>
+        <Column Name="identity_number" DataType="System.String"/>
+        <Column Name="is_applicant_head_id" DataType="System.Int32"/>
+        <Column Name="address" DataType="System.String"/>
+        <Column Name="gps_longitude" DataType="System.String"/>
+        <Column Name="gps_latitude" DataType="System.String"/>
+        <Column Name="survey_consented_id" DataType="System.Int32"/>
+        <Column Name="survey_location" DataType="System.String"/>
+        <Column Name="survey_date" DataType="System.String"/>
+        <Column Name="is_active" DataType="System.Boolean" BindableControl="CheckBox"/>
+        <Column Name="created_on" DataType="System.DateTime"/>
+        <Column Name="created_by_id" DataType="System.String"/>
+        <Column Name="modified_on" DataType="System.DateTime"/>
+        <Column Name="modified_by_id" DataType="System.String"/>
+        <Column Name="registration_centre_id" DataType="System.Int32"/>
+        <Column Name="status_id" DataType="System.Int32"/>
+        <Column Name="other_rejection_reason" DataType="System.String"/>
+        <Column Name="rejection_reason_id" DataType="System.Int32"/>
+        <Column Name="approval_notes" DataType="System.String"/>
+        <Column Name="approved_by_id" DataType="System.String"/>
+        <Column Name="approved_on" DataType="System.DateTime"/>
+        <Column Name="enumerator_id" DataType="System.Int32"/>
+        <Column Name="first_name" DataType="System.String"/>
+        <Column Name="last_name" DataType="System.String"/>
+        <Column Name="other_names" DataType="System.String"/>
+        <Column Name="other_phone_number" DataType="System.String"/>
+        <Column Name="phone_number" DataType="System.String"/>
+        <Column Name="phone_ownership_id" DataType="System.Int32"/>
+        <Column Name="type_id" DataType="System.Int32"/>
+        <Column Name="failed_count" DataType="System.Int32"/>
+        <Column Name="registration_time_span" DataType="System.TimeSpan"/>
+      </TableDataSource>
+    </PostgresDataConnection>
+  </Dictionary>
+  <ReportPage Name="Page1" Watermark.Font="Arial, 60pt">
+    <ReportTitleBand Name="ReportTitle1" Width="718.2" Height="37.8">
+      <TextObject Name="Text1" Width="718.2" Height="37.8" Dock="Fill" Text="public_households" HorzAlign="Center" VertAlign="Center" Font="Arial, 12pt, style=Bold" Style="Title"/>
+    </ReportTitleBand>
+    <PageHeaderBand Name="PageHeader1" Top="41.8" Width="718.2" Height="28.35">
+      <TextObject Name="Text3" Width="28.35" Height="18.9" Text="id" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text5" Left="28.35" Width="28.35" Height="18.9" Text="srn" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text7" Left="56.7" Width="28.35" Height="18.9" Text="registration_period_id" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text9" Left="85.05" Width="28.35" Height="18.9" Text="district_id" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text11" Left="113.4" Width="28.35" Height="18.9" Text="identity_type_id" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text13" Left="141.75" Width="28.35" Height="18.9" Text="identity_number" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text15" Left="170.1" Width="18.9" Height="18.9" Text="is_applicant_head_id" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text17" Left="189" Width="18.9" Height="18.9" Text="address" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text19" Left="207.9" Width="18.9" Height="18.9" Text="gps_longitude" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text21" Left="226.8" Width="18.9" Height="18.9" Text="gps_latitude" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text23" Left="245.7" Width="18.9" Height="18.9" Text="survey_consented_id" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text25" Left="264.6" Width="18.9" Height="18.9" Text="survey_location" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text27" Left="283.5" Width="18.9" Height="18.9" Text="survey_date" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text29" Left="302.4" Width="18.9" Height="18.9" Text="is_active" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text31" Left="321.3" Width="18.9" Height="18.9" Text="created_on" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text33" Left="340.2" Width="18.9" Height="18.9" Text="created_by_id" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text35" Left="359.1" Width="18.9" Height="18.9" Text="modified_on" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text37" Left="378" Width="18.9" Height="18.9" Text="modified_by_id" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text39" Left="396.9" Width="18.9" Height="18.9" Text="registration_centre_id" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text41" Left="415.8" Width="18.9" Height="18.9" Text="status_id" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text43" Left="434.7" Width="18.9" Height="18.9" Text="other_rejection_reason" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text45" Left="453.6" Width="18.9" Height="18.9" Text="rejection_reason_id" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text47" Left="472.5" Width="18.9" Height="18.9" Text="approval_notes" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text49" Left="491.4" Width="18.9" Height="18.9" Text="approved_by_id" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text51" Left="510.3" Width="18.9" Height="18.9" Text="approved_on" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text53" Left="529.2" Width="18.9" Height="18.9" Text="enumerator_id" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text55" Left="548.1" Width="18.9" Height="18.9" Text="first_name" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text57" Left="567" Width="18.9" Height="18.9" Text="last_name" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text59" Left="585.9" Width="18.9" Height="18.9" Text="other_names" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text61" Left="604.8" Width="18.9" Height="18.9" Text="other_phone_number" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text63" Left="623.7" Width="18.9" Height="18.9" Text="phone_number" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text65" Left="642.6" Width="18.9" Height="18.9" Text="phone_ownership_id" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text67" Left="661.5" Width="18.9" Height="18.9" Text="type_id" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text69" Left="680.4" Width="18.9" Height="18.9" Text="failed_count" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text71" Left="699.3" Width="18.9" Height="18.9" Text="registration_time_span" Font="Arial, 10pt, style=Bold" Style="Header"/>
+    </PageHeaderBand>
+    <DataBand Name="Data1" Top="74.15" Width="718.2" Height="18.9" EvenStyle="EvenRows" DataSource="public_households">
+      <TextObject Name="Text2" Width="28.35" Height="18.9" Text="[public_households.id]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text4" Left="28.35" Width="28.35" Height="18.9" Text="[public_households.srn]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text6" Left="56.7" Width="28.35" Height="18.9" Text="[public_households.registration_period_id]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text8" Left="85.05" Width="28.35" Height="18.9" Text="[public_households.district_id]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text10" Left="113.4" Width="28.35" Height="18.9" Text="[public_households.identity_type_id]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text12" Left="141.75" Width="28.35" Height="18.9" Text="[public_households.identity_number]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text14" Left="170.1" Width="18.9" Height="18.9" Text="[public_households.is_applicant_head_id]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text16" Left="189" Width="18.9" Height="18.9" Text="[public_households.address]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text18" Left="207.9" Width="18.9" Height="18.9" Text="[public_households.gps_longitude]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text20" Left="226.8" Width="18.9" Height="18.9" Text="[public_households.gps_latitude]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text22" Left="245.7" Width="18.9" Height="18.9" Text="[public_households.survey_consented_id]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text24" Left="264.6" Width="18.9" Height="18.9" Text="[public_households.survey_location]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text26" Left="283.5" Width="18.9" Height="18.9" Text="[public_households.survey_date]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text28" Left="302.4" Width="18.9" Height="18.9" Text="[public_households.is_active]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text30" Left="321.3" Width="18.9" Height="18.9" Text="[public_households.created_on]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text32" Left="340.2" Width="18.9" Height="18.9" Text="[public_households.created_by_id]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text34" Left="359.1" Width="18.9" Height="18.9" Text="[public_households.modified_on]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text36" Left="378" Width="18.9" Height="18.9" Text="[public_households.modified_by_id]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text38" Left="396.9" Width="18.9" Height="18.9" Text="[public_households.registration_centre_id]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text40" Left="415.8" Width="18.9" Height="18.9" Text="[public_households.status_id]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text42" Left="434.7" Width="18.9" Height="18.9" Text="[public_households.other_rejection_reason]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text44" Left="453.6" Width="18.9" Height="18.9" Text="[public_households.rejection_reason_id]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text46" Left="472.5" Width="18.9" Height="18.9" Text="[public_households.approval_notes]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text48" Left="491.4" Width="18.9" Height="18.9" Text="[public_households.approved_by_id]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text50" Left="510.3" Width="18.9" Height="18.9" Text="[public_households.approved_on]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text52" Left="529.2" Width="18.9" Height="18.9" Text="[public_households.enumerator_id]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text54" Left="548.1" Width="18.9" Height="18.9" Text="[public_households.first_name]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text56" Left="567" Width="18.9" Height="18.9" Text="[public_households.last_name]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text58" Left="585.9" Width="18.9" Height="18.9" Text="[public_households.other_names]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text60" Left="604.8" Width="18.9" Height="18.9" Text="[public_households.other_phone_number]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text62" Left="623.7" Width="18.9" Height="18.9" Text="[public_households.phone_number]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text64" Left="642.6" Width="18.9" Height="18.9" Text="[public_households.phone_ownership_id]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text66" Left="661.5" Width="18.9" Height="18.9" Text="[public_households.type_id]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text68" Left="680.4" Width="18.9" Height="18.9" Text="[public_households.failed_count]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text70" Left="699.3" Width="18.9" Height="18.9" Text="[public_households.registration_time_span]" Font="Arial, 10pt" Style="Data"/>
+    </DataBand>
+    <PageFooterBand Name="PageFooter1" Top="97.05" Width="718.2" Height="18.9">
+      <TextObject Name="Text72" Width="718.2" Height="18.9" Dock="Fill" Text="[PageN]" HorzAlign="Right" Font="Arial, 10pt" Style="Footer"/>
+    </PageFooterBand>
+  </ReportPage>
+</Report>

@@ -1,0 +1,47 @@
+﻿@model USR.ViewModels.Updates.UpdatesListViewModel
+
+<div class="card">
+    <div class="card-body">
+        <partial name="_Form" />
+        <hr>
+        <input type="hidden" value="@ViewBag.Data" id="strData" />
+        <input type="hidden" value="@ViewBag.title" id="title" />
+        @if (Model.ReportTypeId == 2)
+        {
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card panel-primary">
+                        <div class="card-body">
+                            <div id="wdr-component"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card panel-primary">
+                        <div class="card-body">
+                            <div class="col-md-12">
+                                <label asp-for="ChartTypeId" class="control-label"></label>
+                                <select asp-for="ChartTypeId" class="form-control form-select" asp-items="ViewBag.ChartTypeId"></select>
+                            </div>
+                            <div id="highchartsContainer" class="chart col-md-12"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @section scripts {
+            <partial name="_SummaryScripts" />
+            }
+        }
+        else
+        {
+            <div class="row">
+                <div class="col-md-12">
+                    <div id="wdr-component"></div>
+                </div>
+            </div>
+            @section scripts {
+            <partial name="_DetailedScripts" />
+            }
+        }
+    </div>
+</div>

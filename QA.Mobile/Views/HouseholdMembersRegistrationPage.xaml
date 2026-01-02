@@ -1,0 +1,1946 @@
+﻿<mopups:PopupPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:mopups="clr-namespace:Mopups.Pages;assembly=Mopups"
+    xmlns:mopupsanim="clr-namespace:Mopups.Animations;assembly=Mopups"
+    x:Class="QA.Mobile.Views.HouseholdMembersRegistrationPage"
+    xmlns:resource="clr-namespace:QA.Mobile.Translations"
+    xmlns:sf="http://schemas.syncfusion.com/maui/toolkit"
+    Title="{x:Static resource:AppResources.HouseholdMemberRegistration}"
+    CloseWhenBackgroundIsClicked="True"
+    Padding="10">
+    <mopups:PopupPage.Content>
+        <Grid VerticalOptions="Center"
+              HorizontalOptions="Center"
+              BackgroundColor="Transparent">
+            <Border StrokeShape="RoundRectangle 20"
+         StrokeThickness="1"
+         BackgroundColor="White"
+         Padding="20"
+         WidthRequest="{OnIdiom Phone=580, Tablet=650}"
+         HeightRequest="{OnIdiom Phone=600, Tablet=850}"
+         VerticalOptions="Center"
+         HorizontalOptions="Center">
+                <ScrollView>
+                    <VerticalStackLayout Margin="2,0,0,2" Spacing="2">
+                        <Label Style="{StaticResource SubtitleStyle}" Text="{x:Static resource:AppResources.HouseholdMemberDetails}" />
+                        <Label Style="{StaticResource NormalHalfSmallStyle}" Text="{x:Static resource:AppResources.Section2BHouseholdMemberDataHelp2}" />
+
+                        <VerticalStackLayout Margin="2,0,0,2" Spacing="2" IsVisible="{Binding IsNotHouseholdGuardian}">
+                            <VerticalStackLayout  IsVisible="{Binding IsHouseholdRespodentNotProvided}">
+                                <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.IsHouseholdMemberRespondent}" />
+                                <sf:SfTextInputLayout InputViewPadding="6,5,0,5"
+                           Hint="Select Option"  >
+                                    <Picker
+                          Title="{x:Static resource:AppResources.Select}"
+                          FlexLayout.AlignSelf="Stretch"
+                          FontSize="Small"
+                          HeightRequest="20"
+                          ItemDisplayBinding="{Binding Description}"
+                          ItemsSource="{Binding LoadedBooleanOptions}"
+                          SelectedItem="{Binding SelectedHouseholdMemberIsRespondent, Mode=TwoWay}" />
+                                </sf:SfTextInputLayout>
+                            </VerticalStackLayout>
+
+                            <Label
+                    Margin="5,0,0,0"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.MemberTypeofIdenitification}" />
+
+                            <sf:SfTextInputLayout InputViewPadding="6,5,0,5" Hint="Select Option" >
+                                <Picker
+                        Title="{x:Static resource:AppResources.Select}"
+                        FlexLayout.AlignSelf="Stretch"
+                        FontSize="Small"
+                        HeightRequest="20"
+                        ItemDisplayBinding="{Binding Description}"
+                        ItemsSource="{Binding LoadedIdentityType, Mode=TwoWay}"
+                        SelectedItem="{Binding SelectedIdenityType, Mode=TwoWay}" />
+                            </sf:SfTextInputLayout>
+
+                            <VerticalStackLayout IsVisible="{Binding IsNationalIdType}">
+                                <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.MemberNationalIdNumber}" />
+                                <sf:SfTextInputLayout  x:Name="IdentityInputLayout"
+                           Hint="Enter ID Number (11–14 digits)"
+                            HelperText="Must be between 11 and 14 digits">
+                                    <Entry
+                            FlexLayout.AlignSelf="Stretch"
+                            FontSize="Small"
+                            HeightRequest="40"
+                            MaxLength="14"
+                            Keyboard="Numeric"
+                            Text="{Binding Member.IdentityNumber, Mode=TwoWay}" 
+                            TextChanged="IdentityEntry_TextChanged"/>
+                                </sf:SfTextInputLayout>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout IsVisible="{Binding IsPassportNoType}">
+                                <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.MemberPassportNumber}" />
+
+
+                                <sf:SfTextInputLayout InputViewPadding="6,5,0,5" x:Name="PassportInputLayout" >
+                                    <Entry
+                            x:Name="txtPassportNumber"
+                            FlexLayout.AlignSelf="Stretch"
+                            FontSize="Small"
+                            HeightRequest="40"
+                            MaxLength="9"
+                            TextChanged="Validate_Passport_Clicked"
+                            Text="{Binding Member.PassportNo, Mode=TwoWay}" />
+                                </sf:SfTextInputLayout>
+                                <Label
+                     x:Name="errorMessagePassport"
+                     FontAttributes="Italic"
+                     IsVisible="False"
+                     TextColor="Red" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout IsVisible="{Binding IsDrivingLicenseType}">
+                                <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.MemberDriversLicense}" />
+                                <sf:SfTextInputLayout InputViewPadding="6,5,0,5">
+                                    <Entry
+                      FlexLayout.AlignSelf="Stretch"
+                      FontSize="Small"
+                      HeightRequest="40"
+                      MaxLength="14"
+                      Text="{Binding Member.DriverLicenceNo, Mode=TwoWay}" />
+                                </sf:SfTextInputLayout>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout IsVisible="{Binding IsBirthCertificateType}">
+                                <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.MemberBirthCertificateNumber}" />
+
+                                <sf:SfTextInputLayout InputViewPadding="6,5,0,5">
+                                    <Entry
+                            FlexLayout.AlignSelf="Stretch"
+                            FontSize="Small"
+                            HeightRequest="40"
+                            MaxLength="14"
+                            Text="{Binding Member.BirthCertificateNo, Mode=TwoWay}" />
+                                </sf:SfTextInputLayout>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout IsVisible="{Binding IsNationalIdCertificateType}">
+                                <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.NationalIdCertificate}" />
+
+                                <sf:SfTextInputLayout InputViewPadding="6,5,0,5">
+                                    <Entry
+                        FlexLayout.AlignSelf="Stretch"
+                        FontSize="Small"
+                        MaxLength="14"
+                        HeightRequest="40"
+                        Text="{Binding Member.IdentityNumber, Mode=TwoWay}" />
+                                </sf:SfTextInputLayout>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout
+                    IsVisible="{Binding AllowIdentityPhotoCapture}">
+                                <Label  Style="{StaticResource BolHalfMediumStyle}" Text="{x:Static resource:AppResources.CaptureIdentityPhoto}" />
+                                <Button
+                    x:Name="TakeICCPhoto"
+                    BackgroundColor="{StaticResource ButtonOrange}"
+                    Command="{Binding CaptureICCPhotoCommand}"
+                    Text="Take Identity  Document Photo"
+                    TextColor="White" />
+                                <Image
+                    x:Name="PhotoICC"
+                    Margin="15"
+                    Aspect="AspectFill"
+                    HeightRequest="350"
+                    IsVisible="{Binding ICCHasPhoto}"
+                    Source="{Binding IdentificationImagePath}" />
+                            </VerticalStackLayout>
+
+
+                            <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.RostaFirstName}" />
+                            <sf:SfTextInputLayout IsEnabled="True" InputViewPadding="6,5,0,5">
+                                <Entry
+                        x:Name="txtFirstName"
+                        FlexLayout.AlignSelf="Stretch"
+                        FontSize="Small"
+                        HeightRequest="20"
+                        Text="{Binding SelectedMasterFirstNamePopup.Name}">
+                                    <Entry.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding FirstNameShowPopupCommand}" />
+                                    </Entry.GestureRecognizers>
+                                </Entry>
+                            </sf:SfTextInputLayout>
+
+                            <Label
+                    x:Name="errorMessageFirstName"
+                    FontAttributes="Italic"
+                    IsVisible="False"
+                    TextColor="Red" />
+                            <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.RostaSecondName}" />
+                            <sf:SfTextInputLayout IsEnabled="True" InputViewPadding="6,5,0,5">
+                                <Entry
+                        x:Name="txtMiddleName"
+                        FlexLayout.AlignSelf="Stretch"
+                        FontSize="Small"
+                        HeightRequest="40"
+                        Text="{Binding SelectedMasterMiddleNamePopup.Name}">
+                                    <Entry.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding MiddleNameShowPopupCommand}" />
+                                    </Entry.GestureRecognizers>
+                                </Entry>
+                            </sf:SfTextInputLayout>
+
+
+                            <Label
+                    x:Name="errorMessageMiddleName"
+                    FontAttributes="Italic"
+                    IsVisible="False"
+                    TextColor="Red" />
+                            <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.RostaThirdName}" />
+
+
+                            <sf:SfTextInputLayout IsEnabled="True" InputViewPadding="6,5,0,5">
+                                <Entry
+                        x:Name="txtLastName"
+                        FlexLayout.AlignSelf="Stretch"
+                        FontSize="Small"
+                        HeightRequest="40"
+                      Text="{Binding SelectedMasterLastNamePopup.Name}">
+                                    <Entry.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding LastNameShowPopupCommand}" />
+                                    </Entry.GestureRecognizers>
+                                </Entry>
+                            </sf:SfTextInputLayout>
+
+
+                            <Label
+                    x:Name="errorMessageLastName"
+                    FontAttributes="Italic"
+                    IsVisible="False"
+                    TextColor="Red" />
+
+                            <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.RostaFourthName}" />
+                            <sf:SfTextInputLayout IsEnabled="True" InputViewPadding="6,5,0,5">
+                                <Entry
+                        x:Name="txtFourthName"
+                        FlexLayout.AlignSelf="Stretch"
+                        FontSize="Small"
+                        HeightRequest="40"
+                        Text="{Binding SelectedMasterFourthNamePopup.Name}">
+                                    <Entry.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding FourthNameShowPopupCommand}" />
+                                    </Entry.GestureRecognizers>
+                                </Entry>
+                            </sf:SfTextInputLayout>
+
+                            <Label
+                    x:Name="errorMessageFourthName"
+                    FontAttributes="Italic"
+                    IsVisible="False"
+                    TextColor="Red" />
+
+
+                            <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.MemberPhoneNumber}" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <sf:SfTextInputLayout Grid.Column="0" InputViewPadding="15,5,0,5">
+                                    <Entry
+                              x:Name="countryCode"
+                              FlexLayout.AlignSelf="Stretch"
+                              FontSize="Small"
+                              HeightRequest="40"
+                              IsEnabled="False"
+                              Text="+252" />
+                                </sf:SfTextInputLayout>
+
+                                <sf:SfTextInputLayout Grid.Column="2" InputViewPadding="6,5,0,5">
+                                    <Entry
+                          x:Name="txtPhoneNumber"
+                          FlexLayout.AlignSelf="Stretch"
+                          FontSize="Small"
+                          HeightRequest="40"
+                          Keyboard="Numeric"
+                          MaxLength="9"
+                          Style="{StaticResource BolHalfMediumStyle}"
+                          Text="{Binding Member.PhoneNumber,Mode=TwoWay}" />
+                                </sf:SfTextInputLayout>
+                            </Grid>
+
+                            <VerticalStackLayout IsVisible="{Binding CanBeAlternateHouseholdHead, Mode=TwoWay}">
+                                <Label Style="{StaticResource BolHalfMediumStyle}" Text="{x:Static resource:AppResources.MemberNominatedAsAlternateHead}" />
+                                <sf:SfTextInputLayout Hint="Select Option" InputViewPadding="6,5,0,5">
+                                    <Picker
+                            Title="{x:Static resource:AppResources.Select}"
+                            FlexLayout.AlignSelf="Stretch"
+                            FontSize="Small"
+                            HeightRequest="40"
+                            ItemDisplayBinding="{Binding Description}"
+                            ItemsSource="{Binding LoadedBooleanOptions,Mode=TwoWay}"
+                            SelectedItem="{Binding SelectedApplicantNominatedHHHead, Mode=TwoWay}" />
+                                </sf:SfTextInputLayout>
+                            </VerticalStackLayout>
+                            <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.IsMotherResident}" />
+
+
+                            <sf:SfTextInputLayout Hint="Select Option" InputViewPadding="6,5,0,5">
+                                <Picker
+                        Title="{x:Static resource:AppResources.Select}"
+                        FlexLayout.AlignSelf="Stretch"
+                        FontSize="Small"
+                        HeightRequest="40"
+                        ItemDisplayBinding="{Binding Description}"
+                        ItemsSource="{Binding LoadedParentResidenceOptions,Mode=TwoWay}"
+                        SelectedItem="{Binding SelectedIsMotherResident, Mode=TwoWay}" />
+                            </sf:SfTextInputLayout>
+                            <VerticalStackLayout IsVisible="{Binding IsMotherNotResident}" Spacing="2">
+                                <Label
+                     Margin="5,0,0,5"
+                     Style="{StaticResource NormalHalfSmallStyle}"
+                     Text="{x:Static resource:AppResources.IsMotherNotResidentHelp}" />
+                                <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.MemberMotherFirstName}" />
+
+                                <sf:SfTextInputLayout InputViewPadding="6,5,0,5" Hint="Select First Name">
+                                    <Entry
+                        x:Name="motherFirstName"
+                        FlexLayout.AlignSelf="Stretch"
+                        FontSize="Small"
+                        HeightRequest="40"
+                        Text="{Binding SelectedMotherFirstNamePopup.Name}"
+                        TextChanged="ValidateMotherFirstName_Clicked">
+                                        <Entry.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding MotherFirstNameShowPopupCommand}" />
+                                        </Entry.GestureRecognizers>
+                                    </Entry>
+                                </sf:SfTextInputLayout>
+
+                                <VerticalStackLayout IsVisible="{Binding IsMotherNotResident}" Spacing="2">
+                                    <Label
+                        x:Name="errorMessageMotherFirstName"
+                        FontAttributes="Italic"
+                        IsVisible="False"
+                        TextColor="Red" />
+                                    <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.MemberMotherMiddleName}" />
+
+                                    <sf:SfTextInputLayout InputViewPadding="6,5,0,5" Hint="Select Middle Name">
+                                        <Entry
+                            x:Name="motherMiddleName"
+                            FlexLayout.AlignSelf="Stretch"
+                            FontSize="Small"
+                            HeightRequest="40" 
+                           Text="{Binding SelectedMotherMiddleNamePopup.Name}"
+                           TextChanged="ValidateMotherMiddleName_Clicked">
+                                            <Entry.GestureRecognizers>
+                                                <TapGestureRecognizer Command="{Binding MotherMiddleNameShowPopupCommand}" />
+                                            </Entry.GestureRecognizers>
+                                        </Entry>
+                                    </sf:SfTextInputLayout>
+
+
+                                    <Label
+                        x:Name="errorMessageMotherMiddleName"
+                        FontAttributes="Italic"
+                        IsVisible="False"
+                        TextColor="Red" />
+                                    <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.MemberMotherLastName}" />
+
+                                    <sf:SfTextInputLayout InputViewPadding="6,5,0,5" Hint="Select Last Name">
+                                        <Entry
+                            x:Name="motherLastName"
+                            FlexLayout.AlignSelf="Stretch"
+                            FontSize="Small"
+                            HeightRequest="40"
+                           Text="{Binding SelectedMotherLastNamePopup.Name}"
+                           TextChanged="ValidateMotherLastName_Clicked">
+                                            <Entry.GestureRecognizers>
+                                                <TapGestureRecognizer Command="{Binding MotherLastNameShowPopupCommand}" />
+                                            </Entry.GestureRecognizers>
+                                        </Entry>
+                                    </sf:SfTextInputLayout>
+                                    <Label
+                        x:Name="errorMessageMotherLastName"
+                        FontAttributes="Italic"
+                        IsVisible="False"
+                        TextColor="Red" />
+
+                                    <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.MemberMotherFourthName}" />
+
+
+                                    <sf:SfTextInputLayout InputViewPadding="6,5,0,5" Hint="Select Fourth Name">
+                                        <Entry
+                            x:Name="motherFourthName"
+                            FlexLayout.AlignSelf="Stretch"
+                            FontSize="Small"
+                            HeightRequest="40"
+                        Text="{Binding SelectedMotherFourthNamePopup.Name}"
+                         TextChanged="ValidateMotherFourthName_Clicked">
+                                            <Entry.GestureRecognizers>
+                                                <TapGestureRecognizer Command="{Binding MotherFourthNameShowPopupCommand}" />
+                                            </Entry.GestureRecognizers>
+                                        </Entry>
+                                    </sf:SfTextInputLayout>
+
+                                    <Label
+                        x:Name="errorMessageMotherFourthName"
+                        FontAttributes="Italic"
+                        IsVisible="False"
+                        TextColor="Red" />
+                                </VerticalStackLayout>
+                            </VerticalStackLayout>
+
+                            <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.IsFatherResident}" />
+
+                            <sf:SfTextInputLayout Hint="Select Option" InputViewPadding="6,5,0,5">
+                                <Picker
+                        Title="{x:Static resource:AppResources.Select}"
+                        FlexLayout.AlignSelf="Stretch"
+                        FontSize="Small"
+                        HeightRequest="40"
+                        ItemDisplayBinding="{Binding Description}"
+                        ItemsSource="{Binding LoadedParentResidenceOptions,Mode=TwoWay}"
+                        SelectedItem="{Binding SelectedIsFatherResident, Mode=TwoWay}" />
+                            </sf:SfTextInputLayout>
+
+                            <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.MemberGender}" />
+
+
+                            <sf:SfTextInputLayout Hint="Select Option" InputViewPadding="6,5,0,5">
+                                <Picker
+                        Title="{x:Static resource:AppResources.Select}"
+                        FlexLayout.AlignSelf="Stretch"
+                        FontSize="Small"
+                        HeightRequest="40"
+                        ItemDisplayBinding="{Binding Description}"
+                        ItemsSource="{Binding LoadedGender,Mode=TwoWay}"
+                        SelectedItem="{Binding SelectedGender, Mode=TwoWay}" />
+                            </sf:SfTextInputLayout>
+
+                            <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.ExactDateofBirth}" />
+
+                            <sf:SfTextInputLayout Hint="Select Option" InputViewPadding="6,5,0,5">
+                                <Picker
+                        Title="{x:Static resource:AppResources.Select}"
+                        FlexLayout.AlignSelf="Stretch"
+                        FontSize="Small"
+                        HeightRequest="40"
+                        ItemDisplayBinding="{Binding Description}"
+                        ItemsSource="{Binding LoadedBooleanOptions,Mode=TwoWay}"
+                        SelectedItem="{Binding SelectedIsExactBirthDate, Mode=TwoWay}" />
+                            </sf:SfTextInputLayout>
+
+
+                            <VerticalStackLayout IsVisible="{Binding IsExactDateOfBirth}" Spacing="10">
+                                <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.DateofBirth}" />
+
+                                <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource NormalHalfSmallStyle}"
+                        Text="{x:Static resource:AppResources.DateofBirthHelp}" />
+
+                                <sf:SfTextInputLayout InputViewPadding="6,5,0,5">
+                                    <DatePicker
+                                x:Name="DateOfBirth"
+                                Date="{Binding DateOfBirth, Mode=TwoWay}"
+                                FlexLayout.AlignSelf="Stretch"
+                                FontSize="Small"
+                                HeightRequest="40" />
+                                </sf:SfTextInputLayout>
+                                <Label
+                                Margin="5,0,0,5"
+                                Style="{StaticResource BolHalfMediumStyle}"
+                                Text="{x:Static resource:AppResources.ActualAgeInYears}" />
+
+                                <sf:SfTextInputLayout InputViewPadding="6,5,0,5">
+                                    <Entry
+                            FontSize="Small"
+                            HeightRequest="40"
+                            IsEnabled="False"
+                            Text="{Binding ActualAgeInYears, Mode=TwoWay}" />
+                                </sf:SfTextInputLayout>
+
+                                <VerticalStackLayout IsVisible="{Binding IsAgeBelowOne}">
+                                    <Label
+                      Margin="5,0,0,5"
+                      Style="{StaticResource BolHalfMediumStyle}"
+                      Text="{x:Static resource:AppResources.AgeinMonths}" />
+                                    <sf:SfTextInputLayout InputViewPadding="6,5,0,5">
+                                        <Entry
+                        x:Name="txtKnowsAgeMonths"
+                        FontSize="Small"
+                        HeightRequest="40"
+                        IsEnabled="False"
+                        Keyboard="Numeric"
+                      Text="{Binding MemberAgeInMonths, Mode=TwoWay}" />
+                                    </sf:SfTextInputLayout>
+                                </VerticalStackLayout>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout IsVisible="{Binding IsNotExactDateOfBirth}">
+                                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.DateofBirth}" />
+
+                                <sf:SfTextInputLayout Hint="Date Of Birth" InputViewPadding="6,5,0,5">
+                                    <DatePicker
+                      x:Name="SuggestedDateOfBirth"
+                      Date="{Binding DateOfBirth, Mode=TwoWay}"
+                      FlexLayout.AlignSelf="Stretch"
+                      FontSize="Small"
+                      IsEnabled="False"
+                      HeightRequest="40" />
+                                </sf:SfTextInputLayout>
+                                <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.AgeInYears}" />
+
+                                <sf:SfTextInputLayout Hint="Age in Years" InputViewPadding="6,5,0,5">
+                                    <Entry
+                            x:Name="txtageinyears"
+                            FontSize="Small"
+                            HeightRequest="40"
+                            Keyboard="Numeric"
+                            Text="{Binding ActualAgeInYears, Mode=TwoWay}" />
+                                </sf:SfTextInputLayout>
+
+                                <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.MonthofBirth}" />
+
+                                <sf:SfTextInputLayout Hint="Select Month" InputViewPadding="6,5,0,5">
+                                    <Picker
+                         Title="{x:Static resource:AppResources.Select}"
+                         FlexLayout.AlignSelf="Stretch"
+                         FontSize="Small"
+                         HeightRequest="40"
+                         ItemDisplayBinding="{Binding Description}"
+                         ItemsSource="{Binding LoadedMonths,Mode=TwoWay}"
+                         SelectedItem="{Binding SelectedMonth, Mode=TwoWay}" />
+                                </sf:SfTextInputLayout>
+
+
+                                <VerticalStackLayout IsVisible="{Binding IsAgeBelowOne}">
+                                    <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.AgeinMonths}" />
+                                    <sf:SfTextInputLayout Hint="Age In Months" InputViewPadding="6,5,0,5">
+                                        <Entry
+                            x:Name="txtAgeMonths"
+                            FontSize="Small"
+                            HeightRequest="40"
+                            Keyboard="Numeric"
+                            IsEnabled="{Binding MemberDoesntKnowMonthOfBirth,Mode=TwoWay}"
+                            Text="{Binding MemberAgeInMonths, Mode=TwoWay}" />
+                                    </sf:SfTextInputLayout>
+                                </VerticalStackLayout>
+                            </VerticalStackLayout>
+
+
+
+
+                            <VerticalStackLayout IsVisible="{Binding IsOver12}">
+                                <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.MaritalStatus}" />
+
+                                <sf:SfTextInputLayout Hint="Select Option" InputViewPadding="6,5,0,5">
+                                    <Picker
+                            Title="{x:Static resource:AppResources.Select}"
+                            FlexLayout.AlignSelf="Stretch"
+                            FontSize="Small"
+                            HeightRequest="40"
+                            ItemDisplayBinding="{Binding Description}"
+                            ItemsSource="{Binding LoadedMaritalStatus,Mode=TwoWay}"
+                            SelectedItem="{Binding SelectedMaritalStatus, Mode=TwoWay}" />
+                                </sf:SfTextInputLayout>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout IsVisible="{Binding IsPreganantWoman}">
+                                <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.IsPregnantMother}" />
+
+                                <sf:SfTextInputLayout Hint="Select Option" InputViewPadding="6,5,0,5">
+                                    <Picker
+                            Title="{x:Static resource:AppResources.Select}"
+                            FlexLayout.AlignSelf="Stretch"
+                            FontSize="Small"
+                            HeightRequest="40"
+                            ItemDisplayBinding="{Binding Description}"
+                            ItemsSource="{Binding LoadedBooleanOptions,Mode=TwoWay}"
+                            SelectedItem="{Binding SelectedPregnantLactating, Mode=TwoWay}" />
+                                </sf:SfTextInputLayout>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout
+                       Spacing="10"
+                       IsVisible="{Binding IsOver5}">
+                                <Label Style="{StaticResource SubtitleStyle}" Text="{x:Static resource:AppResources.Education}" />
+
+                                <Label 
+               Text="{x:Static resource:AppResources.MemberCanRead}"
+               Style="{StaticResource BolHalfMediumStyle}"
+               Margin="0,5,0,5"/>
+
+                                <sf:SfTextInputLayout 
+                   InputViewPadding="6,5,0,5"
+                   Hint="Select Option">
+                                    <Picker
+               FlexLayout.AlignSelf="Stretch"
+               ItemsSource="{Binding LoadedBooleanOptions,Mode=TwoWay}"
+               ItemDisplayBinding="{Binding Description}"
+               SelectedItem="{Binding SelectedMemberCanRead,Mode=TwoWay}"
+               FontSize="Small"
+               Title="{x:Static resource:AppResources.Select}"
+               HeightRequest="40"/>
+                                </sf:SfTextInputLayout>
+
+                                <VerticalStackLayout
+         Spacing="10">
+                                    <Label 
+           Text="{x:Static resource:AppResources.MemberCanWrite}"
+           Style="{StaticResource BolHalfMediumStyle}"
+           Margin="0,5,0,5"/>
+
+                                    <sf:SfTextInputLayout 
+           InputViewPadding="6,5,0,5"
+           Hint="Select Option">
+
+                                        <Picker
+           FlexLayout.AlignSelf="Stretch"
+           ItemsSource="{Binding LoadedBooleanOptions,Mode=TwoWay}"
+           ItemDisplayBinding="{Binding Description}"
+           SelectedItem="{Binding SelectedMemberWrite, Mode=TwoWay}"
+           FontSize="Small"
+           Title="{x:Static resource:AppResources.Select}"
+           HeightRequest="40"/>
+                                    </sf:SfTextInputLayout>
+                                </VerticalStackLayout>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout
+       Spacing="10"
+       IsVisible="{Binding IsOver3}">
+                                <Label 
+        Text="{x:Static resource:AppResources.IsAttendingSchool}"
+        Style="{StaticResource BolHalfMediumStyle}"
+        Margin="0,5,0,5"/>
+
+                                <sf:SfTextInputLayout 
+       InputViewPadding="6,5,0,5"
+       Hint="Select Option">
+                                    <Picker
+        FlexLayout.AlignSelf="Stretch"
+       ItemsSource="{Binding LoadedBooleanSchoolOptions,Mode=TwoWay}"
+       ItemDisplayBinding="{Binding Description}"
+       SelectedItem="{Binding SelectedIsAttendingSchool,Mode=TwoWay}"
+       FontSize="Small"
+       Title="{x:Static resource:AppResources.Select}"
+       HeightRequest="40"/>
+                                </sf:SfTextInputLayout>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout IsVisible="{Binding IsAttendingSchool}">
+                                <Label 
+                               Text="{x:Static resource:AppResources.CurrentSchoolLevel}"
+                               Style="{StaticResource BolHalfMediumStyle}"
+                               Margin="0,5,0,5"/>
+
+                                <sf:SfTextInputLayout 
+                                    InputViewPadding="6,5,0,5"
+                                    Hint="Select Option">
+                                    <Picker
+                               FlexLayout.AlignSelf="Stretch"
+                               ItemsSource="{Binding LoadedCurrentSchoolLevel,Mode=TwoWay}"
+                               ItemDisplayBinding="{Binding Description}"
+                               SelectedItem="{Binding SelectedCurrentSchoolLevel,Mode=TwoWay}"
+                               FontSize="Small"
+                               Title="{x:Static resource:AppResources.Select}"
+                               HeightRequest="40"/>
+                                </sf:SfTextInputLayout>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout IsVisible="{Binding IsEverAttendedchool}">
+                                <Label 
+                               Text="{x:Static resource:AppResources.HasAttendedSchool}"
+                               Style="{StaticResource BolHalfMediumStyle}"
+                               Margin="0,5,0,5"/>
+
+                                <sf:SfTextInputLayout 
+                               InputViewPadding="6,5,0,5"
+                               Hint="Select Option">
+                                    <Picker
+                                   FlexLayout.AlignSelf="Stretch"
+                                   ItemsSource="{Binding LoadedBooleanSchoolOptions,Mode=TwoWay}"
+                                   ItemDisplayBinding="{Binding Description}"
+                                   SelectedItem="{Binding SelectedAttendedSchool,Mode=TwoWay}"
+                                   FontSize="Small"
+                                   Title="{x:Static resource:AppResources.Select}"
+                                   HeightRequest="40"/>
+                                </sf:SfTextInputLayout>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout IsVisible="{Binding IsHighestEducationalLevel}">
+                                <Label 
+                           Text="{x:Static resource:AppResources.HighSchoolLevelId}"
+                           Style="{StaticResource BolHalfMediumStyle}"
+                           Margin="0,5,0,5"/>
+
+                                <sf:SfTextInputLayout 
+                    InputViewPadding="6,5,0,5"
+                    Hint="Select Option">
+                                    <Picker
+                       FlexLayout.AlignSelf="Stretch"
+                       ItemsSource="{Binding LoadedHighestAcademicLevel,Mode=TwoWay}"
+                       ItemDisplayBinding="{Binding Description}"
+                       SelectedItem="{Binding SelectedHighestAttendedSchoolLevel,Mode=TwoWay}"
+                       FontSize="Small"
+                       Title="{x:Static resource:AppResources.Select}"
+                       HeightRequest="40"/>
+                                </sf:SfTextInputLayout>
+                            </VerticalStackLayout>
+
+                            <Label Style="{StaticResource SubtitleStyle}" Text="{x:Static resource:AppResources.HealthNutritionDisability}" />
+
+                            <VerticalStackLayout
+                               Spacing="10"
+                               IsVisible="{Binding IsNotOver5}">
+                                <Label Style="{StaticResource SubtitleStyle}" Text="{x:Static resource:AppResources.ChildrenPregnantWomen}" />
+
+                                <Label 
+                        Text="{x:Static resource:AppResources.ReceivedVaccine}"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Margin="5,0,0,5"/>
+
+
+                                <sf:SfTextInputLayout 
+                        InputViewPadding="6,5,0,5"
+                        Hint="Select Option">
+                                    <Picker
+                    FlexLayout.AlignSelf="Stretch"
+                    Margin="0, 0, 0, 0"
+                    ItemsSource="{Binding LoadedBooleanOptions,Mode=TwoWay}"
+                    ItemDisplayBinding="{Binding Description}"
+                    SelectedItem="{Binding SelectedhasReceivedVaccine,Mode=TwoWay}"
+                    FontSize="Small"
+                    Title="{x:Static resource:AppResources.Select}"
+                    HeightRequest="40"/>
+                                </sf:SfTextInputLayout>
+
+                            </VerticalStackLayout>
+                            <Label 
+                    Text="{x:Static resource:AppResources.HasDisability}"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Margin="5,0,0,5"/>
+                            <VerticalStackLayout Spacing="10">
+                                <ListView
+                              x:Name="disabilitiesTypes"
+                              HeightRequest="700"
+                              ItemsSource="{Binding LoadedTypesOfDisability,Mode=TwoWay}"
+                              HasUnevenRows="True">
+                                    <ListView.ItemTemplate>
+                                        <DataTemplate>
+                                            <ViewCell>
+                                                <Grid ColumnSpacing="4">
+                                                    <Grid.ColumnDefinitions >
+                                                        <ColumnDefinition Width="*"  />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <VerticalStackLayout Padding="5" Grid.Column="0">
+                                                        <Label Margin="0,3,0,3"  
+                                                 HeightRequest="100" 
+                                                 HorizontalOptions="StartAndExpand" 
+                                                 TextColor="Black"
+                                                 LineBreakMode="WordWrap"
+                                                 Text="{Binding Item.Description,Mode=TwoWay}" />
+                                                    </VerticalStackLayout>
+                                                    <VerticalStackLayout  VerticalOptions="EndAndExpand" Padding="1"  Grid.Column="1">
+                                                        <sf:SfTextInputLayout
+                                                Hint="Tap Here"
+                                                HeightRequest="60">
+                                                            <Switch Margin="6,4,0,6"  
+                                                 OnColor="Orange" 
+                                                 WidthRequest="100" 
+                                                 HeightRequest="100" 
+                                                 HorizontalOptions="FillAndExpand"  
+                                                 IsToggled="{Binding IsSelected,Mode=TwoWay}" />
+                                                        </sf:SfTextInputLayout>
+                                                    </VerticalStackLayout>
+                                                </Grid>
+                                            </ViewCell>
+                                        </DataTemplate>
+                                    </ListView.ItemTemplate>
+                                </ListView>
+                            </VerticalStackLayout>
+
+
+                            <Label 
+                Text="{x:Static resource:AppResources.HasChronicillness}"
+                Style="{StaticResource BolHalfMediumStyle}"
+                Margin="5,0,0,5"/>
+
+                            <sf:SfTextInputLayout 
+                    InputViewPadding="6,5,0,5"
+                    Hint="Select Option">
+                                <Picker
+                    FlexLayout.AlignSelf="Stretch"
+                    Margin="0, 0, 0, 0"
+                    ItemsSource="{Binding LoadedBooleanOptions,Mode=TwoWay}"
+                    ItemDisplayBinding="{Binding Description}"
+                    SelectedItem="{Binding SelectedHasChronicillness,Mode=TwoWay}"
+                    FontSize="Small"
+                    Title="{x:Static resource:AppResources.Select}"
+                    HeightRequest="40"/>
+                            </sf:SfTextInputLayout>
+
+                            <Label 
+                Text="{x:Static resource:AppResources.HasHealthInsurance}"
+                Style="{StaticResource BolHalfMediumStyle}"
+                Margin="5,0,0,5"/>
+
+                            <sf:SfTextInputLayout InputViewPadding="6,5,0,5" Hint="Select Option">
+                                <Picker
+                    FlexLayout.AlignSelf="Stretch"
+                    Margin="0, 0, 0, 0"
+                    ItemsSource="{Binding LoadedBooleanOptions,Mode=TwoWay}"
+                    ItemDisplayBinding="{Binding Description}"
+                    SelectedItem="{Binding SelectedHasHealthInsurance,Mode=TwoWay}"
+                    FontSize="Small"
+                    Title="{x:Static resource:AppResources.Select}"
+                    HeightRequest="40"/>
+                            </sf:SfTextInputLayout>
+
+
+                            <VerticalStackLayout  Spacing="10" IsVisible="{Binding Is10AndOver}">
+                                <Label Style="{StaticResource SubtitleStyle}" Text="{x:Static resource:AppResources.Employment}" />
+
+                                <Label 
+                                  Text="{x:Static resource:AppResources.HasWorkedForPay}"
+                                  Style="{StaticResource BolHalfMediumStyle}"
+                                  Margin="5,0,0,5"/>
+
+                                <sf:SfTextInputLayout   InputViewPadding="6,5,0,5"  Hint="{x:Static resource:AppResources.SelectOption}">
+                                    <Picker
+                                    FlexLayout.AlignSelf="Stretch"
+                                    ItemsSource="{Binding LoadedBooleanOptions,Mode=TwoWay}"
+                                    ItemDisplayBinding="{Binding Description}"
+                                    SelectedItem="{Binding SelectedWorkedInMonth,Mode=TwoWay}"
+                                    FontSize="Small"
+                                    Title="{x:Static resource:AppResources.Select}"
+                                    HeightRequest="40"/>
+                                </sf:SfTextInputLayout>
+
+                                <VerticalStackLayout  Spacing="10" IsVisible="{Binding NotWorked7Days}">
+                                    <Label 
+                                    Text="{x:Static resource:AppResources.HasWorkedInMonth}"
+                                    Style="{StaticResource BolHalfMediumStyle}"
+                                    Margin="5,0,0,5"/>
+                                    <sf:SfTextInputLayout   InputViewPadding="6,5,0,5"  Hint="{x:Static resource:AppResources.SelectOption}">
+                                        <Picker
+                                        FlexLayout.AlignSelf="Stretch"
+                                        ItemsSource="{Binding LoadedBooleanOptions,Mode=TwoWay}"
+                                        ItemDisplayBinding="{Binding Description}"
+                                        SelectedItem="{Binding SelectedHasJobAbsentReturnTo,Mode=TwoWay}"
+                                        FontSize="Small"
+                                        Title="{x:Static resource:AppResources.Select}"
+                                        HeightRequest="40"/>
+                                    </sf:SfTextInputLayout>
+                                </VerticalStackLayout>
+
+
+                                <VerticalStackLayout  Spacing="10"  IsVisible="{Binding HasWorked30Days}">
+                                    <Label 
+                                    Text="{x:Static resource:AppResources.MonthMainActivity}"
+                                    Style="{StaticResource BolHalfMediumStyle}"
+                                    Margin="5,0,0,5"/>
+                                    <sf:SfTextInputLayout 
+                                    InputViewPadding="6,5,0,5"
+                                    Hint="{x:Static resource:AppResources.SelectOption}">
+                                        <Picker
+                                        FlexLayout.AlignSelf="Stretch"
+                                        ItemsSource="{Binding LoadedEmploymentActivities,Mode=TwoWay}"
+                                        ItemDisplayBinding="{Binding Description}"
+                                        SelectedItem="{Binding SelectedMonthActivity,Mode=TwoWay}"
+                                        FontSize="Small"
+                                        Title="{x:Static resource:AppResources.Select}"
+                                        HeightRequest="40"/>
+                                    </sf:SfTextInputLayout>
+                                    <Label 
+                                    Text="{x:Static resource:AppResources.SectorId}"
+                                    Style="{StaticResource BolHalfMediumStyle}"
+                                    Margin="5,0,0,5"/>
+
+                                    <sf:SfTextInputLayout 
+                                         InputViewPadding="6,5,0,5"
+                                         Hint="{x:Static resource:AppResources.SelectOption}">
+                                        <Picker
+                                         FlexLayout.AlignSelf="Stretch"
+                                         ItemsSource="{Binding LoadedMemberSectors,Mode=TwoWay}"
+                                         ItemDisplayBinding="{Binding Description}"
+                                         SelectedItem="{Binding SelectedSector,Mode=TwoWay}"
+                                         FontSize="Small"
+                                         Title="{x:Static resource:AppResources.Select}"
+                                         HeightRequest="40"/>
+                                    </sf:SfTextInputLayout>
+                                    <VerticalStackLayout   IsVisible="{Binding OtherTypeOfSector}">
+                                        <Label 
+                                        Text="{x:Static resource:AppResources.OtherTypeOfSector}"
+                                        Style="{StaticResource BolHalfMediumStyle}"
+                                        Margin="5,0,0,5"/>
+
+                                        <sf:SfTextInputLayout  InputViewPadding="6,5,0,5">
+                                            <Entry
+                                      FlexLayout.AlignSelf="Stretch"
+                                      Text="{Binding Member.SectorOther,Mode=TwoWay}"
+                                      FontSize="Small"
+                                      HeightRequest="40"/>
+                                        </sf:SfTextInputLayout>
+
+                                    </VerticalStackLayout>
+
+                                    <VerticalStackLayout  IsVisible="{Binding IsAgricultureActivity}">
+                                        <Label Text="{x:Static resource:AppResources.Agricultureactivity}" Style="{StaticResource BolHalfMediumStyle}"/>
+                                        <sf:SfTextInputLayout 
+                                            Hint="{x:Static resource:AppResources.SelectOption}"
+                                            InputViewPadding="6,5,0,5">
+                                            <Picker
+                                            FlexLayout.AlignSelf="Stretch"
+                                            ItemsSource="{Binding LoadedAgriculturalActivities,Mode=TwoWay}"
+                                            ItemDisplayBinding="{Binding Description}"
+                                            SelectedItem="{Binding SelectedAgriculturalActivity,Mode=TwoWay}"
+                                            FontSize="Small"
+                                            Title="{x:Static resource:AppResources.Select}"
+                                            HeightRequest="40"/>
+                                        </sf:SfTextInputLayout>
+
+                                    </VerticalStackLayout>
+
+                                    <VerticalStackLayout IsVisible="{Binding IsAgricultureActivity}">
+                                        <Label 
+                                            Text="{x:Static resource:AppResources.WorkedinHouseholdActivities}"
+                                            Style="{StaticResource BolHalfMediumStyle}"
+                                            Margin="5,0,0,5"/>
+
+                                        <sf:SfTextInputLayout InputViewPadding="6,5,0,5" Hint="{x:Static resource:AppResources.SelectOption}">
+                                            <Picker
+                                            FlexLayout.AlignSelf="Stretch"
+                                            Margin="0, 0, 0, 0"
+                                            ItemsSource="{Binding LoadedMemberWorkedOwnActivities,Mode=TwoWay}"
+                                            ItemDisplayBinding="{Binding Description}"
+                                            SelectedItem="{Binding SelectedOwnActivities,Mode=TwoWay}"
+                                            FontSize="Small"
+                                            Title="{x:Static resource:AppResources.Select}"
+                                            HeightRequest="40"/>
+                                        </sf:SfTextInputLayout>
+                                    </VerticalStackLayout>
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout IsVisible="{Binding HasNoJobAbsentLast7Days }">
+                                    <Label 
+                                    Text="{x:Static resource:AppResources.IsJobSearching}"
+                                    Style="{StaticResource BolHalfMediumStyle}"
+                                    Margin="5,0,0,5"/>
+                                    <sf:SfTextInputLayout  InputViewPadding="6,5,0,5"  Hint="{x:Static resource:AppResources.SelectOption}">
+                                        <Picker
+                                    FlexLayout.AlignSelf="Stretch"
+                                    Margin="0, 0, 0, 0"
+                                    ItemsSource="{Binding LoadedBooleanOptions,Mode=TwoWay}"
+                                    ItemDisplayBinding="{Binding Description}"
+                                    SelectedItem="{Binding SelectedJobSearching,Mode=TwoWay}"
+                                    FontSize="Small"
+                                    Title="{x:Static resource:AppResources.Select}"
+                                    HeightRequest="40"/>
+                                    </sf:SfTextInputLayout>
+                                    <VerticalStackLayout IsVisible="{Binding IsLookingforJob}">
+                                        <Label 
+                                      Text="{x:Static resource:AppResources.AvaillableInTwoWeeks}"
+                                      Style="{StaticResource BolHalfMediumStyle}"
+                                      Margin="5,0,0,5"/>
+                                        <sf:SfTextInputLayout  InputViewPadding="6,5,0,5"  Hint="{x:Static resource:AppResources.SelectOption}">
+                                            <Picker
+                                        FlexLayout.AlignSelf="Stretch"
+                                        Margin="0, 0, 0, 0"
+                                        ItemsSource="{Binding LoadedBooleanOptions,Mode=TwoWay}"
+                                        ItemDisplayBinding="{Binding Description}"
+                                        SelectedItem="{Binding SelectedAvaillableImmediately,Mode=TwoWay}"
+                                        FontSize="Small"
+                                        Title="{x:Static resource:AppResources.Select}"
+                                        HeightRequest="40"/>
+                                        </sf:SfTextInputLayout>
+                                    </VerticalStackLayout>
+                                </VerticalStackLayout>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Margin="2,0,0,2" Spacing="2" IsVisible="{Binding IsHouseholdGuardian}">
+                            <Label
+                             Margin="5,0,0,5"
+                             Style="{StaticResource BolHalfMediumStyle}"
+                             Text="{x:Static resource:AppResources.IdentityTypeRespondent}" />
+                            <sf:SfTextInputLayout Hint="{x:Static resource:AppResources.SelectOption}" InputViewPadding="6,5,0,5">
+                                <Picker
+                             Title="{x:Static resource:AppResources.Select}"
+                             FlexLayout.AlignSelf="Stretch"
+                             FontSize="Small"
+                             HeightRequest="40"
+                             ItemDisplayBinding="{Binding Description}"
+                             ItemsSource="{Binding LoadedIdentityType, Mode=TwoWay}"
+                              SelectedItem="{Binding SelectedIdenityType, Mode=TwoWay}" />
+                            </sf:SfTextInputLayout>
+                            <VerticalStackLayout
+                                 Margin="0"
+                                 Padding="0"
+                                 IsVisible="{Binding IsNationalIdType}">
+                                <Label
+                                 Margin="5,0,0,5"
+                                 Style="{StaticResource BolHalfMediumStyle}"
+                                 Text="{x:Static resource:AppResources.NationalIdNumberRespondent}" />
+                                <sf:SfTextInputLayout InputViewPadding="6,5,0,5">
+                                    <Entry
+                                 FlexLayout.AlignSelf="Stretch"
+                                 FontSize="Small"
+                                 HeightRequest="40"
+                                 Keyboard="Numeric"
+                                 MaxLength="14"
+                                 Text="{Binding Registration.IdentityNumber, Mode=TwoWay}" />
+                                </sf:SfTextInputLayout>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout IsVisible="{Binding IsPassportNoType}">
+                                <Label
+                                 Margin="5,0,0,5"
+                                 Style="{StaticResource BolHalfMediumStyle}"
+                                 Text="{x:Static resource:AppResources.RespondentPassportNumber}" />
+                                <sf:SfTextInputLayout InputViewPadding="6,5,0,5">
+                                    <Entry
+                                     x:Name="RespondenttxtPassportNumber"
+                                     FlexLayout.AlignSelf="Stretch"
+                                     FontSize="Small"
+                                     HeightRequest="40"
+                                     MaxLength="8"
+                                     Text="{Binding Registration.PassportNo, Mode=TwoWay}" />
+                                </sf:SfTextInputLayout>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout IsVisible="{Binding IsDrivingLicenseType}">
+                                <Label
+                                 Margin="5,0,0,5"
+                                 Style="{StaticResource BolHalfMediumStyle}"
+                                 Text="{x:Static resource:AppResources.RespondentDriversLicense}" />
+                                <sf:SfTextInputLayout InputViewPadding="6,5,0,5">
+                                    <Entry
+                                 FlexLayout.AlignSelf="Stretch"
+                                 FontSize="Small"
+                                 HeightRequest="40"
+                                 MaxLength="14"
+                                 Text="{Binding Registration.DriverLicenceNo, Mode=TwoWay}" />
+                                </sf:SfTextInputLayout>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout IsVisible="{Binding IsBirthCertificateType}">
+                                <Label
+                                 Margin="5,0,0,5"
+                                 Style="{StaticResource BolHalfMediumStyle}"
+                                 Text="{x:Static resource:AppResources.RespondentBirthCertificateNumber}" />
+
+                                <sf:SfTextInputLayout InputViewPadding="6,5,0,5">
+                                    <Entry
+                                     FlexLayout.AlignSelf="Stretch"
+                                     FontSize="Small"
+                                     HeightRequest="40"
+                                     MaxLength="14"
+                                     Text="{Binding Registration.BirthCertificateNo, Mode=TwoWay}" />
+                                </sf:SfTextInputLayout>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout IsVisible="{Binding IsNationalIdCertificateType}">
+                                <Label
+                             Margin="5,0,0,5"
+                             Style="{StaticResource BolHalfMediumStyle}"
+                             Text="{x:Static resource:AppResources.NationalIdCertificateRespondent}" />
+                                <sf:SfTextInputLayout InputViewPadding="6,5,0,5">
+                                    <Entry
+                                 FlexLayout.AlignSelf="Stretch"
+                                 FontSize="Small"
+                                 MaxLength="14"
+                                 HeightRequest="40"
+                                 Text="{Binding Registration.IdentityNumber, Mode=TwoWay}" />
+                                </sf:SfTextInputLayout>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout  IsVisible="{Binding AllowIdentityPhotoCapture}">
+                                <Label
+                                 Margin="15"
+                                 FontSize="Medium"
+                                 HorizontalOptions="Center"
+                                 Text="Please capture a photo of your identification document *"
+                                 VerticalOptions="Center" />
+                                <Button
+                                 x:Name="RespondentTakeICCPhoto"
+                                 BackgroundColor="{StaticResource ButtonOrange}"
+                                 Command="{Binding CaptureICCPhotoCommand}"
+                                 CornerRadius="10"
+                                 Text="Capture ID Document"
+                                 TextColor="White" />
+                                <Image
+                             x:Name="RespondentPhotoICC"
+                             Margin="15"
+                             Aspect="AspectFill"
+                             HeightRequest="350"
+                             IsVisible="{Binding ICCHasPhoto}"
+                             Source="{Binding IdentificationImagePath, Mode=TwoWay}" />
+                                <Label
+                             Margin="15"
+                             FontSize="Small"
+                             HorizontalOptions="Center"
+                             Text="Tap the button above to take a photo."
+                             VerticalOptions="End" />
+                            </VerticalStackLayout>
+                            <Label
+                                Margin="5,0,0,5"
+                                Style="{StaticResource BolHalfMediumStyle}"
+                                Text="{x:Static resource:AppResources.RespondentFirstName}" />
+
+                            <sf:SfTextInputLayout InputViewPadding="6,5,0,5">
+                                <Entry
+                                 x:Name="RespondenttxtFirstName"
+                                 FlexLayout.AlignSelf="Stretch"
+                                 FontSize="Small"
+                                 HeightRequest="40"
+                                 Text="{Binding SelectedRespondentFirstNameShowPopup.Name}">
+                                    <Entry.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding RespondentFirstNameShowPopupCommand}" />
+                                    </Entry.GestureRecognizers>
+                                </Entry>
+                            </sf:SfTextInputLayout>
+
+                            <Label
+                             Margin="5,0,0,5"
+                             Style="{StaticResource BolHalfMediumStyle}"
+                             Text="{x:Static resource:AppResources.RespondentMiddleName}" />
+                            <sf:SfTextInputLayout InputViewPadding="6,5,0,5">
+                                <Entry
+                                 x:Name="RespondenttxtMiddleName"
+                                 FlexLayout.AlignSelf="Stretch"
+                                 FontSize="Small"
+                                 HeightRequest="40"
+                                 Text="{Binding SelectedRespondentMiddleNamePopup.Name}">
+                                    <Entry.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding RespondentMiddleNameShowPopupCommand}" />
+                                    </Entry.GestureRecognizers>
+                                </Entry>
+                            </sf:SfTextInputLayout>
+
+                            <Label
+                                 Margin="5,0,0,5"
+                                 Style="{StaticResource BolHalfMediumStyle}"
+                                 Text="{x:Static resource:AppResources.RespondentLastName}" />
+                            <sf:SfTextInputLayout InputViewPadding="6,5,0,5">
+                                <Entry
+                                 x:Name="RespondenttxtLastName"
+                                 FlexLayout.AlignSelf="Stretch"
+                                 FontSize="Small"
+                                 HeightRequest="40"
+                                 Text="{Binding SelectedRespondentLastNamePopup.Name}">
+                                    <Entry.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding RespondentLastNameShowPopupCommand}" />
+                                    </Entry.GestureRecognizers>
+                                </Entry>
+                            </sf:SfTextInputLayout>
+
+                            <Label
+                             Margin="5,0,0,5"
+                             Style="{StaticResource BolHalfMediumStyle}"
+                             Text="{x:Static resource:AppResources.RespondentsOtherNames}" />
+                            <sf:SfTextInputLayout InputViewPadding="6,5,0,5">
+                                <Entry
+                                 x:Name="RespondenttxtFourthName"
+                                 FlexLayout.AlignSelf="Stretch"
+                                 FontSize="Small"
+                                 HeightRequest="40"
+                                 Text="{Binding SelectedRespondentFourthNamePopup.Name}">
+                                    <Entry.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding RespondentFourthNameShowPopupCommand}" />
+                                    </Entry.GestureRecognizers>
+                                </Entry>
+                            </sf:SfTextInputLayout>
+                            <Label
+                             Margin="10,0,0,5"
+                             Style="{StaticResource BolHalfMediumStyle}"
+                             Text="{x:Static resource:AppResources.RespondentTelephoneNumber}" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <sf:SfTextInputLayout Grid.Column="0" InputViewPadding="15,5,0,5">
+                                    <Entry
+                                     x:Name="RespondentcountryCode"
+                                     FlexLayout.AlignSelf="Stretch"
+                                     FontSize="Small"
+                                     HeightRequest="40"
+                                     IsEnabled="False"
+                                     Text="+252" />
+                                </sf:SfTextInputLayout>
+
+                                <sf:SfTextInputLayout Grid.Column="2" InputViewPadding="6,5,0,5">
+                                    <Entry
+                                     x:Name="RespondenttxtPhoneNumber"
+                                     FlexLayout.AlignSelf="Stretch"
+                                     FontSize="Small"
+                                     HeightRequest="40"
+                                     Keyboard="Numeric"
+                                     MaxLength="9"
+                                     Style="{StaticResource BolHalfMediumStyle}"
+                                     Text="{Binding Registration.PhoneNumber,Mode=TwoWay}"/>
+                                </sf:SfTextInputLayout>
+                            </Grid>
+
+                            <Label
+                             Margin="5,0,0,5"
+                             Style="{StaticResource BolHalfMediumStyle}"
+                             Text="{x:Static resource:AppResources.PhoneNumberOwnershipRespondent}" />
+                            <sf:SfTextInputLayout Hint="{x:Static resource:AppResources.SelectOption}" InputViewPadding="6,5,0,5">
+                                <Picker
+                             Title="{x:Static resource:AppResources.Select}"
+                             Margin="0,0,0,0"
+                             FlexLayout.AlignSelf="Stretch"
+                             FontSize="Small"
+                             HeightRequest="40"
+                             ItemDisplayBinding="{Binding Description}"
+                             ItemsSource="{Binding LoadedPhoneOwnership,Mode=TwoWay}"
+                             SelectedItem="{Binding SelectedPhoneOwnership, Mode=TwoWay}" />
+                            </sf:SfTextInputLayout>
+                            <Label
+                             Margin="5,0,0,5"
+                             Style="{StaticResource BolHalfMediumStyle}"
+                             Text="{x:Static resource:AppResources.AlternatePhoneNumberRespondent}" />
+
+                            <sf:SfTextInputLayout Hint="{x:Static resource:AppResources.SelectOption}" InputViewPadding="6,5,0,5">
+                                <Picker
+                                 Title="{x:Static resource:AppResources.Select}"
+                                 Margin="0,0,0,0"
+                                 FlexLayout.AlignSelf="Stretch"
+                                 FontSize="Small"
+                                 HeightRequest="40"
+                                 ItemDisplayBinding="{Binding Description}"
+                                 ItemsSource="{Binding LoadedBooleanOptions,Mode=TwoWay}"
+                                 SelectedItem="{Binding SelectedAlternativePhoneOption, Mode=TwoWay}" />
+                            </sf:SfTextInputLayout>
+
+                            <VerticalStackLayout IsVisible="{Binding HasAlternatePhone}">
+                                <Label
+                                     Margin="5,0,0,5"
+                                     Style="{StaticResource BolHalfMediumStyle}"
+                                     Text="{x:Static resource:AppResources.OtherPhoneNumberRespondent}" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <sf:SfTextInputLayout Grid.Column="0" InputViewPadding="6,5,0,5">
+                                        <Entry
+                                         x:Name="RespondentotherCountryCode"
+                                         FlexLayout.AlignSelf="Stretch"
+                                         FontSize="Small"
+                                         HeightRequest="40"
+                                         IsEnabled="False"
+                                         Text="+252" />
+                                    </sf:SfTextInputLayout>
+
+                                    <sf:SfTextInputLayout Grid.Column="2" InputViewPadding="6,5,0,5">
+                                        <Entry
+                                         x:Name="RespondenttxtOtherPhoneNumber"
+                                         FlexLayout.AlignSelf="Stretch"
+                                         FontSize="Small"
+                                         HeightRequest="40"
+                                         Keyboard="Numeric"
+                                         MaxLength="9"
+                                         Style="{StaticResource BolHalfMediumStyle}"
+                                         Text="{Binding Registration.AlternativePhoneNumber}"/>
+                                    </sf:SfTextInputLayout>
+                                </Grid>
+                                <VerticalStackLayout IsVisible="{Binding IsOwnershipApplicantOrMember}">
+                                    <Label
+                                     Margin="5,0,0,5"
+                                     Style="{StaticResource BolHalfMediumStyle}"
+                                     Text="{x:Static resource:AppResources.AlternatePhoneNumberOwnershipRespondent}" />
+
+                                    <sf:SfTextInputLayout Hint="{x:Static resource:AppResources.SelectOption}" InputViewPadding="6,5,0,5">
+                                        <Picker
+                                         Title="{x:Static resource:AppResources.Select}"
+                                         Margin="0,0,0,0"
+                                         FlexLayout.AlignSelf="Stretch"
+                                         FontSize="Small"
+                                         HeightRequest="40"
+                                         ItemDisplayBinding="{Binding Description}"
+                                         ItemsSource="{Binding LoadedPhoneOwnership,Mode=TwoWay}"
+                                         SelectedItem="{Binding SelectedOtherPhoneOwnership, Mode=TwoWay}" />
+                                    </sf:SfTextInputLayout>
+                                </VerticalStackLayout>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Margin="0" Padding="0"  IsVisible="{Binding IsOver12}">
+                            <Label Style="{StaticResource SubtitleStyle}" Text="{x:Static resource:AppResources.HouseholdMemberFingerprints}" />
+                            <VerticalStackLayout Padding="10" Spacing="8">
+                                <Border Padding="10" BackgroundColor="WhiteSmoke" >
+                                    <Label 
+                              FontSize="12" 
+                              LineBreakMode="WordWrap"
+                              TextColor="Black"
+                              Text="{x:Static resource:AppResources.FingerprintConsent}" />
+                                </Border>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout >
+                                <Label
+                              Margin="5,0,0,5"
+                              Style="{StaticResource BolHalfMediumStyle}"
+                              Text="{x:Static resource:AppResources.HouseholdMemberConsentNoteFacial}" />
+                                <sf:SfTextInputLayout
+                              EnableHintAnimation="True"
+                              Hint="{x:Static resource:AppResources.SelectOption}"
+                              InputViewPadding="6,5,0,5">
+                                    <Picker
+                              Title="{x:Static resource:AppResources.Select}"
+                              FlexLayout.AlignSelf="Stretch"
+                              FontSize="Medium"
+                              HeightRequest="40"
+                              ItemDisplayBinding="{Binding Description}"
+                              ItemsSource="{Binding LoadedMemberFacialConseNote, Mode=TwoWay}"
+                              SelectedItem="{Binding SelectedMemberFacialConsentNote, Mode=TwoWay}" />
+                                </sf:SfTextInputLayout>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout >
+                                <Label
+                             Margin="5,0,0,5"
+                             Style="{StaticResource BolHalfMediumStyle}"
+                             Text="{x:Static resource:AppResources.HouseholdMemberConsentNoteFingerPrint}" />
+                                <sf:SfTextInputLayout
+                             EnableHintAnimation="True"
+                             Hint="{x:Static resource:AppResources.SelectOption}"
+                             InputViewPadding="6,5,0,5">
+                                    <Picker
+                             Title="{x:Static resource:AppResources.Select}"
+                             FlexLayout.AlignSelf="Stretch"
+                             FontSize="Medium"
+                             HeightRequest="40"
+                             ItemDisplayBinding="{Binding Description}"
+                             ItemsSource="{Binding LoadedMainAplicantConseNote, Mode=TwoWay}"
+                             SelectedItem="{Binding SelectedMemberFingerprintConsentNote , Mode=TwoWay}" />
+                                </sf:SfTextInputLayout>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout IsVisible="{Binding IsMemberNotConsented}">
+                                <Label
+                             Margin="5,0,0,5"
+                             Style="{StaticResource BolHalfMediumStyle}"
+                             Text="{x:Static resource:AppResources.MemberConsentReasons}" />
+                                <sf:SfTextInputLayout Hint="{x:Static resource:AppResources.SelectOption}" InputViewPadding="6,5,0,5">
+                                    <Picker
+                             Title="{x:Static resource:AppResources.Select}"
+                             FlexLayout.AlignSelf="Stretch"
+                             FontSize="Small"
+                             HeightRequest="40"
+                             ItemDisplayBinding="{Binding Description}"
+                             ItemsSource="{Binding LoadedMainApplciantConsentReasons, Mode=TwoWay}"
+                             SelectedItem="{Binding SelectedMemberConsentReasons, Mode=TwoWay}" />
+                                </sf:SfTextInputLayout>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout IsVisible="{Binding IsMemberConsentReasonsOther}">
+                                <Label
+                              Margin="5,0,0,5"
+                              Style="{StaticResource BolHalfMediumStyle}"
+                              Text="{x:Static resource:AppResources.MemberConsentReasonsOther}" />
+                                <sf:SfTextInputLayout InputViewPadding="6,5,0,5">
+                                    <Entry
+                                  FlexLayout.AlignSelf="Stretch"
+                                  FontSize="Small"
+                                  HeightRequest="40"
+                                  Text="{Binding Registration.RespondentConsentReasonsOther, Mode=TwoWay}" />
+                                </sf:SfTextInputLayout>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout IsVisible="{Binding AllowPassportPhotoCapture}" Margin="5" Padding="0">
+                                <Button
+                                BackgroundColor="{StaticResource ButtonOrange}"
+                                Command="{Binding CapturePassportPhotoCommand}"
+                                Text="{x:Static resource:AppResources.CaptureFacialFeatures}"
+                                TextColor="White" />
+                                <Image
+                                Margin="15"
+                                Aspect="AspectFill"
+                                HeightRequest="350"
+                                IsVisible="{Binding PassportHasPhoto}"
+                                Source="{Binding PassportPhotoImagePath}"/>
+                                <Label
+                                Margin="15"
+                                FontSize="Small"
+                                HorizontalOptions="Center"
+                                Text="{x:Static resource:AppResources.TapButtonToTakePhoto}"
+                                VerticalOptions="End" />
+                            </VerticalStackLayout>
+
+
+
+                            <VerticalStackLayout Padding="10"  IsVisible="{Binding IsConsentApplicantBiometric}" Spacing="10">
+                                <VerticalStackLayout>
+                                    <Label
+                             FontAttributes="Bold"
+                             FontSize="16"
+                             HorizontalTextAlignment="Center"
+                             Text="Take Respondent FingerPrints"
+                             TextColor="{AppThemeBinding Dark=Black,Light={StaticResource Gray}}" />
+                                </VerticalStackLayout>
+
+                                <AbsoluteLayout HeightRequest="190" WidthRequest="500">
+                                    <Label
+                             Padding="0"
+                             FontAttributes="Bold"
+                             FontSize="18"
+                             HorizontalTextAlignment="Center"
+                             Text="{x:Static resource:AppResources.Righthand}"
+                             TextColor="{AppThemeBinding Dark=Black, Light={StaticResource Gray}}"
+                             WidthRequest="500" />
+
+                                    <Border
+                                 AbsoluteLayout.LayoutBounds="20, 30, 80, 100"
+                                 HorizontalOptions="Center"
+                                 StrokeThickness="4">
+                                        <Image
+                                 HeightRequest="100"
+                                 Source="{Binding RightThumbFingerImagePath}"
+                                 WidthRequest="75" />
+                                    </Border>
+
+                                    <Border
+                                 AbsoluteLayout.LayoutBounds="120, 30, 80, 100"
+                                 HorizontalOptions="Center"
+                                 StrokeThickness="4">
+                                        <Image
+                             HeightRequest="100"
+                             Source="{Binding RightIndexFingerImagePath}"
+                             WidthRequest="75" />
+                                    </Border>
+                                    <Border
+                             AbsoluteLayout.LayoutBounds="220, 30, 80, 100"
+                             HorizontalOptions="Center"
+                             StrokeThickness="4">
+                                        <Image
+                            HeightRequest="100"
+                            Source="{Binding RightMiddleFingerImagePath}"
+                            WidthRequest="75" />
+                                    </Border>
+                                    <Border
+                             AbsoluteLayout.LayoutBounds="320, 30, 80, 100"
+                             HorizontalOptions="Center"
+                             StrokeThickness="4">
+                                        <Image
+                             HeightRequest="100"
+                             Source="{Binding RightRingFingerImagePath}"
+                             WidthRequest="75" />
+                                    </Border>
+                                    <Border
+                                AbsoluteLayout.LayoutBounds="420, 30, 80, 100"
+                                HorizontalOptions="Center"
+                                StrokeThickness="4">
+                                        <Image
+                             HeightRequest="100"
+                             Source="{Binding RightPinkyFingerImagePath}"
+                             WidthRequest="75" />
+                                    </Border>
+
+
+                                    <Button
+                                 AbsoluteLayout.LayoutBounds="20, 110, 80, 100"
+                                 Command="{Binding RemoveRightThumbFingerPrintCommand}"
+                                 CommandParameter="Right_Thumb"
+                                 IsEnabled="{Binding IsRemoveRightThumbEnabled}"
+                                 Style="{StaticResource ButtonRemoveFp}"
+                                 Text="Remove" />
+                                    <Button
+                                 AbsoluteLayout.LayoutBounds="120, 110, 80, 100"
+                                 Command="{Binding RemoveRightIndexFingerPrintCommand}"
+                                 CommandParameter="Right_Index"
+                                 IsEnabled="{Binding IsRemoveRightIndexEnabled}"
+                                 Style="{StaticResource ButtonRemoveFp}"
+                                 Text="Remove" />
+
+                                    <Button
+                                 AbsoluteLayout.LayoutBounds="220, 110, 80, 100"
+                                 Command="{Binding RemoveRightMiddleFingerPrintCommand}"
+                                 CommandParameter="Right_Middle"
+                                 IsEnabled="{Binding IsRemoveRightMiddleEnabled}"
+                                 Style="{StaticResource ButtonRemoveFp}"
+                                 Text="Remove" />
+                                    <Button
+                                 AbsoluteLayout.LayoutBounds="320, 110, 80, 100"
+                                 Command="{Binding RemoveRightRingFingerPrintCommand}"
+                                 CommandParameter="Right_Ring"
+                                 IsEnabled="{Binding IsRemoveRightRingEnabled}"
+                                 Style="{StaticResource ButtonRemoveFp}"
+                                 Text="Remove" />
+
+                                    <Button
+                            AbsoluteLayout.LayoutBounds="420, 110, 80, 100"
+                            Command="{Binding RemoveRightPinkyFingerPrintCommand}"
+                            CommandParameter="Right_Pinky"
+                            IsEnabled="{Binding IsRemoveRightPinkyEnabled}"
+                            Style="{StaticResource ButtonRemoveFp}"
+                            Text="Remove" />
+                                </AbsoluteLayout>
+
+                                <AbsoluteLayout
+                             BackgroundColor="Transparent"
+                             HeightRequest="500"
+                             WidthRequest="500">
+
+                                    <Image
+                             AbsoluteLayout.LayoutBounds="0, 0, 1, 1"
+                             AbsoluteLayout.LayoutFlags="All"
+                             Aspect="AspectFit"
+                             Source="right_hand.svg" />
+                                    <Button
+                             AbsoluteLayout.LayoutBounds="60, 245, 45, 45"
+                             AbsoluteLayout.LayoutFlags="None"
+                             Command="{Binding CaptureRightThumbCommand}"
+                             CornerRadius="20"
+                             FontSize="20"
+                             Text="1" >
+                                        <Button.Style>
+                                            <Style TargetType="Button">
+                                                <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger TargetType="Button" Binding="{Binding IsRemoveRightThumbEnabled }" Value="True">
+                                                        <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+
+
+                                    <Button
+                                 AbsoluteLayout.LayoutBounds="165, 75, 45, 45"
+                                 AbsoluteLayout.LayoutFlags="None"
+                                 Command="{Binding CaptureRightIndexCommand}"
+                                 CornerRadius="20"
+                                 FontSize="20"
+                                 Text="2" >
+                                        <Button.Style>
+                                            <Style TargetType="Button">
+                                                <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger TargetType="Button" Binding="{Binding IsRemoveRightIndexEnabled }" Value="True">
+                                                        <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+
+
+                                    <Button
+                                 AbsoluteLayout.LayoutBounds="255,35, 45, 45"
+                                 AbsoluteLayout.LayoutFlags="None"
+                                 Command="{Binding CaptureRightMiddleCommand}"
+                                 CornerRadius="20"
+                                 FontSize="20"
+                                 Text="3" >
+                                        <Button.Style>
+                                            <Style TargetType="Button">
+                                                <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger TargetType="Button" Binding="{Binding IsRemoveRightMiddleEnabled }" Value="True">
+                                                        <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+                                    <Button
+                             AbsoluteLayout.LayoutBounds="325,75, 45, 45"
+                             AbsoluteLayout.LayoutFlags="None"
+                             Command="{Binding CaptureRightRingCommand}"
+                             CornerRadius="20"
+                             FontSize="20"
+                             Text="4">
+                                        <Button.Style>
+                                            <Style TargetType="Button">
+                                                <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger TargetType="Button" Binding="{Binding IsRemoveRightRingEnabled }" Value="True">
+                                                        <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+
+
+                                    <Button
+                                 AbsoluteLayout.LayoutBounds="398, 160, 45, 45"
+                                 AbsoluteLayout.LayoutFlags="None"
+                                 Command="{Binding CaptureRightPinkyCommand}"
+                                 CornerRadius="20"
+                                 FontSize="20"
+                                 Text="5">
+                                        <Button.Style>
+                                            <Style TargetType="Button">
+                                                <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger TargetType="Button" Binding="{Binding IsRemoveRightPinkyEnabled }" Value="True">
+                                                        <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+
+                                </AbsoluteLayout>
+
+                                <AbsoluteLayout HeightRequest="190" WidthRequest="500">
+                                    <Label
+                                 Padding="0"
+                                 FontAttributes="Bold"
+                                 FontSize="18"
+                                 HorizontalTextAlignment="Center"
+                                 Text="{x:Static resource:AppResources.Lefthand}"
+                                 TextColor="{AppThemeBinding Dark=Black,Light={StaticResource Gray}}"
+                                 WidthRequest="500" />
+                                    <Border
+                                 AbsoluteLayout.LayoutBounds="20, 30, 80, 100"
+                                 HorizontalOptions="Center"
+                                 StrokeThickness="4">
+                                        <Image
+                                 HeightRequest="100"
+                                 Source="{Binding LeftPinkyFingerImagePath}"
+                                 WidthRequest="75" />
+                                    </Border>
+                                    <Border
+                                 AbsoluteLayout.LayoutBounds="120, 30, 80, 100"
+                                 HorizontalOptions="Center"
+                                 StrokeThickness="4">
+                                        <Image
+                                 HeightRequest="100"
+                                 Source="{Binding LeftRingFingerImagePath}"
+                                 WidthRequest="75" />
+                                    </Border>
+                                    <Border
+                                 AbsoluteLayout.LayoutBounds="220, 30, 80, 100"
+                                 HorizontalOptions="Center"
+                                 StrokeThickness="4">
+                                        <Image
+                                 HeightRequest="100"
+                                 Source="{Binding LeftMiddleFingerImagePath}"
+                                 WidthRequest="75" />
+                                    </Border>
+                                    <Border
+                                 AbsoluteLayout.LayoutBounds="320, 30, 60, 100"
+                                 HorizontalOptions="Center"
+                                 StrokeThickness="4">
+                                        <Image
+                                 HeightRequest="100"
+                                 Source="{Binding LeftIndexFingerImagePath}"
+                                 WidthRequest="75" />
+                                    </Border>
+                                    <Border
+                                 AbsoluteLayout.LayoutBounds="420, 30, 60, 100"
+                                 HorizontalOptions="Center"
+                                 StrokeThickness="4">
+                                        <Image
+                                 HeightRequest="100"
+                                 Source="{Binding LeftThumbFingerImagePath}"
+                                 WidthRequest="75" />
+                                    </Border>
+
+                                    <Button
+                                 AbsoluteLayout.LayoutBounds="20, 110, 80, 100"
+                                 Command="{Binding RemoveLeftPinkyFingerPrintCommand}"
+                                 CommandParameter="Left_Pinky"
+                                 IsEnabled="{Binding IsRemoveLeftPinkyEnabled}"
+                                 Style="{StaticResource ButtonRemoveFp}"
+                                 Text="Remove" />
+                                    <Button
+                                 AbsoluteLayout.LayoutBounds="120, 110, 80, 100"
+                                 Command="{Binding RemoveLeftRingFingerPrintCommand}"
+                                 CommandParameter="Left_Ring"
+                                 IsEnabled="{Binding IsRemoveLeftRingEnabled}"
+                                 Style="{StaticResource ButtonRemoveFp}"
+                                 Text="Remove" />
+                                    <Button
+                                 AbsoluteLayout.LayoutBounds="220, 110, 80, 100"
+                                 Command="{Binding RemoveLeftMiddleFingerPrintCommand}"
+                                 CommandParameter="Left_Middle"
+                                 IsEnabled="{Binding IsRemoveLeftMiddleEnabled}"
+                                 Style="{StaticResource ButtonRemoveFp}"
+                                 Text="Remove" />
+                                    <Button
+                                 AbsoluteLayout.LayoutBounds="320, 110, 60, 100"
+                                 Command="{Binding RemoveLeftIndexFingerPrintCommand}"
+                                 CommandParameter="Left_Index"
+                                 IsEnabled="{Binding IsRemoveLeftIndexEnabled}"
+                                 Style="{StaticResource ButtonRemoveFp}"
+                                 Text="Remove" />
+                                    <Button
+                                 AbsoluteLayout.LayoutBounds="420, 110, 60, 100"
+                                 Command="{Binding RemoveLeftThumbFingerPrintCommand}"
+                                 CommandParameter="Left_Thumb"
+                                 IsEnabled="{Binding IsRemoveLeftThumbEnabled}"
+                                 Style="{StaticResource ButtonRemoveFp}"
+                                 Text="Remove" />
+
+
+                                </AbsoluteLayout>
+
+                                <AbsoluteLayout
+                             BackgroundColor="Transparent"
+                             HeightRequest="500"
+                             WidthRequest="500">
+
+                                    <Image
+                             AbsoluteLayout.LayoutBounds="0, 0, 1, 1"
+                             AbsoluteLayout.LayoutFlags="All"
+                             Aspect="AspectFit"
+                             Source="left_hand.svg" />
+
+
+                                    <Button
+                                 AbsoluteLayout.LayoutBounds="395, 240, 45, 45"
+                                 AbsoluteLayout.LayoutFlags="None"
+                                 BackgroundColor="{StaticResource Gray300}"
+                                 Command="{Binding CaptureLeftThumbCommand}"
+                                 CornerRadius="20"
+                                 FontSize="20"
+                                 Text="1" >
+                                        <Button.Style>
+                                            <Style TargetType="Button">
+                                                <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger TargetType="Button"
+                                                    Binding="{Binding IsRemoveLeftThumbEnabled }" Value="True">
+                                                        <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+                                    <Button
+                                 AbsoluteLayout.LayoutBounds="295, 70, 45, 45"
+                                 AbsoluteLayout.LayoutFlags="None"
+                                 BackgroundColor="{StaticResource Gray300}"
+                                 Command="{Binding CaptureLeftIndexCommand}"
+                                 CornerRadius="20"
+                                 FontSize="20"
+                                 Text="2" >
+                                        <Button.Style>
+                                            <Style TargetType="Button">
+                                                <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger TargetType="Button"
+                                                     Binding="{Binding IsRemoveLeftIndexEnabled }" Value="True">
+                                                        <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+
+
+                                    <Button
+                                 AbsoluteLayout.LayoutBounds="202,30, 45, 45"
+                                 AbsoluteLayout.LayoutFlags="None"
+                                 BackgroundColor="{StaticResource Gray300}"
+                                 Command="{Binding CaptureLeftMiddleCommand}"
+                                 CornerRadius="20"
+                                 FontSize="20"
+                                 Text="3" >
+                                        <Button.Style>
+                                            <Style TargetType="Button">
+                                                <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger TargetType="Button"
+                                                   Binding="{Binding IsRemoveLeftMiddleEnabled }" Value="True">
+                                                        <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+                                    <Button
+                                 AbsoluteLayout.LayoutBounds="130,75, 45, 45"
+                                 AbsoluteLayout.LayoutFlags="None"
+                                 BackgroundColor="{StaticResource Gray300}"
+                                 Command="{Binding CaptureLeftRingCommand}"
+                                 CornerRadius="20"
+                                 FontSize="20"
+                                 Text="4" >
+                                        <Button.Style>
+                                            <Style TargetType="Button">
+                                                <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger TargetType="Button"
+                                                       Binding="{Binding IsRemoveLeftRingEnabled }" Value="True">
+                                                        <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+
+                                    <Button
+                                 AbsoluteLayout.LayoutBounds="60, 160, 45, 45"
+                                 AbsoluteLayout.LayoutFlags="None"
+                                 Command="{Binding CaptureLeftPinkyCommand}"
+                                 CornerRadius="20"
+                                 FontSize="20"
+                                 Text="5" >
+                                        <Button.Style>
+                                            <Style TargetType="Button">
+                                                <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger TargetType="Button"  Binding="{Binding IsRemoveLeftPinkyEnabled }" Value="True">
+                                                        <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+
+                                </AbsoluteLayout>
+                                <VerticalStackLayout Margin="10" IsVisible="{Binding HasMissingBiometrics}">
+                                    <Label 
+                                     Text="{x:Static resource:AppResources.MissingFingerPrints}"
+                                     Margin="5,0,0,5"
+                                     Style="{StaticResource BolHalfMediumStyle}"/>
+                                    <ListView
+                                    Margin="0,5,0,0"
+                                    x:Name="MissingFingerintsReasons"
+                                    HeightRequest="400"
+                                    ItemsSource="{Binding LoadedMissingFingerReasons,Mode=TwoWay}">
+                                        <ListView.ItemTemplate>
+                                            <DataTemplate>
+                                                <ViewCell>
+                                                    <VerticalStackLayout HeightRequest="50"  Margin="0,10">
+                                                        <Grid ColumnSpacing="8" RowSpacing="10">
+                                                            <Grid.ColumnDefinitions >
+                                                                <ColumnDefinition Width="*"   />
+                                                                <ColumnDefinition Width="*" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <VerticalStackLayout HeightRequest="60" Grid.Column="0">
+                                                                <Label Style="{StaticResource BolHalfMediumStyle}"
+                                                            Margin="0,3,0,3" 
+                                                            HorizontalOptions="Fill"
+                                                            LineBreakMode="WordWrap"
+                                                            TextColor="Black"
+                                                            Text="{Binding Item.Description,Mode=TwoWay}" />
+                                                            </VerticalStackLayout>
+                                                            <VerticalStackLayout VerticalOptions="End" Grid.Column="1">
+                                                                <sf:SfTextInputLayout  Hint="Tap Here"  InputViewPadding="8,5,0,5" HeightRequest="52">
+                                                                    <Switch Margin="6,4,0,6"  
+                                                              OnColor="Orange" 
+                                                              WidthRequest="100" 
+                                                              HeightRequest="100" 
+                                                              IsToggled="{Binding IsSelected,Mode=TwoWay}" />
+                                                                </sf:SfTextInputLayout>
+                                                            </VerticalStackLayout>
+                                                        </Grid>
+                                                    </VerticalStackLayout>
+                                                </ViewCell>
+                                            </DataTemplate>
+                                        </ListView.ItemTemplate>
+                                    </ListView>
+                                </VerticalStackLayout>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout>
+                            <VerticalStackLayout StyleClass="container">
+                                <Button
+                            Margin="10,10,10,10"
+                            BackgroundColor="{StaticResource SomaliaBlue}"
+                            Command="{Binding SaveHouseHoldMemberCommand}"
+                            CornerRadius="15"
+                            Text="{x:Static resource:AppResources.SaveHouseholdMember}" />
+                            </VerticalStackLayout>
+                            <ActivityIndicator IsRunning="{Binding IsBusy}" StyleClass="quarter" />
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </ScrollView>
+            </Border>
+            <Grid IsVisible="{Binding IsBusy}"
+              BackgroundColor="#80000000"
+              AbsoluteLayout.LayoutFlags="All"
+              AbsoluteLayout.LayoutBounds="0,0,1,1">
+                <ActivityIndicator IsRunning="{Binding IsBusy}"
+                IsVisible="{Binding IsBusy}"
+                Color="Orange"
+                WidthRequest="60"
+                HeightRequest="60"
+                VerticalOptions="Center"
+                HorizontalOptions="Center"/>
+            </Grid>
+        </Grid>
+    </mopups:PopupPage.Content>
+</mopups:PopupPage>

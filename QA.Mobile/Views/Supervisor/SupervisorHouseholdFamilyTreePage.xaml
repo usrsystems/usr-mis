@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QA.Mobile.Views.Supervisor.SupervisorHouseholdFamilyTreePage"
+             xmlns:local="clr-namespace:QA.Mobile.Controls"
+             xmlns:resource="clr-namespace:QA.Mobile.Translations"
+             Title="{x:Static resource:AppResources.HouseholdFamilyTree}">
+
+    <Grid ColumnDefinitions="*"
+    RowDefinitions="Auto,*"
+    Padding="5">
+        <Border Grid.Row="0" Grid.ColumnSpan="2" BackgroundColor="AliceBlue" StrokeShape="RoundRectangle 8"
+             StrokeThickness="1" Margin="0,0,0,5" Padding="10">
+            <Label Text="{x:Static resource:AppResources.SupervisorTreeNotes}"   FontSize="10"  LineBreakMode="WordWrap" TextColor="Black"/>
+        </Border>
+        <Border Grid.Row="1" Grid.Column="0"
+          BackgroundColor="LightGoldenrodYellow"
+          StrokeShape="RoundRectangle 10"
+          StrokeThickness="0"
+          Margin="0">
+            <Border.Shadow>
+                <Shadow Brush="Black" Opacity="0.2" Offset="4,4" Radius="8" />
+            </Border.Shadow>
+            <ScrollView x:Name="TreeScrollView"
+                  Orientation="Both"
+                  HorizontalScrollBarVisibility="Always"
+                  VerticalScrollBarVisibility="Always">
+                <local:FamilyTreeView 
+              x:Name="TreeCanvas"
+              ScrollView="{x:Reference TreeScrollView}"
+              WidthRequest="{Binding Source={x:Reference TreeCanvas}, Path=CanvasWidth}"
+              HeightRequest="{Binding Source={x:Reference TreeCanvas}, Path=CanvasHeight}"
+              FamilyData="{Binding FamilyTreeRoots, Mode=TwoWay}"/>
+            </ScrollView>
+        </Border>
+    </Grid>
+</ContentPage>

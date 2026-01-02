@@ -1,0 +1,319 @@
+SET IDENTITY_INSERT SystemCodes ON;
+INSERT INTO SystemCodes(Id,Description)
+SELECT id, description FROM POSTGRESQL.SomaliaUSRMigration.[public].[system_codes];
+SET IDENTITY_INSERT SystemCodes OFF;
+
+
+
+SET IDENTITY_INSERT SystemCodeDetails ON;
+INSERT INTO SystemCodeDetails(Id,SystemCodeId,Code,Description,OrderNo)
+SELECT id,system_code_id,code,description,order_No  FROM POSTGRESQL.SomaliaUSRMigration.[public].[system_code_details];
+SET IDENTITY_INSERT SystemCodeDetails OFF;
+
+
+SET IDENTITY_INSERT SystemSettings ON;
+INSERT INTO SystemSettings(Id,[key],[Value])
+SELECT Id,[key],[value] FROM POSTGRESQL.SomaliaUSRMigration.[public].[system_settings];
+SET IDENTITY_INSERT SystemSettings OFF;
+
+
+SET IDENTITY_INSERT SystemTasks ON;
+INSERT INTO SystemTasks(Id,ParentId,[Name],[Order])
+SELECT Id,parent_id,[name],[order] FROM POSTGRESQL.SomaliaUSRMigration.[public].[system_tasks];
+SET IDENTITY_INSERT SystemTasks OFF;
+
+
+SET IDENTITY_INSERT States ON;
+INSERT INTO States(Id,Code,[Name],CreatedOn,CreatedById)
+SELECT Id,Code,Name,created_on,created_by_id FROM POSTGRESQL.SomaliaUSRMigration.[public].[states];
+SET IDENTITY_INSERT States OFF;
+
+
+
+
+SET IDENTITY_INSERT Regions ON;
+INSERT INTO Regions(Id,Code,Name,OtherName,StateId,CreatedOn,CreatedById)
+SELECT Id,Code,Name,[other_name],state_id,created_on,created_by_id FROM POSTGRESQL.SomaliaUSRMigration.[public].[regions];
+SET IDENTITY_INSERT Regions OFF;
+
+
+
+DECLARE @Date DATETIME;
+
+SET @Date = GETDATE();
+
+INSERT INTO ASPNetUsers(Id,FirstName,MiddleName,LastName,LastActivityDate,Avatar,CreatedById,CreatedOn,DeactivateDate,LastPasswordChangedDate,Department,Email,EmailConfirmed,IsActive,ActivityDate,IsApproved,ApprovedOn,ApprovedById,IsLocked,LoginDate,ModifiedById,ModifiedOn,PasswordChangedOn,PasswordHash,PhoneNumber,PhoneNumberConfirmed,SecurityStamp,UserName,StaffNo,NationalIdNo,RoleId,DistrictId,UserStateId,UserRegionId,RegistrationPointId,ExpiryDate,NormalizedUserName,NormalizedEmail,ConcurrencyStamp,TwoFactorEnabled,LockoutEnd,LockoutEnabled,AccessFailedCount)
+SELECT distinct id,first_name,middle_name,last_name,last_activity_date,avatar,created_by_id,@Date,deactivate_date,last_password_changed_date,department,email,email_confirmed,is_active,activity_date,is_approved,approved_on,approved_by_id,is_locked,login_date,modified_by_id,modified_on,password_changed_on,password_hash,phone_number,phone_number_confirmed,security_stamp,user_name,staff_no,national_id_no,null,null,null,null,null,expiry_date,normalized_user_name,normalized_email,concurrency_stamp,two_factor_enabled,lockout_end,lockout_enabled,access_failed_count
+FROM POSTGRESQL.SomaliaUSRMigration.[public].[AspNetUsers] 
+
+
+DECLARE @Date DATETIME;
+
+SET @Date = GETDATE();
+INSERT INTO AspNetRoles(Id,Description,CreatedOn,CreatedById,AccessLevelId,ModifiedOn,ModifiedById,ReviewedOn,ReviewedById,Name,NormalizedName,ConcurrencyStamp)
+SELECT id,description,@Date,created_by_id,access_level_id,modified_on,modified_by_id,reviewed_on,reviewed_by_id,name,normalized_name,concurrency_stamp
+FROM POSTGRESQL.SomaliaUSRMigration.[public].[AspNetRoles];
+
+
+SET IDENTITY_INSERT Regions ON;
+INSERT INTO Regions(Id,Code,Name,OtherName,StateId,CreatedOn,CreatedById)
+SELECT Id,Code,Name,[other_name],state_id,created_on,created_by_id FROM POSTGRESQL.SomaliaUSRMigration.[public].[regions];
+SET IDENTITY_INSERT Regions OFF;
+
+
+
+SET IDENTITY_INSERT Districts ON;
+INSERT INTO Districts(Id,Code,Name,OtherName,RegionId)
+SELECT Id,Code,Name,[other_name],region_id FROM POSTGRESQL.SomaliaUSRMigration.[public].[districts];
+SET IDENTITY_INSERT Districts OFF;
+
+
+SET IDENTITY_INSERT RegistrationPeriods ON;
+INSERT INTO RegistrationPeriods(Id,Name,StartDate,EndDate,EffectiveDate,StatusId,RegistrationPoints,Target,Notes,CreatedOn,CreatedById,ModifiedOn,ModifiedById)
+SELECT id,name,start_date,end_date,effective_date,status_id,registration_points,target,notes,created_on,created_by_id,modified_on,modified_by_id
+FROM POSTGRESQL.SomaliaUSRMigration.[public].[registration_periods];
+SET IDENTITY_INSERT RegistrationPeriods OFF;
+
+
+INSERT INTO RoleProfiles(TaskId,RoleId)
+SELECT task_id,role_id FROM POSTGRESQL.SomaliaUSRMigration.[public].[role_profiles];
+
+
+DECLARE @Date DATETIME;
+
+SET @Date = GETDATE();
+INSERT INTO AspNetRoles(Id,Description,CreatedOn,CreatedById,AccessLevelId,Name,NormalizedName)
+SELECT id, description,@Date, created_by_id, access_level_id, name, normalized_name FROM POSTGRESQL.SomaliaUSRMigration.[public].[AspNetRoles];
+
+
+--NEEDS UPDATE
+
+SET IDENTITY_INSERT RegistrationCentres ON;
+INSERT INTO RegistrationCentres(Id,Code,Name,SupervisorId,StateId,DistrictId,IsActive,CreatedOn,CreatedById,ModifiedOn,ModifiedById)
+SELECT id,code,name,null,state_id,district_id,is_active,created_on,created_by_id,modified_on,modified_by_id
+FROM POSTGRESQL.SomaliaUSRMigration.[public].[registration_centres];
+SET IDENTITY_INSERT RegistrationCentres OFF;
+
+
+SET IDENTITY_INSERT Enumerators ON;
+INSERT INTO Enumerators(Id,FirstName,MiddleName,LastName,IdNumber,Username,PhoneNumber,Email,PasswordHash,IsSupervisor,LastLoginDate,LastActivityDate,AccessFailedCount,IsActive,DeactivatedById,DeactivatedOn,PasswordChangedOn,LockoutEnabled,LockoutEndDateUtc,SecurityStamp,IsApproved,ApprovedOn,ApprovedById,SupervisorId,RoleId,RegistrationCentreId,AccessTypeId,UserId,ExpiryDate,CreatedOn,CreatedById,ModifiedOn,ModifiedById)
+SELECT id,first_name,middle_name,last_name,id_number,username,phone_number,email,password_hash,is_supervisor,last_login_date,last_activity_date,access_failed_count,is_active,deactivated_by_id,deactivated_on,password_changed_on,lockout_enabled,lockout_end_date_utc,security_stamp,is_approved,approved_on,approved_by_id,supervisor_id,role_id,registration_centre_id,access_type_id,user_id,expiry_date,created_on,created_by_id,modified_on,modified_by_id
+FROM POSTGRESQL.SomaliaUSRMigration.[public].[enumerators];
+SET IDENTITY_INSERT Enumerators OFF;
+
+
+
+SET IDENTITY_INSERT RegistrationPeriodCentres ON;
+INSERT INTO RegistrationPeriodCentres(Id,PeriodId,CentreId,Target)
+SELECT id,period_id,centre_id,target
+FROM POSTGRESQL.SomaliaUSRMigration.[public].[registration_period_centres];
+SET IDENTITY_INSERT RegistrationPeriodCentres OFF;
+
+
+SET IDENTITY_INSERT Partners ON;
+INSERT INTO Partners(Id,PartnerName,PartnerTypeId,RegistrationReasonId,Address,DistrictId,Telephone,Cellphone,Email,ContactPersonName,ContactPersonDesignation,ContactPersonTelephone,ContactPersonEmail,Remarks,StatusId,StatusChangedById,DateStatusChanged,StatusChangeRemarks,IsActive,CreatedOn,CreatedById,ModifiedOn,ModifiedById)
+SELECT id,partner_name,partner_type_id,registration_reason_id,address,district_id,telephone,cellphone,email,contact_person_name,contact_person_designation,contact_person_telephone,contact_person_email,remarks,status_id,status_changed_by_id,date_status_changed,status_change_remarks,is_active,created_on,created_by_id,modified_on,modified_by_id
+FROM POSTGRESQL.SomaliaUSRMigration.[public].[partners];
+SET IDENTITY_INSERT Partners OFF;
+
+
+SET IDENTITY_INSERT PartnerUsers ON;
+INSERT INTO PartnerUsers(Id,PartnerId,UserId,IsAdmin,IsActive,FirstName,MiddleName,Surname,Email,Telephone)
+SELECT id,partner_id,user_id,is_admin,is_active,first_name,middle_name,surname,email,telephone
+FROM POSTGRESQL.SomaliaUSRMigration.[public].[partner_users];
+SET IDENTITY_INSERT PartnerUsers OFF;
+
+
+SET IDENTITY_INSERT PartnerDocuments ON;
+INSERT INTO PartnerDocuments(Id,PartnerId,DocumentTypeId,FileName,FilePath,CreatedOn,CreatedById)
+SELECT id,partner_id,document_type_id,file_name,file_path,created_on,created_by_id
+FROM POSTGRESQL.SomaliaUSRMigration.[public].[partner_documents];
+SET IDENTITY_INSERT PartnerDocuments OFF;
+
+
+
+INSERT INTO AspNetUserRoles(UserId,RoleId)
+SELECT user_id,role_id
+FROM POSTGRESQL.SomaliaUSRMigration.[public].[AspNetUserRoles];
+
+
+SET IDENTITY_INSERT Communities ON;
+INSERT INTO Communities(Id,Code,Name,DesignationId,DistrictId,CreatedOn,CreatedById,ModifiedOn,ModifiedById)
+SELECT id,code,name,designation_id,district_id,created_on,created_by_id,modified_on,modified_by_id
+FROM POSTGRESQL.SomaliaUSRMigration.[public].[communities];
+SET IDENTITY_INSERT Communities OFF;
+
+
+SET IDENTITY_INSERT DataValidationRules ON;
+INSERT INTO DataValidationRules(Id,Description,TypeId)
+SELECT id,description,type_id
+FROM POSTGRESQL.SomaliaUSRMigration.[public].[data_validation_rules];
+SET IDENTITY_INSERT DataValidationRules OFF;
+
+
+SET IDENTITY_INSERT Devices ON;
+INSERT INTO Devices(Id,SerialNumber,Name,TypeId,Number,IsActive,BluetoothAddress,Remarks,Blacklisted,CreatedOn,CreatedById,ModifiedOn,ModifiedById)
+SELECT id,serial_number,name,type_id,number,is_active,bluetooth_address,remarks,blacklisted,created_on,created_by_id,modified_on,modified_by_id
+FROM POSTGRESQL.SomaliaUSRMigration.[public].[devices];
+SET IDENTITY_INSERT Devices OFF;
+
+
+SET IDENTITY_INSERT EnumeratorDevices ON;
+INSERT INTO EnumeratorDevices(Id,EnumeratorId,DeviceId,IssuedOn,ToBeReturnedOn,ReturnedOn,Remarks,StatusId,CreatedOn,CreatedById,ModifiedOn,ModifiedById)
+SELECT id,enumerator_id,device_id,issued_on,to_be_returned_on,returned_on,remarks,status_id,created_on,created_by_id,modified_on,modified_by_id
+FROM POSTGRESQL.SomaliaUSRMigration.[public].[enumerator_devices];
+SET IDENTITY_INSERT EnumeratorDevices OFF;
+
+
+SET IDENTITY_INSERT Households ON;
+INSERT INTO Households(Id,Srn,RegistrationPeriodId,RegistrationCentreId,DistrictId,CommunityId,IdentityTypeId,OtherIdentityType,ApplicantId,IdentityNumber,FirstName,MiddleName,LastName,OtherNames,MotherFirstName,MotherMiddleName,MotherLastName,MotherOtherNames,IsApplicantHeadId,PhoneNumber,PhoneOwnershipId,OtherPhoneNumber,Address,GpsLongitude,GpsLatitude,SurveyConsentedId,SurveyLocation,SurveyDate,IsActive,StatusId,RejectionReasonId,OtherRejectionReason,ApprovalNotes,EnumeratorComments,SupervisorComments,EnumeratorId,TypeId,MembersCount,FailedCount,RegistrationTimeSpan,Consent,ConsentWithdrawn,ConsentWithdrawnOn,IdentificationPhoto,WelfareScore,RefId,ScopeHouseholdId,DuplicateReasonId,IsApplicantHHMemberId,ApplicantRelationship,HasAlternatePhoneId,AlternatePhoneOwnershipId,ResideInCommunityId,CommunityResidenceDurationId,ProgrammeRecipientType,ScopeId,PmtCategoryId,CreatedOn,CreatedById,ModifiedOn,ModifiedById,AppBuild,AppVersion,SupervisedOn,SupervisorId,CRFVersion,Phase)
+SELECT id,srn,registration_period_id,registration_centre_id,district_id,community_id,identity_type_id,other_identity_type,applicant_id,identity_number,first_name,middle_name,last_name,other_names,mother_first_name,mother_middle_name,mother_last_name,mother_other_names,is_applicant_head_id,phone_number,phone_ownership_id,other_phone_number,address,gps_longitude,gps_latitude,survey_consented_id,survey_location,survey_date,is_active,status_id,rejection_reason_id,other_rejection_reason,approval_notes,enumerator_comments,supervisor_comments,enumerator_id,type_id,members_count,failed_count,registration_time_span_text,consent,consent_withdrawn,consent_withdrawn_on,identification_photo,welfare_score,ref_id,scope_household_id,duplicate_reason_id,is_applicant_hh_member_id,applicant_relationship,has_alternate_phone_id,alternate_phone_ownership_id,reside_in_community_id,community_residence_duration_id,programme_recipient_type,scope_id,pmt_category_id,created_on,created_by_id,modified_on,modified_by_id,app_build,app_version,supervised_on,supervisor_id,crf_version,phase
+FROM POSTGRESQL.SomaliaUSRMigration.[public].[vw_datahouseholds];
+SET IDENTITY_INSERT Households OFF;
+
+
+
+SET IDENTITY_INSERT HouseholdMembers ON;
+INSERT INTO HouseholdMembers(Id,HouseholdId,SerialNumber,IdentityNumber,IdentityTypeId,OtherIdentityType,OtherIdentityNumber,FirstName,MiddleName,LastName,OtherNames,MotherFirstName,MotherMiddleName,MotherLastName,MotherOtherNames,SexId,DateOfBirth,KnowsDOBId,AgeInYears,AgeInMonths,KnowsMonthOfBirthId,MonthOfBirthId,RelationshipId,RelationshipOther,IsMotherResidentId,MotherSerialNumber,MotherId,IsFatherResidentId,FatherSerialNumber,FatherId,MaritalStatusId,StatusId,IsPregnantId,IsLactatingId,MemberCanReadId,MemberCanWriteId,IsAttendingSchoolId,CurrentSchoolLevelId,HasAttendedSchoolId,HighestSchoolLevelId,IsMalnutritionedId,HasReceivedTreatmentId,HasReceivedVaccineId,HasReceivedPreNatalCareId,HasDisabilityId,HasChronicIllnessId,HasHealthInsuranceId,HasWorkedInMonthId,MonthMainActivityId,SectorId,SectorOther,IsJobSearchingId,IdentificationPhoto,CRFVersion,Phase,RefId)
+SELECT id,household_id,serial_number,identity_number,identity_type_id,other_identity_type,other_identity_number,first_name,middle_name,last_name,other_names,mother_first_name,mother_middle_name,mother_last_name,mother_other_names,sex_id,date_of_birth,knows_dob_id,age_in_years,age_in_months,knows_month_of_birth_id,month_of_birth_id,relationship_id,relationship_other,is_mother_resident_id,mother_serial_number,mother_id,is_father_resident_id,father_serial_number,father_id,marital_status_id,status_id,is_pregnant_id,is_lactating_id,member_can_read_id,member_can_write_id,is_attending_school_id,current_school_level_id,has_attended_school_id,highest_school_level_id,is_malnutritioned_id,has_received_treatment_id,has_received_vaccine_id,has_received_pre_natal_care_id,has_disability_id,has_chronic_illness_id,has_health_insurance_id,has_worked_in_month_id,month_main_activity_id,sector_id,sector_other,is_job_searching_id,identification_photo,crf_version,phase,ref_id
+
+FROM POSTGRESQL.SomaliaUSRMigration.[public].[household_members];
+SET IDENTITY_INSERT HouseholdMembers OFF;
+
+
+
+
+SET IDENTITY_INSERT HouseholdIncomes ON;
+INSERT INTO HouseholdIncomes(
+Id,HouseholdId,IncomeTypeId
+)
+SELECT Id,Household_Id,Income_Type_Id 
+FROM POSTGRESQL.SomaliaUSRMigration.[public].[household_incomes];
+SET IDENTITY_INSERT HouseholdIncomes OFF;
+
+
+SET IDENTITY_INSERT HouseholdServices ON;
+INSERT INTO HouseholdServices(
+Id,HouseholdId,PrimarySchoolNearbyId,QuranicSchoolNearById,HealthFacilityTravelTimeId,HealthFacilityDistance,ClinicFrequencyId
+)
+SELECT id,household_id,primary_school_nearby_id,quranic_school_near_by_id,health_facility_travel_time_id,health_facility_distance,clinic_frequency_id
+FROM POSTGRESQL.SomaliaUSRMigration.[public].[household_services];
+SET IDENTITY_INSERT HouseholdServices OFF;
+
+
+INSERT INTO HouseholdCharacteristics(
+HouseholdId,HouseTypeId,HouseTypeOther,HouseOwnershipId,HouseOwnershipOther,IsNomadHouseholdId,IsIdpHouseholdId,IsLivingInIdpCampId,IsNonIdpLivingAroundCampId,IsHouseholdReturneeId,OriginStateId,OriginDistrictId,IdpCampId,ReturneeFromId,ReturneeStateId,ReturneeDistrictId,ReturneeCountryId,OtherReturneeCountry,IsRefugeeId,RefugeeCountryId,OtherRefugeeCountry,ChangeLivingArrangementId,WaterSourceId,WaterSourceOther,WaterSourceTimeId,ElectricitySourceId,ElectricitySourceOther,EnergySourceId,EnergySourceOther,HasToiletFacilityId,HasToiletFacilityOther,ToiletId,ToiletOther,IsToiletFacilitySharedOtherId,ToiletFacilitySharedBy,NumberOfRooms,RoofMaterialId,RoofOther,FloorMaterialId,FloorOther,HasLandAccessId,TotalPlotsArea,UnitOfMeasureId,LandOwnershipId,LandOwnershipOther,HasNonAgriculturalLandId,NonAgriculturalLandTotalPlotsArea,NonAgriculturalLandUnitOfMeasureId,HasRealEstateId,HouseHoldRaiseLivestockId,MainIncomeSourceId,OtherIncomeSources,HeadOnLivestockMonthsAway,AnyMemberFishId
+
+)
+SELECT household_id,house_type_id,house_type_other,house_ownership_id,house_ownership_other,is_nomad_household_id,is_idp_household_id,is_living_in_idp_camp_id,is_non_idp_living_around_camp_id,is_household_returnee_id,origin_state_id,origin_district_id,idp_camp_id,returnee_from_id,returnee_state_id,returnee_district_id,returnee_country_id,other_returnee_country,is_refugee_id,refugee_country_id,other_refugee_country,change_living_arrangement_id,water_source_id,water_source_other,water_source_time_id,electricity_source_id,electricity_source_other,energy_source_id,energy_source_other,has_toilet_facility_id,has_toilet_facility_other,toilet_id,toilet_other,is_toilet_facility_shared_other_id,toilet_facility_shared_by,number_of_rooms,roof_material_id,roof_other,floor_material_id,floor_other,has_land_access_id,total_plots_area,unit_of_measure_id,land_ownership_id,land_ownership_other,has_non_agricultural_land_id,non_agricultural_land_total_plots_area,non_agricultural_land_unit_of_measure_id,has_real_estate_id,house_hold_raise_livestock_id,main_income_source_id,other_income_sources,head_on_livestock_months_away,any_member_fish_id
+
+FROM POSTGRESQL.SomaliaUSRMigration.[public].[household_characteristics];
+
+
+SET IDENTITY_INSERT HouseholdAssets ON;
+INSERT INTO HouseholdAssets(
+Id,HouseholdId,AssetId,AssetTypeId,AssetNumber)
+SELECT id,household_id,asset_id,asset_type_id,asset_number
+  FROM POSTGRESQL.SomaliaUSRMigration.[public].[household_assets];
+SET IDENTITY_INSERT HouseholdServices OFF;
+
+
+SET IDENTITY_INSERT HouseholdMonthsAway ON;
+INSERT INTO HouseholdMonthsAway(
+Id,HouseholdId,MonthId)
+SELECT id,household_id,month_id
+FROM POSTGRESQL.SomaliaUSRMigration.[public].[household_months_away];
+SET IDENTITY_INSERT HouseholdMonthsAway OFF;
+
+
+SET IDENTITY_INSERT CrfHouseholds ON;
+INSERT INTO CrfHouseholds(
+Id,RelationshipOfApplicant,RaiseLivestock,SecondName,DeclarationSecondName,DeclarationThirdName,ElectricStove,FirstName,DistrictIdp,UniqueIdType,UniqueIdTypeOther,AccessToServicesFreqMobileClinicVisits,State,District,Village,GoatsSheep,SerialNoInIndividualsSheet,UniqueIdNo,GpsLocationAltitude,SolarPanel,LandTenureOther,ResidentPeriod,LandTenure,MembersMove,MiniBus,HHMembersOwnNonAgricLand,BoatNonMonitorized,ProgrammeRecipientType,Address,GpsLocationLatitude,GpsLocationLongitude,HHInIdpCamp,NoOfMembersInHH,IsHouseholdMember,ReturneeCountry,HHOwnRealEstate,ThirdName,FourthName,HasAlternativePhoneNo,AccessToAgricLand,HHReturnee,HousingEnergyCooking,ReturneeState,SatelliteDish,ReturneeFrom,ReturneeCountryOther,ReturneeDistrict,RefugeesCountry,RefugeesCountryOther,RegistrationDate,MovementMonths,ParentKey,HousingLightingSourceOther,HousingLivingArrangement,HousingRoofMaterialOther,HousingRooms,HousingEnergyCookingOther,HousingFloorMaterial,HousingToiletType,HousingLivingArrangementOther,HousingRoofMaterial,HousingFloorMaterialOther,HousingHHSharingToilet,HousingToiletTypeOther,IsAResident,IsHHHead,IdpCamp,HousingLightingSource,HousingToiletSharedWithOtherHhs,HousingTimeToWaterSource,HousingToiletPresent,HousingHousetype,HousingHousetypeOther,LivelihoodMainIncomeSource,LivelihoodMonthsHhHeadAway,MainPhoneNo,MainPhoneNoOwner,LivelihoodIncomeSourcesOther,AccessToServicesPrimarySchoolNonQuranic,CharcoalStove,UnitOfLandMeasure,LivelihoodEngageFishing,LivelihoodIncomeSources,HousingDrinkingWaterSource,HousingDrinkingWaterSourceOther,RefugeeStatus,Cattle,HHInHostCommunity,DeclarationFirstName,Horses,Camels,Donkeys,BoatMotorized,Refrigerator,WashingMachine,ConsentGiven,GasStove,HHAnIdpHousehold,Television,DeclarationFourthName,ScopeId,Generator,StateIdp,Car,Motorcycle,Truck,OnwerAlternativePhoneNo,Tractor,Chicken,ComputerEquipment,AirConditioner,AlternativePhoneNo,AreaAgricLand,AccessToServicesPrimarySchoolQuranic,AccessToServicesTimeToReachHealthFacility,AccessToServicesDistanceHealthFacility,ImportId,Clean
+)
+SELECT id,relationship_of_applicant,raise_livestock,second_name,declaration_second_name,declaration_third_name,electric_stove,first_name,district_idp,unique_id_type,unique_id_type_other,access_to_services_freq_mobile_clinic_visits,state,district,village,goats_sheep,serial_no_in_individuals_sheet,unique_id_no,gps_location_altitude,solar_panel,land_tenure_other,resident_period,land_tenure,members_move,mini_bus,hh_members_own_non_agric_land,boat_non_monitorized,programme_recipient_type,address,gps_location_latitude,gps_location_longitude,hh_in_idp_camp,no_of_members_in_hh,is_household_member,returnee_country,hh_own_real_estate,third_name,fourth_name,has_alternative_phone_no,access_to_agric_land,hh_returnee,housing_energy_cooking,returnee_state,satellite_dish,returnee_from,returnee_country_other,returnee_district,refugees_country,refugees_country_other,registration_date,movement_months,parent_key,housing_lighting_source_other,housing_living_arrangement,housing_roof_material_other,housing_rooms,housing_energy_cooking_other,housing_floor_material,housing_toilet_type,housing_living_arrangement_other,housing_roof_material,housing_floor_material_other,housing_hh_sharing_toilet,housing_toilet_type_other,is_a_resident,is_hh_head,idp_camp,housing_lighting_source,housing_toilet_shared_with_other_hhs,housing_time_to_water_source,housing_toilet_present,housing_housetype,housing_housetype_other,livelihood_main_income_source,livelihood_months_hh_head_away,main_phone_no,main_phone_no_owner,livelihood_income_sources_other,access_to_services_primary_school_non_quranic,charcoal_stove,unit_of_land_measure,livelihood_engage_fishing,livelihood_income_sources,housing_drinking_water_source,housing_drinking_water_source_other,refugee_status,cattle,hh_in_host_community,declaration_first_name,horses,camels,donkeys,boat_motorized,refrigerator,washing_machine,consent_given,gas_stove,hh_an_idp_household,television,declaration_fourth_name,scope_id,generator,state_idp,car,motorcycle,truck,onwer_alternative_phone_no,tractor,chikcen,computer_equipment,air_conditioner,alternative_phone_no,area_agric_land,access_to_services_primary_school_quranic,access_to_services_time_to_reach_health_facility,access_to_services_distance_health_facility,import_id,clean
+FROM POSTGRESQL.SomaliaUSRMigration.[public].[crf_households];
+SET IDENTITY_INSERT CrfHouseholds OFF;
+
+
+SET IDENTITY_INSERT DataBreaches ON;
+INSERT INTO DataBreaches(
+Id,Description,Scope,Location,CauseId,ActionTaken,NotifiedOn,NotificationMethodId,StatusId,CreatedOn,CreatedById,ModifiedOn,ModifiedById,ClosedOn,ClosedById
+)
+SELECT 
+id,description,scope,location,cause_id,action_taken,notified_on,notification_method_id,status_id,created_on,created_by_id,modified_on,modified_by_id,closed_on,closed_by_id
+FROM POSTGRESQL.SomaliaUSRMigration.[public].[data_breaches];
+SET IDENTITY_INSERT DataBreaches OFF;
+
+
+SET IDENTITY_INSERT DataSharingMatrices ON;
+INSERT INTO DataSharingMatrices(Id,PartnerTypeId,DataRequestTypeId,CreatedOn,CreatedById,ModifiedOn,ModifiedById)
+SELECT 
+id,partner_type_id,data_request_type_id,created_on,created_by_id,modified_on,modified_by_id
+FROM POSTGRESQL.SomaliaUSRMigration.[public].[data_sharing_matrices];
+SET IDENTITY_INSERT DataSharingMatrices OFF;
+
+
+SET IDENTITY_INSERT DataSharingMatrixDetails ON;
+INSERT INTO DataSharingMatrixDetails(Id,DataSharingMatrixId,DataRequestFormatId
+)
+SELECT 
+id,data_sharing_matrix_id,data_request_format_id
+FROM POSTGRESQL.SomaliaUSRMigration.[public].[data_sharing_matrix_details];
+SET IDENTITY_INSERT DataSharingMatrixDetails OFF;
+
+
+SET IDENTITY_INSERT HWSConstants ON;
+INSERT INTO HWSConstants(Id,Name,PMTParameterId,CreatedOn,CreatedById,ModifiedOn,ModifiedById)
+SELECT 
+id,name,pmt_parameter_id,created_on,created_by_id,modified_on,modified_by_id
+FROM POSTGRESQL.SomaliaUSRMigration.[public].[hws_constants];
+SET IDENTITY_INSERT HWSConstants OFF;
+
+
+
+SET IDENTITY_INSERT HWSScores ON;
+INSERT INTO HWSScores(Id,HouseholdId,HWSConstantId,Score,ModifiedOn,CreatedOn)
+SELECT id, household_id, hws_constant_id, score, modified_on, created_on
+FROM POSTGRESQL.SomaliaUSRMigration.[public].[hws_scores];
+SET IDENTITY_INSERT HWSScores OFF;
+
+
+SET IDENTITY_INSERT HWSWeights ON;
+INSERT INTO HWSWeights(Id,HWSConstantId,CategoryId,Weight)
+SELECT id, hws_constant_id, category_id, weight
+FROM POSTGRESQL.SomaliaUSRMigration.[public].[hws_weights];
+SET IDENTITY_INSERT HWSWeights OFF;
+
+
+SET IDENTITY_INSERT GrievanceCategoryTasks ON;
+INSERT INTO GrievanceCategoryTasks(Id,CategoryId,OrderNo,Name,CreatedOn,CreatedById,ModifiedOn,ModifiedById)
+SELECT id,category_id,order_no,name,created_on,created_by_id,modified_on,modified_by_id
+FROM POSTGRESQL.SomaliaUSRMigration.[public].[grievance_category_tasks];
+SET IDENTITY_INSERT GrievanceCategoryTasks OFF;
+
+
+
+SET IDENTITY_INSERT CRFHouseholdMembers ON;
+INSERT INTO CRFHouseholdMembers(Id,NationalIdNo,HoHMother3rdName,SecondMemberName,ThirdMemberName,HoHMother4thName,OtherIdTypeNumber,OtherIdTypeOther,PreNatalCare,ParentKey,AgeYears,AgricultureTypes,BirthMonth,CanRead,Sex,MainActivityLast7Days,HoHMother1stName,FatherResidesInHH,DateOfBirth,AgeInMonthsLessThan1Yr,RelationshipToHoHOther,RosterKey,OtherIdType,SerialNumberMother,HoHMother2ndName,SerialNumberFather,MotherResidesInHH,Lactating,Pregnant,FourthMemberName,HealthInsurance,SchoolingCurrently,MaritalStatus,SchooledBefore,LevelOfSchooling,Malnutrition,Treatment,Vaccination,RelationshipToHoH,Disability,HighestEducation,KnowExactAge,WorkedLast7Days,MemberSerialNo,SectorLast7Days,SectorLast7DaysOther,FirstMemberName,WillingToWorkLast7Days,CanWrite,ChronicIllness,ImportId)
+SELECT id,national_id_no,ho_h_mother_3rd_name,second_member_name,third_member_name,ho_h_mother_4th_name,other_id_type_number,other_id_type_other,pre_natal_care,parent_key,age_years,agriculture_types,birth_month,can_read,sex,main_activity_last7days,ho_h_mother_1st_name,father_resides_in_hh,date_of_birth,age_in_months_less_than_1_yr,relationship_to_ho_h_other,roster_key,other_id_type,serial_number_mother,ho_h_mother_2nd_name,serial_number_father,mother_resides_in_hh,lactating,pregnant,fourth_member_name,health_insurance,schooling_currently,marital_status,schooled_before,level_of_schooling,malnutrition,treatment,vaccination,relationship_to_ho_h,disability,highest_education,know_exact_age,worked_last_7days,member_serial_no,sector_last7days,sector_last7days_other,first_member_name,willing_to_work_last7_days,can_write,chronic_illness,import_id
+FROM POSTGRESQL.SomaliaUSRMigration.[public].[crf_household_members];
+SET IDENTITY_INSERT CRFHouseholdMembers OFF;
+
+
+SET IDENTITY_INSERT HWSScores ON;
+INSERT INTO HWSScores(Id,HouseholdId,HWSConstantId,Score,ModifiedOn,CreatedOn)
+SELECT id,household_id,hws_constant_id,score,modified_on,created_on
+FROM POSTGRESQL.SomaliaUSRMigration.[public].[hws_scores] where score is not null;
+SET IDENTITY_INSERT HWSScores OFF;
+
+
+
+UPDATE T1
+SET T1.Code = T2.code
+FROM SystemCodes T1
+INNER JOIN (
+    SELECT id, code, description
+    FROM POSTGRESQL.SomaliaUSRMigration.[public].[system_codes]
+) T2
+ON T1.id = T2.id
+

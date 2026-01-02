@@ -1,0 +1,255 @@
+﻿@model USR.ViewModels.Dashboards.HouseholdsDashboardsViewModel
+
+@{ ViewData["Title"] = "Households Health Dashboards"; }
+
+<div id="container">
+    <div class="row">
+        <div class="col-md-12">
+            <partial name="Common/_DashboardsMenu" />
+        </div>
+    </div>
+    <div class="row m-tb-30">
+        <partial name="_FilterForm"/>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card panel-primary">
+                <div class="card-body">
+                    <div class="chart col-md-12" id="vaccination">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card panel-primary">
+                <div class="card-body">
+                    <div class="chart col-md-12" id="disability">
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card panel-primary">
+                <div class="card-body">
+                    <div class="chart col-md-12" id="illness">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card panel-primary">
+                <div class="card-body">
+                    <div class="chart col-md-12" id="insurance">
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+
+@section scripts
+{
+    <partial name="_HighCharts"/>
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            var data = JSON.parse($('#data').val());
+            householdsChart(data);
+
+            function householdsChart(data) {
+              
+                Highcharts.chart('vaccination', {
+                    exporting: {
+                        showTable: true
+                    },
+                   
+                    chart: {
+                        type: 'pie'
+                    },
+                    title: {
+                        text: 'Children Under 5 Vaccination' 
+                    },
+                    colors: colors,
+                    tooltip: {
+                        pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>'
+                    },
+
+                    plotOptions: {
+                        pie: {
+                            allowPointSelect: true,
+                            showInLegend: true,
+                            cursor: 'pointer',
+                            dataLabels: {
+                                enabled: true,
+                                format: '<b>{point.name}</b>: {point.percentage:.1f} %',
+                                style: {
+                                    color: (Highcharts.theme && Highcharts.theme.contrastTextColor) || 'black'
+                                }
+                            }
+                        }
+                    },
+                    series: [{
+                        name: 'Total',
+                        colorByPoint: true,
+                        data: [
+                            {
+                                name: 'Vaccinated',
+                                y: data.VaccinationYes
+                            },
+                            {
+                                name: 'Not-vaccinated',
+                                y: data.VaccinationNo
+                            }
+                        ]
+                    }]
+                });
+                Highcharts.chart('disability', {
+                    exporting: {
+                        showTable: true
+                    },
+                    chart: {
+                        type: 'pie'
+                    },
+                    title: {
+                        text: 'Disability States of HOUSEHOLD MEMBERS' 
+                    },
+                    colors: colorsb,
+                    tooltip: {
+                        pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>'
+                    },
+
+                    plotOptions: {
+                        pie: {
+                            allowPointSelect: true,
+                            showInLegend: true,
+                            cursor: 'pointer',
+                            dataLabels: {
+                                enabled: true,
+                                format: '<b>{point.name}</b>: {point.percentage:.1f} %',
+                                style: {
+                                    color: (Highcharts.theme && Highcharts.theme.contrastTextColor) || 'black'
+                                }
+                            }
+                        }
+                    },
+                    series: [{
+                        name: 'Total',
+                        colorByPoint: true,
+                        data: [
+                            {
+                                name: 'Disabled',
+                                y: data.DisabilityYes
+                            },
+                            {
+                                name: 'Not-Disabled',
+                                y: data.DisabilityNo
+                            }
+                        ]
+                    }]
+                });
+                Highcharts.chart('illness', {
+                    chart: {
+                        type: 'pie'
+                    },
+                    exporting: {
+                        showTable: true
+                    },
+                    title: {
+                        text: 'Chronic Illness'
+                    },
+                    colors: colorsb,
+                    tooltip: {
+                        pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>'
+                    },
+
+                    plotOptions: {
+                        pie: {
+                            allowPointSelect: true,
+                            showInLegend: true,
+                            cursor: 'pointer',
+                            dataLabels: {
+                                enabled: true,
+                                format: '<b>{point.name}</b>: {point.percentage:.1f} %',
+                                style: {
+                                    color: (Highcharts.theme && Highcharts.theme.contrastTextColor) || 'black'
+                                }
+                            }
+                        }
+                    },
+                    series: [{
+                        name: 'Total',
+                        colorByPoint: true,
+                        data: [
+                            {
+                                name: 'Yes',
+                                y: data.ChronicIllnessYes
+                            },
+                            {
+                                name: 'No',
+                                y: data.ChronicIllnessNo
+                            }
+                        ]
+                    }]
+                });
+                Highcharts.chart('insurance', {
+                    chart: {
+                        type: 'pie'
+                    },
+                    exporting: {
+                        showTable: true
+                    },
+                    title: {
+                        text: 'Members with Health Insurance' 
+                    },
+                    colors: colors,
+                    tooltip: {
+                        pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>'
+                    },
+
+                    plotOptions: {
+                        pie: {
+                            allowPointSelect: true,
+                            showInLegend: true,
+                            cursor: 'pointer',
+                            dataLabels: {
+                                enabled: true,
+                                format: '<b>{point.name}</b>: {point.percentage:.1f} %',
+                                style: {
+                                    color: (Highcharts.theme && Highcharts.theme.contrastTextColor) || 'black'
+                                }
+                            }
+                        }
+                    },
+                    series: [{
+                        name: 'Total',
+                        colorByPoint: true,
+                        data: [
+                            {
+                                name: 'Yes',
+                                y: data.InsuranceYes
+                            },
+                            {
+                                name: 'No',
+                                y: data.InsuranceNo
+                            }
+                        ]
+                    }]
+                });
+
+}
+
+
+});
+
+    </script>
+}

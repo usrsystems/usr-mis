@@ -1,0 +1,209 @@
+﻿@model USR.ViewModels.ShadowingCheckList.EnumeratorShadowingCheckListViewModel
+@{
+    ViewBag.Title = "Enumerator Shadowing Checklist";
+    var userProfile = User.FindFirst("UserProfile").Value;
+}
+<style>
+    .form-group.required .control-label:after {
+        content: " *";
+        color: red;
+    }
+</style>
+
+<div class="card">
+    <section class="card-body">
+        <table class="table table-bordered">
+            <tbody>
+                <tr>
+                    <th>
+                        <label asp-for="EnumeratorId" class="control-label"></label>
+                    </th>
+                    <td>
+                        @Html.DisplayFor(model => model.EnumeratorShadowingCheckList.Enumerator.FullName)
+                    </td>
+                    <th>
+                        <label asp-for="AgreedToProvideInfoId" class="control-label"></label>
+                    </th>
+                    <td>
+                        @Html.DisplayFor(model => model.EnumeratorShadowingCheckList.AgreedToProvideInfo.Description)
+                    </td>
+                </tr>
+                <tr>
+                    <th>
+                        <label asp-for="ReasonForNotAgreeing" class="control-label"></label>
+                    </th>
+                    <td>
+                        @Html.DisplayFor(model => model.EnumeratorShadowingCheckList.ReasonForNotAgreeing)
+                    </td>
+                    <th>
+                        <label asp-for="InterviewLocation" class="control-label"></label>
+                    </th>
+                    <td>
+                        @Html.DisplayFor(model => model.EnumeratorShadowingCheckList.InterviewLocation)
+                    </td>
+                </tr>
+                <tr>
+                    <th>
+                        <label asp-for="EnumeratorIntroducedId" class="control-label"></label>
+                    </th>
+                    <td>
+                        @Html.DisplayFor(model => model.EnumeratorShadowingCheckList.EnumeratorIntroduced.Description)
+                    </td>
+                    <th>
+                        <label asp-for="ExplainedObjectiveId" class="control-label"></label>
+                    </th>
+                    <td>
+                        @Html.DisplayFor(model => model.EnumeratorShadowingCheckList.ExplainedObjective.Description)
+                    </td>
+                </tr>
+                <tr>
+                    <th>
+                        <label asp-for="AllowedQuestionsId" class="control-label"></label>
+                    </th>
+                    <td>
+                        @Html.DisplayFor(model => model.EnumeratorShadowingCheckList.AllowedQuestions.Description)
+                    </td>
+                    <th>
+                        <label asp-for="AnsweredQuestionsWellId" class="control-label"></label>
+                    </th>
+                    <td>
+                        @Html.DisplayFor(model => model.EnumeratorShadowingCheckList.AnsweredQuestionsWell.Description)
+                    </td>
+                </tr>
+                <tr>
+                    <th>
+                        <label asp-for="AppliedHouseholdDefinitionId" class="control-label"></label>
+                    </th>
+                    <td>
+                        @Html.DisplayFor(model => model.EnumeratorShadowingCheckList.AppliedHouseholdDefinition.Description)
+                    </td>
+                    <th>
+                        <label asp-for="HouseholdDefinition" class="control-label"></label>
+                    </th>
+                    <td>
+                        @Html.DisplayFor(model => model.EnumeratorShadowingCheckList.HouseholdDefinition)
+                    </td>
+                </tr>
+                <tr>
+                    <th>
+                        <label asp-for="RespondentIsAdultId" class="control-label"></label>
+                    </th>
+                    <td>
+                        @Html.DisplayFor(model => model.EnumeratorShadowingCheckList.RespondentIsAdult.Description)
+                    </td>
+                    <th>
+                        <label asp-for="RespondentIsHouseholdMemberId" class="control-label"></label>
+                    </th>
+                    <td>
+                        @Html.DisplayFor(model => model.EnumeratorShadowingCheckList.RespondentIsHouseholdMember.Description)
+                    </td>
+                </tr>
+                <tr>
+                    <th>
+                        <label asp-for="AskedForIDDocumentsId" class="control-label"></label>
+                    </th>
+                    <td>
+                        @Html.DisplayFor(model => model.EnumeratorShadowingCheckList.AskedAllQuestions.Description)
+                    </td>
+                    <th>
+                        <label asp-for="RespondentProvidedIDCardsId" class="control-label"></label>
+                    </th>
+                </tr>
+                <tr>
+                    <th>
+                        <label asp-for="UsedIDCardsForDataId" class="control-label"></label>
+                    </th>
+                    <td>@Html.DisplayFor(model => model.EnumeratorShadowingCheckList.UsedIDCardsForData.Description)</td>
+                    <th>
+                        <label asp-for="AskedAllQuestionsId" class="control-label"></label>
+                    </th>
+                    <td>@Html.DisplayFor(model => model.EnumeratorShadowingCheckList.AskedAllQuestions.Description)</td>
+                </tr>
+                <tr>
+                    <th>
+                        <label asp-for="EffortToGetPhoneNumberId" class="control-label"></label>
+                    </th>
+                    <td>@Html.DisplayFor(model => model.EnumeratorShadowingCheckList.EffortToGetPhoneNumber.Description)</td>
+                    <th>
+                        <label asp-for="AskedLeadingQuestionsId" class="control-label"></label>
+                    </th>
+                    <td>@Html.DisplayFor(model => model.EnumeratorShadowingCheckList.AskedLeadingQuestions.Description)</td>
+                </tr>
+                <tr>
+                    <th>
+                        <label asp-for="VerifiedAssetsId" class="control-label"></label>
+                    </th>
+                    <td>@Html.DisplayFor(model => model.EnumeratorShadowingCheckList.VerifiedAssets.Description)</td>
+                    <th>
+                        <label asp-for="PleasantThroughoutId" class="control-label"></label>
+                    </th>
+                    <td>@Html.DisplayFor(model => model.EnumeratorShadowingCheckList.PleasantThroughout.Description)</td>
+                </tr>
+                <tr>
+                    <th>
+                        <label asp-for="RespondentUncomfortableId" class="control-label"></label>
+                    </th>
+                    <td>@Html.DisplayFor(model => model.EnumeratorShadowingCheckList.RespondentUncomfortable.Description)</td>
+                    <th>
+                        <label asp-for="ReasonUncomfortable" class="control-label"></label>
+                    </th>
+                    <td>@Html.DisplayFor(model => model.EnumeratorShadowingCheckList.ReasonUncomfortable)</td>
+                </tr>
+                <tr>
+                    <th>
+                        <label asp-for="ReadBiometricConsentScriptId" class="control-label"></label>
+                    </th>
+                    <td>@Html.DisplayFor(model => model.EnumeratorShadowingCheckList.ReadBiometricConsentScript.Description)</td>
+                    <th>
+                        <label asp-for="CollectedThumbprintId" class="control-label"></label>
+                    </th>
+                </tr>
+                <tr>
+                    <th>
+                        <label asp-for="ProvidedReceiptId" class="control-label"></label>
+                    </th>
+                    <td>@Html.DisplayFor(model => model.EnumeratorShadowingCheckList.ProvidedReceipt.Description)</td>
+                    <th>
+                        <label asp-for="SatisfiedWithDataQualityId" class="control-label"></label>
+                    </th>
+                </tr>
+                <tr>
+                    <th>
+                        <label asp-for="InterviewDurationInMinutes" class="control-label"></label>
+                    </th>
+                    <td>@Html.DisplayFor(model => model.EnumeratorShadowingCheckList.InterviewDurationInMinutes)</td>
+                    <th>
+                        <label asp-for="EnumeratorAssessmentRatingId" class="control-label"></label>
+                    </th>
+                    <td>@Html.DisplayFor(model => model.EnumeratorShadowingCheckList.EnumeratorAssessmentRating.Description)</td>
+                </tr>
+                <tr>
+                    <th>
+                        <label asp-for="GpsLongitude" class="control-label"></label>
+                    </th>
+                    <td>@Html.DisplayFor(model => model.EnumeratorShadowingCheckList.GpsLongitude)</td>
+                    <th>
+                        <label asp-for="GpsLatitude" class="control-label"></label>
+                    </th>
+                    <td>@Html.DisplayFor(model => model.EnumeratorShadowingCheckList.GpsLatitude)</td>
+                </tr>
+                <tr>
+                    <th>
+                        <label asp-for="GpsAltitude" class="control-label"></label>
+                    </th>
+                    <td>@Html.DisplayFor(model => model.EnumeratorShadowingCheckList.GpsAltitude)</td>
+                    <th>
+                        <label asp-for="ShadowingDate" class="control-label"></label>
+                    </th>
+                    <td>@Model.EnumeratorShadowingCheckList.ShadowingDate</td>
+                </tr>
+                <tr>
+                    <th>
+                        <label asp-for="SupervisorComments" class="control-label"></label>
+                    </th>
+                    <td>@Html.DisplayFor(model => model.EnumeratorShadowingCheckList.SupervisorComments)</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+</div>

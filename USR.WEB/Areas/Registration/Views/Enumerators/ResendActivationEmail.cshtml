@@ -1,0 +1,51 @@
+﻿@model USR.ViewModels.Account.ResendActivationLinkViewModel
+
+@{
+    ViewBag.Title = "Resend  Activation Email Enumerator";
+}
+
+<div class="col-md-12 ">
+
+    <div class="card-body">
+        <div class="row">
+            <form asp-action="ResendActivationEmail" class="form-horizontal" role="form">
+                @*@Html.AntiForgeryToken()*@
+                <div asp-validation-summary="All"class = "text-danger"></div>
+                <input type="hidden" asp-for="Code" />
+                <input type="hidden" asp-for="Email" />
+
+                <div class="form-group">
+                    <div class="col-md-12">
+                        <div class="alert alert-info">
+                            <strong>
+                                <span class="title"> Resend an activation link for  <strong> @Model.FullName     </strong></span>
+                            </strong>
+                            <p>
+                                <br />
+                                <br />
+                                A random password will be regenerated and sent to the @Model.Email.
+                                <br />
+
+                                The User must click the Activation link to activate the account and thereafter, change the password for every subsequent Login.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+
+                    <div class="col-md-12">
+                        <a asp-action="Index" class="btn btn-default btn pull-left btn-icon fw-bold text-uppercase ls-1">
+                            <i class="fa fa-chevron-circle-left"></i> @Localizer["Back to List"]
+                        </a>
+
+                        <button type="submit" class="btn btn-success btn pull-right  btn-icon fw-bold text-uppercase ls-1">
+                            <i class="fa fa-paper-plane"></i> @Localizer["Resend Activation Email"]
+                        </button>
+                    </div>
+
+                   
+                </div>
+                </form>
+            </div>
+    </div>
+</div>

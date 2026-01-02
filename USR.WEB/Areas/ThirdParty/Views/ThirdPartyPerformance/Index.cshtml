@@ -1,0 +1,62 @@
+@* @model USR.ViewModels.ThirdParty.ThirdPartyRegPerformanceViewModel
+@inject IViewLocalizer Localizer
+@{
+    ViewData["Title"] = "Third Party Performance";
+    var userProfile = User.FindFirst("UserProfile")?.Value;
+}
+<style>
+    .highcharts-color-0,
+    .highcharts-color-1,
+    .highcharts-color-2 {
+        fill: unset !important;
+        stroke: unset !important;
+    }
+</style>
+<div class="card-header bg-white">
+    <form class="form-paginated" enctype="multipart/form-data" asp-action="Index">
+        <div class="row row-cols-1 row-cols-md-4 align-items-end">
+            <div class="col form-group">
+                <label asp-for="RegistrationPlanId" class="control-label"></label>
+                <select asp-for="RegistrationPlanId" class="form-control form-select" asp-items="ViewData[\"RegistrationPlanId\"] as MultiSelectList">
+                    <option value="">All</option>
+                </select>
+                <span asp-validation-for="RegistrationPlanId" class="text-danger"></span>
+            </div>
+            <partial name="Common/_FilterButtons" />
+        </div>
+        <input type="hidden" name="Page" id="pagination-page" value="1" />
+    </form>
+</div>
+<div class="data-table-card card overflow-hidden">
+    <div id="chart-container" class="mb-4 text-center d-flex flex-wrap justify-content-center gap-6">
+        <div class="col-md-12">
+            <div class="row">
+                @if (Model.Clusters != null && Model.Clusters.Count > 0)
+                {
+                    var random = new Random();
+                    foreach (var cluster in Model.Clusters)
+                    {
+                        var colors = new[] { "#ed7d31", "#2196F3", "#64B5F6", "#f5b041", "#17b26a" };
+                        var color = colors[random.Next(colors.Length)];
+                        <div class="col-6 col-md-3 mb-4">
+                            <div class="circle clusters text-white text-center p-3"
+                                 onclick="loadStatesByCluster(@cluster.ClusterId,@cluster.TotalHouseholds,@cluster.TotalPopulation,@cluster.AverageHouseholdSize,@cluster.AverageHouseholdsPerDay,'@cluster.ClusterName')"
+                                 style="background-color: @color;">
+                                <h5>@cluster.ClusterName</h5>
+                                <p>@cluster.TotalHouseholds</p>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+        <!-- The rest of the chart/summary HTML can be copied/adapted as needed from the RegistrationPerformance view -->
+    </div>
+</div>
+@section scripts
+{
+    <partial name="_HighCharts" />
+    <script type="text/javascript">
+        // Copy/adapt the JS logic as needed for ThirdParty data endpoints
+    </script>
+} *@

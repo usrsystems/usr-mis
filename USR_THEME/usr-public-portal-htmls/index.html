@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto">
+
+<head>
+    <!-- Required Meta Tags -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Title -->
+    <title>USR</title>
+
+    <!-- Color Mode  -->
+    <script type="module" src="./assets/js/color-modes.js"></script>
+
+    <!-- Font Stylesheet Links Start  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+    <!-- Font Stylesheet Links End  -->
+
+    <!-- Vendors' Stylesheet Start -->
+    <link rel="stylesheet" href="./vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="./vendor/swiper/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="./vendor/selectize.js/dist/css/selectize.bootstrap5.css" />
+    <link rel="stylesheet" href="./vendor/intl-tel-input/build/css/intlTelInput.min.css" />
+    <link rel="stylesheet" href=./vendor/dropzone/dist/basic.css>
+    <link rel="stylesheet" href=./vendor/dropzone/dist/dropzone.css>
+    <!-- Vendors' Stylesheet End -->
+
+    <!-- USR's Bootstrap Theme Stylesheet -->
+    <link rel="stylesheet" href=./assets/css/core-styles.css>
+
+
+</head>
+
+<body>
+    <!-- Page Wrapper Start -->
+    <main class="page-wrapper">
+        <header class="page-header position-fixed end-0 top-0 bottom-0 position-xl-relative z-1">
+            <div class="container-xl h-100">
+                <div class="d-flex flex-wrap flex-column flex-xl-row align-items-xl-center justify-content-xl-between pt-6 pb-2">
+                    <div class="page-header__logo col-md-3 mb-2 mb-md-0 d-none d-xl-block">
+                        <a href="#" class="d-inline-flex">
+                            <img src="./assets/imgs/design-assets/usr-logo.svg" alt="USR">
+                        </a>
+                    </div>
+
+                    <ul class="page-header__nav nav flex-column flex-xl-row col-12 col-md-auto mb-2 justify-content-center mb-md-0 text-center text-xl-start">
+                        <li><a href="index.html" class="nav-link lh-24">Home</a></li>
+                         <li><a href="track-household-metrics.html" class="nav-link lh-24">Dashboards</a></li>
+                        <li><a href="news.html" class="nav-link lh-24">Updates</a></li>
+                        <li><a href="register-as-a-partner.html" class="nav-link lh-24">Partners</a></li>
+                        <li><a href="track-and-register-complaints.html" class="nav-link lh-24">Complaints</a></li>
+
+                    </ul>
+
+                    <div class="page-header__cta d-grid d-xl-flex align-items-center justify-content-xl-end flex-xl-row col-xl-3 mt-6 mt-xl-0">
+                        <a href="#" class="btn btn-primary">Login</a>
+
+                        <div class="dropdown d-grid d-xl-block">
+                            <a class="btn btn-outline-gray-400 text-gray-800 dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                EN
+                            </a>
+
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">EN</a></li>
+                                <li><a class="dropdown-item" href="#">SOM</a></li>
+
+                            </ul>
+                        </div>
+
+                        <div class="dropdown d-grid d-xl-block">
+                            <button class="btn btn-outline-gray-400 text-gray-800 dropdown-toggle d-flex align-items-center justify-content-center" id="color-mode-theme" type="button" aria-expanded="false" data-bs-toggle="dropdown" data-bs-display="static" aria-label="Toggle theme (auto)">
+
+                                <span id="color-mode-theme-text">Toggle theme</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="color-mode-theme-text">
+                                <li>
+                                    <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light" aria-pressed="false">
+
+                                        Light
+
+                                    </button>
+                                </li>
+                                <li>
+                                    <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark" aria-pressed="false">
+
+                                        Dark
+
+                                    </button>
+                                </li>
+                                <li>
+                                    <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="auto" aria-pressed="true">
+
+                                        Auto
+
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <header class="page-header-mobile d-xl-none ">
+            <div class="container">
+                <div class="d-flex pt-6 pb-2 align-items-center">
+                    <div class="page-header-mobile__logo">
+                        <a href="#" class="d-inline-flex">
+                            <img src="./assets/imgs/design-assets/usr-logo.svg" alt="USR">
+                        </a>
+                    </div>
+
+                    <div class="page-header-mobile__nav-toggle ms-auto">
+                        <button class="side-menu-close bg-transparent fs-3 text-white" type="button">
+                            <i class="bi bi-x"></i>
+                        </button>
+                        <button class="side-menu-open bg-transparent fs-3 text-white" type="button">
+                            <i class="bi bi-justify"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="page-wrapper-sections">
+
+            <section class="page-hero bg-gray-300 position-relative">
+                <div class="page-hero__bg-img bg-img h-100 w-100 position-absolute start-0 top-0">
+                    <img src="./assets/imgs/content-images/dotted-bg-pattern.png" alt="">
+                </div>
+
+                <div class="page-hero__in py-16 py-lg-0">
+                    <div class="container-fluid  d-flex align-items-center h-100 position-relative pe-0">
+                        <div class="page-hero__in__text flex-grow-1">
+                            <h1 class="mb-6">A platform for registering all vulnerable in Somali</h1>
+                            <p class="text-gray-700 mb-12 lead">The Unified Social Registry (USR) aims to establish a repository of
+                                households
+                                and its members in
+                                Somalia.</p>
+                            <a href="#" class="btn btn-lg btn-white">Login to platform</a>
+                        </div>
+                        <div class="page-hero__in__img bg-img flex-shrink-0 ms-5 ms-xl-10 h-100 clip-top-left d-none d-lg-block">
+                            <img src="./assets/imgs/content-images/hero-banner.jpg" alt="USR">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page-feature-1 pt-24 pb-16">
+                <div class="container">
+                    <div class="page-feature-1__header text-center mx-auto mb-16">
+                        <h2 class="mb-5 fs-2-1">The Unified Social Registry (USR)</h2>
+                        <p class="text-gray-700 mb-12 lead">The USR will enable government to support programs through simplified
+                            and common registration and enrolment mechanisms.</p>
+                    </div>
+
+
+                    <div class="page-feature-1__body position-relative overflow-hidden rounded-4">
+                        <figure class="page-feature-1__body__img bg-img w-100 h-100 position-absolute start-0 top-0 z-1">
+                            <img src="./assets/imgs/content-images/feature-1-banner.jpg" alt="">
+                        </figure>
+
+                        <div class="page-feature-1__body__content d-flex flex-column flex-lg-row position-relative z-2">
+                            <div class="col">
+                                <div class="page-feature-1__body__content__item py-8 px-6 text-center text-white border border-white rounded-4 d-flex flex-column align-items-center ">
+                                    <figure class="page-feature-1__body__content__item__icon mb-3">
+                                        <img src="./assets/imgs/content-images/home-icon.svg" class="img-fluid">
+                                    </figure>
+
+                                    <div class="page-feature-1__body__content__item__text">
+                                        <p class="page-feature-1__body__content__item__text__stat fs-5 fw-bold mb-2">69551</p>
+                                        <p class="page-feature-1__body__content__item__text__info mb-0">Registered Households</p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col">
+                                <div class="page-feature-1__body__content__item py-8 px-6 text-center text-white border border-white rounded-4 d-flex flex-column align-items-center ">
+                                    <figure class="page-feature-1__body__content__item__icon mb-3">
+                                        <img src="./assets/imgs/content-images/updates-icon.svg" class="img-fluid">
+                                    </figure>
+
+                                    <div class="page-feature-1__body__content__item__text">
+                                        <p class="page-feature-1__body__content__item__text__stat fs-5 fw-bold mb-2">0</p>
+                                        <p class="page-feature-1__body__content__item__text__info mb-0">Updates</p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col">
+                                <div class="page-feature-1__body__content__item py-8 px-6 text-center text-white border border-white rounded-4 d-flex flex-column align-items-center ">
+                                    <figure class="page-feature-1__body__content__item__icon mb-3">
+                                        <img src="./assets/imgs/content-images/sad-face-icon.svg" class="img-fluid">
+                                    </figure>
+
+                                    <div class="page-feature-1__body__content__item__text">
+                                        <p class="page-feature-1__body__content__item__text__stat fs-5 fw-bold mb-2">0</p>
+                                        <p class="page-feature-1__body__content__item__text__info mb-0">Complaints Resolved</p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page-feature-2 bg-info pt-16">
+                <div class="container">
+                    <div class="page-feature-2__item d-flex flex-column flex-lg-row align-items-center">
+                        <figure class="page-feature-2__item__img col pe-lg-8 order-2 order-lg-1 mt-16 mt-lg-0">
+                            <img src="./assets/imgs/content-images/about-us.png" alt="About USR" class="img-fluid">
+                        </figure>
+
+                        <div class="page-feature-2__item__text col ps-lg-8 order-1 order-lg-2">
+                            <h2 class="page-feature-2__item__text__subtitle text-primary fs-5 fw-bold lh-30 mb-6">About Us</h2>
+                            <h3 class="page-feature-2__item__text__title display-5 fw-medium mb-6">What is USR?</h3>
+
+                            <div class="page-feature-2__item__text__content text-gray-700">
+
+                                <p>The Unified Social Registry (USR) aims to establish a repository of households and its members in
+                                    Somalia.</p>
+
+                                <p>The USR data repository will enable social programmes and interventions to determine eligibility,
+                                    facilitate inclusion,
+                                    and enable intra-programme coordination of benefits.</p>
+
+                                <p>The USR facilitates a common registration gateway for social protection programmes to adopt and
+                                    leverage a uniformed and
+                                    systematic approach.</p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page-feature-3 py-16 bg-white position-relative">
+                <div class="container ">
+                    <div class="page-feature-3__item">
+
+                        <div class="page-feature-3__item__header text-center mx-auto mb-16">
+                            <h2 class="mb-5 fs-2-1">Core Functions</h2>
+                            <p class="text-gray-700 mb-12 lead">The USR data repository will enable social programmes and
+                                interventions to determine eligibility, facilitate inclusion,
+                                and enable intra-programme coordination of benefits.</p>
+                        </div>
+
+                        <div class="page-feature-3__item__body d-flex">
+                            <div class="page-feature-3__item__body__text col-lg-6 bg-primary p-5 p-sm-10 p-md-16">
+                                <ul class="list-group list-group-borderless text-white">
+                                    <li class="list-group-item d-flex mb-6">
+                                        <span class="icon-holder icon-holder-sm bg-white text-primary flex-shrink-0 rounded-circle me-3">
+                                            <i class="bi-check fs-4"></i>
+                                        </span>
+
+                                        <div class="flex-grow-1">
+                                            <p class="lh-24 mb-0">Gather and Maintain information on Somalia’s citizens and
+                                                households.
+                                            </p>
+                                        </div>
+
+
+                                    </li>
+                                    <li class="list-group-item d-flex mb-6">
+                                        <span class="icon-holder icon-holder-sm bg-white text-primary flex-shrink-0 rounded-circle me-3">
+                                            <i class="bi-check fs-4"></i>
+                                        </span>
+
+                                        <div class="flex-grow-1">
+                                            <p class="lh-24 mb-0">Facilitate a harmonised survey for the collection of data about
+                                                households’ basic information and living conditions.
+                                            </p>
+                                        </div>
+
+
+                                    </li>
+                                    <li class="list-group-item d-flex mb-6">
+                                        <span class="icon-holder icon-holder-sm bg-white text-primary flex-shrink-0 rounded-circle me-3">
+                                            <i class="bi-check fs-4"></i>
+                                        </span>
+
+                                        <div class="flex-grow-1">
+                                            <p class="lh-24 mb-0">Enable multiple social programmes and services to use the
+                                                collected information for their own targeting.
+                                            </p>
+                                        </div>
+
+
+                                    </li>
+
+                                    <li class="list-group-item d-flex">
+                                        <span class="icon-holder icon-holder-sm bg-white text-primary flex-shrink-0 rounded-circle me-3">
+                                            <i class="bi-check fs-4"></i>
+                                        </span>
+
+                                        <div class="flex-grow-1">
+                                            <p class="lh-24 mb-0">Maintain an up-to-date registry, to the extent possible, through a
+                                                two-way communication with programmes connected to
+                                                the USR.
+                                            </p>
+                                        </div>
+
+
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="page-feature-3__item__body__img col-lg-6 d-none d-lg-block">
+                                <div class="bg-img h-100">
+                                    <img src="./assets/imgs/content-images/older-persons.jpg" alt="">
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page-feature-4 position-relative overflow-hidden">
+                <div class="page-feature-4__concealer position-absolute top-0 start-0 h-100 bg-white z-2 "></div>
+                <div class="container position-relative z-1 border-top border-gray-300 py-16">
+                    <div class="page-feature-4__header d-flex flex-column flex-md-row align-items-md-center mb-16">
+                        <div class="page-feature-4__header__ls">
+                            <h2 class="text-uppercase text-primary fs-6 lh-30 mb-3">In the news</h2>
+                            <h3 class="fs-2-1 lh-44">Check Out Our Latest News</h3>
+                        </div>
+                        <div class="page-feature-4__header_rs mt-8 mt-md-0 ms-md-auto">
+                            <a href="#" class="btn btn-primary">All Updates</a>
+                        </div>
+                    </div>
+
+                    <div class="page-feature-4__body">
+                        <div class="js-carousel-wrapper">
+                            <div class="js-carousel swiper">
+                                <div class="cards-collection swiper-wrapper">
+                                    <div class="swiper-slide">
+                                        <div class="col">
+                                            <div class="card border-0">
+                                                <figure class="card-img-top">
+                                                    <a href="#">
+                                                        <img src="./assets/imgs/content-images/blog-img-sample-1.jpg" alt="You must try 20 secret of Digital Tranformation" class="img-fluid rounded-4">
+                                                    </a>
+                                                </figure>
+
+                                                <div class="card-body pt-5 px-0 pb-0">
+                                                    <ul class="dot-inline-list text-primary mb-2">
+                                                        <li class="dot-inline-list-item">Olivia Rhye </li>
+                                                        <li class="dot-inline-list-item">20th Jan 2024 </li>
+                                                    </ul>
+
+                                                    <div class="d-flex justify-content-between mb-2">
+                                                        <h5 class="card-title fs-4 flex-grow-1 lh-32 mb-0">
+                                                            <a href="#" class="text-gray-900">
+                                                                You must try 20 secret of
+                                                                Digital
+                                                                Tranformation
+                                                            </a>
+
+                                                        </h5>
+                                                        <a href="#" class="icon-holder icon-holder-sm text-gray-900 flex-shrink-0 ms-4">
+                                                            <i class="bi bi-arrow-up-right"></i>
+                                                        </a>
+                                                    </div>
+
+                                                    <p class="card-text text-gray-700">How do you create compelling presentations
+                                                        that wow your
+                                                        colleagues and
+                                                        impress your managers?</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="swiper-slide">
+                                        <div class="col">
+                                            <div class="card border-0">
+                                                <figure class="card-img-top">
+                                                    <a href="#">
+                                                        <img src="./assets/imgs/content-images/blog-img-sample-2.jpg" alt="Define world best IT Solution Technology" class="img-fluid rounded-4">
+                                                    </a>
+
+                                                </figure>
+
+                                                <div class="card-body pt-5 px-0 pb-0">
+                                                    <ul class="dot-inline-list text-primary mb-2">
+                                                        <li class="dot-inline-list-item">Phoenix Baker</li>
+                                                        <li class="dot-inline-list-item">19 Jan 2024</li>
+                                                    </ul>
+
+                                                    <div class="d-flex justify-content-between mb-2">
+                                                        <h5 class="card-title fs-4 flex-grow-1 lh-32 mb-0">
+                                                            <a href="#" class="text-gray-900">
+                                                                Define world best IT
+                                                                Solution Technology
+                                                            </a>
+                                                        </h5>
+                                                        <a href="#" class="icon-holder icon-holder-sm text-gray-900 flex-shrink-0 ms-4">
+                                                            <i class="bi bi-arrow-up-right"></i>
+                                                        </a>
+                                                    </div>
+
+                                                    <p class="card-text text-gray-700">Linear helps streamline software projects,
+                                                        sprints, tasks, and bug tracking. Here’s how to get started.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="swiper-slide">
+                                        <div class="col">
+                                            <div class="card border-0">
+                                                <figure class="card-img-top">
+                                                    <a href="#">
+                                                        <img src="./assets/imgs/content-images/blog-img-sample-1.jpg" alt="You must try 20 secret of Digital Tranformation" class="img-fluid rounded-4">
+                                                    </a>
+                                                </figure>
+
+                                                <div class="card-body pt-5 px-0 pb-0">
+                                                    <ul class="dot-inline-list text-primary mb-2">
+                                                        <li class="dot-inline-list-item">Olivia Rhye </li>
+                                                        <li class="dot-inline-list-item">20th Jan 2024 </li>
+                                                    </ul>
+
+                                                    <div class="d-flex justify-content-between mb-2">
+                                                        <h5 class="card-title fs-4 flex-grow-1 lh-32 mb-0">
+                                                            <a href="#" class="text-gray-900">
+                                                                You must try 20 secret of
+                                                                Digital
+                                                                Tranformation
+                                                            </a>
+
+                                                        </h5>
+                                                        <a href="#" class="icon-holder icon-holder-sm text-gray-900 flex-shrink-0 ms-4">
+                                                            <i class="bi bi-arrow-up-right"></i>
+                                                        </a>
+                                                    </div>
+
+                                                    <p class="card-text text-gray-700">How do you create compelling presentations
+                                                        that wow your
+                                                        colleagues and
+                                                        impress your managers?</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="swiper-slide">
+                                        <div class="col">
+                                            <div class="card border-0">
+                                                <figure class="card-img-top">
+                                                    <a href="#">
+                                                        <img src="./assets/imgs/content-images/blog-img-sample-2.jpg" alt="Define world best IT Solution Technology" class="img-fluid rounded-4">
+                                                    </a>
+
+                                                </figure>
+
+                                                <div class="card-body pt-5 px-0 pb-0">
+                                                    <ul class="dot-inline-list text-primary mb-2">
+                                                        <li class="dot-inline-list-item">Phoenix Baker</li>
+                                                        <li class="dot-inline-list-item">19 Jan 2024</li>
+                                                    </ul>
+
+                                                    <div class="d-flex justify-content-between mb-2">
+                                                        <h5 class="card-title fs-4 flex-grow-1 lh-32 mb-0">
+                                                            <a href="#" class="text-gray-900">
+                                                                Define world best IT
+                                                                Solution Technology
+                                                            </a>
+                                                        </h5>
+                                                        <a href="#" class="icon-holder icon-holder-sm text-gray-900 flex-shrink-0 ms-4">
+                                                            <i class="bi bi-arrow-up-right"></i>
+                                                        </a>
+                                                    </div>
+
+                                                    <p class="card-text text-gray-700">Linear helps streamline software projects,
+                                                        sprints, tasks, and bug tracking. Here’s how to get started.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="swiper-slide">
+                                        <div class="col">
+                                            <div class="card border-0">
+                                                <figure class="card-img-top">
+                                                    <a href="#">
+                                                        <img src="./assets/imgs/content-images/blog-img-sample-1.jpg" alt="You must try 20 secret of Digital Tranformation" class="img-fluid rounded-4">
+                                                    </a>
+                                                </figure>
+
+                                                <div class="card-body pt-5 px-0 pb-0">
+                                                    <ul class="dot-inline-list text-primary mb-2">
+                                                        <li class="dot-inline-list-item">Olivia Rhye </li>
+                                                        <li class="dot-inline-list-item">20th Jan 2024 </li>
+                                                    </ul>
+
+                                                    <div class="d-flex justify-content-between mb-2">
+                                                        <h5 class="card-title fs-4 flex-grow-1 lh-32 mb-0">
+                                                            <a href="#" class="text-gray-900">
+                                                                You must try 20 secret of
+                                                                Digital
+                                                                Tranformation
+                                                            </a>
+
+                                                        </h5>
+                                                        <a href="#" class="icon-holder icon-holder-sm text-gray-900 flex-shrink-0 ms-4">
+                                                            <i class="bi bi-arrow-up-right"></i>
+                                                        </a>
+                                                    </div>
+
+                                                    <p class="card-text text-gray-700">How do you create compelling presentations
+                                                        that wow your
+                                                        colleagues and
+                                                        impress your managers?</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="swiper-slide">
+                                        <div class="col">
+                                            <div class="card border-0">
+                                                <figure class="card-img-top">
+                                                    <a href="#">
+                                                        <img src="./assets/imgs/content-images/blog-img-sample-2.jpg" alt="Define world best IT Solution Technology" class="img-fluid rounded-4">
+                                                    </a>
+
+                                                </figure>
+
+                                                <div class="card-body pt-5 px-0 pb-0">
+                                                    <ul class="dot-inline-list text-primary mb-2">
+                                                        <li class="dot-inline-list-item">Phoenix Baker</li>
+                                                        <li class="dot-inline-list-item">19 Jan 2024</li>
+                                                    </ul>
+
+                                                    <div class="d-flex justify-content-between mb-2">
+                                                        <h5 class="card-title fs-4 flex-grow-1 lh-32 mb-0">
+                                                            <a href="#" class="text-gray-900">
+                                                                Define world best IT
+                                                                Solution Technology
+                                                            </a>
+                                                        </h5>
+                                                        <a href="#" class="icon-holder icon-holder-sm text-gray-900 flex-shrink-0 ms-4">
+                                                            <i class="bi bi-arrow-up-right"></i>
+                                                        </a>
+                                                    </div>
+
+                                                    <p class="card-text text-gray-700">Linear helps streamline software projects,
+                                                        sprints, tasks, and bug tracking. Here’s how to get started.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex mt-8">
+                                <button class="carousel-button-prev icon-holder icon-holder-lg  rounded-circle border border-gray-400 text-gray-600 fs-2 bg-transparent" type="button">
+                                    <i class="bi bi-arrow-left-short"></i>
+                                </button>
+                                <button class="carousel-button-next icon-holder icon-holder-lg rounded-circle border border-gray-400 text-gray-600 fs-2  bg-transparent ms-4" type="button">
+                                    <i class="bi bi-arrow-right-short"></i>
+                                </button>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <footer class="page-footer">
+                <div class="container">
+                    <div class="d-flex flex-column flex-sm-row align-items-center justify-content-between py-12 border-top border-gray-300">
+                        <a href="#" class="d-inline-flex page-footer-logo">
+                            <img src="./assets/imgs/design-assets/usr-logo.svg" alt="USR">
+                        </a>
+
+                        <p class="text-gray-600 mt-12 mt-sm-0">&copy; 2024 MOLSA All Rights Reserved.</p>
+                    </div>
+                </div>
+
+            </footer>
+
+        </div>
+    </main>
+    <!-- Page Wrapper End -->
+
+    <!-- Vendors' JS Script Start -->
+    <script src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
+    <script src="./vendor/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="./vendor/selectize.js/dist/js/selectize.min.js"></script>
+    <script src="./vendor/intl-tel-input/build/js/intlTelInput.min.js"></script>
+    <script src="./vendor/intl-tel-input/build/js/utils.js"></script>
+    <script src="./vendor/dropzone/dist/dropzone-min.js"></script>
+    <!-- Vendors' JS Script End -->
+
+    <!-- Baxnaano JS Script's Start -->
+    <script src="./assets/js/main.bundle.js"></script>
+    <!-- Baxnaano JS Script's End -->
+
+</body>
+
+</html>

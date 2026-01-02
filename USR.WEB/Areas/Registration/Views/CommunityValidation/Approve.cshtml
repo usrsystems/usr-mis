@@ -1,0 +1,113 @@
+﻿@inject IViewLocalizer Localizer
+
+@model  USR.ViewModels.CommunityValidation.CvListApprovalViewModel
+
+@{
+    var title = @Localizer["Approve Community Validation List"];
+    ViewData["Title"] = @title;
+
+    var userProfile = User.FindFirst("UserProfile").Value;
+    var canRemove = userProfile.Contains("HOUSEHOLDS:APPROVAL");
+    Layout = "_LayoutPopup";
+}
+
+<div class="form-group">
+    @if (canRemove)
+    {
+
+        <div class="table-responsive">
+<table class="table table-bordered">
+            <tr>
+                <td> <strong> @Html.DisplayNameFor(modelItem => Model.List.CommunityId)</strong></td>
+                <td>
+                    @Html.DisplayFor(modelItem => Model.List.Community.Name)
+                </td>
+            </tr>
+
+            <tr>
+                <td> <strong> @Html.DisplayNameFor(modelItem => Model.List.Households)</strong></td>
+                <td>
+                    @Html.DisplayFor(modelItem => Model.List.Households)
+                </td>
+            </tr>
+            <tr>
+                <td> <strong> @Html.DisplayNameFor(modelItem => Model.List.Rejected)</strong></td>
+                <td>
+                    @Html.DisplayFor(modelItem => Model.List.Rejected)
+                </td>
+            </tr>
+            <tr>
+                <td> <strong> @Html.DisplayNameFor(modelItem => Model.List.Approved)</strong></td>
+                <td>
+                    @Html.DisplayFor(modelItem => Model.List.Approved)
+                </td>
+            </tr>
+        </table>
+</div>
+        <div class="alert alert-warning" role="alert">
+            Note: Approved households will be added to USR Database
+        </div>
+        <form asp-action="Approve">
+            <input type="hidden" asp-for="@Model.Id" />
+            <div class="form-group required">
+                <label asp-for="SignedValidationList" class="control-label"></label>
+                <input type="file" id="filecontrol" name="file" class="form-control required"  accept=".pdf, image/*" />
+                <span class="text-danger field-validation-error form-error">
+                    <span class="">*Invalid file type. Please upload PDF format.</span>
+                </span>
+                <span asp-validation-for="SignedValidationList" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Remarks" class="control-label"></label>
+                <input asp-for="Remarks" class="form-control" />
+                <span asp-validation-for="Remarks" class="text-danger"></span>
+            </div>
+            <div class="form-group padding-top-30">
+                <partial name="Common/_SaveFooterModal" />
+            </div>
+        </form>
+
+    }
+    else
+    {
+        <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-bs-dismiss="modal">Close</button>
+        </div>
+
+    }
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+    $('form').on('submit', function (e) {
+
+        if ($('#filecontrol').val().length == 0){
+            $('.form-error').fadeIn();
+            failed = true;
+        }
+
+            var failed = false;
+            if (($('#filecontrol').val().length !== 0
+                && $('#filecontrol').val().toLowerCase().indexOf(".pdf") < 0
+                && $('#filecontrol').val().toLowerCase().indexOf(".jpg") < 0
+                && $('#filecontrol').val().toLowerCase().indexOf(".jpeg") < 0
+                && $('#filecontrol').val().toLowerCase().indexOf(".png") < 0
+            )
+
+            ) {
+                $('.form-error').fadeIn();
+                failed = true;
+            } else {
+                $('.form-error').fadeOut();
+            }
+
+            if (failed === true) {
+                e.preventDefault();
+                $('.btn-success').removeProp('disabled').show();
+                $('.ajax-loader-next').hide();
+                return false;
+            }
+
+        });
+
+    });</script>

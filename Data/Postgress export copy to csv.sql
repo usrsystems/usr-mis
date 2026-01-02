@@ -1,0 +1,1 @@
+COPY(Select * from Crf_Household_Exception_View) TO 'C:\\Temp\\Crf_Household_Exception_View.csv' WITH CSV HEADER;

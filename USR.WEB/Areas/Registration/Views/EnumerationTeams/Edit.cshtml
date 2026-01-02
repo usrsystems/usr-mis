@@ -1,0 +1,22 @@
+﻿@model USR.ViewModels.Registration.EditEnumerationTeamViewModel
+
+@{
+    ViewData["Title"] = $"Edit Team {Model.TeamName}";
+}
+
+<div class="card">
+    <div class="card-body">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            @* <input type="hidden" asp-for="Id" /> *@
+            <div class="row row-cols-1 row-cols-md-3">
+                <div class="form-group">
+                    <label asp-for="TeamName" class="control-label"></label>
+                    <input asp-for="TeamName" class="form-control" />
+                    <span asp-validation-for="TeamName" class="text-danger"></span>
+                </div>
+            </div>
+            <partial name="Common/_SaveButton"></partial>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,11 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace USR.Mobile.Interface
+{
+    public interface IReStartAppService
+    {
+        void RestartApp();
+    }
+}

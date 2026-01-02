@@ -1,0 +1,200 @@
+﻿@model USR.ViewModels.Enumerators.EnumeratorDevicesViewModel
+
+@{
+    ViewData["Title"] = "Assigned Devices";
+}
+
+@section buttons {
+    <a asp-action="Return" class="btn btn-primary"><i class="fa fa-tablet me-2"></i>Return Devices</a>
+    <a asp-action="Assign" class="btn btn-primary me-2"><i class="fa fa-plus"></i>Assign Device</a>
+}
+<div class="card">
+    <div class="card-header bg-white">
+        <form asp-action="Index" class="form-paginated">
+            <div asp-validation-summary="All" class="text-danger"></div>
+         <div class="row row-cols-1 row-cols-md-6">
+                <div class="form-group col">
+                    <label asp-for="Name" class="control-label"></label>
+                    <input asp-for="Name" class="form-control" />
+                </div>
+                <div class="form-group col">
+                    <label asp-for="PhoneNumber" class="control-label"></label>
+                    <input asp-for="PhoneNumber" class="form-control" />
+                </div>
+                <div class="form-group col">
+                    <label asp-for="Username" class="control-label"></label>
+                    <input asp-for="Username" class="form-control" />
+                </div>
+                <div class="form-group col">
+                    <label asp-for="EnumeratorName" class="control-label"></label>
+                    <input asp-for="EnumeratorName" class="form-control" />
+                </div>
+                <div class="form-group col">
+                    <label asp-for="Email" class="control-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                </div>
+                <div class="form-group col">
+                    <label asp-for="StateId" class="control-label"></label>
+                    <select asp-for="StateId" class="form-control form-select get-regions" asp-items="ViewBag.StateId">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="RegionId" class="control-label"></label>
+                    <select asp-for="RegionId" class="form-control form-select get-districts" asp-items="ViewBag.RegionId">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="DistrictId" class="control-label"></label>
+                    <select asp-for="DistrictId" class="form-control form-select" asp-items="ViewBag.DistrictId">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="PartnerId" class="control-label"></label>
+                    <select asp-for="PartnerId" class="form-control form-select" asp-items="ViewBag.PartnerId">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="PageSize" class="control-label"></label>
+                    <select asp-for="PageSize" class="form-control form-select" asp-items="ViewBag.PageSize">
+                    </select>
+                </div>
+                <partial name="Common/_FilterButtons" />
+            </div>
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+    </div>
+    <div class="card-body p-3">
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            Assigned User
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            Username
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.UserRoleId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.EnumeratorDevice.Device.Name)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.EnumeratorDevice.Device.SerialNumber)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.EnumeratorDevice.Device.TypeId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.EnumeratorDevice.IssuedOn)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.EnumeratorDevice.ToBeReturnedOn)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.EnumeratorDevice.ReturnedOn)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.EnumeratorDevice.CreatedOn)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.EnumeratorDevice.CreatedBy)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.EnumeratorDevice.StatusId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.EnumeratorDevice.ReceivedBy)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">Edit</th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.EnumeratorDevices)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Enumerator.FullName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Enumerator.Username)
+                            </td>
+                            <td>
+                                @if (item.Enumerator.Role.Name == "Supervisor")
+                                {
+                                    <span class="badge rounded-pill text-bg-secondary">
+                                        @Html.DisplayFor(modelItem => item.Enumerator.Role.Name)
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge rounded-pill text-bg-info">
+                                        @Html.DisplayFor(modelItem => item.Enumerator.Role.Name)
+                                    </span>
+                                }
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Device.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Device.SerialNumber)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Device.Type.Description)
+                            </td>
+                            <td>
+                                 @(item.IssuedOn.ToString("dd/MM/yyyy") ?? "N/A")
+                            </td>
+                            <td>
+                                @(item.ToBeReturnedOn?.ToString("dd/MM/yyyy") ?? "N/A")
+                            </td>
+                            <td>
+                                 @(item.ReturnedOn?.ToString("dd/MM/yyyy") ?? "N/A")
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CreatedOn)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CreatedBy.DisplayName)
+                            </td>
+                            <td>
+                                @if (item.Status.Code == "Returned")
+                                {
+                                    <span class="badge rounded-pill text-bg-warning">@Html.DisplayFor(modelItem => item.Status.Description)</span>
+
+                                }
+                                else
+                                {
+                                    <span class="badge rounded-pill text-bg-success">@Html.DisplayFor(modelItem => item.Status.Description)</span>
+                                }
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ReceivedBy.DisplayName)
+                            </td>
+                            <td>
+                                <a asp-action="Edit" class="fa fa-pencil" asp-route-id="@item.Id"></a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12">
+                    Page @(Model.EnumeratorDevices.PageCount < Model.EnumeratorDevices.PageNumber ? 0 : Model.EnumeratorDevices.PageNumber) of @Model.EnumeratorDevices.PageCount, Showing @(((Model.EnumeratorDevices.PageNumber - 1) * Model.EnumeratorDevices.PageSize) + @Model.EnumeratorDevices.Count) of @Model.EnumeratorDevices.TotalItemCount
+                    @Html.PagedListPager(Model.EnumeratorDevices, page => Url.Action("Index", new { page = page }))
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

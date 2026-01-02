@@ -1,0 +1,2 @@
+insert into "LocalizationResources"  ("Author","ResourceKey","FromCode","IsHidden","IsModified","ModificationDate")
+select 'Admin','USR.Business.Models.HouseholdMember.AgricultureActivities',false,false,false,current_date 

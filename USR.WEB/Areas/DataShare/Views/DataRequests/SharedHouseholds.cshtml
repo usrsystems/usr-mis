@@ -1,0 +1,180 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@using X.Web.PagedList;
+@model USR.ViewModels.PartnerDataRequest.DataRequestHouseholdViewModel
+
+@inject IViewLocalizer Localizer
+
+@{
+    ViewData["Title"] = "Shared Households";
+
+    var userProfile = User.FindFirst("UserProfile").Value;
+}
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form asp-action="SharedHouseholds" class="form-paginated">
+            <div class="row row-cols-1 row-cols-md-4">
+                <div asp-validation-summary="All" class="text-danger"></div>
+                <div class="col-md-3 form-group">
+                    <label asp-for="Srn" class="control-label"></label>
+                    <input asp-for="Srn" class="form-control" />
+                </div>
+                <div class="col-md-3 form-group">
+                    <label asp-for="PhoneNumber" class="control-label"></label>
+                    <input asp-for="PhoneNumber" class="form-control" />
+                </div>
+                <div class="col-md-3 form-group">
+                    <label asp-for="PartnerId" class="control-label"></label>
+                    <select asp-for="PartnerId" class="form-control get-DataRequests" asp-items="ViewBag.PartnerId">
+                        <option value="">Select Partner</option>
+                    </select>
+                </div>
+                <div class="col-md-3 form-group">
+                    <label asp-for="DataRequestId" class="control-label"></label>
+                    <select asp-for="DataRequestId" class="form-control" asp-items="ViewBag.DataRequestId">
+                        <option value="">Select Data Request</option>
+                    </select>
+                </div>
+                <div class="col-md-3 form-group">
+                    <label asp-for="StateId" class="control-label"></label>
+                    <select asp-for="StateId" class="form-control  get-regions" asp-items="ViewBag.StateId">
+                        <option value="">Select State</option>
+                    </select>
+                </div>
+                <div class="col-md-3 form-group">
+                    <label asp-for="RegionId" class="control-label"></label>
+                    <select asp-for="RegionId" class="form-control get-districts" asp-items="ViewBag.RegionId">
+                        <option value="">Select Region</option>
+                    </select>
+                </div>
+                <div class="col-md-3 form-group">
+                    <label asp-for="DistrictId" class="control-label"></label>
+                    <select asp-for="DistrictId" class="form-control get-communities">
+                        <option value="">Select District</option>
+                    </select>
+                </div>
+                <div class="col-md-3 form-group">
+                    <label asp-for="CommunityId" class="control-label"></label>
+                    <select asp-for="CommunityId" class="form-control">
+                        <option value="">Select Community</option>
+                    </select>
+                </div>
+                <div class="col-md-3 form-group">
+                    <label asp-for="PageSize" class="control-label"></label>
+                    <select asp-for="PageSize" class="form-control" asp-items="ViewBag.PageSize">
+                    </select>
+                </div>
+
+                <div class="col-md-2 form-group">
+                    <partial name="Common/_FilterButtons" />
+                </div>
+
+                <input type="hidden" name="Page" id="pagination-page" value="1" />
+            </div>
+        </form>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-3">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th>
+                            @Html.DisplayNameFor(model => model.PartnerId)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.DateRequested)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Srn)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.FirstName)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.MiddleName)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.LastName)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.FourthName)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.PhoneNumber)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.WelfareScore)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.StateId)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.RegionId)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.DistrictId)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.CommunityId)
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.SharedHouseholds)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.DataRequest.Partner.PartnerName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.DataRequest.CreatedOn)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Household.Srn)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Household.FirstName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Household.MiddleName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Household.LastName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Household.OtherNames)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Household.PhoneNumber)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Household.WelfareScore)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Household.Community.District.Region.State.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Household.Community.District.Region.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Household.Community.District.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Household.Community.Name)
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12">
+                    Page @(Model.SharedHouseholds.PageCount < Model.SharedHouseholds.PageNumber ? 0 : Model.SharedHouseholds.PageNumber) of @Model.SharedHouseholds.PageCount, Showing @(((Model.SharedHouseholds.PageNumber - 1) * Model.SharedHouseholds.PageSize) + @Model.SharedHouseholds.Count) of @Model.SharedHouseholds.TotalItemCount
+                    @Html.PagedListPager(Model.SharedHouseholds, page => Url.Action("SharedHouseholds", new { page = page }))
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

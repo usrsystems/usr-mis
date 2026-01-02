@@ -1,0 +1,114 @@
+﻿@model USR.ViewModels.TrackingNumbers.RegistrationTrackingViewModel
+
+@{
+    ViewBag.Title = $"{Model.TrackingHeader.District.Name} Tracking Numbers";
+    var userProfile = User.FindFirst("UserProfile").Value;
+}
+
+<div class="col-md-12">
+    <table class="table table-bordered table-striped table-hover">
+        <tbody>
+            <tr>
+                <td>
+                    <strong> @Html.DisplayNameFor(model => model.StateId) </strong>
+                </td>
+                <td> @Html.DisplayFor(model => model.TrackingHeader.District.Region.State.Name) </td>
+            </tr>
+            <tr>
+                <td>
+                    <strong> @Html.DisplayNameFor(model => model.RegionId) </strong>
+                </td>
+                <td> @Html.DisplayFor(model => model.TrackingHeader.District.Region.Name) </td>
+            </tr>
+            <tr>
+                <td>
+                    <strong> @Html.DisplayNameFor(model => model.DistrictId) </strong>
+                </td>
+                <td> @Html.DisplayFor(model => model.TrackingHeader.District.Name) </td>
+            </tr>
+            <tr>
+                <td>
+                    <strong> @Html.DisplayNameFor(model => model.CreatedById) </strong>
+                </td>
+                <td> @Html.DisplayFor(model => model.TrackingHeader.CreatedBy.FullName) </td>
+            </tr>
+            <tr>
+                <td>
+                    <strong> @Html.DisplayNameFor(model => model.CreatedOn) </strong>
+                </td>
+                <td> @Html.DisplayFor(model => model.TrackingHeader.CreatedOn) </td>
+            </tr>
+            <tr>
+                <td>
+                    <strong> @Html.DisplayNameFor(model => model.StatusId) </strong>
+                </td>
+                <td> @Html.DisplayFor(model => model.TrackingHeader.Status.Description) </td>
+            </tr>
+            <tr>
+                <td>
+                    <strong> @Html.DisplayNameFor(model => model.PrintedOn)</strong>
+                </td>
+                <td> @Html.DisplayFor(model => model.TrackingHeader.PrintedOn) </td>
+            </tr>
+            <tr>
+                <td>
+                    <strong> @Html.DisplayNameFor(model => model.PrintedById)</strong>
+                </td>
+                <td> @Html.DisplayFor(model => model.TrackingHeader.PrintedBy.FullName) </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table id="table-filter" class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.TrackingNo)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.GeneratedOn)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.StatusId)
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.TrackingDetails)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.TrackingNo)
+                            </td>
+                            <td>
+
+                                @Html.DisplayFor(modelItem => item.GeneratedOn.ToString("dd/MM/yyyy"))
+                            </td>
+                            <td>
+                                <span class="badge rounded-pill text-bg-success"> @Html.DisplayFor(modelItem => item.Status.Description)</span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12">
+                    Page @(Model.TrackingDetails.PageCount < Model.TrackingDetails.PageNumber ? 0 : Model.TrackingDetails.PageNumber) of @Model.TrackingDetails.PageCount, Showing @(((Model.TrackingDetails.PageNumber - 1) * Model.TrackingDetails.PageSize) + @Model.TrackingDetails.Count) of @Model.TrackingDetails.TotalItemCount
+                    @Html.PagedListPager(Model.TrackingDetails, page => Url.Action("Details", new { page = page }))
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-md-2">
+    <partial name="Common/_BackToList" />
+</div>

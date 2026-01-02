@@ -1,0 +1,114 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QA.Mobile.Views.DeviceInformationPage"
+             xmlns:resource="clr-namespace:QA.Mobile.Translations"
+             Title="{x:Static resource:AppResources.PairedDevicedescription}">
+
+    <ContentPage.Content>
+        <ScrollView>
+            <VerticalStackLayout x:Name="MainLayout" StyleClass="body" Padding="10" Spacing="20">
+                <ActivityIndicator  Scale="2.0" HeightRequest="50" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+                <HorizontalStackLayout StyleClass="container" Margin="15,5,5,15" HorizontalOptions="Center">
+                    <Button  
+                Text="Share Registration Data with Supervisor" 
+                Command="{Binding ShareDataCommand}"  
+                BackgroundColor="{AppThemeBinding Light={StaticResource SomaliaDarkOrange}, Dark=White}" 
+                TextColor="{AppThemeBinding Light=White, Dark=Black}"
+                Padding="12,6"
+                CornerRadius="8"
+                FontAttributes="Bold"/>
+                </HorizontalStackLayout>
+
+                <Label
+                x:Name="ipLabel"
+                FontSize="18"
+                TextColor="DarkGreen"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                Margin="20" />
+                <Grid 
+                Margin="5,5,5,5"
+                RowSpacing="20"
+                ColumnSpacing="30">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Label Text="Device Name:"
+                       FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                       Style="{StaticResource BolHalfMediumStyle}"
+                       Grid.Row="0" Grid.Column="0"/>
+
+                    <Label Text="{Binding DeviceInformation.Name}"
+                       TextColor="{AppThemeBinding Light={StaticResource SomaliaOrange}, Dark=LightGray}"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                       Grid.Row="0" Grid.Column="1"/>
+
+                    <Label Text="Bluetooth Address:"
+                       FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                       Style="{StaticResource BolHalfMediumStyle}"
+                       Grid.Row="1" 
+                       Grid.Column="0"/>
+
+                    <Label Text="{Binding DeviceInformation.Address}"
+                       TextColor="{AppThemeBinding Light={StaticResource SomaliaOrange}, Dark=LightGray}"
+                       Style="{StaticResource BolHalfMediumStyle}"
+                       Grid.Row="1" 
+                       Grid.Column="1"/>
+
+                    <Label Text="Device State:"
+                       FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                       Style="{StaticResource BolHalfMediumStyle}"
+                       Grid.Row="2"
+                       Grid.Column="0"/>
+
+                    <Label Text="{Binding DeviceInformation.BondState}"
+                       TextColor="{AppThemeBinding Light={StaticResource SomaliaOrange}, Dark=LightGray}"
+                       Style="{StaticResource BolHalfMediumStyle}"
+                       Grid.Row="2" 
+                       Grid.Column="1"/>
+
+                    <Label Text="Bluetooth Device Type:"
+                        FontAttributes="Bold"
+                        TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                         Style="{StaticResource BolHalfMediumStyle}"
+                        Grid.Row="3" 
+                        Grid.Column="0"/>
+
+                    <Label Text="{Binding DeviceInformation.Type}"
+                        TextColor="{AppThemeBinding Light={StaticResource SomaliaOrange}, Dark=LightGray}"
+                         Style="{StaticResource BolHalfMediumStyle}"
+                        Grid.Row="3" 
+                        Grid.Column="1"/>
+
+                    <Label Text="Device Alias:"
+                        FontAttributes="Bold"
+                        TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Grid.Row="4" 
+                        Grid.Column="0"/>
+
+                    <Label Text="{Binding DeviceInformation.Alias}"
+                        TextColor="{AppThemeBinding Light={StaticResource SomaliaOrange}, Dark=LightGray}"
+                         Style="{StaticResource BolHalfMediumStyle}"
+                        Grid.Row="4" 
+                        Grid.Column="1"/>
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

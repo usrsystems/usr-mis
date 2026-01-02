@@ -1,0 +1,44 @@
+﻿@model USR.ViewModels.PartnerDataRequest.DataRequestViewModel
+@{
+    ViewBag.Title = $"Generate Data Request File";
+    Layout = "_LayoutPopup";
+}
+<form enctype="multipart/form-data" asp-action="GenerateFile">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-md-12">
+                <table class="table table-bordered data-table-card-table table mb-3">
+                    <tbody>
+                        <tr>
+                            <th><label asp-for="Id" class="control-label"></label></th>
+                            <td>@Html.DisplayFor(model => model.Id)</td>
+                        </tr>
+                        <tr>
+                            <th><label asp-for="Partner.PartnerName" class="control-label"></label></th>
+                            <td>@Html.DisplayFor(model => model.Partner.PartnerName)</td>
+                        </tr>
+                        <tr>
+                            <th><label asp-for="DataRequest.CreatedById" class="control-label"></label></th>
+                            <td>@Html.DisplayFor(model => model.DataRequest.CreatedBy.FullName)</td>
+                        </tr>
+                        <tr>
+                            <th><label asp-for="DataRequest.CreatedOn" class="control-label"></label></th>
+                            <td>@Html.DisplayFor(model => model.DataRequest.CreatedOn)</td>
+                        </tr>
+                        <tr>
+                            <th><label asp-for="DataRequest.Status.Description" class="control-label"></label></th>
+                            <td> @Html.DisplayFor(model => model.DataRequest.Status.Description)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-bs-dismiss="modal">Dismiss</button>
+        <button type="submit" class="btn btn-primary pull-right fs-7 lh-20"> Generate Data Request File</button>
+    </div>
+</form>

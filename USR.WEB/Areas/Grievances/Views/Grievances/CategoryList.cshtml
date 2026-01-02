@@ -1,0 +1,30 @@
+﻿
+@model IEnumerable<USR.Web.Areas.Grievances.Controllers.ListCategories>
+
+@{ ViewData["Title"] = "Grievance Categories"; }
+
+<div class="table-responsive">
+   <table class="table table-striped table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>  
+            <th class="fit">Tasks</th>
+         
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.ToList())
+        {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.Name)
+            </td>
+            <td>
+                <a asp-action="CategoryTasks" class="fa fa-eye" asp-route-id="@item.Id"></a>
+            </td>
+       </tr>
+       }
+    </tbody>
+</table>

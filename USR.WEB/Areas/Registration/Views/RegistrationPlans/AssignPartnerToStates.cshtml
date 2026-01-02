@@ -1,0 +1,49 @@
+﻿@model USR.ViewModels.Registration.AssignPartnerToEnumerationAreaVm
+@{
+    Layout = "_LayoutPopupBig";
+    ViewBag.Title = "Add Enumeration Areas";
+}
+<form asp-route-id="@Model.RegistrationPlanId" method="post">
+    <div class="modal-body">
+        <span asp-validation-summary="All" class="text-danger"></span>
+        <div class="row row-cols-1 row-cols-md-2">
+            <div class="col form-group">
+                <label asp-for="PartnerId" class="control-label"></label>
+                <select asp-for="PartnerId" class="form-select" asp-items="ViewBag.PartnerId"></select>
+                <span asp-validation-for="PartnerId" class="text-danger"></span>
+            </div>
+            <div class="col form-group">
+                <label asp-for="StateIds" class="control-label"></label>
+                <select asp-for="StateIds" multiple class="form-select multiple" asp-items="ViewBag.StateIds"></select>
+                <span asp-validation-for="StateIds" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <div class="d-flex justify-content-between align-items-center " style="width: 100%;">
+            <a asp-action="EnumerationAreas" asp-route-id="@Model.RegistrationPlanId" class="btn btn-default btn-white">
+                <i class="fa fa-step-backward"></i> Back to Enumeration Areas
+            </a>
+            <button type="submit" id="buttonSave" class="btn btn-primary fs-7 lh-20">
+                <i class="fa fa-paper-plane"></i>
+                Save
+            </button>
+        </div>
+    </div>
+</form>
+
+@section scripts {
+
+    <script type="text/javascript" src="~/js/bootstrap-multiselect.js"></script>
+    <link rel="stylesheet" href="~/css/bootstrap-multiselect.css" type="text/css" />
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $(".multiple").multiselect({
+                templates: {
+                    button: '<button type="button" class="multiselect dropdown-toggle btn btn-primary" data-bs-toggle="dropdown" aria-expanded="false"><span class="multiselect-selected-text"></span></button>',
+                },
+                nonSelectedText: "None Selected"
+            });
+        });
+    </script>
+}

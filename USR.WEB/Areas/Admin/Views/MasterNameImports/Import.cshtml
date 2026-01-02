@@ -1,0 +1,204 @@
+﻿@model GenericImportViewModel
+@{
+    ViewBag.Title = "Bulk Import";
+    Layout = "_Layout";
+    var template = $"{@Configuration["DirectorySettings:VirtualDirectory"]}/templates/NAMES_DICTIONARY_TEMPLATE.xlsx";
+    <partial name="_Steps" model="@Model.Id" />
+}
+
+@if (Model.Table is null)
+{
+    <div class="row">
+        <div class="col-md-12">
+            <div class="alert alert-info alert-dismissable">
+                <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                <strong>Info!</strong> Please upload the file to import data.
+            </div>
+        </div>
+    </div>
+    <div class="row m-t-20">
+        <div class="col-md-12">
+            <table class="table table-condensed table-striped table-hover">
+                <tbody>
+                    <tr>
+                        <td>@Html.DisplayNameFor(modelItem => Model.MasterNameImport.Description) </td>
+                        <td colspan="3">@Html.DisplayFor(modelItem => Model.MasterNameImport.Description)</td>
+                    </tr>
+                    <tr>
+                        <td>@Html.DisplayNameFor(modelItem => Model.MasterNameImport.FileName) </td>
+                        <td>@Html.DisplayFor(modelItem => Model.MasterNameImport.FileName)</td>
+                        <td>@Html.DisplayNameFor(modelItem => Model.MasterNameImport.StatusId) </td>
+                        <td>@Html.DisplayFor(modelItem => Model.MasterNameImport.Status.Description)</td>
+
+                    </tr>
+                    <tr>
+                        <td>@Html.DisplayNameFor(modelItem => Model.MasterNameImport.CreatedById) </td>
+                        <td>@Html.DisplayFor(modelItem => Model.MasterNameImport.CreatedBy.DisplayName)</td>
+                        <td>@Html.DisplayNameFor(modelItem => Model.MasterNameImport.CreatedOn) </td>
+                        <td>@Html.DisplayFor(modelItem => Model.MasterNameImport.CreatedOn)</td>
+                    </tr>
+                    <tr>
+                        <td>@Html.DisplayNameFor(modelItem => Model.MasterNameImport.ModifiedById) </td>
+                        <td>@Html.DisplayFor(modelItem => Model.MasterNameImport.ModifiedBy.DisplayName)</td>
+                        <td>@Html.DisplayNameFor(modelItem => Model.MasterNameImport.ModifiedOn) </td>
+                        <td>@Html.DisplayFor(modelItem => Model.MasterNameImport.ModifiedOn)</td>
+                    </tr>
+                    <tr>
+                        <td>@Html.DisplayNameFor(modelItem => Model.MasterNameImport.ApprovedById) </td>
+                        <td>@Html.DisplayFor(modelItem => Model.MasterNameImport.ApprovedBy.DisplayName)</td>
+                        <td>@Html.DisplayNameFor(modelItem => Model.MasterNameImport.ApprovedOn) </td>
+                        <td>@Html.DisplayFor(modelItem => Model.MasterNameImport.ApprovedOn)</td>
+                    </tr>
+                    <tr>
+                        <td>@Html.DisplayNameFor(modelItem => Model.MasterNameImport.Notes) </td>
+                        <td colspan="3">@Html.DisplayFor(modelItem => Model.MasterNameImport.Notes)</td>
+                    </tr>
+                    @if (!string.IsNullOrEmpty(Model.MasterNameImport?.FileName))
+                    {
+                        <tr>
+                            <td>@Html.DisplayNameFor(modelItem => Model.MasterNameImport.FileName) </td>
+                            <td colspan="3">
+                                <a href="~/@Configuration["DirectorySettings:VirtualDirectory"]/@Model.MasterNameImport?.FileName"> <i class="fa fa-cloud-download-alt"></i>  Download @Html.DisplayFor(modelItem => Model.MasterNameImport.FileName)</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-8">
+            <form method="post" asp-action="Import" asp-route-Id="@Model.Id" enctype="multipart/form-data" class="form-vertical filter form-paginated" role="form">
+                <input type="hidden" asp-for="Id" />
+                <div class="row">
+                    <div class="form-group col-md-12">
+                        <label class="control-label">Browse for file</label>
+                        <input type="file" accept=".xlsx" class="form-control" name="UploadFile" required="required" />
+                        <span asp-validation-for="UploadFile" class="text-danger"></span>
+                    </div>
+                    <div id="TemplateInfo" class="col-md-12 mt-4">
+                        <div class="alert alert-primary d-flex align-items-center" role="alert">
+                            <svg class="bi flex-shrink-0 me-2" width="24" height="24" role="img" aria-label="Info:"><use xlink:href="#info-fill" /></svg>
+                            <div>
+                                <p>
+                                    <strong>Import Bulk data</strong>
+                                    <br />
+                                    While Importing the File , Please note that the format must match this Template.
+                                    <a id="TemplateLink" href="~/@template">
+                                        <i class="fa fa-cloud-download"></i>Download Template
+                                    </a>
+                                </p>
+                                <p>
+                                    Before uploading, please unprotect all the Worksheets using the password below
+                                    <br />
+                                    <pre>  @Configuration["RegistrationSettings:TemplatePassword"]  </pre>
+                                </p>
+                                <p>
+                                    The options on the references worksheet etc. must match the ones being uploaded. The System will not accept to upload if there are other texts.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <a asp-action="Index" class="btn btn-danger pull-left margin-top-15" type="button">
+                            <i class="fa fa-arrow-circle-left"></i> Back
+                        </a>
+                        <button type="submit" class="btn btn-primary pull-right show-loader">
+                            <i class="fa fa-cloud-upload"></i> Upload and Process File
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(ViewBag.Error))
+{
+    <div class="row">
+        <div class="col-md-6">
+            <div class="alert alert-danger alert-dismissible">
+                <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                <strong>Error!</strong> @ViewBag.Error
+                <p>
+                    @Model.Errors
+                </p>
+            </div>
+        </div>
+    </div>
+}
+@if (Model is { Table: { } })
+{
+    int rowNo = 0;
+    ViewBag.Title = "Import Registrations Data Preview";
+
+    <div class="table-responsive">
+        <p>&nbsp;</p>
+        <table class="table table-responsive table-bordered table-striped">
+            <thead>
+                <tr class="hidden">
+                    @foreach (DataColumn column in Model.Table.Columns)
+                    {
+                        <th>
+                            @(column.ColumnName.Length > 16 ? column.ColumnName.Substring(0, 15).ToUpperInvariant() + "..." : (column.ColumnName.ToUpperInvariant().Contains("COLUMN") ? "" : column.ColumnName.ToUpperInvariant()))
+                        </th>
+                    }
+                </tr>
+                <tr>
+                    @foreach (DataRow row in Model.Table.Rows)
+                    {
+                        if (rowNo == 0)
+                        {
+                        <tr>
+                                @foreach (DataColumn col in Model.Table.Columns)
+                                {
+                                <th>@row[col.ColumnName]</th>
+                                }
+                        </tr>
+                            rowNo++;
+                            break;
+                        }
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (DataRow row in Model.Table.Rows)
+                {
+                    if (rowNo < 2)
+                        continue;
+                    <tr>
+                        @foreach (DataColumn col in Model.Table.Columns)
+                        {
+                            <td>@row[col.ColumnName]</td>
+                        }
+                    </tr>
+                    rowNo++;
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <ul class="list-group list-group-unbordered">
+                <li class="list-group-item">
+                    <b>Total Records to be imported:</b> <a class="pull-right">@Model.Rows.ToString("##,###")</a>
+                </li>
+            </ul>
+            <form asp-action="Validate" asp-route-Id="@Model.Id" method="post" enctype="multipart/form-data" class="form-horizontal" role="form">
+                <div class="form-group save-imports">
+                    <div class="col-md-12">
+                        <input type="hidden" asp-for="Id" />
+
+                        <a asp-action="Index" class="btn btn-sm mt-3 btn-primary pull-left">
+                            <i class="fa fa-arrow-circle-left"></i> Back
+                        </a>
+                        <button type="submit" class="btn btn-primary btn-create pull-right show-loader">
+                            Validate
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+}

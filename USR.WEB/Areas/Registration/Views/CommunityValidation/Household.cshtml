@@ -1,0 +1,936 @@
+﻿@using System.Threading
+@model USR.ViewModels.Registration.HouseholdVisitDetailViewModel
+@{
+    ViewData["Title"] = "Household Details";
+    var userProfile = User.FindFirst("UserProfile").Value;
+    var canApprove = userProfile.Contains("HOUSEHOLDS:APPROVAL");
+    var count = 0;
+}
+<div class="household-details">
+<div class="table-responsive">
+<table class="table table-striped table-bordered">
+    <tr>
+        <td class="half">
+            <strong>@Html.DisplayNameFor(model => model.Household.StatusId):</strong>
+            @Html.DisplayFor(model => model.HouseholdRegData.Household.Status.Description)
+        </td>
+    </tr>
+</table>
+<h2 class="lbl-title">@Html.DisplayNameFor(model => model.Section1)</h2>
+<div class="table-responsive">
+<table class="table table-striped table-bordered">
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.Household.Srn):</strong>
+            @Html.DisplayFor(model => model.Household.Srn)
+        </td>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.Household.IdentityNumber):</strong>
+            @Html.DisplayFor(model => model.Household.IdentityNumber)
+        </td>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.Household.IdentityTypeId):</strong>
+            @Html.DisplayFor(model => model.Household.IdentityType.Description)
+        </td>
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.Household.ApplicantFullName):</strong>
+            @Html.DisplayFor(model => model.Household.ApplicantFullName)
+        </td>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.Household.IsApplicantHeadId):</strong>
+            @Html.DisplayFor(model => model.Household.IsApplicantHead.Description)
+        </td>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.Household.PhoneNumber):</strong>
+            @Html.DisplayFor(model => model.Household.PhoneNumber)
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.Household.Address):</strong>
+            @Html.DisplayFor(model => model.Household.Address)
+        </td>
+    </tr>
+</table>
+<h2 class="lbl-title">@Html.DisplayNameFor(model => model.Section2) </h2>
+<div class="table-responsive">
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Member.SerialNumber)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.IdentityNumber)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.IdentityTypeId)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.MemberFullName)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.DateOfBirth)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.RelationshipId)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.IsMotherResidentId)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.MotherSerialNumber)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.IsFatherResidentId)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.FatherSerialNumber)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.MaritalStatusId)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.IsPregnantId)</th>
+        </tr>
+    </thead>
+    @foreach (var item in Model.Members)
+    {
+        var visitData = Model.HouseholdRegData.Members.SingleOrDefault(i => i.SerialNumber == item.SerialNumber);
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.SerialNumber)
+                @if (!Equals(Html.ValueFor(model => item.SerialNumber).ToString(), Html.ValueFor(model => visitData.SerialNumber).ToString()))
+                {
+                    count++;
+                    <i class="fa fa-arrow-right text-red"></i>
+                    @Html.DisplayFor(model => visitData.SerialNumber)
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.IdentityNumber)
+                @if (!Equals(Html.ValueFor(model => item.IdentityNumber).ToString(), Html.ValueFor(model => visitData.IdentityNumber).ToString()))
+                {
+                    count++;
+                    <i class="fa fa-arrow-right text-red"></i>
+                    @Html.DisplayFor(model => visitData.IdentityNumber)
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.IdentityType.Description)
+                @if (!Equals(Html.ValueFor(model => item.IdentityType.Description).ToString(), Html.ValueFor(model => visitData.IdentityType.Description).ToString()))
+                {
+                    count++;
+                    <i class="fa fa-arrow-right text-red"></i>
+                    @Html.DisplayFor(model => visitData.IdentityType.Description)
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.MemberFullName)
+                @if (!Equals(Html.ValueFor(model => item.MemberFullName).ToString(), Html.ValueFor(model => visitData.MemberFullName).ToString()))
+                {
+                    count++;
+                    <i class="fa fa-arrow-right text-red"></i>
+                    @Html.DisplayFor(model => visitData.MemberFullName)
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.DateOfBirth)
+                @if (!Equals(Html.ValueFor(model => item.DateOfBirth).ToString(), Html.ValueFor(model => visitData.DateOfBirth).ToString()))
+                {
+                    count++;
+                    <i class="fa fa-arrow-right text-red"></i>
+                    @Html.DisplayFor(model => visitData.DateOfBirth)
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Relationship.Description)
+                @if (!Equals(Html.ValueFor(model => item.Relationship.Description).ToString(), Html.ValueFor(model => visitData.Relationship.Description).ToString()))
+                {
+                    count++;
+                    <i class="fa fa-arrow-right text-red"></i>
+                    @Html.DisplayFor(model => visitData.Relationship.Description)
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.IsMotherResident.Description)
+                @if (!Equals(Html.ValueFor(model => item.IsMotherResident.Description).ToString(), Html.ValueFor(model => visitData.IsMotherResident.Description).ToString()))
+                {
+                    count++;
+                    <i class="fa fa-arrow-right text-red"></i>
+                    @Html.DisplayFor(model => visitData.IsMotherResident.Description)
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.MotherSerialNumber)
+                @if (!Equals(Html.ValueFor(model => item.MotherSerialNumber).ToString(), Html.ValueFor(model => visitData.MotherSerialNumber).ToString()))
+                {
+                    count++;
+                    <i class="fa fa-arrow-right text-red"></i>
+                    @Html.DisplayFor(model => visitData.MotherSerialNumber)
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.IsFatherResident.Description)
+                @if (!Equals(Html.ValueFor(model => item.IsFatherResident.Description).ToString(), Html.ValueFor(model => visitData.IsFatherResident.Description).ToString()))
+                {
+                    count++;
+                    <i class="fa fa-arrow-right text-red"></i>
+                    @Html.DisplayFor(model => visitData.IsFatherResident.Description)
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.FatherSerialNumber)
+                @if (!Equals(Html.ValueFor(model => item.FatherSerialNumber).ToString(), Html.ValueFor(model => visitData.FatherSerialNumber).ToString()))
+                {
+                    count++;
+                    <i class="fa fa-arrow-right text-red"></i>
+                    @Html.DisplayFor(model => visitData.FatherSerialNumber)
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.MaritalStatus.Description)
+                @if (!Equals(Html.ValueFor(model => item.MaritalStatus.Description).ToString(), Html.ValueFor(model => visitData.MaritalStatus.Description).ToString()))
+                {
+                    count++;
+                    <i class="fa fa-arrow-right text-red"></i>
+                    @Html.DisplayFor(model => visitData.MaritalStatus.Description)
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.IsPregnant.Description)
+                @if (!Equals(Html.ValueFor(model => item.IsPregnant.Description).ToString(), Html.ValueFor(model => visitData.IsPregnant.Description).ToString()))
+                {
+                    count++;
+                    <i class="fa fa-arrow-right text-red"></i>
+                    @Html.DisplayFor(model => visitData.IsPregnant.Description)
+                }
+            </td>
+        </tr>
+    }
+</table>
+<h2 class="lbl-title">@Html.DisplayNameFor(model => model.Section3)</h2>
+<div class="table-responsive">
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Member.SerialNumber)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.MemberFullName)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.MemberCanReadId)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.MemberCanWriteId)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.HasAttendedSchoolId)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.CurrentSchoolLevelId)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.HasAttendedSchoolId)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.HighestSchoolLevelId)</th>
+        </tr>
+    </thead>
+    @foreach (var item in Model.Members)
+    {
+        var visitData = Model.HouseholdRegData.Members.SingleOrDefault(i => i.SerialNumber == item.SerialNumber);
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.SerialNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.MemberFullName)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.MemberCanRead.Description)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.MemberCanWrite.Description)
+                @if (!Equals(Html.ValueFor(model => item.MemberCanWrite.Description).ToString(), Html.ValueFor(model => visitData.MemberCanWrite.Description).ToString()))
+                {
+                    count++;
+                    <i class="fa fa-arrow-right text-red"></i>
+                    @Html.DisplayFor(model => visitData.MemberCanWrite.Description)
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.HasAttendedSchool.Description)
+                @if (!Equals(Html.ValueFor(model => item.HasAttendedSchool.Description).ToString(), Html.ValueFor(model => visitData.HasAttendedSchool.Description).ToString()))
+                {
+                    count++;
+                    <i class="fa fa-arrow-right text-red"></i>
+                    @Html.DisplayFor(model => visitData.HasAttendedSchool.Description)
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.CurrentSchoolLevel.Description)
+                @if (!Equals(Html.ValueFor(model => item.CurrentSchoolLevel.Description).ToString(), Html.ValueFor(model => visitData.CurrentSchoolLevel.Description).ToString()))
+                {
+                    count++;
+                    <i class="fa fa-arrow-right text-red"></i>
+                    @Html.DisplayFor(model => visitData.CurrentSchoolLevel.Description)
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.HasAttendedSchool.Description)
+                @if (!Equals(Html.ValueFor(model => item.HasAttendedSchool.Description).ToString(), Html.ValueFor(model => visitData.HasAttendedSchool.Description).ToString()))
+                {
+                    count++;
+                    <i class="fa fa-arrow-right text-red"></i>
+                    @Html.DisplayFor(model => visitData.HasAttendedSchool.Description)
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.HighestSchoolLevel.Description)
+                @if (!Equals(Html.ValueFor(model => item.HighestSchoolLevel.Description).ToString(), Html.ValueFor(model => visitData.HighestSchoolLevel.Description).ToString()))
+                {
+                    count++;
+                    <i class="fa fa-arrow-right text-red"></i>
+                    @Html.DisplayFor(model => visitData.HighestSchoolLevel.Description)
+                }
+            </td>
+        </tr>
+    }
+</table>
+<h2 class="lbl-title">@Html.DisplayNameFor(model => model.Section4)</h2>
+<div class="table-responsive">
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.MemberSerialNumber)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.MemberFullName)</th>
+            <th colspan="2">@Html.DisplayNameFor(model => model.ChildUnder5)</th>
+            <th>@Html.DisplayNameFor(model => model.ChildUnder5PW)</th>
+            <th>@Html.DisplayNameFor(model => model.Lactating)</th>
+            <th colspan="3">@Html.DisplayNameFor(model => model.ForAll)</th>
+        </tr>
+        <tr>
+            <td><strong>@Html.DisplayNameFor(model => model.Member.SerialNumber)</strong></td>
+            <td><strong>@Html.DisplayNameFor(model => model.Member.MemberFullName)</strong></td>
+            <td><strong>@Html.DisplayNameFor(model => model.Member.IsMalnutritionedId)</strong></td>
+            <td><strong>@Html.DisplayNameFor(model => model.Member.HasReceivedTreatmentId)</strong></td>
+            <td><strong>@Html.DisplayNameFor(model => model.Member.HasReceivedVaccineId)</strong></td>
+            <td><strong>@Html.DisplayNameFor(model => model.Member.HasReceivedPreNatalCareId)</strong></td>
+            <td><strong>@Html.DisplayNameFor(model => model.Member.HasChronicIllnessId)</strong></td>
+            <td><strong>@Html.DisplayNameFor(model => model.Member.HasHealthInsuranceId)</strong></td>
+            <td></td>
+        </tr>
+    </thead>
+    @foreach (var item in Model.Members)
+    {
+        var visitData = Model.HouseholdRegData.Members.SingleOrDefault(i => i.SerialNumber == item.SerialNumber);
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.SerialNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.MemberFullName)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.IsMalnutritioned.Description)
+                @if (!Equals(Html.ValueFor(model => item.IsMalnutritioned.Description).ToString(), Html.ValueFor(model => visitData.IsMalnutritioned.Description).ToString()))
+                {
+                    count++;
+                    <i class="fa fa-arrow-right text-red"></i>
+                    @Html.DisplayFor(model => visitData.IsMalnutritioned.Description)
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.HasReceivedTreatment.Description)
+                @if (!Equals(Html.ValueFor(model => item.HasReceivedTreatment.Description).ToString(), Html.ValueFor(model => visitData.HasReceivedTreatment.Description).ToString()))
+                {
+                    count++;
+                    <i class="fa fa-arrow-right text-red"></i>
+                    @Html.DisplayFor(model => visitData.HasReceivedTreatment.Description)
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.HasReceivedVaccine.Description)
+                @if (!Equals(Html.ValueFor(model => item.HasReceivedVaccine.Description).ToString(), Html.ValueFor(model => visitData.HasReceivedVaccine.Description).ToString()))
+                {
+                    count++;
+                    <i class="fa fa-arrow-right text-red"></i>
+                    @Html.DisplayFor(model => visitData.HasReceivedVaccine.Description)
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.HasReceivedPreNatalCare.Description)
+                @if (!Equals(Html.ValueFor(model => item.HasReceivedPreNatalCare.Description).ToString(), Html.ValueFor(model => visitData.HasReceivedPreNatalCare.Description).ToString()))
+                {
+                    count++;
+                    <i class="fa fa-arrow-right text-red"></i>
+                    @Html.DisplayFor(model => visitData.HasReceivedPreNatalCare.Description)
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.HasChronicIllness.Description)
+                @if (!Equals(Html.ValueFor(model => item.HasChronicIllness.Description).ToString(), Html.ValueFor(model => visitData.HasChronicIllness.Description).ToString()))
+                {
+                    count++;
+                    <i class="fa fa-arrow-right text-red"></i>
+                    @Html.DisplayFor(model => visitData.HasChronicIllness.Description)
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.HasHealthInsurance.Description)
+                @if (!Equals(Html.ValueFor(model => item.HasHealthInsurance.Description).ToString(), Html.ValueFor(model => visitData.HasHealthInsurance.Description).ToString()))
+                {
+                    count++;
+                    <i class="fa fa-arrow-right text-red"></i>
+                    @Html.DisplayFor(model => visitData.HasHealthInsurance.Description)
+                }
+            </td>
+        </tr>
+    }
+</table>
+<h2 class="lbl-title">@Html.DisplayNameFor(model => model.Section5)</h2>
+<div class="table-responsive">
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Member.SerialNumber)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.MemberFullName)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.HasWorkedInMonthId)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.MonthMainActivityId)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.SectorId)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.IsJobSearchingId)</th>
+ @*           <th>@Html.DisplayNameFor(model => model.Member.HasWorkedInYearId)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.YearMainActivityId)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.MonthsWorked)</th>*@
+        </tr>
+    </thead>
+    @foreach (var item in Model.Members)
+    {
+        var visitData = Model.HouseholdRegData.Members.SingleOrDefault(i => i.SerialNumber == item.SerialNumber);
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.SerialNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.MemberFullName)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.HasWorkedInMonth.Description)
+                @if (!Equals(Html.ValueFor(model => item.HasWorkedInMonth.Description).ToString(), Html.ValueFor(model => visitData.HasWorkedInMonth.Description).ToString()))
+                {
+                    count++;
+                    <i class="fa fa-arrow-right text-red"></i>
+                    @Html.DisplayFor(model => visitData.HasWorkedInMonth.Description)
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.MonthMainActivity.Description)
+                @if (!Equals(Html.ValueFor(model => item.MonthMainActivity.Description).ToString(), Html.ValueFor(model => visitData.MonthMainActivity.Description).ToString()))
+                {
+                    count++;
+                    <i class="fa fa-arrow-right text-red"></i>
+                    @Html.DisplayFor(model => visitData.MonthMainActivity.Description)
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Sector.Description)
+                @Html.DisplayFor(model => item.SectorOther)
+                @if (!Equals(Html.ValueFor(model => item.Sector.Description).ToString(), Html.ValueFor(model => visitData.Sector.Description).ToString()))
+                {
+                    count++;
+                    <i class="fa fa-arrow-right text-red"></i>
+                    @Html.DisplayFor(model => visitData.Sector.Description)
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.IsJobSearching.Description)
+                @if (!Equals(Html.ValueFor(model => item.IsJobSearching.Description).ToString(), Html.ValueFor(model => visitData.IsJobSearching.Description).ToString()))
+                {
+                    count++;
+                    <i class="fa fa-arrow-right text-red"></i>
+                    @Html.DisplayFor(model => visitData.IsJobSearching.Description)
+                }
+            </td>
+@*            <td>
+                @Html.DisplayFor(model => item.HasWorkedInYear.Description)
+                @if (!Equals(Html.ValueFor(model => item.HasWorkedInYear.Description).ToString(), Html.ValueFor(model => visitData.HasWorkedInYear.Description).ToString()))
+                {
+                    count++;
+                    <i class="fa fa-arrow-right text-red"></i>
+                    @Html.DisplayFor(model => visitData.HasWorkedInYear.Description)
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.YearMainActivity.Description)
+                @if (!Equals(Html.ValueFor(model => item.YearMainActivity.Description).ToString(), Html.ValueFor(model => visitData.YearMainActivity.Description).ToString()))
+                {
+                    count++;
+                    <i class="fa fa-arrow-right text-red"></i>
+                    @Html.DisplayFor(model => visitData.YearMainActivity.Description)
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.MonthsWorked)
+                @if (!Equals(Html.ValueFor(model => item.MonthsWorked).ToString(), Html.ValueFor(model => visitData.MonthsWorked).ToString()))
+                {
+                    count++;
+                    <i class="fa fa-arrow-right text-red"></i>
+                    @Html.DisplayFor(model => visitData.MonthsWorked)
+                }
+            </td>*@
+        </tr>
+    }
+</table>
+<h2 class="lbl-title">@Html.DisplayNameFor(model => model.Section6)</h2>
+<div class="table-responsive">
+<table class="table table-striped table-bordered">
+    <tr>
+        <td class="fit">
+            <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.HouseTypeId)</strong>
+        </td>
+        <td>
+            @Html.DisplayFor(model => model.HouseholdCharacteristic.HouseType.Description)
+            @if (!Equals(Html.ValueFor(model => model.HouseholdCharacteristic.HouseType.Description).ToString(), Html.ValueFor(model => model.HouseholdRegData.HouseholdCharacteristic.HouseType.Description).ToString()))
+            {
+                count++;
+                <i class="fa fa-arrow-right text-red"></i>
+                @Html.DisplayFor(model => model.HouseholdRegData.HouseholdCharacteristic.HouseType.Description)
+                @Html.DisplayFor(model => model.HouseholdCharacteristic.HouseTypeOther)
+            }
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.HouseOwnershipId)</strong>
+        </td>
+        <td>
+            @Html.DisplayFor(model => model.HouseholdCharacteristic.HouseOwnership.Description)
+            @if (!Equals(Html.ValueFor(model => model.HouseholdCharacteristic.HouseOwnership.Description).ToString(), Html.ValueFor(model => model.HouseholdRegData.HouseholdCharacteristic.HouseOwnership.Description).ToString()))
+            {
+                count++;
+                <i class="fa fa-arrow-right text-red"></i>
+                @Html.DisplayFor(model => model.HouseholdRegData.HouseholdCharacteristic.HouseOwnership.Description)
+            }
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.IsIdpHouseholdId)</strong>
+        </td>
+        <td>
+            @Html.DisplayFor(model => model.HouseholdCharacteristic.IsIdpHousehold.Description)
+            @{
+                var test1 = Equals(Html.ValueFor(model => model.HouseholdCharacteristic.IsIdpHousehold.Description).ToString(), Html.ValueFor(model => model.HouseholdRegData.HouseholdCharacteristic.IsIdpHousehold.Description).ToString());
+                var test2 = Equals(Html.ValueFor(model => model.HouseholdCharacteristic.IsIdpHousehold.Description), Html.ValueFor(model => model.HouseholdRegData.HouseholdCharacteristic.IsIdpHousehold.Description));
+                var test3 = Html.ValueFor(model => model.HouseholdCharacteristic.IsIdpHousehold.Description) == Html.ValueFor(model => model.HouseholdRegData.HouseholdCharacteristic.IsIdpHousehold.Description);
+            }
+            @if (!Equals(Html.ValueFor(model => model.HouseholdCharacteristic.IsIdpHousehold.Description).ToString(), Html.ValueFor(model => model.HouseholdRegData.HouseholdCharacteristic.IsIdpHousehold.Description).ToString()))
+            {
+                count++;
+                <i class="fa fa-arrow-right text-red"></i>
+                @Html.DisplayFor(model => model.HouseholdRegData.HouseholdCharacteristic.IsIdpHousehold.Description)
+            }
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.IsLivingInIdpCampId)</strong>
+        </td>
+        <td>
+            @Html.DisplayFor(model => model.HouseholdCharacteristic.IsLivingInIdpCamp.Description)
+            @if (!Equals(Html.ValueFor(model => model.HouseholdCharacteristic.IsLivingInIdpCamp.Description).ToString(), Html.ValueFor(model => model.HouseholdRegData.HouseholdCharacteristic.IsLivingInIdpCamp.Description).ToString()))
+            {
+                count++;
+                <i class="fa fa-arrow-right text-red"></i>
+                @Html.DisplayFor(model => model.HouseholdRegData.HouseholdCharacteristic.IsLivingInIdpCamp.Description)
+            }
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.IsHouseholdReturneeId)</strong>
+        </td>
+        <td>
+            @Html.DisplayFor(model => model.HouseholdCharacteristic.IsHouseholdReturnee.Description)
+            @if (!Equals(Html.ValueFor(model => model.HouseholdCharacteristic.IsHouseholdReturnee.Description).ToString(),
+           Html.ValueFor(model => model.HouseholdRegData.HouseholdCharacteristic.IsHouseholdReturnee.Description).ToString()))
+            {
+                count++;
+                <i class="fa fa-arrow-right text-red"></i>
+                @Html.DisplayFor(model => model.HouseholdRegData.HouseholdCharacteristic.IsHouseholdReturnee.Description)
+            }
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.MonthsAwayId)</strong>
+        </td>
+        <td>
+            <ul>
+                @foreach (var item in Model.MonthsAway)
+                {
+                    <li>  @Localizer[Html.ValueFor(model => item.Month.Description)]</li>
+                }
+            </ul>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.WaterSourceId)</strong>
+        </td>
+        <td>
+            @Html.DisplayFor(model => model.HouseholdCharacteristic.WaterSource.Description)
+            @if (!Equals(Html.ValueFor(model => model.HouseholdCharacteristic.WaterSource.Description).ToString(),
+           Html.ValueFor(model => model.HouseholdRegData.HouseholdCharacteristic.WaterSource.Description).ToString()))
+            {
+                count++;
+                <i class="fa fa-arrow-right text-red"></i>
+                @Html.DisplayFor(model => model.HouseholdRegData.HouseholdCharacteristic.WaterSource.Description)
+                @Html.DisplayFor(model => model.HouseholdRegData.HouseholdCharacteristic.WaterSourceOther)
+            }
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.ElectricitySourceId)</strong>
+        </td>
+        <td>
+            @Html.DisplayFor(model => model.HouseholdCharacteristic.ElectricitySource.Description)
+            @if (!Equals(Html.ValueFor(model => model.HouseholdCharacteristic.ElectricitySource.Description).ToString(),
+           Html.ValueFor(model => model.HouseholdRegData.HouseholdCharacteristic.ElectricitySource.Description).ToString()))
+            {
+                count++;
+                <i class="fa fa-arrow-right text-red"></i>
+                @Html.DisplayFor(model => model.HouseholdRegData.HouseholdCharacteristic.ElectricitySource.Description)
+                @Html.DisplayFor(model => model.HouseholdRegData.HouseholdCharacteristic.ElectricitySourceOther)
+            }
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.EnergySourceId)</strong>
+        </td>
+        <td>
+            @Html.DisplayFor(model => model.HouseholdCharacteristic.EnergySource.Description)
+            @if (!Equals(Html.ValueFor(model => model.HouseholdCharacteristic.EnergySource.Description).ToString(),
+           Html.ValueFor(model => model.HouseholdRegData.HouseholdCharacteristic.EnergySource.Description).ToString()))
+            {
+                count++;
+                <i class="fa fa-arrow-right text-red"></i>
+                @Html.DisplayFor(model => model.HouseholdRegData.HouseholdCharacteristic.EnergySource.Description)
+                @Html.DisplayFor(model => model.HouseholdCharacteristic.EnergySourceOther)
+            }
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.ToiletId)</strong>
+        </td>
+        <td>
+            @Html.DisplayFor(model => model.HouseholdCharacteristic.Toilet.Description)
+            @if (!Equals(Html.ValueFor(model => model.HouseholdCharacteristic.Toilet.Description).ToString(),
+           Html.ValueFor(model => model.HouseholdRegData.HouseholdCharacteristic.Toilet.Description).ToString()))
+            {
+                count++;
+                <i class="fa fa-arrow-right text-red"></i>
+                @Html.DisplayFor(model => model.HouseholdRegData.HouseholdCharacteristic.Toilet.Description)
+                @Html.DisplayFor(model => model.HouseholdRegData.HouseholdCharacteristic.ToiletOther)
+            }
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.NumberOfRooms)</strong>
+        </td>
+        <td>
+            @Html.DisplayFor(model => model.HouseholdCharacteristic.NumberOfRooms)
+            @if (!Equals(Html.ValueFor(model => model.HouseholdCharacteristic.NumberOfRooms).ToString(),
+           Html.ValueFor(model => model.HouseholdRegData.HouseholdCharacteristic.NumberOfRooms).ToString()))
+            {
+                count++;
+                <i class="fa fa-arrow-right text-red"></i>
+                @Html.DisplayFor(model => model.HouseholdRegData.HouseholdCharacteristic.NumberOfRooms)
+            }
+        </td>
+    </tr>
+</table>
+<h2 class="lbl-title">@Html.DisplayNameFor(model => model.Section7)</h2>
+<div class="table-responsive">
+<table class="table table-striped table-bordered">
+    <tr>
+        <td>
+            <ul>
+                @foreach (var item in Model.Incomes)
+                {
+                    var visitData = Model.HouseholdRegData.Incomes.SingleOrDefault(i => i.IncomeTypeId == item.IncomeTypeId);
+                    <li>
+                        @Html.DisplayFor(model => item.IncomeType.Description)
+                        @if (!Equals(Html.ValueFor(model => item.IncomeType.Description).ToString(),
+                       Html.ValueFor(model => visitData.IncomeType.Description).ToString()))
+                        {
+                            count++;
+                            <i class="fa fa-arrow-right text-red"></i>
+                            @Html.DisplayFor(model => visitData.IncomeType.Description)
+                        }
+                    </li>
+                }
+            </ul>
+        </td>
+    </tr>
+</table>
+<h2 class="lbl-title">@Html.DisplayNameFor(model => model.Section8) </h2>
+<div class="table-responsive">
+<table class="table table-striped table-bordered">
+    <tr>
+        <td class="fit">
+            <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.HasLandAccessId)</strong>
+        </td>
+        <td>
+            @Html.DisplayFor(model => model.HouseholdCharacteristic.HasLandAccess.Description)
+            @if (!Equals(Html.ValueFor(model => model.HouseholdCharacteristic.HasLandAccess.Description).ToString(),
+           Html.ValueFor(model => model.HouseholdRegData.HouseholdCharacteristic.HasLandAccess.Description).ToString()))
+            {
+                count++;
+                <i class="fa fa-arrow-right text-red"></i>
+                @Html.DisplayFor(model => model.HouseholdRegData.HouseholdCharacteristic.HasLandAccess.Description)
+            }
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.TotalPlotsArea)</strong>
+        </td>
+        <td>
+            @Html.DisplayFor(model => model.HouseholdCharacteristic.TotalPlotsArea)
+            @Html.DisplayFor(model => model.HouseholdCharacteristic.UnitOfMeasure.Description)
+            @if (!Equals(Html.ValueFor(model => model.HouseholdCharacteristic.TotalPlotsArea).ToString(),
+           Html.ValueFor(model => model.HouseholdRegData.HouseholdCharacteristic.TotalPlotsArea).ToString()))
+            {
+                count++;
+                <i class="fa fa-arrow-right text-red"></i>
+                @Html.DisplayFor(model => model.HouseholdRegData.HouseholdCharacteristic.TotalPlotsArea)
+        <span>&nbsp;</span>  @Html.DisplayFor(model => model.HouseholdRegData.HouseholdCharacteristic.UnitOfMeasure.Description)
+            }
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.LandOwnershipId)</strong>
+        </td>
+        <td>
+            @Html.DisplayFor(model => model.HouseholdCharacteristic.LandOwnership.Description)
+            @if (!Equals(Html.ValueFor(model => model.HouseholdCharacteristic.LandOwnership.Description).ToString(),
+           Html.ValueFor(model => model.HouseholdRegData.HouseholdCharacteristic.LandOwnership.Description).ToString()))
+            {
+                count++;
+                <i class="fa fa-arrow-right text-red"></i>
+                @Html.DisplayFor(model => model.HouseholdRegData.HouseholdCharacteristic.LandOwnership.Description)
+                @Html.DisplayFor(model => model.HouseholdCharacteristic.LandOwnershipOther)
+            }
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.HasNonAgriculturalLandId)</strong>
+        </td>
+        <td>
+            @Html.DisplayFor(model => model.HouseholdCharacteristic.HasNonAgriculturalLand.Description)
+            @if (!Equals(Html.ValueFor(model => model.HouseholdCharacteristic.HasNonAgriculturalLand.Description).ToString(),
+                Html.ValueFor(model => model.HouseholdRegData.HouseholdCharacteristic.HasNonAgriculturalLand.Description).ToString()))
+            {
+                count++;
+                <i class="fa fa-arrow-right text-red"></i>
+                @Html.DisplayFor(model => model.HouseholdRegData.HouseholdCharacteristic.HasNonAgriculturalLand.Description)
+            }
+        </td>
+    </tr>
+
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.HasRealEstateId)</strong>
+        </td>
+        <td>
+            @Html.DisplayFor(model => model.HouseholdCharacteristic.HasRealEstate.Description)
+            @if (!Equals(Html.ValueFor(model => model.HouseholdCharacteristic.HasRealEstate.Description).ToString(),
+           Html.ValueFor(model => model.HouseholdRegData.HouseholdCharacteristic.HasRealEstate.Description).ToString()))
+            {
+                count++;
+                <i class="fa fa-arrow-right text-red"></i>
+                @Html.DisplayFor(model => model.HouseholdRegData.HouseholdCharacteristic.HasRealEstate.Description)
+            }
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <strong>@Html.DisplayName("How many of the following type of livestock or poultry does your household currently raise? ")</strong>
+        </td>
+        <td>
+            <div class="table-responsive">
+<table class="table table-bordered">
+                <tr>
+                    <td class="half"><strong>@Html.DisplayName("Type of livestock")</strong></td>
+                    <td><strong>@Html.DisplayName("Number")</strong></td>
+                </tr>
+                @foreach (var item in Model.Assets.Where(i => i.AssetType.Code == "Livestock"))
+                {
+                    var visitData = Model.HouseholdRegData.Assets.SingleOrDefault(i => i.AssetId == item.AssetId && i.AssetType.Code == "Livestock");
+                    <tr>
+                        <td>@Html.DisplayFor(model => item.Asset.Description)</td>
+                        <td>
+                            @Html.DisplayFor(model => item.AssetNumber)
+                            @if (!Equals(Html.ValueFor(model => item.AssetNumber),
+                           Html.ValueFor(model => visitData.AssetNumber)))
+                            {
+                                count++;
+                                <i class="fa fa-arrow-right text-red"></i>
+                                @Html.DisplayFor(model => visitData.AssetNumber)
+                            }
+                        </td>
+                    </tr>
+                }
+            </table>
+</div>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <strong>@Html.DisplayName("1.	Does any member of your household own the following types of durable goods?")</strong>
+        </td>
+        <td>
+            <div class="table-responsive">
+<table class="table table-bordered">
+                <tr>
+                    <td class="half"><strong>@Html.DisplayName("Durable goods type")</strong></td>
+                    <td><strong>@Html.DisplayName("Number")</strong></td>
+                </tr>
+                @foreach (var item in Model.Assets.Where(i => i.AssetType.Code == "Durable"))
+                {
+                    var visitData = Model.HouseholdRegData.Assets.SingleOrDefault(i => i.AssetId == item.AssetId && i.AssetType.Code == "Durable");
+                    <tr>
+                        <td>@Html.DisplayFor(model => item.Asset.Description)</td>
+                        <td>
+                            @Html.DisplayFor(model => item.AssetNumber)
+                            @if (!Equals(Html.ValueFor(model => item.AssetNumber).ToString(),
+                           Html.ValueFor(model => visitData.AssetNumber).ToString()))
+                            {
+                                count++;
+                                <i class="fa fa-arrow-right text-red"></i>
+                                @Html.DisplayFor(model => visitData.AssetNumber)
+                            }
+                        </td>
+                    </tr>
+                }
+            </table>
+</div>
+        </td>
+    </tr>
+</table>
+<h2 class="lbl-title">@Html.DisplayNameFor(model => model.Section9)</h2>
+<div class="table-responsive">
+<table class="table table-striped table-bordered">
+    <tr>
+        <td class="fit">
+            <strong>@Html.DisplayNameFor(model => model.Service.PrimarySchoolNearbyId)</strong>
+        </td>
+        <td>
+            @Html.DisplayFor(model => model.Service.PrimarySchoolNearby.Description)
+            @if (!Equals(Html.ValueFor(model => model.Service.PrimarySchoolNearby.Description).ToString(),
+                Html.ValueFor(model => model.HouseholdRegData.Service.PrimarySchoolNearby.Description).ToString()))
+            {
+                count++;
+                <i class="fa fa-arrow-right text-red"></i>
+                @Html.DisplayFor(model => model.HouseholdRegData.Service.PrimarySchoolNearby.Description)
+            }
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.Service.QuranicSchoolNearById)</strong>
+        </td>
+        <td>
+            @Html.DisplayFor(model => model.Service.QuranicSchoolNearBy.Description)
+            @if (!Equals(Html.ValueFor(model => model.Service.QuranicSchoolNearBy.Description).ToString(),
+                Html.ValueFor(model => model.HouseholdRegData.Service.QuranicSchoolNearBy.Description).ToString()))
+            {
+                count++;
+                <i class="fa fa-arrow-right text-red"></i>
+                @Html.DisplayFor(model => model.HouseholdRegData.Service.QuranicSchoolNearBy.Description)
+            }
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.Service.ClinicFrequencyId)</strong>
+        </td>
+        <td>
+            @Html.DisplayFor(model => model.Service.ClinicFrequency.Description)
+            @if (!Equals(Html.ValueFor(model => model.Service.ClinicFrequency.Description).ToString(),
+                Html.ValueFor(model => model.HouseholdRegData.Service.ClinicFrequency.Description).ToString()))
+            {
+                count++;
+                <i class="fa fa-arrow-right text-red"></i>
+                @Html.DisplayFor(model => model.HouseholdRegData.Service.ClinicFrequency.Description)
+            }
+        </td>
+    </tr>
+</table>
+<div class="col-md-6 pull-left">
+    <div class="card panel-default">
+        <div class="card-heading">
+            <h3 class="card-title">
+                <strong class="text-danger"> Mismatched Items: @count</strong>
+            </h3>
+        </div>
+    </div>
+</div>
+@if (Model.Household?.Status?.Code == "AR" && canApprove)
+{
+   
+    <div class="col-md-6 pull-right">
+        <div class="card panel-default">
+            <div class="card-heading">
+                <h3 class="card-title  ">
+                    Approval
+                </h3>
+            </div>
+            <div class="card-body">
+                <form asp-action="Approval">
+                    <input type="hidden" asp-for="Id" />
+                    <div class="form-group">
+                        <label asp-for="StatusId" class="control-label"></label>
+                        <select asp-for="StatusId" class="form-control form-select required" asp-items="ViewBag.StatusId">
+                            <option value="">Select</option>
+                        </select>
+                        <span asp-validation-for="StatusId" class="text-danger"></span>
+                    </div>
+                    <div class="form-group hidden reasonId">
+                        <label asp-for="RejectionReasonId" class="control-label"></label>
+                        <select asp-for="RejectionReasonId" class="form-control form-select" asp-items="ViewBag.RejectionReasonId">
+                            <option value="">Select</option>
+                        </select>
+                        <span asp-validation-for="RejectionReasonId" class="text-danger"></span>
+                        <span class="field-validation-valid notes-error text-danger">*Select the reason for rejecting the record.</span>
+                    </div>
+                    <div class="form-group hidden other">
+                        <label asp-for="OtherRejectionReason" class="control-label"></label>
+                        <textarea asp-for="OtherRejectionReason" class="form-control"></textarea>
+                        <span asp-validation-for="OtherRejectionReason" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Notes" class="control-label"></label>
+                        <textarea asp-for="Notes" class="form-control"></textarea>
+                        <span asp-validation-for="Notes" class="text-danger"></span>
+                    </div>
+                    <div class="form-group padding-top-30">
+                        <partial name="Common/_SaveFooter" />
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <hr />
+    <partial name="Common/_BackToList" />
+}
+</div>
+@section scripts{
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#StatusId').on('change', function () {
+                var str = $("#StatusId option:selected").text();
+                if (str.indexOf("Approved") < 0) {
+                    $('.reasonId').removeClass('hidden');
+                    $('#RejectionReasonId').rules('add', { required: true });
+                    $('#Notes').rules('add', { required: true });
+                } else {
+                    $('.reasonId').addClass('hidden');
+                    $('#RejectionReasonId').rules('remove', 'required');
+
+                    $('.other').addClass('hidden');
+                    $('#OtherRejectionReason').rules('remove', 'required');
+                    $('#Notes').rules('remove', 'required');
+                }
+            });
+            $('#RejectionReasonId').on('change', function () {
+                var str = $("#RejectionReasonId option:selected").text();
+                if (str.indexOf("Other") >= 0) {
+                    $('.other').removeClass('hidden');
+                    $('#OtherRejectionReason').rules('add', { required: true });
+                } else {
+                    $('.other').addClass('hidden');
+                    $('#OtherRejectionReason').rules('remove', 'required');
+                }
+            });
+        });
+    </script>
+}
+</div>
+</div>

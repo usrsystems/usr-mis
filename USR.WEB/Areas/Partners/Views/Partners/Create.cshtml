@@ -1,0 +1,126 @@
+﻿@model SelfRegisterPartnerViewModel
+
+@{
+    ViewData["Title"] = "Create New Service Provider";
+}
+
+<div class="card">
+    <div class="card-body">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <h5 class="text-primary mb-1">Service Provider Organization Details</h5>
+            <hr class="mt-0 mb-5" />
+            <div class="row row-cols-1 row-cols-md-3">
+                <div class="col form-group">
+                    <label asp-for="PartnerName" class="control-label"></label>
+                    <span class="text-red font-bold">*</span>
+                    <input asp-for="PartnerName" class="form-control" required />
+                    <span asp-validation-for="PartnerName" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="PartnerTypeId" class="control-label"></label>
+                    <span class="text-red font-bold">*</span>
+                    <select asp-for="PartnerTypeId" class="form-select form-control required" asp-items="@ViewBag.PartnerTypeId" required>
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="PartnerTypeId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="Email" class="control-label">Official Email</label>
+                    <span class="text-red font-bold">*</span>
+                    <input asp-for="Email" class="form-control" type="email" required />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="Telephone" class="control-label"></label>
+                    <span class="text-red font-bold">*</span>
+                    <input asp-for="Telephone" type="number" maxlength="12" class="form-control" required max="999999999999" oninput="this.value = this.value.slice(0, 12)" />
+                    <span asp-validation-for="Telephone" class="text-danger"></span>
+                </div>
+                <div class="col form-group required">
+                    <label asp-for="Address" class="control-label"></label>
+                    <span class="text-red font-bold">*</span>
+                    <input asp-for="Address" class="form-control" required />
+                    <span asp-validation-for="Address" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="StateId" class="control-label"></label>
+                    <span class="text-red font-bold">*</span>
+                    <select id="StateId" class="form-control form-select required get-regions required" asp-items="@ViewBag.StateId" required>
+                        <option selected>Select</option>
+                    </select>
+                    <span asp-validation-for="StateId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="RegionId" class="control-label"></label>
+                    <span class="text-red font-bold">*</span>
+                    <select id="RegionId" class="form-select form-control required get-districts" asp-items="@ViewBag.RegionId" required>
+                        <option selected>Select</option>
+                    </select>
+                    <span asp-validation-for="RegionId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="DistrictId" class="control-label">District</label>
+                    <span class="text-red font-bold">*</span>
+                    <select asp-for="DistrictId" id="DistrictId" name="DistrictId" asp-items="@ViewBag.DistrictId" class="form-select form-control required" required>
+                        <option selected>Select</option>
+                    </select>
+                    <span asp-validation-for="DistrictId" class="text-danger"></span>
+                </div>
+            </div>
+            <h5 class="text-primary mb-1">Focal Person</h5>
+            <hr class="mt-0 mb-5" />
+            <div class="row row-cols-1 row-cols-md-3">
+                <div class="col form-group required">
+                    <label asp-for="FocalPersonFirstName" class="control-label"></label>
+                    <span class="text-red font-bold">*</span>
+                    <input asp-for="FocalPersonFirstName" class="form-control" required />
+                    <span asp-validation-for="FocalPersonFirstName" class="text-danger"></span>
+                </div>
+                <div class="col form-group required">
+                    <label asp-for="FocalPersonSecondName" class="control-label"></label>
+                    <span class="text-red font-bold">*</span>
+                    <input asp-for="FocalPersonSecondName" class="form-control" required />
+                    <span asp-validation-for="FocalPersonSecondName" class="text-danger"></span>
+                </div>
+                <div class="col form-group required">
+                    <label asp-for="FocalPersonThirdName" class="control-label"></label>
+                    <span class="text-red font-bold">*</span>
+                    <input asp-for="FocalPersonThirdName" class="form-control" required />
+                    <span asp-validation-for="FocalPersonThirdName" class="text-danger"></span>
+                </div>
+                <div class="col form-group required">
+                    <label asp-for="FocalPersonFourthName" class="control-label"></label>
+                    <span class="text-red font-bold">*</span>
+                    <input asp-for="FocalPersonFourthName" class="form-control" required />
+                    <span asp-validation-for="FocalPersonFourthName" class="text-danger"></span>
+                </div>
+                <div class="col form-group required">
+                    <label asp-for="FocalPersonDesignation" class="control-label"></label>
+                    <span class="text-red font-bold">*</span>
+                    <input asp-for="FocalPersonDesignation" class="form-control required" required />
+                    <span asp-validation-for="FocalPersonDesignation" class="text-danger"></span>
+                </div>
+                <div class="col form-group required">
+                    <label asp-for="FocalPersonTelephone" class="control-label"></label>
+                    <span class="text-red font-bold">*</span>
+                    <input asp-for="FocalPersonTelephone" type="number" class="form-control" required max="999999999999" oninput="this.value = this.value.slice(0, 12)" />
+                    <span asp-validation-for="FocalPersonTelephone" class="text-danger"></span>
+                </div>
+                <div class="col form-group required">
+                    <label asp-for="FocalPersonEmail" class="control-label">Contact Person Email</label>
+                    <span class="text-red font-bold">*</span>
+                    <input asp-for="FocalPersonEmail" class="form-control" type="email" required />
+                    <span asp-validation-for="FocalPersonEmail" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="col-md-6 form-group required mt-4">
+                <label asp-for="Remarks" class="control-label"></label>
+                <span class="text-red font-bold">*</span>
+                <textarea asp-for="Remarks" class="form-control"></textarea>
+                <span asp-validation-for="Remarks" class="text-danger"></span>
+            </div>
+            <partial name="Common/_SaveFooter" />
+        </form>
+    </div>
+</div>

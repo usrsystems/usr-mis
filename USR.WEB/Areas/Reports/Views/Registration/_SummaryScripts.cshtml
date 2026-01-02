@@ -1,0 +1,76 @@
+﻿<script src="https://code.highcharts.com/4.2.2/highcharts.js"></script>
+<script src="https://code.highcharts.com/4.2.2/highcharts-more.js"></script>
+<script src="https://cdn.webdatarocks.com/latest/webdatarocks.highcharts.js"></script>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        check();
+        $('#ReportTypeId').on('change', function () {
+            check();
+        });
+    });
+    function check() {
+        if ($('#ReportTypeId').val() == '3') {
+            $('.data-type').show();
+        } else {
+            $('.data-type').hide();
+        }
+    }
+
+    var state = $("#StateId option:selected").text();
+    var region = $("#RegionId option:selected").text();
+    var district = $("#DistrictId option:selected").text();
+
+    var str = $("#ReportTypeId option:selected").text();
+
+    jsonData = JSON.parse($('#strData').val());
+
+    var pivot = new WebDataRocks({
+        container: "#wdr-component",
+        toolbar: true,
+        width: 850,
+        report: {
+            dataSource: {
+                dataSourceType: "json",
+                data: jsonData,
+            },
+            options: {
+                grid: {
+                    title: $('#title').val(),
+                    showGrandTotals: "off",
+                    showTotals: "off",
+                    type: "flat"
+                }
+            }
+        },
+
+        reportcomplete: function () {
+            // pivot.off("reportcomplete");
+            //  createChart();
+        }
+    });
+
+
+    function createChart() {
+        var type = $('#ChartTypeId').val();
+        pivot1.highcharts.getData(
+            {
+                type: type
+            },
+            createAndUpdateChart,
+            createAndUpdateChart
+        );
+    }
+    function createAndUpdateChart(data, rawData) {
+        if (data.yAxis == undefined) data.yAxis = {};
+        // apply the number formatting from the pivot table to the tooltip
+        data.tooltip = {
+            pointFormat: pivot1.highcharts.getPointYFormat(rawData.meta.formats[0])
+        };
+        Highcharts.chart("highchartsContainer", data);
+    }
+
+    $('#ChartTypeId').on('change', function () {
+        createChart();
+    });
+</script>

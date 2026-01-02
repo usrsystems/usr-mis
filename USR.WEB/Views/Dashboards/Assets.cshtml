@@ -1,0 +1,361 @@
+﻿@model USR.ViewModels.Dashboards.HouseholdsDashboardsViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+    ViewBag.Active = ".assets";
+}
+
+<partial name="_SubMenu"/>
+<section class="page-feature-11 mb-16">
+    <div class="container">
+        <div class="row">
+            <div class="content-area order-lg-2">
+                <div class="section-title with-desc clearfix">
+                    <div class="title-header">
+                        <h2 class="title">Housing and Assets</h2>
+                    </div>
+                    <div class="row row-cols-md-2">
+                        <div class="col">
+                            <div class="panel panel-primary">
+                                <div class="panel-body">
+                                    <div class="chart" id="land">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="panel panel-primary">
+                                <div class="panel-body">
+                                    <div class="chart" id="tenure">
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="panel panel-primary">
+                                <div class="panel-body">
+                                    <div class="chart" id="durable">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col">
+                            <div class="panel panel-primary">
+                                <div class="panel-body">
+                                    <div class="chart" id="livestock">
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+@section scripts
+{
+    <partial name="_HighCharts" />
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            $('.ajax-loader').fadeIn();
+            $.post('/dashboards/filter/assets')
+                .done(function (data) {
+                    $('.ajax-loader').fadeOut();
+
+                    setTimeout(function () {
+                        householdsChart(data);
+                    },
+                        10);
+
+
+                })
+                .fail(ajaxError);
+
+            function householdsChart(data) {
+                Highcharts.chart('land', {
+                    chart: {
+                        type: 'pie'
+                    },
+                    exporting: {
+                        showTable: true
+                    },
+                    title: {
+                        text: 'Access to Land for Agriculture'
+                    },
+                    colors: colors,
+                    tooltip: {
+                        pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>'
+                    },
+
+                    plotOptions: {
+                        pie: {
+                            allowPointSelect: true,
+                            showInLegend: true,
+                            cursor: 'pointer',
+                            dataLabels: {
+                                enabled: true,
+                                format: '<b>{point.name}</b>: {point.percentage:.1f} %',
+                                style: {
+                                    color: (Highcharts.theme && Highcharts.theme.contrastTextColor) || 'black'
+                                }
+                            }
+                        }
+                    },
+                    series: [{
+                        name: 'Total',
+                        colorByPoint: true,
+                        data: [
+                            {
+                                name: 'Yes',
+                                y: data.rs.landAccessYes
+                            },
+                            {
+                                name: 'No',
+                                y: data.rs.landAccessNo
+                            }
+                        ]
+                    }]
+                });
+                Highcharts.chart('tenure', {
+                    chart: {
+                        type: 'bar'
+                    },
+
+                    title: {
+                        text: 'Tenure status of the land '
+                    },
+                    exporting: {
+                        showTable: true
+                    },
+                    xAxis: {
+                        categories: ['Owned', 'Rented', 'Provided for free', 'Community land', 'Provided by UN/NGOs', 'Other'],
+                        title: {
+                            text: ''
+                        }
+                    },
+                    colors: colors,
+                    yAxis: {
+                        min: 0,
+                        title: {
+                            text: '.',
+                            align: 'high'
+                        },
+                        labels: {
+                            overflow: 'justify'
+                        }
+                    },
+                    tooltip: {
+                        valueSuffix: ''
+                    },
+                    plotOptions: {
+                        bar: {
+                            dataLabels: {
+                                enabled: true
+                            }
+                        }
+                    },
+                    legend: {
+                        layout: 'vertical',
+                        align: 'right',
+                        verticalAlign: 'top',
+                        x: -40,
+                        y: 80,
+                        floating: true,
+                        borderWidth: 1,
+                        backgroundColor:
+                            Highcharts.defaultOptions.legend.backgroundColor || '#FFFFFF',
+                        shadow: true
+                    },
+                    credits: {
+                        enabled: false
+                    },
+                    series: data.tenure
+                });
+                Highcharts.chart('durable', {
+                    chart: {
+                        type: 'column', styledMode: true,
+                    },
+                    exporting: {
+                        showTable: true
+                    },
+                    title: {
+                        text: 'Durable goods type',
+                        style: {
+                            fontWeight: 'bold',
+                            fontSize: '14px'
+                        }
+                    },
+                    colors: colors,
+                    xAxis: {
+                        crosshair: true,
+                        categories: ['No.']
+                    },
+                    yAxis: {
+                        min: 0,
+                        //// max: max,
+                        labels: {
+                            formatter: function () {
+                                return this.value;
+                            }
+                        },
+                        title: {
+                            text: ''
+                        },
+                        stackLabels: {
+                            enabled: true,
+                            style: {
+                                fontWeight: 'bold',
+                                color: (Highcharts.theme && Highcharts.theme.textColor) || 'gray'
+                            }
+                        }
+                    },
+                    legend: {
+                        align: 'center',
+                        //x: -30,
+                        verticalAlign: 'bottom',
+                        y: 5,
+                        floating: false,
+                        backgroundColor: (Highcharts.theme && Highcharts.theme.background2) || 'white',
+                        borderColor: '#CCC',
+                        borderWidth: 1,
+                        shadow: false
+                    },
+                    tooltip: {
+                        headerFormat: ' ',
+                        pointFormat: '<b>{series.name}</b>: {point.y}'
+                    },
+                    plotOptions: {
+                        column: {
+                            pointWidth: 65,
+                            cursor: 'pointer',
+                            dataLabels: {
+                                enabled: true,
+                                color: (Highcharts.theme && Highcharts.theme.dataLabelsColor) || 'gray',
+                            }
+                        }
+                    },
+                    series: [{
+                        name: 'Car',
+                        data: [data.assets.car]
+                    }, {
+                        name: 'Motorcycle',
+                        data: [data.assets.cotorcycle]
+                    }, {
+                        name: 'Truck',
+                        data: [data.assets.truck]
+                    }, {
+                        name: 'Tractor, other motorized agricultural equipment',
+                        data: [data.assets.tractor]
+                    }, {
+                        name: 'Boat with a motor',
+                        data: [data.assets.motorBoat]
+                    }, {
+                        name: 'Non-motorized boat',
+                        data: [data.assets.nonMotorBoat]
+                    }
+
+                    ]
+                });
+                Highcharts.chart('livestock', {
+                    chart: {
+                        type: 'column', styledMode: true,
+                    },
+                    exporting: {
+                        showTable: true
+                    },
+                    title: {
+                        text: 'Type of livestock',
+                        style: {
+                            fontWeight: 'bold',
+                            fontSize: '14px'
+                        }
+                    },
+                    colors: colors,
+                    xAxis: {
+                        crosshair: true,
+                        categories: ['No.']
+                    },
+                    yAxis: {
+                        min: 0,
+                        //// max: max,
+                        labels: {
+                            formatter: function () {
+                                return this.value;
+                            }
+                        },
+                        title: {
+                            text: ''
+                        },
+                        stackLabels: {
+                            enabled: true,
+                            style: {
+                                fontWeight: 'bold',
+                                color: (Highcharts.theme && Highcharts.theme.textColor) || 'gray'
+                            }
+                        }
+                    },
+                    legend: {
+                        align: 'center',
+                        //x: -30,
+                        verticalAlign: 'bottom',
+                        y: 5,
+                        floating: false,
+                        backgroundColor: (Highcharts.theme && Highcharts.theme.background2) || 'white',
+                        borderColor: '#CCC',
+                        borderWidth: 1,
+                        shadow: false
+                    },
+                    tooltip: {
+                        headerFormat: ' ',
+                        pointFormat: '<b>{series.name}</b>: {point.y}'
+                    },
+                    plotOptions: {
+                        column: {
+                            pointWidth: 65,
+                            cursor: 'pointer',
+                            dataLabels: {
+                                enabled: true,
+                                color: (Highcharts.theme && Highcharts.theme.dataLabelsColor) || 'gray',
+                            }
+                        }
+                    },
+                    series: [{
+                        name: 'Cattle',
+                        data: [data.assets.cattle]
+                    }, {
+                        name: 'Goats or sheep',
+                        data: [data.assets.goats]
+                    }, {
+                        name: 'Chickens',
+                        data: [data.assets.chickens]
+                    }, {
+                        name: 'Horses',
+                        data: [data.assets.horses]
+                    }, {
+                        name: 'Camels',
+                        data: [data.assets.camels]
+                    }, {
+                        name: 'Donkeys',
+                        data: [data.assets.donkeys]
+                    },
+                    {
+                        name: 'Poultry (chickens, ducks, geese)',
+                        data: [data.assets.poultry]
+                    }
+                    ]
+                });
+
+            }
+
+
+        });
+
+    </script>
+}

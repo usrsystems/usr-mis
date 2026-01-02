@@ -1,0 +1,473 @@
+﻿@model USR.ViewModels.Dashboards.HouseholdsDashboardsViewModel
+
+@{ ViewData["Title"] = "Access  to services"; }
+
+<div id="container">
+    <div class="row">
+        <div class="col-md-12">
+            <partial name="Common/_DashboardsMenu" />
+        </div>
+    </div>
+    <div class="row m-tb-30">
+        <partial name="_FilterForm"/>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card panel-primary">
+                <div class="card-body">
+                    <div class="chart col-md-12" id="house-type">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card panel-primary">
+                <div class="card-body">
+                    <div class="chart col-md-12" id="house-ownership">
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card panel-primary">
+                <div class="card-body">
+                    <div class="chart col-md-12" id="toilet">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card panel-primary">
+                <div class="card-body">
+                    <div class="chart col-md-12" id="toilet-type">
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card panel-primary">
+                <div class="card-body">
+                    <div class="chart col-md-12" id="water">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card panel-primary">
+                <div class="card-body">
+                    <div class="chart col-md-12" id="cooking">
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+
+@section scripts
+{
+    <partial name="_HighCharts"/>
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            var data = JSON.parse($('#data').val());
+            householdsChart(data);
+
+            function householdsChart(data) {
+               Highcharts.chart('house-type', {
+                    chart: {
+                        type: 'column',styledMode: true,
+                    },
+                    exporting: {
+                        showTable: true
+                    },
+                    title: {
+                        text: 'House Types',
+                        style: {
+                            fontWeight: 'bold',
+                            fontSize: '14px'
+                        }
+                    },
+                    colors: colors,
+                    xAxis: {
+                        crosshair: true,
+                        categories: ['No.']
+                    },
+                    yAxis: {
+                        min: 0,
+                        //// max: max,
+                        labels: {
+                            formatter: function () {
+                                return this.value;
+                            }
+                        },
+                        title: {
+                            text: ''
+                        },
+                        stackLabels: {
+                            enabled: true,
+                            style: {
+                                fontWeight: 'bold',
+                                color: (Highcharts.theme && Highcharts.theme.textColor) || 'gray'
+                            }
+                        }
+                    },
+                    legend: {
+                        align: 'center',
+                        //x: -30,
+                        verticalAlign: 'bottom',
+                        y: 5,
+                        floating: false,
+                        backgroundColor: (Highcharts.theme && Highcharts.theme.background2) || 'white',
+                        borderColor: '#CCC',
+                        borderWidth: 1,
+                        shadow: false
+                    },
+                    tooltip: {
+                        headerFormat: ' ',
+                        pointFormat: '<b>{series.name}</b>: {point.y}'
+                    },
+                    plotOptions: {
+                        column: {
+                            pointWidth: 65,
+                            cursor: 'pointer',
+                            dataLabels: {
+                                enabled: true,
+                                color: (Highcharts.theme && Highcharts.theme.dataLabelsColor) || 'gray',
+                            }
+                        }
+                    },
+                    series: [{
+                        name: 'Apartment',
+                        data: [data.rs.Apartment]
+                    }, {
+                        name: 'Separated house',
+                        data: [data.rs.SeparatedHouse]
+                    }, {
+                        name: 'Buus/bas',
+                        data: [data.rs.Buus]
+                    }, {
+                        name: 'Cariish',
+                        data: [data.rs.Cariish]
+                    }, {
+                        name: 'Jingaad',
+                        data: [data.rs.Jingaad]
+                    }, {
+                        name: 'Tent',
+                        data: [data.rs.Tent]
+                    }, {
+                        name: 'Other',
+                        data: [data.rs.HouseOther]
+                        }
+                    ]
+               });
+                Highcharts.chart('house-ownership', {
+                    chart: {
+                        type: 'column',styledMode: true,
+                    },
+                    exporting: {
+                        showTable: true
+                    },
+                    title: {
+                        text: 'House Ownership',
+                        style: {
+                            fontWeight: 'bold',
+                            fontSize: '14px'
+                        }
+                    },
+                    colors: colors,
+                    xAxis: {
+                        crosshair: true,
+                        categories: ['No.']
+                    },
+                    yAxis: {
+                        min: 0,
+                        //// max: max,
+                        labels: {
+                            formatter: function () {
+                                return this.value;
+                            }
+                        },
+                        title: {
+                            text: ''
+                        },
+                        stackLabels: {
+                            enabled: true,
+                            style: {
+                                fontWeight: 'bold',
+                                color: (Highcharts.theme && Highcharts.theme.textColor) || 'gray'
+                            }
+                        }
+                    },
+                    legend: {
+                        align: 'center',
+                        //x: -30,
+                        verticalAlign: 'bottom',
+                        y: 5,
+                        floating: false,
+                        backgroundColor: (Highcharts.theme && Highcharts.theme.background2) || 'white',
+                        borderColor: '#CCC',
+                        borderWidth: 1,
+                        shadow: false
+                    },
+                    tooltip: {
+                        headerFormat: ' ',
+                        pointFormat: '<b>{series.name}</b>: {point.y}'
+                    },
+                    plotOptions: {
+                        column: {
+                            pointWidth: 65,
+                            cursor: 'pointer',
+                            dataLabels: {
+                                enabled: true,
+                                color: (Highcharts.theme && Highcharts.theme.dataLabelsColor) || 'gray',
+                            }
+                        }
+                    },
+                    series: [{
+                        name: 'Own',
+                        data: [data.rs.Own]
+                    }, {
+                        name: 'Rent',
+                        data: [data.rs.Rent]
+                    }, {
+                        name: 'Part of work',
+                        data: [data.rs.Work]
+                    }, {
+                        name: 'Provided by relative/friend',
+                        data: [data.rs.RelativeFriend]
+                    }, {
+                        name: 'Temporary shelter',
+                        data: [data.rs.Temporary]
+                    }
+                    ]
+                });
+               Highcharts.chart('toilet', {
+                   chart: {
+                       type: 'pie'
+                   },
+                   exporting: {
+                       showTable: true
+                   },
+                   title: {
+                       text: 'Household Has Toilet'
+                   },
+                   colors: colors,
+                   tooltip: {
+                       pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>'
+                   },
+
+                   plotOptions: {
+                       pie: {
+                           allowPointSelect: true,
+                           showInLegend: true,
+                           cursor: 'pointer',
+                           dataLabels: {
+                               enabled: true,
+                               format: '<b>{point.name}</b>: {point.percentage:.1f} %',
+                               style: {
+                                   color: (Highcharts.theme && Highcharts.theme.contrastTextColor) || 'black'
+                               }
+                           }
+                       }
+                   },
+                   series: [{
+                       name: 'Total',
+                       colorByPoint: true,
+                       data: [
+                           {
+                               name: 'Yes',
+                               y: data.rs.HasToiletYes
+                           },
+                           {
+                               name: 'No',
+                               y: data.rs.HasToiletNo
+                           }
+                       ]
+                   }]
+               });
+               Highcharts.chart('toilet-type', {
+                    chart: {
+                        type: 'pie'
+                    },
+                    exporting: {
+                        showTable: true
+                    },
+                    title: {
+                        text: 'Toilet Type'
+                    },
+                    colors: colors,
+                    tooltip: {
+                        pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>'
+                    },
+
+                    plotOptions: {
+                        pie: {
+                            allowPointSelect: true,
+                            showInLegend: true,
+                            cursor: 'pointer',
+                            dataLabels: {
+                                enabled: true,
+                                format: '<b>{point.name}</b>: {point.percentage:.1f} %',
+                                style: {
+                                    color: (Highcharts.theme && Highcharts.theme.contrastTextColor) || 'black'
+                                }
+                            }
+                        }
+                    },
+                    series: [{
+                        name: 'Total',
+                        colorByPoint: true,
+                        data: [
+                            {
+                                name: 'Flush/pour toilet',
+                                y: data.rs.Flush
+                            },
+                            {
+                                name: 'Non-flush/pour toilet latrine (VIP or slab)',
+                                y: data.rs.NonFlush
+                            },
+                            {
+                                name: 'Pit latrine',
+                                y: data.rs.PitLatrine
+                            },
+                            {
+                                name: 'Other',
+                                y: data.rs.ToiletOther
+                            }
+                        ]
+                    }]
+                });
+                Highcharts.chart('water', {
+                    chart: {
+                        type: 'bar'
+                    },
+
+                    title: {
+                        text: 'Source of Drinking Water'
+                    },
+                    exporting: {
+                        showTable: true
+                    },
+                    xAxis: {
+                        categories: ['Piped water into the home', 'Piped water into compound', 'Public tap','Tube well / borehole', 'Well',
+                            'Spring', 'Water catchment', 'Rainwater collection', 'Donkey carts / carts with small tank or drum',
+                            'Tanker-truck', 'Surface water','Other'],
+                        title: {
+                            text: ''
+                        }
+                    },
+                    colors: colors,
+                    yAxis: {
+                        min: 0,
+                        title: {
+                            text: '.',
+                            align: 'high'
+                        },
+                        labels: {
+                            overflow: 'justify'
+                        }
+                    },
+                    tooltip: {
+                        valueSuffix: ''
+                    },
+                    plotOptions: {
+                        bar: {
+                            dataLabels: {
+                                enabled: true
+                            }
+                        }
+                    },
+                    legend: {
+                        layout: 'vertical',
+                        align: 'right',
+                        verticalAlign: 'top',
+                        x: -40,
+                        y: 80,
+                        floating: true,
+                        borderWidth: 1,
+                        backgroundColor:
+                            Highcharts.defaultOptions.legend.backgroundColor || '#FFFFFF',
+                        shadow: true
+                    },
+                    credits: {
+                        enabled: false
+                    },
+                    series: data.water
+                });
+                Highcharts.chart('cooking', {
+                    chart: {
+                        type: 'bar'
+                    },
+                    title: {
+                        text: 'Cooking Energy Source'
+                    },
+                    exporting: {
+                        showTable: true
+                    },
+                    xAxis: {
+                        categories: ['Wood/Charcoal', 'Gas', 'Electricity', 'Biogas','Solar',
+                            'Animal Waste/Dung', 'Other'],
+                        title: {
+                            text: ''
+                        }
+                    },
+                    colors: colorsb,
+                    yAxis: {
+                        min: 0,
+                        title: {
+                            text: '.',
+                            align: 'high'
+                        },
+                        labels: {
+                            overflow: 'justify'
+                        }
+                    },
+                    tooltip: {
+                        valueSuffix: ''
+                    },
+                    plotOptions: {
+                        bar: {
+                            dataLabels: {
+                                enabled: true
+                            }
+                        }
+                    },
+                    legend: {
+                        layout: 'vertical',
+                        align: 'right',
+                        verticalAlign: 'top',
+                        x: -40,
+                        y: 80,
+                        floating: true,
+                        borderWidth: 1,
+                        backgroundColor:
+                            Highcharts.defaultOptions.legend.backgroundColor || '#FFFFFF',
+                        shadow: true
+                    },
+                    credits: {
+                        enabled: false
+                    },
+                    series: data.cooking
+                });
+
+}
+
+
+});
+
+    </script>
+}

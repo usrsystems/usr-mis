@@ -1,0 +1,247 @@
+﻿@model USR.ViewModels.Registration.ThirdPartyHouseholdMemberViewModel
+
+@{
+    ViewData["Title"] = "Household Member Details";
+
+    Layout = "~/Views/Shared/_LayoutPopupBig.cshtml";
+}
+
+<form asp-action="#">
+    <div class="row">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="HouseholdId" />
+        <input type="hidden" asp-for="SerialNumber" />
+        <input type="hidden" asp-for="Id" />
+        <div class="form-group col-md-4 required">
+            <label asp-for="SerialNumber" class="control-label"></label>
+            <input asp-for="HouseholdMember.SerialNumber" class="form-control required" disabled />
+            <span asp-validation-for="SerialNumber" class="text-danger"></span>
+        </div>
+        <div class="form-group col-md-4 required">
+            <label asp-for="IdentityNumber" class="control-label"></label>
+            <input asp-for="HouseholdMember.IdentityNumber" class="form-control required" disabled />
+            <span asp-validation-for="IdentityNumber" class="text-danger"></span>
+        </div>
+        <div class="form-group col-md-4">
+            <label asp-for="IdentityTypeId" class="control-label"></label>
+            <input asp-for="HouseholdMember.IdentityType.Description" class="form-control required" disabled />
+        </div>
+
+        <div class="form-group col-md-4 required">
+            <label asp-for="FirstName" class="control-label"></label>
+            <input asp-for="HouseholdMember.FirstName" class="form-control required" disabled />
+            <span asp-validation-for="FirstName" class="text-danger"></span>
+        </div>
+        <div class="form-group col-md-4 required">
+            <label asp-for="MiddleName" class="control-label"></label>
+            <input asp-for="HouseholdMember.MiddleName" class="form-control required" disabled />
+            <span asp-validation-for="MiddleName" class="text-danger"></span>
+        </div>
+        <div class="form-group col-md-4 required">
+            <label asp-for="LastName" class="control-label"></label>
+            <input asp-for="HouseholdMember.LastName" class="form-control required" disabled />
+            <span asp-validation-for="LastName" class="text-danger"></span>
+        </div>
+        <div class="form-group col-md-4">
+            <label asp-for="OtherNames" class="control-label"></label>
+            <input asp-for="HouseholdMember.OtherNames" class="form-control" disabled />
+            <span asp-validation-for="OtherNames" class="text-danger"></span>
+        </div>
+        <div class="form-group col-md-4 required">
+            <label asp-for="SexId" class="control-label"></label>
+            <input asp-for="HouseholdMember.Sex.Description" class="form-control" disabled />
+            <span asp-validation-for="SexId" class="text-danger"></span>
+        </div>
+        <div class="form-group col-md-4 required">
+            <label asp-for="DateOfBirth" class="control-label"></label>
+            <input asp-for="HouseholdMember.DateOfBirth" class="form-control" disabled />
+        </div>
+        <div class="form-group col-md-4">
+            <label asp-for="Age" class="control-label"></label>
+            <input asp-for="HouseholdMember.Age" class="form-control age" disabled="disabled" />
+        </div>
+        <div class="form-group col-md-4">
+            <label asp-for="RelationshipId" class="control-label"></label>
+            <input asp-for="HouseholdMember.Relationship.Description" class="form-control required" disabled />
+        </div>
+        <div class="form-group col-md-4">
+            <label asp-for="RelationshipOther" class="control-label"></label>
+            <input asp-for="HouseholdMember.RelationshipOther" class="form-control required" disabled />
+        </div>
+        <div class="form-group col-md-4">
+            <label asp-for="MaritalStatusId" class="control-label"></label>
+            <input asp-for="HouseholdMember.MaritalStatus.Description" class="form-control required" disabled />
+        </div>
+
+        @if (@Model.HouseholdMember.IsPregnant != null)
+        {
+
+            <div class="form-group col-md-4">
+                <label asp-for="IsPregnantId" class="control-label"></label>
+                <input asp-for="HouseholdMember.IsPregnant.Description" class="form-control required" disabled />
+            </div>
+        }
+        @if (@Model.HouseholdMember.IsMotherResident != null)
+        {
+            <div class="form-group col-md-4">
+                <label asp-for="IsMotherResidentId" class="control-label"></label>
+                <input asp-for="HouseholdMember.IsMotherResident.Description" class="form-control required" disabled />
+            </div>
+        }
+        @if (@Model.HouseholdMember.IsFatherResident != null)
+        {
+            <div class="form-group col-md-4">
+                <label asp-for="IsFatherResidentId" class="control-label"></label>
+                <input asp-for="HouseholdMember.IsFatherResident.Description" class="form-control required" disabled />
+            </div>
+        }
+        @if (@Model.HouseholdMember.MaritalStatus != null)
+        {
+            <div class="form-group col-md-4">
+                <label asp-for="MaritalStatusId" class="control-label"></label>
+                <input asp-for="HouseholdMember.MaritalStatus.Description" class="form-control required" disabled />
+            </div>
+        }
+        @if (@Model.HouseholdMember.IsPregnant != null)
+        {
+            <div class="form-group col-md-4">
+                <label asp-for="IsPregnantId" class="control-label"></label>
+                <input asp-for="HouseholdMember.IsPregnant.Description" class="form-control required" disabled />
+            </div>
+        }
+        <div class="form-group col-md-4">
+            <label asp-for="MotherFirstName" class="control-label"></label>
+            <input asp-for="HouseholdMember.MotherFirstName" class="form-control required" disabled />
+        </div>
+        <div class="form-group col-md-4">
+            <label asp-for="MotherMiddleName" class="control-label"></label>
+            <input asp-for="HouseholdMember.MotherMiddleName" class="form-control required" disabled />
+        </div>
+        <div class="form-group col-md-4">
+            <label asp-for="MotherLastName" class="control-label"></label>
+            <input asp-for="HouseholdMember.MotherLastName" class="form-control required" disabled />
+        </div>
+        <div class="form-group col-md-4">
+            <label asp-for="MotherOtherNames" class="control-label"></label>
+            <input asp-for="HouseholdMember.MotherOtherNames" class="form-control required" disabled />
+        </div>
+        <div class="form-group col-md-4">
+            <label asp-for="MotherSerialNumber" class="control-label"></label>
+            <input asp-for="HouseholdMember.MotherSerialNumber" class="form-control required" disabled />
+        </div>
+        <div class="form-group col-md-4">
+            <label asp-for="FatherId" class="control-label"></label>
+            <input asp-for="HouseholdMember.FatherSerialNumber" class="form-control required" disabled />
+        </div>
+        <div class="col-md-12">
+            <h2 class="lbl-title">@Html.DisplayNameFor(model => model.Section3) </h2>
+            <hr />
+        </div>
+        <div class="col-md-12 education">
+            <div class="row">
+                @if (@Model.HouseholdMember.MemberCanRead != null)
+                {
+                    <div class="form-group col-md-4 required">
+                        <label asp-for="MemberCanReadId" class="control-label"></label>
+                        <input asp-for="HouseholdMember.MemberCanRead.Description" class="form-control required" disabled />
+                    </div>
+                }
+                @if (@Model.HouseholdMember.MemberCanWriteId != null)
+                {
+                    <div class="form-group col-md-4 required">
+                        <label asp-for="MemberCanWriteId" class="control-label"></label>
+                        <input asp-for="HouseholdMember.MemberCanWrite.Description" class="form-control required" disabled />
+                    </div>
+                }
+                @if (@Model.HouseholdMember.IsAttendingSchool != null)
+                {
+                    <div class="form-group col-md-4 required">
+                        <label asp-for="IsAttendingSchoolId" class="control-label"></label>
+                        <input asp-for="HouseholdMember.IsAttendingSchool.Description" class="form-control required" disabled />
+                    </div>
+                }
+                @if (@Model.HouseholdMember.MemberCanWrite != null)
+                {
+                    <div class="form-group col-md-4 required CurrentSchoolLevelId">
+                        <label asp-for="CurrentSchoolLevelId" class="control-label"></label>
+                        <input asp-for="HouseholdMember.CurrentSchoolLevel.Description" class="form-control required" disabled />
+                    </div>
+                }
+
+                @if (@Model.HouseholdMember.HasAttendedSchool != null)
+                {
+                    <div class="form-group col-md-4 required HasAttendedSchoolId">
+                        <label asp-for="HasAttendedSchoolId" class="control-label"></label>
+                        <input asp-for="HouseholdMember.HasAttendedSchool.Description" class="form-control required" disabled />
+                    </div>
+                }
+                @if (@Model.HouseholdMember.HighestSchoolLevel != null)
+                {
+                    <div class="form-group col-md-4 required HighestSchoolLevelId">
+                        <label asp-for="HighestSchoolLevelId" class="control-label"></label>
+                        <input asp-for="HouseholdMember.HighestSchoolLevel.Description" class="form-control required" disabled />
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="col-md-12">
+            <h2 class="lbl-title">@Html.DisplayNameFor(model => model.Section4) </h2>
+        </div>
+        <div class="col-md-12 children-under-5">
+            <div class="row">
+                <div class="form-group col-md-4 required">
+                    <label asp-for="HasReceivedVaccineId" class="control-label"></label>
+                    <input asp-for="HouseholdMember.HasReceivedVaccine.Description" class="form-control required" disabled />
+                </div>
+                <div class="form-group col-md-4 required">
+                    <label asp-for="HasDisabilityId" class="control-label"></label>
+                    <input asp-for="HouseholdMember.HasDisability.Description" class="form-control required" disabled />
+                </div>
+                <div class="form-group col-md-4 required">
+                    <label asp-for="DisabilityTypeId" class="control-label"></label>
+                    <input asp-for="HouseholdMember.DisabilityType.Description" class="form-control required" disabled />
+                </div>
+                <div class="form-group col-md-4 required">
+                    <label asp-for="HasChronicIllnessId" class="control-label"></label>
+                    <input asp-for="HouseholdMember.HasChronicIllness.Description" class="form-control required" disabled />
+                </div>
+                <div class="form-group col-md-4 required">
+                    <label asp-for="HasHealthInsuranceId" class="control-label"></label>
+                    <input asp-for="HouseholdMember.HasHealthInsurance.Description" class="form-control required" disabled />
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12">
+            <h2 class="lbl-title">@Html.DisplayNameFor(model => model.Section5) </h2>
+            <hr />
+        </div>
+        <div class="col-md-12 employment">
+            <div class="row">
+                <div class="form-group col-md-4 required">
+                    <label asp-for="HasWorkedInMonthId" class="control-label"></label>
+                    <input asp-for="HouseholdMember.HasWorkedInMonth.Description" class="form-control required" disabled />
+                </div>
+                <div class="form-group col-md-4 working required">
+                    <label asp-for="MonthMainActivityId" class="control-label"></label>
+                    <input asp-for="HouseholdMember.MonthMainActivity.Description" class="form-control required" disabled />
+                </div>
+
+                <div class="form-group col-md-4 working required">
+                    <label asp-for="SectorId" class="control-label"></label>
+                    <input asp-for="HouseholdMember.Sector.Description" class="form-control required" disabled />
+                </div>
+                <div class="form-group col-md-4 working required">
+                    <label asp-for="SectorOther" class="control-label"></label>
+                    <input asp-for="HouseholdMember.SectorOther" class="form-control" disabled />
+                </div>
+                <div class="form-group col-md-4 IsJobSearchingId required">
+                    <label asp-for="IsJobSearchingId" class="control-label"></label>
+                    <input asp-for="HouseholdMember.IsJobSearching.Description" class="form-control required" disabled />
+                </div>
+            </div>
+        </div>
+</form>
+
+@section scripts {
+
+}

@@ -1,0 +1,119 @@
+﻿@model IEnumerable<USR.ViewModels.Registration.AllTeamViewModel>
+
+@{
+    ViewData["Title"] = "Enumeration Teams";
+}
+
+
+
+@section buttons {
+    <partial name="Common/_AddButton"></partial>
+}
+
+<div class="data-table-card card overflow-hidden">
+    <div class="card-body p-0">
+
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.PartnerName)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.TeamName)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.SupervisorNames)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.OutreachOfficerNames)
+                        </th>
+
+
+
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.TotalMembers)
+                        </th>
+
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.EnumeratorNames)
+                        </th>
+
+
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            Actions
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model)
+                    {
+
+                        // Split the enumerator names into a list
+                        var enumeratorNames = item.EnumeratorNamesDisplay?.Split(',')
+                        .Select(name => name.Trim())
+                        .ToList();
+
+
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.PartnerName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.TeamName)
+                            </td>
+                            <td>
+                                @item.SupervisorNamesDisplay
+                            </td>
+                            <td>
+                                @item.OutreachOfficerNamesDisplay
+                            </td>
+
+                            <td>
+                                @item.TotalMembers
+                            </td>
+                            <td class="text-center">
+                                @Html.DropDownList("SelectedEnumerator_" + item.TeamId, // Ensure unique IDs
+                                         new SelectList(enumeratorNames),
+                                         "View  Enumerators",
+                                         new { @class = "form-control" })
+                            </td>
+                            <td class="text-center">
+                                <div class="dropdown min-h-0">
+                                    <button class="btn btn-text btn-text-warning fs-5" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="bi bi-arrow-down-square"></i>
+                                    </button>
+                                    <div class="dropdown-menu shadow-sm border-gray-300 py-0 mt-2">
+                                        <ul class="list-group list-group-flush">
+                                            @* <li>
+                                                <a asp-action="Details" asp-route-id="@item.TeamId" class="dropdown-item">
+                                                    <i class="fa fa-list"></i> Details
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a asp-action="Edit" asp-route-id="@item.TeamId" class="dropdown-item">
+                                                    <i class="fa-solid fa-pencil"></i> Edit
+                                                </a>
+                                            </li> *@
+                                            <li>
+                                                <a asp-action="Members" asp-route-id="@item.TeamId" class="dropdown-item">
+                                                    <i class="fa-solid fa-users"></i> Members
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a asp-action="AssignOutreachOfficers" asp-route-id="@item.TeamId" class="dropdown-item">
+                                                    <i class="fa-solid fa-user-plus"></i> Add Outreach Officers
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

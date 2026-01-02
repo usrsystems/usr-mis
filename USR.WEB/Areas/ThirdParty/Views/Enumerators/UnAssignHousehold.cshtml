@@ -1,0 +1,51 @@
+﻿@model USR.ViewModels.ThirdParty.ThirdPartyViewModel
+
+
+@{
+
+    ViewBag.Title = "UnAssign Household";
+    Layout = "_LayoutPopup";
+}
+<div class="modal-body">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                    <tbody>
+                        <tr>
+                            <th> Applicant Name</th>
+                            <td> @Html.DisplayFor(model => model.EnumeratorAssignedHousehold.ApplicantFullName) </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+    <form asp-action="UnAssignHouseholdConfirmed">
+        <input type="hidden" name="Id" asp-for="Id" />
+        <div class="row">
+            <div class="col-md-12">
+                <div class="row">
+
+                    <div class="col-md-12">
+
+                        <button type="submit" class="btn btn-primary pull-right fs-7 lh-20"> <i class="fa fa-check"></i> UnAssign Household </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+
+    <script type="text/javascript">
+        $(document).on("submit", "form", function (e) {
+            $(this).find("button[type='submit']").each(function () {
+                $(this).addClass("disabled");
+            });
+            $("#progress").removeClass("hidden");
+        });
+    </script>
+
+</div>

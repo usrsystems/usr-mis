@@ -1,0 +1,34 @@
+﻿@model USR.ViewModels.Emails.ApprovedEmail
+
+
+<p>
+    Dear @Model.FirstName,
+</p>
+
+<p>
+    Welcome to @Model.PortalName. Your Account has been approved by @Model.Approver
+</p>
+@if (string.IsNullOrEmpty(Model.UserName)) // Web User
+{
+    <p>
+        The following are your credentials
+        <br />
+        UserName: <strong>@(string.IsNullOrEmpty(Model.UserName) ? Model.To : Model.UserName) </strong>
+        <br />
+        Link: <strong>@Model.PortalLink</strong>
+        Web app (MIS) Link: <strong>@Model.MISLink</strong>
+    </p>
+
+    @if (!string.IsNullOrEmpty(Model.EnumeratorQRCode))
+    {
+        <img src="@Model.EnumeratorQRCode" alt="QR Code" />
+    }
+    else
+    {
+        <p>QR Code could not be generated.</p>
+    }
+}
+else
+{
+    <p> UserName: <strong>@(string.IsNullOrEmpty(Model.UserName) ? Model.To : Model.UserName) </strong></p>
+}

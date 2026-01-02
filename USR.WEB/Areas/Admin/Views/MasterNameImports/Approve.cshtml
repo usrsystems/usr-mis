@@ -1,0 +1,88 @@
+﻿@model GenericImportViewModel
+
+@{
+    ViewBag.Title = "Approve batch";
+    Layout = "_Layout";
+}
+
+<div class="data-table-card card overflow-hidden">
+<div class="card-header bg-white">
+<div class="row">
+    <div class="col-md-12">
+        <table class="table table-condensed table-striped table-hover">
+            <tbody>
+                <tr>
+                    <td>@Html.DisplayNameFor(modelItem => Model.MasterNameImport.Description) </td>
+                    <td colspan="3">@Html.DisplayFor(modelItem => Model.MasterNameImport.Description)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(modelItem => Model.MasterNameImport.FileName) </td>
+                    <td>@Html.DisplayFor(modelItem => Model.MasterNameImport.FileName)</td>
+
+                    <td>@Html.DisplayNameFor(modelItem => Model.MasterNameImport.StatusId) </td>
+                    <td>@Html.DisplayFor(modelItem => Model.MasterNameImport.Status.Description)</td>
+
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(modelItem => Model.MasterNameImport.CreatedById) </td>
+                    <td>@Html.DisplayFor(modelItem => Model.MasterNameImport.CreatedBy.DisplayName)</td>
+                    <td>@Html.DisplayNameFor(modelItem => Model.MasterNameImport.CreatedOn) </td>
+                    <td>@Html.DisplayFor(modelItem => Model.MasterNameImport.CreatedOn)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(modelItem => Model.MasterNameImport.ModifiedById) </td>
+                    <td>@Html.DisplayFor(modelItem => Model.MasterNameImport.ModifiedBy.DisplayName)</td>
+                    <td>@Html.DisplayNameFor(modelItem => Model.MasterNameImport.ModifiedOn) </td>
+                    <td>@Html.DisplayFor(modelItem => Model.MasterNameImport.ModifiedOn)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(modelItem => Model.MasterNameImport.ApprovedById) </td>
+                    <td>@Html.DisplayFor(modelItem => Model.MasterNameImport.ApprovedBy.DisplayName)</td>
+                    <td>@Html.DisplayNameFor(modelItem => Model.MasterNameImport.ApprovedOn) </td>
+                    <td>@Html.DisplayFor(modelItem => Model.MasterNameImport.ApprovedOn)</td>
+                </tr>
+
+                <tr>
+                    <td>@Html.DisplayNameFor(modelItem => Model.MasterNameImport.Notes) </td>
+                    <td colspan="3">@Html.DisplayFor(modelItem => Model.MasterNameImport.Notes)</td>
+                </tr>
+                @if (!string.IsNullOrEmpty(Model.MasterNameImport?.FileName))
+                {
+                    <tr>
+                        <td>@Html.DisplayNameFor(modelItem => Model.MasterNameImport.FileName) </td>
+                        <td colspan="3">
+                            <a href="~/@Configuration["DirectorySettings:VirtualDirectory"]/@Model.MasterNameImport?.FileName"> <i class="fa fa-cloud-download-alt"></i>  Download @Html.DisplayFor(modelItem => Model.MasterNameImport.FileName)</a>
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+    </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+@if (Model.MasterNameImport.Status.Code == "Review")
+{
+    <div class="row">
+        <div class="col-md-12">
+            <h3> Approve the Batch records</h3>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="form-group">
+                <form asp-action="Approve" asp-route-Id="@Model.Id">
+
+
+                    <partial name="Common/_BackToList" />
+                    <button type="submit" class="btn btn-sm mt-3 btn-primary pull-right"> <i class="fa fa-save"></i> Approve </button>
+                </form>
+            </div>
+        </div>
+    </div>
+}

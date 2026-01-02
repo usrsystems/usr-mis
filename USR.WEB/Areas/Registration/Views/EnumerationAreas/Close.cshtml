@@ -1,0 +1,115 @@
+﻿@model USR.ViewModels.Registration.CloseEnumerationAreaVm
+@{
+    Layout = "_Layout";
+    ViewBag.Title = "Enumeration Area Closure Form";
+    var percentage = Model.EstimatedPopulation > 0 ? (Model.TotalHouseholdMembersRegistered * 100.0 / Model.EstimatedPopulation) : 0;
+}
+
+<div class="card">
+    <div class="card-body">
+        <form asp-action="Close" method="post" asp-route-id="@Model.EnumerationArea.Id" enctype="multipart/form-data">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="row row-cols-1 row-cols-md-4 align-items-end">
+                <div class="form-group col">
+                    <label>Enumeration Area Name</label>
+                    <input asp-for="EnumerationArea.Name" class="form-control" readonly />
+                </div>
+                <div class="form-group col">
+                    <label asp-for="EstimatedPopulation"></label>
+                    <input asp-for="EstimatedPopulation" class="form-control" readonly />
+                </div>
+                <div class="form-group col">
+                    <label asp-for="TotalHouseholdsRegistered"></label>
+                    <input id="TotalHouseholdsRegistered" value="@Model.TotalHouseholdsRegistered" class="form-control" readonly />
+                </div>
+                <div class="form-group col">
+                    <label asp-for="TotalHouseholdMembersRegistered"></label>
+                    <input asp-for="TotalHouseholdMembersRegistered" class="form-control" readonly />
+                </div>
+                <div class="form-group col">
+                    <label>Surveyed Population Percentage</label>
+                    <input type="text" id="SurveyedPopulationPercentage" value="@(percentage)%" class="form-control" readonly />
+                </div>
+                <div class="form-group col required">
+                    <label asp-for="SupervisorId" class="control-label"></label>
+                    <span class="text-red font-bold">*</span>
+                    <select asp-for="SupervisorId" class="form-control form-select" asp-items="ViewBag.SupervisorId">
+                        <option value="">None Selected</option>
+                    </select>
+                    <span asp-validation-for="SupervisorId" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-check mt-3">
+                <input asp-for="SupervisorCertification" required class="form-check-input required" />
+                <label asp-for="SupervisorCertification" class="form-check-label">
+                    I certify that I have made every effort to reach all the households in this Enumeration Area and have held a consultation with the local village committee in which we have agreed to close this Enumeration Area for USR data collection.
+                    <span class="text-red font-bold">*</span>
+                </label>
+                <span asp-validation-for="SupervisorCertification" class="text-danger"></span>
+            </div>
+
+            <h5 class="mt-4 mb-3 text-primary">Village Committee Head/Senior Member</h5>
+            <hr class="mt-0" />
+            <div class="row row-cols-1 row-cols-md-4">
+                <div class="form-group col">
+                    <label asp-for="VillageCommitteeHeadFirstName" class="control-label"></label>
+                    <span class="text-red font-bold">*</span>
+                    <input asp-for="VillageCommitteeHeadFirstName" required class="form-control required" />
+                    <span asp-validation-for="VillageCommitteeHeadFirstName" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="VillageCommitteeHeadSecondName" class="control-label"></label>
+                    <span class="text-red font-bold">*</span>
+                    <input asp-for="VillageCommitteeHeadSecondName" required class="form-control required" />
+                    <span asp-validation-for="VillageCommitteeHeadSecondName" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="VillageCommitteeHeadThirdName" class="control-label"></label>
+                    <input asp-for="VillageCommitteeHeadThirdName" class="form-control" />
+                    <span asp-validation-for="VillageCommitteeHeadThirdName" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="VillageCommitteeHeadFourthName" class="control-label"></label>
+                    <input asp-for="VillageCommitteeHeadFourthName" class="form-control" />
+                    <span asp-validation-for="VillageCommitteeHeadFourthName" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="VillageCommitteeHeadIdNumber" class="control-label"></label>
+                    <input asp-for="VillageCommitteeHeadIdNumber" class="form-control" />
+                    <span asp-validation-for="VillageCommitteeHeadIdNumber" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="VillageCommitteeHeadPhoneNumber" class="control-label"></label>
+                    <div class="input-group mb-3">
+                        <span class="input-group-text" id="basic-addon1">+252</span>
+                        <input asp-for="VillageCommitteeHeadPhoneNumber" type="number" class="form-control" />
+                    </div>
+                    <span asp-validation-for="VillageCommitteeHeadPhoneNumber" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-check mt-3 mb-4">
+                <input asp-for="VillageCommitteeHeadCertification" required class="form-check-input required" />
+                <label asp-for="VillageCommitteeHeadCertification" class="form-check-label">
+                    I confirm that I have been consulted by the Supervisor of the USR Team and agree that all reasonable efforts have been made to reach all households in the Community/Village.
+                    <span class="text-red font-bold">*</span>
+                </label>
+                <span asp-validation-for="VillageCommitteeHeadCertification" class="text-danger"></span>
+            </div>
+
+            @* <div class="form-group mt-4">
+                <label asp-for="ThumbprintImage">Thumbprint (Image Upload)</label>
+                <input asp-for="ThumbprintImage" type="file" class="form-control" />
+            </div> *@
+            <div class="d-flex justify-content-between align-items-center " style="width: 100%;">
+                <a asp-action="Details" asp-route-id="@Model.EnumerationArea.Id" class="btn btn-default btn-white">
+                    <i class="fa fa-step-backward"></i> Back to Enumeration Area
+                </a>
+                <button type="submit" id="buttonSave" class="btn btn-primary fs-7 lh-20">
+                    <i class="fa fa-paper-plane"></i> Close Enumeration Area
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

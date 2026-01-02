@@ -1,0 +1,69 @@
+﻿@model ProposedMasterName
+
+@{
+    ViewBag.Title = "Approve proposed names";
+    Layout = "_Layout";
+}
+
+
+<div class="row">
+    <div class="col-md-6">
+        <table class="table table-bordered table-striped">
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.Name)</th>
+                <td>@Html.DisplayFor(model => model.Name)</td>
+            </tr>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.Status)</th>
+                <td>@Html.DisplayFor(model => model.Status.Description)</td>
+            </tr>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.CreatedOn)</th>
+                <td>@Html.DisplayFor(model => model.CreatedOn)</td>
+            </tr>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.CreatedBy)</th>
+                <td>@Html.DisplayFor(model => model.CreatedBy.FullName)</td>
+            </tr>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.ApprovedOn)</th>
+                <td>@Html.DisplayFor(model => model.ApprovedOn)</td>
+            </tr>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.ApprovedBy)</th>
+                <td>@Html.DisplayFor(model => model.ApprovedBy.FullName)</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+@if (Model.Status.Code == "Pending")
+{
+
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="alert alert-info">
+            <strong>title</strong>
+            <p> Update the Status accordingly </p>
+        </div>
+        </div>
+</div>
+
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Approve">
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="StatusId" class="control-label"></label>
+                <select asp-for="StatusId" class="form-control" asp-items="ViewBag.StatusId">
+                    <option> Select </option>
+                </select>
+            </div>
+            <partial name="Common/_SaveFooter" />
+        </form>
+    </div>
+</div>
+
+}

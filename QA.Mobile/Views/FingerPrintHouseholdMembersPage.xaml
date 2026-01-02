@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="QA.Mobile.Views.FingerPrintHouseholdMembersPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:textInputLayout="http://schemas.syncfusion.com/maui/toolkit"
+    Title="FingerPrintHouseholdMembersPage">
+    <ContentPage.Content>
+        <ScrollView>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <VerticalStackLayout
+                    Grid.Row="0"
+                    Padding="5"
+                    BackgroundColor="LightGrey">
+                    <!--<textInputLayout:SfTextInputLayout Hint="Search Household Member" InputViewPadding="6,5,0,5">
+                        <SearchBar
+                            Margin="5,0"
+                            BackgroundColor="White"
+                            FontSize="Medium"
+                            HeightRequest="50"
+                            Placeholder="Search Household Member"
+                            PlaceholderColor="Gray"
+                            SearchCommand="{Binding FilterCommand}"
+                            Text="{Binding FilterParameter, Mode=TwoWay}"
+                            TextColor="Black" />
+                    </textInputLayout:SfTextInputLayout>-->
+
+                        <CollectionView
+                        Margin="1,1,1,1"
+                        EmptyView="No Registered Household Members"
+                        ItemsSource="{Binding HouseholdMembers, Mode=TwoWay}"
+                        RemainingItemsThreshold="20"
+                        SelectedItem="{Binding SelectedMember, Mode=TwoWay}"
+                        SelectionMode="Single">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <SwipeView>
+                                    <VerticalStackLayout>
+                                        <Border
+                                            Margin="5"
+                                            Padding="5"
+                                            BackgroundColor="LightSteelBlue"
+                                            StrokeShape="RoundRectangle 10,10,10,10">
+                                            <VerticalStackLayout Margin="1,1,1,1">
+                                                <HorizontalStackLayout Padding="5">
+                                                    <Image
+                                                     Source="edit_icon.png"
+                                                     WidthRequest="48"
+                                                     HeightRequest="48"
+                                                     Aspect="AspectFit"
+                                                     VerticalOptions="Start" />
+                                                    <Label
+                                                        FontAttributes="Bold"
+                                                        FontSize="16"
+                                                        HorizontalOptions="Start"
+                                                        Text="{Binding MemberFullName}" />
+                                                </HorizontalStackLayout>
+                                                <Grid Margin="5">
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="*" />
+                                                        <RowDefinition Height="*" />
+                                                        <RowDefinition Height="*" />
+                                                        <RowDefinition Height="*" />
+                                                        <RowDefinition Height="*" />
+                                                        <RowDefinition Height="*" />
+                                                        <RowDefinition Height="*" />
+                                                        <RowDefinition Height="*" />
+                                                    </Grid.RowDefinitions>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Label
+                                                        Grid.Row="0"
+                                                        Grid.Column="0"
+                                                        Padding="3"
+                                                        FontAttributes="Bold"
+                                                        FontSize="14"
+                                                        HorizontalOptions="Start"
+                                                        Text="Serial Number:" />
+                                                    <Label
+                                                        Grid.Row="0"
+                                                        Grid.Column="1"
+                                                        Padding="3"
+                                                        FontSize="14"
+                                                        HorizontalOptions="End"
+                                                        Text="{Binding SerialNumber}" />
+
+                                                    <Label
+                                                        Grid.Row="2"
+                                                        Grid.Column="0"
+                                                        Padding="3"
+                                                        FontAttributes="Bold"
+                                                        FontSize="14"
+                                                        HorizontalOptions="Start"
+                                                        Text="First Name:" />
+                                                    <Label
+                                                        Grid.Row="2"
+                                                        Grid.Column="1"
+                                                        Padding="3"
+                                                        FontSize="14"
+                                                        HorizontalOptions="End"
+                                                        Text="{Binding FirstName}" />
+
+                                                    <Label
+                                                        Grid.Row="3"
+                                                        Grid.Column="0"
+                                                        Padding="3"
+                                                        FontAttributes="Bold"
+                                                        FontSize="14"
+                                                        HorizontalOptions="Start"
+                                                        Text="Middle Name:" />
+                                                    <Label
+                                                        Grid.Row="3"
+                                                        Grid.Column="1"
+                                                        Padding="3"
+                                                        FontSize="14"
+                                                        HorizontalOptions="End"
+                                                        Text="{Binding MiddleName}" />
+
+                                                    <Label
+                                                        Grid.Row="4"
+                                                        Grid.Column="0"
+                                                        Padding="3"
+                                                        FontAttributes="Bold"
+                                                        FontSize="14"
+                                                        HorizontalOptions="Start"
+                                                        Text="Last Name:" />
+                                                    <Label
+                                                        Grid.Row="4"
+                                                        Grid.Column="1"
+                                                        Padding="3"
+                                                        FontSize="14"
+                                                        HorizontalOptions="End"
+                                                        Text="{Binding LastName}" />
+
+
+                                                    <Label
+                                                        Grid.Row="5"
+                                                        Grid.Column="0"
+                                                        Padding="3"
+                                                        FontAttributes="Bold"
+                                                        FontSize="14"
+                                                        HorizontalOptions="Start"
+                                                        Text="Fourth Name:" />
+                                                    <Label
+                                                        Grid.Row="5"
+                                                        Grid.Column="1"
+                                                        Padding="3"
+                                                        FontSize="14"
+                                                        HorizontalOptions="End"
+                                                        Text="{Binding OtherNames}" />
+
+                                                    <Label
+                                                        Grid.Row="6"
+                                                        Grid.Column="0"
+                                                        Padding="3"
+                                                        FontAttributes="Bold"
+                                                        FontSize="14"
+                                                        HorizontalOptions="Start"
+                                                        Text="ID Number:" />
+                                                    <Label
+                                                        Grid.Row="6"
+                                                        Grid.Column="1"
+                                                        Padding="3"
+                                                        FontSize="14"
+                                                        HorizontalOptions="End"
+                                                        Text="{Binding IdentityNumber}" />
+
+                                                    <Label
+                                                        Grid.Row="7"
+                                                        Grid.Column="0"
+                                                        Padding="3"
+                                                        FontAttributes="Bold"
+                                                        FontSize="14"
+                                                        HorizontalOptions="Start"
+                                                        Text="Sex :" />
+                                                    <Label
+                                                        Grid.Row="7"
+                                                        Grid.Column="1"
+                                                        Padding="3"
+                                                        FontSize="14"
+                                                        HorizontalOptions="End"
+                                                        Text="{Binding Sex.Description}" />
+
+
+                                                </Grid>
+                                            </VerticalStackLayout>
+                                        </Border>
+                                    </VerticalStackLayout>
+                                </SwipeView>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+            </Grid>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

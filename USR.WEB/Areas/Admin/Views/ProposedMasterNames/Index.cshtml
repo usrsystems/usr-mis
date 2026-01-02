@@ -1,0 +1,104 @@
+﻿@model MasterNamesListViewModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form asp-action="Index" class="form-paginated filter-form">
+            <div class="col-md-12">
+                <div class="panel panel-primary">
+                    <div class="panel-body">
+                        <div class="filter-cont">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <label asp-for="Name" class="form-label text-gray-800 fs-7 fw-medium lh-20 mb-2"> </label>
+                                    <input type="text" class="form-control" asp-for="Name" />
+                                </div>
+                                <div class="col-md-3">
+                                    <label asp-for="PageSize" class="form-label text-gray-800 fs-7 fw-medium lh-20 mb-2"></label>
+                                    <select class="form-select form-control" asp-items="@ViewBag.PageSize" asp-for="PageSize">
+                                    </select>
+                                </div>
+                                <partial name="Common/_FilterButtons" />
+                                <input type="hidden" name="Page" id="pagination-page" value="1" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-auto"> </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table id="table-filter" class="data-table-card-table table mb-3">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ProposedMasterName.Name)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ProposedMasterName.CreatedOn)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ProposedMasterName.CreatedById)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ProposedMasterName.StatusId)
+                        </th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.ProposedMasterNames)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CreatedOn)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CreatedBy.FullName)
+                            </td>
+                            <td>
+                                @if (item.Status.Code == "Approved")
+                                {
+                                    <span class="badge rounded-pill text-bg-success"> @Html.DisplayFor(modelItem => item.Status.Description)</span>
+                                }
+                                else
+                                {
+                                    <span class="badge rounded-pill text-bg-warning"> @Html.DisplayFor(modelItem => item.Status.Description)</span>
+                                }
+                            </td>
+                            <td>
+                                @if (item.Status.Code == "Pending")
+                                {
+                                    <a asp-action="Approve" class="btn btn-sm btn-primary" asp-route-id="@item.Id"> <i class="fa fa-check-circle"></i> </a>
+
+                                    <a asp-action="Edit" class="btn btn-sm btn-primary" asp-route-id="@item.Id"> <i class="fa fa-pencil"></i> </a>
+
+                                    <a asp-action="Delete" class="btn btn-sm btn-danger" asp-route-id="@item.Id"> <i class="fa fa-times-circle"></i> </a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer px-6 py-3 bg-white">
+            <div class="data-table-card-table-pagination">
+                <div class="row">
+                    <div class="col-md-12">
+                        Page @(Model.ProposedMasterNames.PageCount < Model.ProposedMasterNames.PageNumber ? 0 : Model.ProposedMasterNames.PageNumber) of @Model.ProposedMasterNames.PageCount, Showing @(((Model.ProposedMasterNames.PageNumber - 1) * Model.ProposedMasterNames.PageSize) + @Model.ProposedMasterNames.Count) of @Model.ProposedMasterNames.TotalItemCount
+                        @Html.PagedListPager(Model.ProposedMasterNames, page => Url.Action("Index", new { page = page }))
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

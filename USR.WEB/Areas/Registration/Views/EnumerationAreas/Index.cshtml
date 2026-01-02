@@ -1,0 +1,294 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@using USR.WEB.Areas.Registration.Controllers
+@model USR.ViewModels.Registration.EnumerationAreasListVm
+
+
+@inject IViewLocalizer Localizer
+@{
+    ViewData["Title"] = "Enumeration Areas";
+    var plan = Model.RegistrationPlanDistrict.RegistrationPlanState.RegistrationPlan;
+    ViewData["Subtitle"] = $"Plan: {plan.Name}";
+    var userProfile = User.FindFirst("UserProfile")?.Value ?? string.Empty;
+    var progress = Model.TotalCommunitiesInDistrict > 0 ? (int)Math.Round((double)Model.TotalCommunitiesCovered / (double)Model.TotalCommunitiesInDistrict * 100, MidpointRounding.AwayFromZero) : 0;
+    string colorCode = "bg-danger";
+    if (progress > 66)
+        colorCode = "bg-success";
+    else if (progress > 33)
+        colorCode = "bg-warning";
+
+    string DeviationColorCode(int devValue)
+    {
+        if (devValue < 15) return "text-bg-success";
+        else return "text-bg-warning";
+    }
+}
+@section Buttons {
+    @if (userProfile.Contains("ENUMERATION AREAS:ENTRY"))
+    {
+        <a asp-action="AddEnumerationArea" asp-route-id="@Model.Id" class="btn btn-primary  modal-link"><i class="fa fa-add"></i> Add Enumeration Areas</a>
+    }
+}
+<div class="card p-4 col-md-5 flex flex-column gap-2 mb-2">
+    <div class="fw-medium">Communities Added / Total Communities in District</div>
+    <div class="progress">
+        <div class="progress-bar @(colorCode)" role="progressbar" style="width: @(progress)%" aria-valuenow="@progress" aria-valuemin="0" aria-valuemax="100"></div>
+    </div>
+    <small class="align-self-end">@(Model.TotalCommunitiesCovered) / @Model.TotalCommunitiesInDistrict</small>
+</div>
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table id="table-filter" class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col" style="width:30px">Name</th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">District</th>
+                        @if (User.GetPartnerType() != "QUALITYASSURANCE")
+                        {
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">Data Collection Start Date</th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">Data Collection End Date</th>
+                        }
+                        @if (User.GetPartnerType() != "DATACOLLECTION")
+                        {
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">QA Start Date</th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">QA End Date</th>
+                        }
+                      
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">Estimated Household Population</th>           
+                        @if (User.GetPartnerType() != "QUALITYASSURANCE")
+                        {
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">Proposed No of Teams</th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">Current No of Teams</th>
+                        }
+                        @if (User.GetPartnerType() != "DATACOLLECTION" && userProfile.Contains("VIEW QA TEAMS"))
+                        {
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">Proposed No of QA Teams</th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">Current No of QA Teams</th>
+                        }
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">Status</th>
+
+
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">Security Status</th>
+                        
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">Actions</th>
+                        
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @if (Model.EnumerationAreas != null && Model.EnumerationAreas.Any())
+                    {
+                        foreach (var ea in Model.EnumerationAreas)
+                        {
+                            var estimatedPopulation = ea.EstimatedPopulation;
+                            var proposedTeams = ea.ProposedNoOfDataCollectionTeams;
+
+                            DateTime? SelectedStartDate = ea.StartDate;
+                            DateTime? SelectedEndDate = ea.EndDate;
+
+                            int enumerationDays = 0;
+                            bool isDaysGiven = false;
+
+                            if (SelectedStartDate.HasValue && SelectedEndDate.HasValue)
+                            {
+                                enumerationDays = (SelectedEndDate.Value - SelectedStartDate.Value).Days;
+                                isDaysGiven = true;
+                            }
+                            else
+                            {
+                                // Use default values if start or end date is null
+                                enumerationDays = 35; // Default to 35 days if no date range is provided
+                            }
+
+                            // Calculate days needed based on estimated population
+                            var daysNeeded = Math.Ceiling(estimatedPopulation / 80.0);
+
+                            // Calculate teams needed based on the number of days and available enumeration days
+                            var teamsNeeded = Math.Ceiling(daysNeeded / enumerationDays);
+
+                            // Calculate deviation based on the provided or default values
+                            var deviationPercentage = 0.0;
+
+                            if (teamsNeeded > 0) // Prevent division by zero
+                            {
+                                deviationPercentage = Math.Abs(((teamsNeeded - proposedTeams) / (double)teamsNeeded) * 100);
+                            }
+
+                            // Output values or use them as needed
+
+                            // Output values or use them as needed
+
+
+                            <tr>
+                                @* <td>@Html.DisplayFor(i => ea.State)</td>
+                                <td>@Html.DisplayFor(i => ea.Region)</td> *@
+                                <td>
+                                    <a asp-action="Details" class="dropdown-item link" asp-route-id="@ea.EnumerationAreaId">
+                                        @Html.DisplayFor(i => ea.Name)
+                                    </a>
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(i => ea.District)
+                                </td>
+                                @if (User.GetPartnerType() != "QUALITYASSURANCE")
+                                {
+                                    <td>@ea.StartDate?.ToString("dd/MM/yyyy")</td>
+                                    <td>@ea.EndDate?.ToString("dd/MM/yyyy")</td>
+                                }
+                                @if (User.GetPartnerType() != "DATACOLLECTION")
+                                {
+                                    <td>@Html.DisplayFor(i => ea.QAStartDate)</td>
+                                    <td>@Html.DisplayFor(i => ea.QAEndDate)</td>
+                                }
+                                @* <td>@Html.DisplayFor(i => ea.Partner)</td>
+                                <td>@Html.DisplayFor(i => ea.QAPartner)</td> *@
+                                <td>
+                                    @if (ea.EstimatedPopulation<5000)
+                                    {
+                                        var HHPopulationNumber = ea.EstimatedPopulation;
+                                        <div style="display: flex; align-items: center;">
+                                            <span>@HHPopulationNumber</span>
+                                            <span class="badge rounded-pill  text-bg-danger" style="margin-left: 5px;">Merge</span>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        @Html.DisplayFor(i => ea.EstimatedPopulation)
+                                    }
+                                </td>
+                                @if (User.GetPartnerType() != "QUALITYASSURANCE")
+                                {
+                                    <td>@Html.DisplayFor(i => ea.ProposedNoOfDataCollectionTeams)</td>
+                                    <td>@Html.DisplayFor(i => ea.NoOfDataCollectionTeams)</td>
+                                }
+                                @if (User.GetPartnerType() != "DATACOLLECTION" && userProfile.Contains("VIEW QA TEAMS"))
+                                {
+                                    <td>@Html.DisplayFor(i => ea.ProposedNoOfQATeams)</td>
+                                    <td>@Html.DisplayFor(i => ea.NoOfQualityAssuranceTeams)</td>
+                                }
+
+                                <td>
+                                    <span class="badge rounded-pill @EnumerationAreaUtils.StatusColorCode(ea.Status)">
+                                        @ea.Status
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="badge rounded-pill @EnumerationAreaUtils.EnumeratorSecurityStatusBg(ea.SecurityStatusCode)">
+                                        <i class="@EnumerationAreaUtils.EnumeratorSecurityStatusIcon(ea.SecurityStatusCode)"></i> @ea.SecurityStatus
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    <div class="dropdown min-h-0">
+                                        <button class="btn btn-text btn-text-warning fs-5" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-arrow-down-square"></i></button>
+                                        <div class="dropdown-menu shadow-sm border-gray-300 py-0 mt-2">
+                                            <ul class="list-group list-group-flush">
+                                                <li>
+                                                    <a asp-action="Details" class="dropdown-item" asp-route-id="@ea.EnumerationAreaId"><i class="fa fa-eye"></i> View Details</a>
+                                                </li>
+                                                @if (userProfile.Contains("ENUMERATION AREAS:MODIFIER"))
+                                                {
+                                                    <li>
+                                                        <a asp-action="Edit" class="dropdown-item modal-link" asp-route-id="@ea.EnumerationAreaId"><i class="fa fa-edit"></i> Edit Enumeration Area</a>
+                                                    </li>
+                                                }
+
+                                                <li>
+                                                    @if (ea.SecurityStatus != "Do Not Visit" && userProfile.Contains("ENUMERATION AREAS:ASSIGN DATA COLLECTION TEAMS") && ea.Status != "Closed")
+                                                    {
+                                                        <li>
+                                                            <a asp-area="Registration"
+                                                               asp-controller="EnumerationAreas"
+                                                               asp-action="AssignTeamsModal"
+                                                               asp-route-id="@ea.EnumerationAreaId"
+                                                               asp-route-TeamType="DataCollection"
+                                                               class="dropdown-item modal-link">
+                                                                <i class="fa-solid fa-list"></i> Assign Enumeration Teams
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a asp-area="Registration"
+                                                               asp-controller="EnumerationAreas"
+                                                               asp-action="Teams"
+                                                               asp-route-id="@ea.EnumerationAreaId"
+                                                               asp-route-TeamType="DataCollection"
+                                                               class="dropdown-item modal-link">
+                                                                <i class="fa-solid fa-list"></i> Manage Enumeration Teams
+                                                            </a>
+                                                        </li>
+                                                    }
+                                                    @if (ea.SecurityStatus != "Do Not Visit" && userProfile.Contains("ENUMERATION AREAS:ASSIGN QA TEAMS"))
+                                                    {
+                                                        <li>
+                                                            <a asp-area="Registration"
+                                                               asp-controller="EnumerationAreas"
+                                                               asp-action="AssignTeamsModal"
+                                                               asp-route-id="@ea.EnumerationAreaId"
+                                                               asp-route-TeamType="QualityAssurance"
+                                                               class="dropdown-item modal-link">
+                                                                <i class="fa-solid fa-list"></i> Assign QA Teams
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a asp-area="Registration"
+                                                               asp-controller="EnumerationAreas"
+                                                               asp-action="Teams"
+                                                               asp-route-id="@ea.EnumerationAreaId"
+                                                               asp-route-TeamType="QualityAssurance"
+                                                               class="dropdown-item modal-link">
+                                                                <i class="fa-solid fa-list"></i> Manage QA Teams
+                                                            </a>
+                                                        </li>
+                                                    }
+                                                    @if (userProfile.Contains("ENUMERATION AREAS:MODIFIER QA"))
+                                                    {
+                                                        <li>
+                                                            <a asp-action="QAEdit" class="dropdown-item modal-link" asp-route-id="@ea.EnumerationAreaId"><i class="fa fa-edit"></i> Edit QA Enumeration Area</a>
+                                                        </li>
+                                                    }
+                                                    @if (userProfile.Contains("ENUMERATION AREAS:UPDATE SECURITY STATUS"))
+                                                    {
+                                                        <li>
+                                                            <a asp-action="EditSecurityStatus" class="dropdown-item modal-link" asp-route-id="@ea.EnumerationAreaId"><i class="fa fa-edit"></i> Update Security Status</a>
+                                                        </li>
+                                                    }
+                                                @if (userProfile.Contains("ENUMERATION AREAS:CLOSE REGISTRATION") && ea.Status != "Closed")
+                                                {
+                                                    <li>
+                                                        <a asp-action="Close" class="dropdown-item" asp-route-id="@ea.EnumerationAreaId"><i class="fa-solid fa-xmark"></i> Close Enumeration Area</a>
+                                                    </li>
+                                                }
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr><td colspan="11" class="text-center">No enumeration areas found.</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12 d-flex">
+                    <span class="flex-grow-1">Page @(Model.EnumerationAreas.PageCount < Model.EnumerationAreas.PageNumber ? 0 : Model.EnumerationAreas.PageNumber) of @Model.EnumerationAreas.PageCount, Showing @(((Model.EnumerationAreas.PageNumber - 1) * Model.EnumerationAreas.PageSize) + Model.EnumerationAreas.Count) of @Model.EnumerationAreas.TotalItemCount</span>
+                    <div class="col-1 ms-5">
+                        <label asp-for="PageSize" class="control-label"></label>
+                        <select asp-for="PageSize" class="form-control form-select auto-page-size" asp-items="ViewBag.PageSize">
+                        </select>
+                        <span asp-validation-for="PageSize" class="text-danger"></span>
+                    </div>
+                    @Html.PagedListPager(Model.EnumerationAreas, page => Url.Action("EnumerationAreas", new { page, id = Context.Request.Query["id"], pageSize = ViewBag.PageSize }))
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<a asp-controller="RegistrationPlans" asp-action="Districts" asp-route-id="@Model.RegistrationPlanDistrict.RegistrationPlanStateId" class="btn btn-default"><i class="fa fa-arrow-circle-left"></i> Back to Districts</a>

@@ -1,0 +1,45 @@
+﻿@model USR.Business.Models.CommunityValidation
+
+@{
+    ViewData["Title"] = @Localizer["Generate Community Validation Lists"];
+}
+<div class="card">
+    <div class="card-body">
+        <form asp-action="Create">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="row row-cols-1 row-cols-md-2">
+                <div class="form-group col required">
+                    <label asp-for="StateId" class="control-label"></label>
+                    <select asp-for="StateId" class="form-control  get-data required get-regions" asp-items="ViewBag.StateId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="RegionId" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="RegionId" class="control-label"></label>
+                    <select asp-for="RegionId" class="form-control form-select get-data get-districts" asp-items="ViewBag.RegionId">
+                        <option value="">All</option>
+                    </select>
+                    <span asp-validation-for="RegionId" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="DistrictId" class="control-label"></label>
+                    <select asp-for="DistrictId" class="form-control form-select get-data get-communities" asp-items="ViewBag.DistrictId">
+                        <option value="">All</option>
+                    </select>
+                    <span asp-validation-for="DistrictId" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="CommunityId" class="control-label"></label>
+                    <select asp-for="CommunityId" class="form-control form-select get-data" asp-items="ViewBag.CommunityId">
+                        <option value="">All</option>
+                    </select>
+                    <span asp-validation-for="CommunityId" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <partial name="Common/_SaveFooter" />
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

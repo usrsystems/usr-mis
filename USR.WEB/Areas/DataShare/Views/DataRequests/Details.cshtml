@@ -1,0 +1,1870 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model USR.ViewModels.PartnerDataRequest.DataRequestViewModel
+@inject IViewLocalizer Localizer
+@{
+    Layout = "_Layout";
+    var title = $"Data Request - {Model.Partner.PartnerName}";
+    ViewData["Title"] = @title;
+}
+
+
+<div class="card">
+    <div class="card-body">
+        <div class="col-md-12">
+            <form id="formDataRequest" class="form-filter" asp-action="Create">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="col-md-12">
+                    <div class="row py-5 border-bottom border-gray-30">
+                        <h5>Data Format</h5>
+                        <section>
+                            <div class="col-md-12">
+                                <div class="form-group row required">
+                                    <div class="form-group col-md-4 required">
+                                        <label asp-for="DataTypeId" class="form-label fs-7 fw-semibold lh-20"></label>
+                                        <div class="select2-purple">
+                                            <select asp-for="DataTypeId" id="DataTypeId" name="DataTypeId" class="form-control form-select required" asp-items="ViewBag.DataTypeId" required>
+                                                <option value=" ">Select Data Type</option>
+                                            </select>
+                                            <span asp-validation-for="DataTypeId" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <label asp-for="DataFormatId" class="form-label fs-7 fw-semibold lh-20"></label>
+                                        <select asp-for="DataFormatId" id="DataFormatId" name="DataFormatId" class="form-control form-select required" asp-items="ViewBag.DataFormatId" required>
+                                            <option value="">Select Data Format</option>
+                                        </select>
+                                        <span asp-validation-for="DataFormatId" class="text-danger"></span>
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <label asp-for="DataUrgencyId" class="form-label fs-7 fw-semibold lh-20"></label>
+                                        <select asp-for="DataUrgencyId" id="DataUrgencyId" name="DataUrgencyId" class="form-control form-select required" asp-items="ViewBag.DataUrgencyId" required>
+                                            <option value="">Select Data Urgency</option>
+                                        </select>
+                                        <span asp-validation-for="DataUrgencyId" class="text-danger"></span>
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <label asp-for="ExludePreviousHouseholdsId" class="form-label fs-7 fw-semibold lh-20"></label>
+                                        <select asp-for="ExludePreviousHouseholdsId" id="ExludePreviousHouseholdsId" name="ExludePreviousHouseholdsId" class="form-control form-select required" asp-items="ViewBag.ExludePreviousHouseholdsId" required>
+                                            <option value="">Select Option </option>
+                                        </select>
+                                        <span asp-validation-for="ExludePreviousHouseholdsId" class="text-danger"></span>
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <label asp-for="WelfareScoreExpressionId" class="form-label fs-7 fw-semibold lh-20"></label>
+                                        <select asp-for="WelfareScoreExpressionId" id="WelfareScoreExpressionId" name="WelfareScoreExpressionId" class="form-control form-select" asp-items="ViewBag.WelfareScoreExpressionId">
+                                            <option value=" ">Select Score Experssion</option>
+                                        </select>
+                                        <span asp-validation-for="WelfareScoreExpressionId" class="text-danger"></span>
+                                    </div>
+                                    <div class="form-group col-md-4 hidden" id="WelfareScoresdiv">
+                                        <label asp-for="WelfareScore" class="form-label fs-7 fw-semibold lh-20"></label>
+                                        <input asp-for="WelfareScore" id="WelfareScore" name="WelfareScore" class="form-control" />
+                                        <span asp-validation-for="WelfareScore" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-sm-4 d-none" id="WelfareScore2div">
+                                        <label asp-for="WelfareScore2" class="form-label fs-7 fw-semibold lh-20"></label>
+                                        <input asp-for="WelfareScore2" id="WelfareScore2" name="WelfareScore2" class="form-control" />
+                                        <span asp-validation-for="WelfareScore2" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="row py-5 border-bottom border-gray-30">
+                        <div class="col-md-6 my-2" style="background-color: #4189DD">
+                            <h5 class="form-label fs-7 fw-semibold lh-20" style="color:white">Data Request Filters</h5>
+                        </div>
+                        <div class="col-md-6 my-2" style="background-color: #4189DD">
+                            <h5 class="form-label fs-7 fw-semibold lh-20" style="color:white">Data Request Columns Display</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="col-md-12">
+                                <h5 class="lbl-title">Geographical Information</h5>
+                                <hr style="margin-top:0;" />
+                            </div>
+                            <section>
+                                <div class="form-group row row-cols-1 row-cols-md-2">
+                                    <div class="col form-group">
+                                        <label asp-for="StateIds" class="control-label"></label>
+                                        <select asp-for="StateIds" multiple class="form-control form-select multiple get-multipleregions" id="StateId" asp-items="ViewBag.StateId">
+                                        </select>
+                                    </div>
+                                    <div class="col form-group">
+                                        <label asp-for="RegionIds" class="control-label"></label>
+                                        <select asp-for="RegionIds" multiple class="form-control form-select multiple get-multipledistricts" id="RegionId" asp-items="ViewBag.RegionId">
+                                        </select>
+                                    </div>
+                                    <div class="col form-group">
+                                        <label asp-for="DistrictIds" class="control-label"></label>
+                                        <select asp-for="DistrictIds" multiple class="form-control form-select multiple get-multiplecommunities" id="DistrictId" asp-items="ViewBag.DistrictId">
+                                        </select>
+                                    </div>
+                                    <div class="col form-group">
+                                        <label asp-for="CommunityIds" class="control-label"></label>
+                                        <select asp-for="CommunityIds" multiple class="form-control form-select multiple " id="CommunityId" asp-items="ViewBag.CommunityId">
+                                        </select>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                        <!-- Report Columns Section -->
+                        <div class="col-md-6">
+                            <div class="col-md-12">
+                                <div class="col-md-6">
+                                    <h5 class="lbl-title pull-left">Report Columns</h5>
+                                </div>
+                                <hr style="margin-top:0;" />
+                            </div>
+                            <section>
+                                <div class="form-group row">
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" class="checkbox" id="State" value="State" size="1"
+                                            @(Model.SelectedColumns?.Contains("State") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="State">
+                                                State Name
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" class="checkbox" id="Region" value="Region" size="1"
+                                            @(Model.SelectedColumns?.Contains("Region") == true ? "checked" : "")>
+
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="RegionName">
+                                                Region Name
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" class="checkbox" id="District" value="District" size="1"
+                                            @(Model.SelectedColumns?.Contains("District") == true ? "checked" : "")>
+
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="DistrictName">
+                                                District Name
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" class="checkbox" id="CommunityName" value="CommunityName" size="1"
+                                            @(Model.SelectedColumns?.Contains("CommunityName") == true ? "checked" : "")>
+
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="VillageName">
+                                                Village Name
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-6 mb-3" style="border-right: 1px solid #ddd;">
+                            <div class="col-md-12">
+                                <h5 class="lbl-title">Household Members</h5>
+                                <hr style="margin-top:0;" />
+                            </div>
+                            <section class="form-group row">
+                                <div class="form-group col-md-6">
+                                    <label asp-for="IdentityTypeId" class="form-label fs-7 fw-semibold lh-20">Type of ID</label>
+                                    <select asp-for="IdentityTypeId" class="form-control form-select" asp-items="ViewBag.IdentityTypeId">
+                                        <option value="0">All</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label asp-for="SexId" class="form-label fs-7 fw-semibold lh-20">Sex</label>
+                                    <select asp-for="SexId" class="form-control form-select" asp-items="ViewBag.SexId">
+                                        <option value="0">All</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label asp-for="ApplicantRelationshipId" class="form-label fs-7 fw-semibold lh-20"></label>
+                                    <select asp-for="ApplicantRelationshipId" class="form-control form-select" asp-items="ViewBag.ApplicantRelationshipId">
+                                        <option value="0">All</option>
+                                    </select>
+                                    <span asp-validation-for="ApplicantRelationshipId" class="text-danger"></span>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label asp-for="HasAlternatePhoneId" class="form-label fs-7 fw-semibold lh-20">Has Alternate Phone Number</label>
+                                    <select asp-for="HasAlternatePhoneId" class="form-control form-select" asp-items="ViewBag.HasAlternatePhoneId">
+                                        <option value="0">All</option>
+                                    </select>
+                                    <span asp-validation-for="HasAlternatePhoneId" class="text-danger"></span>
+                                </div>
+
+                                <div class="form-group col-md-6">
+                                    <label asp-for="WhoOwnsAlternatePhoneId" class="form-label fs-7 fw-semibold lh-20">Who Owns the Alternate Phone Number?</label>
+                                    <select asp-for="WhoOwnsAlternatePhoneId" class="form-control form-select" asp-items="ViewBag.WhoOwnsAlternatePhoneId">
+                                        <option value="0">All</option>
+                                    </select>
+                                    <span asp-validation-for="WhoOwnsAlternatePhoneId" class="text-danger"></span>
+                                </div>
+
+                                <div class="form-group col-md-6">
+                                    <label asp-for="ApplicantHouseholdHeadId" class="form-label fs-7 fw-semibold lh-20"></label>
+                                    <select asp-for="ApplicantHouseholdHeadId" class="form-control form-select" asp-items="ViewBag.ApplicantHouseholdHeadId">
+                                        <option value="0">All</option>
+                                    </select>
+                                    <span asp-validation-for="ApplicantHouseholdHeadId" class="text-danger"></span>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label asp-for="NoOfHouseholdMembers" class="form-label fs-7 fw-semibold lh-20">Number of Household Members</label>
+                                    <input asp-for="NoOfHouseholdMembers" id="NoOfHouseholdMembers" name="NoOfHouseholdMembers" class="form-control" />
+                                    <span asp-validation-for="NoOfHouseholdMembers" class="text-danger"></span>
+                                </div>
+
+                                <div class="form-group col-md-6">
+                                    <label asp-for="RelationshipId" class="form-label fs-7 fw-semibold lh-20">Relationship to HH Head</label>
+                                    <select asp-for="RelationshipId" class="form-control form-select" asp-items="ViewBag.RelationshipId">
+                                        <option value="0">All</option>
+                                    </select>
+                                    <span asp-validation-for="RelationshipId" class="text-danger"></span>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label asp-for="IsMotherResidentId" class="form-label fs-7 fw-semibold lh-20">Mother resides in HH</label>
+                                    <select asp-for="IsMotherResidentId" class="form-control " asp-items="ViewBag.IsMotherResidentId">
+                                        <option value="0">All</option>
+                                    </select>
+                                    <span asp-validation-for="IsMotherResidentId" class="text-danger"></span>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label asp-for="IsFatherResidentId" class="form-label fs-7 fw-semibold lh-20">Father resides in HH</label>
+                                    <select asp-for="IsFatherResidentId" class="form-control form-select" asp-items="ViewBag.IsFatherResidentId">
+                                        <option value="0">All</option>
+                                    </select>
+                                    <span asp-validation-for="IsFatherResidentId" class="text-danger"></span>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label asp-for="MaritalStatusId" class="form-label fs-7 fw-semibold lh-20">Marital Status</label>
+                                    <select asp-for="MaritalStatusId" class="form-control form-select required" asp-items="ViewBag.MaritalStatusId">
+                                        <option value="0">All</option>
+                                    </select>
+                                    <span asp-validation-for="MaritalStatusId" class="text-danger"></span>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label asp-for="Age" class="form-label fs-7 fw-semibold lh-20"></label>
+                                    <input asp-for="Age" id="Age" name="Age" type="number" class="form-control" />
+                                    <span asp-validation-for="Age" class="text-danger"></span>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label asp-for="ResidesInCommunityId" class="form-label fs-7 fw-semibold lh-20"></label>
+                                    <select asp-for="ResidesInCommunityId" class="form-control form-select" asp-items="ViewBag.ResidesCommunityId">
+                                        <option value="0">All</option>
+                                    </select>
+                                    <span asp-validation-for="ResidesInCommunityId" class="text-danger"></span>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label asp-for="ResidesCommunityDurationId" class="form-label fs-7 fw-semibold lh-20"></label>
+                                    <select asp-for="ResidesCommunityDurationId" class="form-control form-select" asp-items="ViewBag.ResidesCommunityDurationId">
+                                        <option value="0">All</option>
+                                    </select>
+                                    <span asp-validation-for="ResidesCommunityDurationId" class="text-danger"></span>
+                                </div>
+
+                                <div class="form-group col-md-6">
+                                    <label asp-for="MemberConsentBiometricId" class="form-label fs-7 fw-semibold lh-20">Member gave consent to Biometric?</label>
+                                    <select asp-for="MemberConsentBiometricId" class="form-control form-select" asp-items="ViewBag.MemberConsentBiometricId">
+                                        <option value="0">All</option>
+                                    </select>
+                                    <span asp-validation-for="MemberConsentBiometricId" class="text-danger"></span>
+                                </div>
+
+                                <div class="form-group col-md-6">
+                                    <label asp-for="BiometricConsentReasonsId" class="form-label fs-7 fw-semibold lh-20">Member Biometric decline reasons?</label>
+                                    <select asp-for="BiometricConsentReasonsId" class="form-control form-select" asp-items="ViewBag.BiometricConsentReasonsId">
+                                        <option value="0">All</option>
+                                    </select>
+                                    <span asp-validation-for="BiometricConsentReasonsId" class="text-danger"></span>
+                                </div>
+
+                                <div class="form-group col-md-6">
+                                    <label asp-for="MemberNominatedasAlternateHHHeadId" class="form-label fs-7 fw-semibold lh-20">Member Nominated as Alternate Household Head</label>
+                                    <select asp-for="MemberNominatedasAlternateHHHeadId" class="form-control form-select" asp-items="ViewBag.MemberNominatedasAlternateHHHeadId">
+                                        <option value="0">All</option>
+                                    </select>
+                                    <span asp-validation-for="MemberNominatedasAlternateHHHeadId" class="text-danger"></span>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label asp-for="IsApplicantHouseholdMemberId" class="form-label fs-7 fw-semibold lh-20"></label>
+                                    <select asp-for="IsApplicantHouseholdMemberId" class="form-control form-select" asp-items="ViewBag.IsApplicantHouseholdMemberId">
+                                        <option value="0">All</option>
+                                    </select>
+                                    <span asp-validation-for="IsApplicantHouseholdMemberId" class="text-danger"></span>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label asp-for="AgeInMonths" class="form-label fs-7 fw-semibold lh-20">Member Age in Months</label>
+                                    <input asp-for="AgeInMonths" id="AgeInMonths" type="number" name="AgeInMonths" class="form-control" />
+                                    <span asp-validation-for="AgeInMonths" class="text-danger"></span>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label asp-for="AgeInYears" class="form-label fs-7 fw-semibold lh-20">Member Age in Years</label>
+                                    <input asp-for="AgeInYears" id="AgeInYears" type="number" name="AgeInYears" class="form-control" />
+                                    <span asp-validation-for="AgeInYears" class="text-danger"></span>
+                                </div>
+
+                            </section>
+                        </div>
+
+                        <!-- Report Columns Section -->
+                        <div class="col-md-6" id="diplaycolumns1">
+                            <div class="col-md-12 mb-3">
+                                <h5 class="lbl-title">Report Columns</h5>
+                                <hr style="margin-top:0;" />
+                            </div>
+                            <section>
+                                <div class="form-group row">
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="WelfareScore" class="checkbox" value="WelfareScore"
+                                            @(Model.SelectedColumns?.Contains("WelfareScore") == true ? "checked" : "") />
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="WelfareScore">
+                                                WelfareScore
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="SerialNumber" class="checkbox" value="SerialNumber"
+                                            @(Model.SelectedColumns?.Contains("SerialNumber") == true ? "checked" : "") />
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="SerialNumber">
+                                                SRN
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="ApplicantFirstName" class="checkbox" value="ApplicantFirstName"
+                                            @(Model.SelectedColumns?.Contains("ApplicantFirstName") == true ? "checked" : "") />
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="ApplicantFirstName">
+                                                Applicant First Name
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="ApplicantMiddleName" class="checkbox" value="ApplicantMiddleName"
+                                            @(Model.SelectedColumns?.Contains("ApplicantMiddleName") == true ? "checked" : "") />
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="ApplicantMiddleName">
+                                                Applicant Middle Name
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="ApplicantLastName" class="checkbox" value="ApplicantLastName"
+                                            @(Model.SelectedColumns?.Contains("ApplicantLastName") == true ? "checked" : "") />
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="ApplicantLastName">
+                                                Applicant Last Name
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="ApplicantFourthName" class="checkbox" value="ApplicantFourthName"
+                                            @(Model.SelectedColumns?.Contains("ApplicantFourthName") == true ? "checked" : "") />
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="ApplicantFourthName">
+                                                Applicant Fourth Name
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="IdentityType" class="checkbox" value="IdentityType"
+                                            @(Model.SelectedColumns?.Contains("IdentityType") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="IdentityTypeId">
+                                                Member Type of ID
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="IdentityNumber" class="checkbox" value="IdentityNumber"
+                                            @(Model.SelectedColumns?.Contains("IdentityNumber") == true ? "checked" : "") />
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="IdentityNumber">
+                                                Identity Number
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="MemberFirstName" class="checkbox" value="MemberFirstName"
+                                            @(Model.SelectedColumns?.Contains("MemberFirstName") == true ? "checked" : "") />
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="MemberFirstName">
+                                                Member First Name
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="MemberMiddleName" class="checkbox" value="MemberMiddleName"
+                                            @(Model.SelectedColumns?.Contains("MemberMiddleName") == true ? "checked" : "") />
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="MemberMiddleName">
+                                                Member Middle Name
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="MemberLastName" class="checkbox" value="MemberLastName"
+                                            @(Model.SelectedColumns?.Contains("MemberLastName") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="MemberLastName">
+                                                Member Last Name
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="MemberFourthName" class="checkbox" value="MemberFourthName"
+                                            @(Model.SelectedColumns?.Contains("MemberFourthName") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="MemberFourthName">
+                                                Member Fourth Name
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="PhoneNumber" class="checkbox" value="PhoneNumber"
+                                            @(Model.SelectedColumns?.Contains("MemberFourthName") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="PhoneNumber">
+                                                Applicant Phone Number
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="Address" class="checkbox" value="Address"
+                                            @(Model.SelectedColumns?.Contains("Address") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="Address">
+                                                Household Address
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="Sex" class="checkbox" value="Sex"
+                                            @(Model.SelectedColumns?.Contains("Sex") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="Gender">
+                                                Member Sex
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="DateOfBirth" class="checkbox" value="DateOfBirth"
+                                            @(Model.SelectedColumns?.Contains("DateOfBirth") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="DateOfBirth">
+                                                Member Date of Birth
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="Relationship" class="checkbox" value="Relationship"
+                                            @(Model.SelectedColumns?.Contains("Relationship") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="RelationshiptoHHHead">
+                                                Relationship to Household Head
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="MotherResidesInHH" class="checkbox" value="MotherResidesInHH"
+                                            @(Model.SelectedColumns?.Contains("MotherResidesInHH") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="MotherResidesinHousehold">
+                                                Mother Resides in  Household
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="FatherResidesInHH" class="checkbox" value="FatherResidesInHH"
+                                            @(Model.SelectedColumns?.Contains("FatherResidesInHH") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="FatherResidesinHousehold">
+                                                Father Resides in  Household
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="MaritalStatus" class="checkbox" value="MaritalStatus"
+                                            @(Model.SelectedColumns?.Contains("MaritalStatus") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="MaritalStatusId">
+                                                Marital Status
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="MemberAgeInYears" class="checkbox" value="MemberAgeInYears"
+                                            @(Model.SelectedColumns?.Contains("MemberAgeInYears") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="MemberAgeInYears">
+                                                Member Age in Years
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="MemberAgeInMonths" class="checkbox" value="MemberAgeInMonths"
+                                            @(Model.SelectedColumns?.Contains("MemberAgeInMonths") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="MemberAgeInMonths">
+                                                Member Age in Months
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="ResidesInCommunity" class="checkbox" value="ResidesInCommunity"
+                                            @(Model.SelectedColumns?.Contains("ResidesInCommunity") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="ResidesInCommunity">
+                                                Household Resides in Community
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="CommunityResidenceDuration" class="checkbox" value="CommunityResidenceDuration"
+                                            @(Model.SelectedColumns?.Contains("CommunityResidenceDuration") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="CommunityResidenceDuration">
+                                                Community Residence Duration
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="BiometricConsent" class="checkbox" value="BiometricConsent"
+                                            @(Model.SelectedColumns?.Contains("BiometricConsent") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="BiometricConsent">
+                                                Biometric Consent
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="BiometricConsentReasons" class="checkbox" value="BiometricConsentReasons"
+                                            @(Model.SelectedColumns?.Contains("BiometricConsentReasons") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="BiometricConsentReasons">
+                                                Biometric Consent Reasons
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="NominatedAsAlternateHHHead" class="checkbox" value="NominatedAsAlternateHHHead"
+                                            @(Model.SelectedColumns?.Contains("NominatedAsAlternateHHHead") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="NominatedAsAlternateHHHead">
+                                                Nominated as Alternate Head
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="ApplicantIsHHMember" class="checkbox" value="ApplicantIsHHMember"
+                                            @(Model.SelectedColumns?.Contains("ApplicantIsHHMember") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="ApplicantIsHHMember">
+                                                Applicant is HH Member
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md -12">
+                    <div class="row">
+                        <!-- Household Education Section -->
+                        <div class="col-md-6 mb-3" style="border-right: 1px solid #ddd;">
+                            <div class="col-md-12">
+                                <div class="col-md-12 mb-3">
+                                    <h5 class="lbl-title">Education</h5>
+                                    <hr />
+                                </div>
+                                <section>
+                                    <div class="col-md-12 education">
+                                        <div class="form-group  row">
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="MemberCanReadId" class="form-label fs-7 fw-semibold lh-20">Can read any language</label>
+                                                <select asp-for="MemberCanReadId" class="form-control form-select " asp-items="ViewBag.MemberCanReadId">
+                                                    <option value="0">All</option>
+                                                </select>
+                                                <span asp-validation-for="MemberCanReadId" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="MemberCanWriteId" class="form-label fs-7 fw-semibold lh-20">Can write in any language</label>
+                                                <select asp-for="MemberCanWriteId" class="form-control form-select" asp-items="ViewBag.MemberCanWriteId">
+                                                    <option value="0">All</option>
+                                                </select>
+                                                <span asp-validation-for="MemberCanWriteId" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="IsAttendingSchoolId" class="form-label fs-7 fw-semibold lh-20">Member attending School?</label>
+                                                <select asp-for="IsAttendingSchoolId" class="form-control form-select" asp-items="ViewBag.IsAttendingSchoolId">
+                                                    <option value="0">All</option>
+                                                </select>
+                                                <span asp-validation-for="IsAttendingSchoolId" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="CurrentSchoolLevelId" class="form-label fs-7 fw-semibold lh-20">Current School Level</label>
+                                                <select asp-for="CurrentSchoolLevelId" class="form-control form-select" asp-items="ViewBag.CurrentSchoolLevelId">
+                                                    <option value="0">All</option>
+                                                </select>
+                                                <span asp-validation-for="CurrentSchoolLevelId" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="HasEverAttendedSchoolId" class="form-label fs-7 fw-semibold lh-20"></label>
+                                                <select asp-for="HasEverAttendedSchoolId" class="form-control form-select" asp-items="ViewBag.HasEverAttendedSchoolId">
+                                                    <option value="0">All</option>
+                                                </select>
+                                                <span asp-validation-for="HasEverAttendedSchoolId" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="HighestSchoollevelId" class="form-label fs-7 fw-semibold lh-20"></label>
+                                                <select asp-for="HighestSchoollevelId" class="form-control form-select" asp-items="ViewBag.HighestSchoollevelId">
+                                                    <option value="0">All</option>
+                                                </select>
+                                                <span asp-validation-for="HighestSchoollevelId" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+                        <div class="col-md-6" id="diplaycolumns2">
+                            <div class="col-md-12 mb-3">
+                                <h5 class="lbl-title">Report Columns</h5>
+                                <hr />
+                            </div>
+                            <section>
+                                <div class="form-group row">
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="MemberCanRead" class="checkbox" value="MemberCanRead"
+                                            @(Model.SelectedColumns?.Contains("MemberCanRead") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="MemberCanRead">
+                                                Member Can Read
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="MemberCanWrite" class="checkbox" value="MemberCanWrite"
+                                            @(Model.SelectedColumns?.Contains("MemberCanWrite") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="MemberCanWrite">
+                                                Member Can Write
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="IsAttendingSchool" class="checkbox" value="IsAttendingSchool"
+                                            @(Model.SelectedColumns?.Contains("IsAttendingSchool") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="IsAttendingSchool">
+                                                Currently Attending School
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="CurrentSchoolLevel" class="checkbox" value="CurrentSchoolLevel"
+                                            @(Model.SelectedColumns?.Contains("CurrentSchoolLevel") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="CurrentSchoolLevel">
+                                                Currently School Level
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="HasEverAttendedSchool" class="checkbox" value="HasEverAttendedSchool"
+                                            @(Model.SelectedColumns?.Contains("HasEverAttendedSchool") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="HasEverAttendedSchool">
+                                                Has Ever Attended School
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="HighestSchoolLevel" class="checkbox" value="HighestSchoolLevel"
+                                            @(Model.SelectedColumns?.Contains("HighestSchoolLevel") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="EducationalLevel">
+                                                Highest Education Level
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md -12">
+                    <div class="row">
+                        <!-- Household Health Section -->
+                        <div class="col-md-6 mb-3" style="border-right: 1px solid #ddd;">
+                            <div class="col-md-12">
+                                <div class="col-md-12 mb-3">
+                                    <h5 class="lbl-title">Health, Nutrition and Disability</h5>
+                                    <hr />
+                                </div>
+                                <section>
+                                    <div class="form-group row">
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="IsPregnantId" class="form-label fs-7 fw-semibold lh-20">Has Pregnant woman?</label>
+                                            <select asp-for="IsPregnantId" id="IsPregnantId" name="IsPregnantId" class="form-control form-select" asp-items="ViewBag.IsPregnantId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="IsLactatingId" class="form-label fs-7 fw-semibold lh-20">Has a Lactating woman?</label>
+                                            <select asp-for="IsLactatingId" id="IsLactatingId" name="IsLactatingId" class="form-control form-select" asp-items="ViewBag.IsLactatingId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="HasDisabilityId" class="form-label fs-7 fw-semibold lh-20">Has Member with disability?</label>
+                                            <select asp-for="HasDisabilityId" id="HasDisabilityId" name="HasDisabilityId" class="form-control form-select" asp-items="ViewBag.HasDisabilityId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="DisabilityTypeId" class="form-label fs-7 fw-semibold lh-20">Member disability type?</label>
+                                            <select asp-for="DisabilityTypeId" id="DisabilityTypeId" name="DisabilityTypeId" class="form-control form-select" asp-items="ViewBag.HasDisabilityId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="HasChronicIllnessId" class="form-label fs-7 fw-semibold lh-20">Has a member with Chronic illness?</label>
+                                            <select asp-for="HasChronicIllnessId" id="HasChronicIllnessId" name="HasChronicIllnessId" class="form-control form-select" asp-items="ViewBag.HasChronicIllnessId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="HasReceivedVaccineId" class="form-label fs-7 fw-semibold lh-20">Has a Member (under 5) received vaccination?</label>
+                                            <select asp-for="HasReceivedVaccineId" id="HasReceivedVaccineId" name="HasReceivedVaccineId" class="form-control form-select" asp-items="ViewBag.HasReceivedVaccineId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="HasHealthInsuranceId" class="form-label fs-7 fw-semibold lh-20">Has a member with Insurance?</label>
+                                            <select asp-for="HasHealthInsuranceId" id="HasHealthInsuranceId" name="HasHealthInsuranceId" class="form-control form-select" asp-items="ViewBag.HasHealthInsuranceId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+                        <div class="col-md-6" id="diplaycolumns3">
+                            <section>
+                                <div class="col-md-12 mb-3">
+                                    <h5 class="lbl-title">Report Columns</h5>
+                                    <hr />
+                                </div>
+                                <div class="form-group row">
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="HasDisability" class="checkbox" value="HasDisability"
+                                            @(Model.SelectedColumns?.Contains("HasDisability") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="HasDisability">
+                                                Has a Disability
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="HasChronicIllness" class="checkbox" value="HasChronicIllness"
+                                            @(Model.SelectedColumns?.Contains("HasChronicIllness") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="HasChronicIllness">
+                                                Has Chronic Illness
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="HasHealthInsurance" class="checkbox" value="HasHealthInsurance"
+                                            @(Model.SelectedColumns?.Contains("HasHealthInsurance") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="HasHealthInsurance">
+                                                Has Insurance Cover
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="IsPregnant" class="checkbox" value="IsPregnant"
+                                            @(Model.SelectedColumns?.Contains("IsPregnant") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="IsPregnant">
+                                                Has Pregnant Woman
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="IsLactating" class="checkbox" value="IsLactating"
+                                            @(Model.SelectedColumns?.Contains("IsLactating") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="IsLactating">
+                                                Has Lactating Woman
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="ChildReceivesVaccination" class="checkbox" value="ChildReceivesVaccination"
+                                            @(Model.SelectedColumns?.Contains("ChildReceivesVaccination") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="ChildReceivesVaccination">
+                                                Child Receiving Vaccination
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="MonthsAway" class="checkbox" value="MonthsAway"
+                                            @(Model.SelectedColumns?.Contains("MonthsAway") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="MonthsAway">
+                                                Has Member Away
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="MemberDisabilityType" class="checkbox" value="MemberDisabilityType"
+                                            @(Model.SelectedColumns?.Contains("MemberDisabilityType") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="MemberDisabilityType">
+                                                Member Disability Type
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md -12">
+                    <div class="row">
+                        <div class="col-md-6 mb-3" style="border-right: 1px solid #ddd;">
+                            <div class="col-md-12">
+                                <div class="col-md-12 mb-3">
+                                    <h5 class="lbl-title">Employment</h5>
+                                    <hr />
+                                </div>
+                                <section>
+                                    <div class="form-group row">
+                                        <div class="row">
+
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="HasWorkedInMonthId" class="form-label fs-7 fw-semibold lh-20">Has member worked for in last 7 days</label>
+                                                <select asp-for="HasWorkedInMonthId" class="form-control " asp-items="ViewBag.HasWorkedInMonthId">
+                                                    <option value="0">All</option>
+                                                </select>
+                                                <span asp-validation-for="HasWorkedInMonthId" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="MonthMainActivityId" class="form-label fs-7 fw-semibold lh-20">Member  main job in the last 7 days</label>
+                                                <select asp-for="MonthMainActivityId" class="form-control form-select " asp-items="ViewBag.MonthMainActivityId">
+                                                    <option value="0">All</option>
+                                                </select>
+                                                <span asp-validation-for="MonthMainActivityId" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="SectorId" class="form-label fs-7 fw-semibold lh-20">Sector that member work during last 7 days?</label>
+                                                <select asp-for="SectorId" class="form-control form-select " asp-items="ViewBag.SectorId">
+                                                    <option value="0" selected>All</option>
+                                                </select>
+                                                <span asp-validation-for="SectorId" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="AgriculturalActivityTypeId" class="form-label fs-7 fw-semibold lh-20">Member  agricultural activity in member’s main job   </label>
+                                                <select asp-for="AgriculturalActivityTypeId" class="form-control form-select " asp-items="ViewBag.AgriculturalActivityTypeId">
+                                                    <option value="0" selected>All</option>
+                                                </select>
+                                                <span asp-validation-for="AgriculturalActivityTypeId" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="WorkedInOwnHouseholdFarmingId" class="form-label fs-7 fw-semibold lh-20">Member worked in own or household farming, forestry, fishing, livestock</label>
+                                                <select asp-for="WorkedInOwnHouseholdFarmingId" class="form-control form-select " asp-items="ViewBag.WorkedInOwnHouseholdFarmingId">
+                                                    <option value="0" selected>All</option>
+                                                </select>
+                                                <span asp-validation-for="WorkedInOwnHouseholdFarmingId" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="IsJobSearchingId" class="form-label fs-7 fw-semibold lh-20">Has a Member willing to work/find job or business opportunity?</label>
+                                                <select asp-for="IsJobSearchingId" id="IsJobSearchingId" name="IsJobSearchingId" class="form-control form-select" asp-items="ViewBag.IsJobSearchingId">
+                                                    <option value="0">All</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+                        <div class="col-md-6" id="diplaycolumns4">
+                            <div class="col-md-12 mb-3">
+                                <h5 class="lbl-title">Report Columns</h5>
+                                <hr />
+                            </div>
+                            <section>
+                                <div class="form-group row">
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="IsJobSearching" class="checkbox" value="IsJobSearching"
+                                            @(Model.SelectedColumns?.Contains("IsJobSearching") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="IsJobSearching">
+                                                Member willing to work
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="HasWorkedInMonth" class="checkbox" value="HasWorkedInMonth"
+                                            @(Model.SelectedColumns?.Contains("HasWorkedInMonth") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="HasWorkedInMonth">
+                                                Member worked  in last 7 days
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="MonthMainActivity" class="checkbox" value="MonthMainActivity"
+                                            @(Model.SelectedColumns?.Contains("MonthMainActivity") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="MonthMainActivity">
+                                                Main activity in last 7 days
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="Sector" class="checkbox" value="Sector"
+                                            @(Model.SelectedColumns?.Contains("Sector") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="Sector">
+                                                Sector worked past 7 days
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="AgriculturalType" class="checkbox" value="AgriculturalType"
+                                            @(Model.SelectedColumns?.Contains("AgriculturalType") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="AgriculturalType">
+                                                Member Agricultural Type
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="WorkedInOwnHouseholdFarming" class="checkbox" value="WorkedInOwnHouseholdFarming"
+                                            @(Model.SelectedColumns?.Contains("WorkedInOwnHouseholdFarming") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="WorkedInOwnHouseholdFarming">
+                                                Worked in Farming
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md -12">
+                    <div class="row">
+                        <div class="col-md-6 mb-3" style="border-right: 1px solid #ddd;">
+                            <div class="col-md-12">
+                                <div class="col-md-12 mb-3">
+                                    <h5 class="lbl-title">Displacement</h5>
+                                    <hr />
+                                </div>
+                                <section>
+                                    <div class="form-group row">
+
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="IsIdpHouseholdId" class="form-label fs-7 fw-semibold lh-20">Is Household an IDP household?</label>
+                                            <select asp-for="IsIdpHouseholdId" id="IsIdpHouseholdId" name="IsIdpHouseholdId" class="form-control form-select" asp-items="ViewBag.IsIdpHouseholdId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="IdpCampId" class="form-label fs-7 fw-semibold lh-20">Household IDP Camp</label>
+                                            <select asp-for="IdpCampId" id="IdpCampId" name="IdpCampId" class="form-control form-select" asp-items="ViewBag.IdpCampId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="YearsDisplacedId" class="form-label fs-7 fw-semibold lh-20">Years Household was Displaced?</label>
+                                            <select asp-for="YearsDisplacedId" id="YearsDisplacedId" name="YearsDisplacedId" class="form-control form-select" asp-items="ViewBag.YearsDisplacedId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="OriginStateId" class="form-label fs-7 fw-semibold lh-20">Household State Prior to re-location?</label>
+                                            <select asp-for="OriginStateId" id="OriginStateId" name="OriginStateId" class="form-control form-select" asp-items="ViewBag.OriginStateId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="OriginDistrictId" class="form-label fs-7 fw-semibold lh-20">Household District Prior to re-location?</label>
+                                            <select asp-for="OriginDistrictId" id="OriginDistrictId" name="OriginDistrictId" class="form-control form-select" asp-items="ViewBag.OriginDistrictId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="IsNonIdpLivingAroundCampId" class="form-label fs-7 fw-semibold lh-20">Household resides in a host community?</label>
+                                            <select asp-for="IsNonIdpLivingAroundCampId" id="IsNonIdpLivingAroundCampId" name="IsNonIdpLivingAroundCampId" class="form-control form-select" asp-items="ViewBag.IsNonIdpLivingAroundCampId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="IsHouseholdReturneeId" class="form-label fs-7 fw-semibold lh-20">Household is a Returnee?</label>
+                                            <select asp-for="IsHouseholdReturneeId" id="IsHouseholdReturneeId" name="IsHouseholdReturneeId" class="form-control form-select" asp-items="ViewBag.IsHouseholdReturneeId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="HouseholdReturneeFromId" class="form-label fs-7 fw-semibold lh-20">Household is a Returnee From?</label>
+                                            <select asp-for="HouseholdReturneeFromId" id="HouseholdReturneeFromId" name="HouseholdReturneeFromId" class="form-control form-select" asp-items="ViewBag.HouseholdReturneeFromId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="HouseholdReturneeDistrictId" class="form-label fs-7 fw-semibold lh-20">Household Returnee District?</label>
+                                            <select asp-for="HouseholdReturneeDistrictId" id="HouseholdReturneeDistrictId" name="HouseholdReturneeDistrictId" class="form-control form-select" asp-items="ViewBag.HouseholdReturneeDistrictId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="HouseholdReturneeCountryId" class="form-label fs-7 fw-semibold lh-20">Household Returnee Country?</label>
+                                            <select asp-for="HouseholdReturneeCountryId" id="HouseholdReturneeCountryId" name="HouseholdReturneeCountryId" class="form-control form-select" asp-items="ViewBag.HouseholdReturneeCountryId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="IsRefugeeId" class="form-label fs-7 fw-semibold lh-20">Household is a Refugee?</label>
+                                            <select asp-for="IsRefugeeId" id="IsRefugeeId" name="IsRefugeeId" class="form-control form-select" asp-items="ViewBag.IsRefugeeId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="RefugeeCountryId" class="form-label fs-7 fw-semibold lh-20">Household Refugee Country of Origin?</label>
+                                            <select asp-for="RefugeeCountryId" id="RefugeeCountryId" name="RefugeeCountryId" class="form-control form-select" asp-items="ViewBag.RefugeeCountryId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+                        <div class="col-md-6" id="diplaycolumns5">
+                            <div class="col-md-12 mb-3">
+                                <h5 class="lbl-title">Report Columns</h5>
+                                <hr />
+                            </div>
+                            <section>
+                                <div class="form-group row">
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="IsIdpHousehold" class="checkbox" value="IsIdpHousehold"
+                                            @(Model.SelectedColumns?.Contains("IsIdpHousehold") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="IsIdpHousehold">
+                                                Is IDP household
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="IsLivingInIdpCamp" class="checkbox" value="IsLivingInIdpCamp"
+                                            @(Model.SelectedColumns?.Contains("IsLivingInIdpCamp") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="IsLivingInIdpCamp">
+                                                Household live in an IDP camp
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="IsNonIdpLivingAroundCamp" class="checkbox" value="IsNonIdpLivingAroundCamp"
+                                            @(Model.SelectedColumns?.Contains("IsNonIdpLivingAroundCamp") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="IsNonIdpLivingAroundCamp">
+                                                Resides in a host community
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="LivesInIdpCamp" class="checkbox" value="LivesInIdpCamp"
+                                            @(Model.SelectedColumns?.Contains("LivesInIdpCamp") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="LivesInIdpCamp">
+                                                Lives in IDP Camp
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="IdpCampName" class="checkbox" value="IdpCampName"
+                                            @(Model.SelectedColumns?.Contains("IdpCampName") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="IdpCampName">
+                                                IDP Camp Name
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="YearsDisplaced" class="checkbox" value="YearsDisplaced"
+                                            @(Model.SelectedColumns?.Contains("YearsDisplaced") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="YearsDisplaced">
+                                                Years Displaced
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="RefugeeStatePreRelocation" class="checkbox" value="RefugeeStatePreRelocation"
+                                            @(Model.SelectedColumns?.Contains("RefugeeStatePreRelocation") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="RefugeeStatePreRelocation">
+                                                Origin State Pre-Relocation
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="RefugeeDistrictPreRelocation" class="checkbox" value="RefugeeDistrictPreRelocation"
+                                            @(Model.SelectedColumns?.Contains("RefugeeDistrictPreRelocation") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="OriginStatePreRelocation">
+                                                Origin District Pre-Relocation
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="ReturneeHousehold" class="checkbox" value="ReturneeHousehold"
+                                            @(Model.SelectedColumns?.Contains("ReturneeHousehold") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="ReturneeHousehold">
+                                                Returnee Household
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="ReturneeDistrict" class="checkbox" value="ReturneeDistrict"
+                                            @(Model.SelectedColumns?.Contains("ReturneeDistrict") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="ReturneeDistrict">
+                                                Returnee District
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="ReturneeCountry" class="checkbox" value="ReturneeCountry"
+                                            @(Model.SelectedColumns?.Contains("ReturneeCountry") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="ReturneeCountry">
+                                                Returnee Country
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="IsRefugeeHousehold" class="checkbox" value="IsRefugeeHousehold"
+                                            @(Model.SelectedColumns?.Contains("IsRefugeeHousehold") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="IsRefugeeHousehold">
+                                                Refugee Household
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="RefugeeOriginCountry" class="checkbox" value="RefugeeOriginCountry"
+                                            @(Model.SelectedColumns?.Contains("RefugeeOriginCountry") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="RefugeeOriginCountry">
+                                                Refugee Origin Country
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md -12">
+                    <div class="row">
+                        <div class="col-md-6 mb-3" style="border-right: 1px solid #ddd;">
+                            <div class="col-md-12">
+                                <div class="col-md-12 mb-3">
+                                    <h5 class="lbl-title">Housing</h5>
+                                    <hr />
+                                </div>
+                                <section>
+                                    <div class="form-group row">
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="LostChildrenUnder5YearsId" class="form-label fs-7 fw-semibold lh-20">Household Experience loss of child under 5 years</label>
+                                            <select asp-for="LostChildrenUnder5YearsId" class="form-control form-select" asp-items="ViewBag.LostChildrenUnder5YearsId">
+                                                <option value="0">All</option>
+                                            </select>
+                                            <span asp-validation-for="LostChildrenUnder5YearsId" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="NumberOfChildrenDied" class="form-label fs-7 fw-semibold lh-20">Number of  children under 5 years who died</label>
+                                            <input asp-for="NumberOfChildrenDied" type="number" id="NumberOfChildrenDied" name="NumberOfChildrenDied" class="form-control" />
+                                            <span asp-validation-for="NumberOfChildrenDied" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="WomanDiedDuringBirthId" class="form-label fs-7 fw-semibold lh-20">Household with Women who died over the last 2 years during delivery</label>
+                                            <select asp-for="WomanDiedDuringBirthId" class="form-control form-select" asp-items="ViewBag.WomanDiedDuringBirthId">
+                                                <option value="0">All</option>
+                                            </select>
+                                            <span asp-validation-for="WomanDiedDuringBirthId" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="NumberOfWomenDied" class="form-label fs-7 fw-semibold lh-20">Number of  women who died during delivery</label>
+                                            <input asp-for="NumberOfWomenDied" type="number" id="NumberOfWomenDied" name="NumberOfWomenDied" class="form-control" />
+                                            <span asp-validation-for="NumberOfWomenDied" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="HouseTypeId" class="form-label fs-7 fw-semibold lh-20">Household's Type of house</label>
+                                            <select asp-for="HouseTypeId" id="HouseTypeId" name="HouseTypeId" class="form-control form-select" asp-items="ViewBag.HouseTypeId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="HouseOwnershipId" class="form-label fs-7 fw-semibold lh-20">Household's house ownership</label>
+                                            <select asp-for="HouseOwnershipId" id="HouseOwnershipId" name="HouseOwnershipId" class="form-control form-select" asp-items="ViewBag.HouseOwnershipId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="WaterSourceId" class="form-label fs-7 fw-semibold lh-20">Main source of drinking water</label>
+                                            <select asp-for="WaterSourceId" id="WaterSourceId" name="WaterSourceId" class="form-control form-select" asp-items="ViewBag.WaterSourceId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="WaterSourceTimeId" class="form-label fs-7 fw-semibold lh-20">Time taken to walk to the source of drinking water during rainy season</label>
+                                            <select asp-for="WaterSourceTimeId" id="WaterSourceTimeId" name="WaterSourceTimeId" class="form-control form-select" asp-items="ViewBag.WaterSourceTimeId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="DrySeasonSameAsRainySeasonWaterSourceId" class="form-label fs-7 fw-semibold lh-20">Main source of drinking water is same during dyr season?</label>
+                                            <select asp-for="DrySeasonSameAsRainySeasonWaterSourceId" id="DrySeasonSameAsRainySeasonWaterSourceId" name="DrySeasonSameAsRainySeasonWaterSourceId" class="form-control form-select" asp-items="ViewBag.DrySeasonSameAsRainySeasonWaterSourceId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="DrySeasonWaterSourceId" class="form-label fs-7 fw-semibold lh-20">Main source of drinking water during Dry Season</label>
+                                            <select asp-for="DrySeasonWaterSourceId" id="DrySeasonWaterSourceId" name="DrySeasonWaterSourceId" class="form-control form-select" asp-items="ViewBag.DrySeasonWaterSourceId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="DrySeasonWaterSourceTimeId" class="form-label fs-7 fw-semibold lh-20">Time Taken to walk to the main source of drinking water during dry season</label>
+                                            <select asp-for="DrySeasonWaterSourceTimeId" id="DrySeasonWaterSourceTimeId" name="DrySeasonWaterSourceTimeId" class="form-control form-select" asp-items="ViewBag.DrySeasonWaterSourceTimeId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="ElectricitySourceId" class="form-label fs-7 fw-semibold lh-20">Main source of electricity</label>
+                                            <select asp-for="ElectricitySourceId" id="ElectricitySourceId" name="ElectricitySourceId" class="form-control form-select" asp-items="ViewBag.ElectricitySourceId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="LightingSourceId" class="form-label fs-7 fw-semibold lh-20">Main source of lighting</label>
+                                            <select asp-for="LightingSourceId" id="LightingSourceId" name="LightingSourceId" class="form-control form-select" asp-items="ViewBag.LightingSourceId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="EnergySourceId" class="form-label fs-7 fw-semibold lh-20">Main source of energy for cooking</label>
+                                            <select asp-for="EnergySourceId" id="EnergySourceId" name="EnergySourceId" class="form-control form-select" asp-items="ViewBag.EnergySourceId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group col-md-4">
+                                            <label asp-for="ToiletId" class="form-label fs-7 fw-semibold lh-20">Type of toilet</label>
+                                            <select asp-for="ToiletId" id="ToiletId" name="ToiletId" class="form-control form-select" asp-items="ViewBag.ToiletId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="IsToiletFacilitySharedOtherId" class="form-label fs-7 fw-semibold lh-20">Households sharing same toilet facility?</label>
+                                            <select asp-for="IsToiletFacilitySharedOtherId" id="IsToiletFacilitySharedOtherId" name="IsToiletFacilitySharedOtherId" class="form-control form-select" asp-items="ViewBag.ToiletFacilitySharedBy">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="NumberOfRooms" class="form-label fs-7 fw-semibold lh-20">Number of Rooms in the Household?</label>
+                                            <input asp-for="NumberOfRooms" id="NumberOfRooms" name="NumberOfRooms" class="form-control" />
+                                            <span asp-validation-for="NumberOfRooms" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="RoofMaterialId" class="form-label fs-7 fw-semibold lh-20">Household's Roof Type?</label>
+                                            <select asp-for="RoofMaterialId" id="RoofMaterialId" name="RoofMaterialId" class="form-control form-select" asp-items="ViewBag.RoofMaterialId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="FloorMaterialId" class="form-label fs-7 fw-semibold lh-20">Household's Floor Type?</label>
+                                            <select asp-for="FloorMaterialId" id="FloorMaterialId" name="FloorMaterialId" class="form-control form-select" asp-items="ViewBag.FloorMaterialId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="WallTypeId" class="form-label fs-7 fw-semibold lh-20">Household's Walls Type?</label>
+                                            <select asp-for="WallTypeId" id="WallTypeId" name="WallTypeId" class="form-control form-select" asp-items="ViewBag.WallTypeId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+                        <div class="col-md-6" id="diplaycolumns5">
+                            <div class="col-md-12 mb-3">
+                                <h5 class="lbl-title">Report Columns</h5>
+                                <hr />
+                            </div>
+                            <section>
+                                <div class="form-group row">
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="ExperiencedLossOfChild" class="checkbox" value="ExperiencedLossOfChild"
+                                            @(Model.SelectedColumns?.Contains("ExperiencedLossOfChild") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="ExperiencedLossOfChild">
+                                                Experienced loss of Child
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="NumberOfChildrenDied" class="checkbox" value="NumberOfChildrenDied"
+                                            @(Model.SelectedColumns?.Contains("NumberOfChildrenDied") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="NumberOfChildrenDied">
+                                                Children died under 5 Years
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="ExperiencedLossOfWomenDuringDelivery" class="checkbox" value="ExperiencedLossOfWomenDuringDelivery"
+                                            @(Model.SelectedColumns?.Contains("ExperiencedLossOfWomenDuringDelivery") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="ExperiencedLossOfWomenDuringDelivery">
+                                                Experienced loss of Women during Birth
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="NumberOfWomenDied" class="checkbox" value="NumberOfWomenDied"
+                                            @(Model.SelectedColumns?.Contains("NumberOfWomenDied") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="WomenDiedDuringBirth">
+                                                Women died during Birth
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="HouseType" class="checkbox" value="HouseType"
+                                            @(Model.SelectedColumns?.Contains("HouseType") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="HouseType">
+                                                Household's Type of house
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="HouseOwnership" class="checkbox" value="HouseOwnership"
+                                            @(Model.SelectedColumns?.Contains("HouseOwnership") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="HouseOwnership">
+                                                Household's house ownership
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="IsToiletFacilitySharedOther" class="checkbox" value="IsToiletFacilitySharedOther"
+                                            @(Model.SelectedColumns?.Contains("IsToiletFacilitySharedOther") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="IsToiletFacilitySharedOther">
+                                                Sharing same toilet facility
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="NumberOfRooms" class="checkbox" value="NumberOfRooms"
+                                            @(Model.SelectedColumns?.Contains("NumberOfRooms") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="NumberOfRooms">
+                                                Number of Rooms
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="MainWaterSource" class="checkbox" value="MainWaterSource"
+                                            @(Model.SelectedColumns?.Contains("MainWaterSource") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="MainWaterSource">
+                                                Main source of drinking water
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="MainEnergySource" class="checkbox" value="MainEnergySource"
+                                            @(Model.SelectedColumns?.Contains("MainEnergySource") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="MainEnergySource">
+                                                Main source of cooking energy
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="MainElectricitySource" class="checkbox" value="MainElectricitySource"
+                                            @(Model.SelectedColumns?.Contains("MainElectricitySource") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="MainElectricitySource">
+                                                Main source of electricity
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="ToiletType" class="checkbox" value="ToiletType"
+                                            @(Model.SelectedColumns?.Contains("ToiletType") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="ToiletType">
+                                                Type of toilet
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="RainySeasonWaterSourceWalkingTime" class="checkbox" value="RainySeasonWaterSourceWalkingTime"
+                                            @(Model.SelectedColumns?.Contains("RainySeasonWaterSourceWalkingTime") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="RainySeasonWaterSourceWalkingTime">
+                                                Rainy season water source walking time
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="DrySeasonWaterSource" class="checkbox" value="DrySeasonWaterSource"
+                                            @(Model.SelectedColumns?.Contains("DrySeasonWaterSource") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="DrySeasonWaterSource">
+                                                Dry season water source
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="DrySeasonWaterSourceWalkingTime" class="checkbox" value="DrySeasonWaterSourceWalkingTime"
+                                            @(Model.SelectedColumns?.Contains("DrySeasonWaterSourceWalkingTime") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="DrySeasonWaterSourceWalkingTime">
+                                                Dry season water source walking time
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="RoofType" class="checkbox" value="RoofType"
+                                            @(Model.SelectedColumns?.Contains("RoofType") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="RoofType">
+                                                Roof Material Type
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="WallType" class="checkbox" value="WallType"
+                                            @(Model.SelectedColumns?.Contains("WallType") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="WallType">
+                                                Wall Material Type
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="FloorType" class="checkbox" value="FloorType"
+                                            @(Model.SelectedColumns?.Contains("FloorType") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="FloorType">
+                                                Floor Material Type
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md -12">
+                    <div class="row">
+                        <div class="col-md-6 mb-3" style="border-right: 1px solid #ddd;">
+                            <div class="col-md-12">
+                                <div class="col-md-12 mb-3">
+                                    <h5 class="lbl-title">Household livelihood and Sources of Income</h5>
+                                    <hr />
+                                </div>
+                                <section>
+                                    <div class="form-group row">
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="SourceOfIncomeId" class="form-label fs-7 fw-semibold lh-20">Household's Sources of Income</label>
+                                            <select asp-for="SourceOfIncomeId" class="form-control form-select " asp-items="ViewBag.SourceOfIncomeId">
+                                                <option value="0">All</option>
+                                            </select>
+                                            <span asp-validation-for="SourceOfIncomeId" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="MainIncomeSourceId" class="form-label fs-7 fw-semibold lh-20">Household's Main Sources of Income</label>
+                                            <select asp-for="MainIncomeSourceId" class="form-control form-select " asp-items="ViewBag.MainIncomeSourceId">
+                                                <option value="0">All</option>
+                                            </select>
+                                            <span asp-validation-for="MainIncomeSourceId" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="ChangeLivingArrangementId" class="form-label fs-7 fw-semibold lh-20">Household moved to another location arrangement for livestock-related reasons for at least six months out of a year</label>
+                                            <select asp-for="ChangeLivingArrangementId" class="form-control form-select " asp-items="ViewBag.ChangeLivingArrangementId">
+                                                <option value="0">All</option>
+                                            </select>
+                                            <span asp-validation-for="ChangeLivingArrangementId" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="AnyMemberFishId" class="form-label fs-7 fw-semibold lh-20">Household or any member of household engage in fishing</label>
+                                            <select asp-for="AnyMemberFishId" class="form-control form-select " asp-items="ViewBag.AnyMemberFishId">
+                                                <option value="0">All</option>
+                                            </select>
+                                            <span asp-validation-for="AnyMemberFishId" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+                        <div class="col-md-6" id="diplaycolumns5">
+                            <div class="col-md-12 mb-3">
+                                <h5 class="lbl-title">Report Columns</h5>
+                                <hr />
+                            </div>
+                            <section>
+                                <div class="form-group row">
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="SourcesOfIncome" class="checkbox" value="SourcesOfIncome"
+                                            @(Model.SelectedColumns?.Contains("SourcesOfIncome") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="SourcesOfIncome">
+                                                Sources of Income
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="MainSourceOfIncome" class="checkbox" value="MainSourceOfIncome"
+                                            @(Model.SelectedColumns?.Contains("MainSourceOfIncome") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="MainSourceOfIncome">
+                                                Main Sources of Income
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="IsNomadicHousehold" class="checkbox" value="IsNomadicHousehold"
+                                            @(Model.SelectedColumns?.Contains("IsNomadicHousehold") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="IsNomadicHousehold">
+                                                Is Nomadic Household
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="EngagedInFishing" class="checkbox" value="EngagedInFishing"
+                                            @(Model.SelectedColumns?.Contains("EngagedInFishing") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="EngedInFishing">
+                                                Engaged in Fishing
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md -12">
+                    <div class="row">
+                        <div class="col-md-6 mb-3" style="border-right: 1px solid #ddd;">
+                            <div class="col-md-12">
+                                <div class="col-md-12 mb-3">
+                                    <h5 class="lbl-title">Household Assets</h5>
+                                    <hr />
+                                </div>
+                                <section>
+                                    <div class="form-group row">
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="HouseHoldRaiseLivestockId" class="form-label fs-7 fw-semibold lh-20"> Household currently own or raise any livestock or poultry</label>
+                                            <select asp-for="HouseHoldRaiseLivestockId" class="form-control form-select " asp-items="ViewBag.HouseHoldRaiseLivestockId">
+                                                <option value="0">All</option>
+                                            </select>
+                                            <span asp-validation-for="HouseHoldRaiseLivestockId" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="LivestockId" class="form-label fs-7 fw-semibold lh-20">Own any of the following type of Livestock</label>
+                                            <select asp-for="LivestockId" id="LivestockId" name="LivestockId" class="form-control form-select" asp-items="ViewBag.LivestockId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="HasLandAccessId" class="form-label fs-7 fw-semibold lh-20">Has access to any plot of land used for agriculture</label>
+                                            <select asp-for="HasLandAccessId" id="HasLandAccessId" name="HasLandAccessId" class="form-control form-select" asp-items="ViewBag.HasLandAccessId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="AgriculturalLandTotalPlotsArea" class="form-label fs-7 fw-semibold lh-20">Area of the agricultural land plot ownedHousehold?</label>
+                                            <input asp-for="AgriculturalLandTotalPlotsArea" type="number" id="AgriculturalLandTotalPlotsArea" name="AgriculturalLandTotalPlotsArea" class="form-control" />
+                                            <span asp-validation-for="AgriculturalLandTotalPlotsArea" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="AgriculturalLandUnitOfMeasureId" class="form-label fs-7 fw-semibold lh-20"> Agricultural Land Unit of Measure</label>
+                                            <select asp-for="AgriculturalLandUnitOfMeasureId" id="AgriculturalLandUnitOfMeasureId" name="AgriculturalLandUnitOfMeasureId" class="form-control form-select" asp-items="ViewBag.AgriculturalLandUnitOfMeasureId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="HasPatoralLandAccessId" class="form-label fs-7 fw-semibold lh-20">Has access to any pastoral  land?</label>
+                                            <select asp-for="HasPatoralLandAccessId" id="HasPatoralLandAccessId" name="HasPatoralLandAccessId" class="form-control form-select" asp-items="ViewBag.HasPatoralLandAccessId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="HasNonPatoralLandAccessId" class="form-label fs-7 fw-semibold lh-20">Has Non-Pastoral land?</label>
+                                            <select asp-for="HasNonPatoralLandAccessId" id="HasNonPatoralLandAccessId" name="HasNonPatoralLandAccessId" class="form-control form-select" asp-items="ViewBag.HasNonPatoralLandAccessId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="DurableGoodId" class="form-label fs-7 fw-semibold lh-20">Household owns durable goods</label>
+                                            <select asp-for="DurableGoodId" class="form-control form-select " asp-items="ViewBag.OwnsDurable">
+                                                <option value="0">All</option>
+                                            </select>
+                                            <span asp-validation-for="DurableGoodId" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="TypeOfDurableGood" class="form-label fs-7 fw-semibold lh-20">Own any of the following type of Durable Goods</label>
+                                            <select asp-for="TypeOfDurableGood" id="TypeOfDurableGood" name="TypeOfDurableGood" class="form-control form-select" asp-items="ViewBag.Durable">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+                        <div class="col-md-6" id="diplaycolumns5">
+                            <div class="col-md-12 mb-3">
+                                <h5 class="lbl-title">Report Columns</h5>
+                                <hr />
+                            </div>
+                            <section>
+                                <div class="form-group row">
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="HouseHoldRaiseLivestock" class="checkbox" value="HouseHoldRaiseLivestock"
+                                            @(Model.SelectedColumns?.Contains("HouseHoldRaiseLivestock") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="HouseHoldRaiseLivestock">
+                                                Owns Livestock or Poultry
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="LivestockOrPoultry" class="checkbox" value="LivestockOrPoultry"
+                                            @(Model.SelectedColumns?.Contains("LivestockOrPoultry") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="LivestockOrPoultry">
+                                                Type of Livestock or Poultry
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="HouseHoldHasDurableGoods" class="checkbox" value="HouseHoldHasDurableGoods"
+                                            @(Model.SelectedColumns?.Contains("HouseHoldHasDurableGoods") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="HouseHoldHasDurableGoods">
+                                                Owns Durable Goods
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="DurableGoods" class="checkbox" value="DurableGoods"
+                                            @(Model.SelectedColumns?.Contains("DurableGoods") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="DurableGoods">
+                                                Type of Durable Goods
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="HasNonPastoralLand" class="checkbox" value="HasNonPastoralLand"
+                                            @(Model.SelectedColumns?.Contains("HasNonPastoralLand") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="HasNonPastoralLand">
+                                                Has Non-Pastoral Land
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="HasLandAccess" class="checkbox" value="HasLandAccess"
+                                            @(Model.SelectedColumns?.Contains("HasLandAccess") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="HasLandAccess">
+                                                Has agricultural land
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="ChangeLivingArrangement" class="checkbox" value="ChangeLivingArrangement"
+                                            @(Model.SelectedColumns?.Contains("ChangeLivingArrangement") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="ChangeLivingArrangement">
+                                                Change Living arrangement
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-6 mb-3" style="border-right: 1px solid #ddd;">
+                            <div class="col-md-12">
+                                <div class="col-md-12 mb-3">
+                                    <h5 class="lbl-title">Access to Services</h5>
+                                    <hr />
+                                </div>
+                                <section>
+                                    <div class="form-group row">
+                                        <div class="row">
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="PrimarySchoolNearbyId" class="form-label fs-7 fw-semibold lh-20">Primary school (Qur'anic) located within a 30 minute walk?</label>
+                                                <select asp-for="PrimarySchoolNearbyId" id="PrimarySchoolNearbyId" name="PrimarySchoolNearbyId" class="form-control form-select" asp-items="ViewBag.PrimarySchool">
+                                                    <option value="0">All</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="PrimarySchoolWalkingTimeId" class="form-label fs-7 fw-semibold lh-20">Time it takes to walk to the nearest primary school (non-Qur’anic) from place of residence?</label>
+                                                <select asp-for="PrimarySchoolWalkingTimeId" class="form-control " asp-items="ViewBag.PrimarySchoolWalkingTimeId">
+                                                    <option value="0">All</option>
+                                                </select>
+                                                <span asp-validation-for="PrimarySchoolWalkingTimeId" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="HealthFacilityTravelTimeId" class="form-label fs-7 fw-semibold lh-20">How long does it takes to walk  to the nearest health facility?</label>
+                                                <select asp-for="HealthFacilityTravelTimeId" class="form-control " asp-items="ViewBag.HealthFacilityTravelTime">
+                                                    <option value="0">All</option>
+                                                </select>
+                                                <span asp-validation-for="HealthFacilityTravelTimeId" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="HealthFacilityDistance" class="form-label fs-7 fw-semibold lh-20">Distance (KM) to the nearest health facility from dwelling?</label>
+                                                <input asp-for="HealthFacilityDistance" id="HealthFacilityDistance" name="HealthFacilityDistance" class="form-control" />
+                                                <span asp-validation-for="HealthFacilityDistance" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="ClinicFrequencyId" class="form-label fs-7 fw-semibold lh-20">Health Clinic Visits Frequency</label>
+                                                <select asp-for="ClinicFrequencyId" class="form-control " asp-items="ViewBag.ClinicFrequencyId">
+                                                    <option value="0">All</option>
+                                                </select>
+                                                <span asp-validation-for="ClinicFrequencyId" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+                        <div class="col-md-6" id="diplaycolumns6">
+                            <div class="col-md-12 mb-3">
+                                <h5 class="lbl-title">Report Columns</h5>
+                                <hr />
+                            </div>
+                            <section>
+                                <div class="form-group row">
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="PrimarySchoolNearby" class="checkbox" value="PrimarySchoolNearby"
+                                            @(Model.SelectedColumns?.Contains("PrimarySchoolNearby") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="PrimarySchoolNearby">
+                                                Primary school within a 30 minute walk?
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="WalkingTimeToNearbyHealthFacility" class="checkbox" value="WalkingTimeToNearbyHealthFacility"
+                                            @(Model.SelectedColumns?.Contains("WalkingTimeToNearbyHealthFacility") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="WalkingTimeToNearbyHealthFacility">
+                                                Time taken to walk to the Health facility?
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="WalkingTimeToNearbyPrimarySchool" class="checkbox" value="WalkingTimeToNearbyPrimarySchool"
+                                            @(Model.SelectedColumns?.Contains("WalkingTimeToNearbyPrimarySchool") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="WalkingTimeToNearbyPrimarySchool">
+                                                Time taken to walk to the primary school?
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="HealthFacilityDistance" class="checkbox" value="HealthFacilityDistance"
+                                            @(Model.SelectedColumns?.Contains("HealthFacilityDistance") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="HealthFacilityDistance">
+                                                Distance to the nearest health facility
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check checkbox-inline">
+                                            <input name="SelectedColumns[]" type="checkbox" id="ClinicVisitsFrequency" class="checkbox" value="ClinicVisitsFrequency"
+                                            @(Model.SelectedColumns?.Contains("ClinicVisitsFrequency") == true ? "checked" : "")>
+                                            <label class="form-label fs-7 fw-semibold lh-20" for="ClinicVisitsFrequency">
+                                                Health provider unit visits frequency?
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+                <h5>Data Request Remarks</h5>
+                <hr style="margin-top:0;" />
+                <section>
+                    <div class="form-group row">
+                        <div class="col-sm-9 ">
+                            <div class="form-group required">
+                                <label asp-for="Remarks" class="form-label fs-7 fw-semibold lh-20"></label>
+                                <textarea asp-for="Remarks" id="Remarks" name="Remarks" class="form-control required" required></textarea>
+                                <span asp-validation-for="Remarks" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-sm-3 required">
+                            <label asp-for="TargetHouseholds" class="form-label fs-7 fw-semibold lh-20"></label>
+                            <input asp-for="TargetHouseholds" id="TargetHouseholds" name="TargetHouseholds" class="form-control required" />
+                            <span asp-validation-for="TargetHouseholds" class="text-danger"></span>
+                        </div>
+                    </div>
+                </section>
+            </form>
+        </div>
+    </div>
+</div>

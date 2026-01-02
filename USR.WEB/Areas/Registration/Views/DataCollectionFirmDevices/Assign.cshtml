@@ -1,0 +1,151 @@
+﻿@model USR.ViewModels.Enumerators.CreateThirdPartyDevicesViewModel
+@{
+    ViewData["Title"] = "Assign Device to Service Provider";
+}
+<div class="card">
+    <div class="card-body p-3 pt-5">
+        <form class="table-responsive" asp-action="AssignDevice" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="row row-cols-1 row-cols-md-3">
+                <div class="form-group col required">
+                    <label asp-for="PartnerId" class="control-label"></label>
+                    <select asp-for="PartnerId" class="form-control filter-list form-select" asp-items="ViewBag.PartnerId"></select>
+                    <span asp-validation-for="PartnerId" class="text-danger"></span>
+                </div>
+                <div class="form-group col required">
+                    <label asp-for="ToBeReturnedOn" class="control-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-regular fa-calendar"></i>
+                        </span>
+                        <input type="text" asp-for="ToBeReturnedOn" autocomplete="off" class="form-control required no-typing date-future" />
+                    </div>
+                    <span asp-validation-for="ToBeReturnedOn" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="Remarks" class="control-label"></label>
+                    <input asp-for="Remarks" class="form-control" />
+                    <span asp-validation-for="Remarks" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="d-flex flex-row align-items-center justify-content-between mt-1 mb-3">
+                <div class="text-muted">
+                    <span id="SelectedRecordsNumber">0</span> record(s) selected
+                </div>
+                <button type="submit" class="btn btn-primary" id="SubmitSelectedRecords">Assign Selected Devices</button>
+            </div>
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            <div class="form-check">
+                                <input type="checkbox" name="SelectAll" class="form-check-input" value="" />
+                            </div>    
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Device.SerialNumber)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Device.Name)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Device.TypeId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Device.Number)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Device.IsActive)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Device.Blacklisted)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Device.DaysUnused)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Device.CreatedOn)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Device.CreatedById)
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.Devices)
+                    {
+                        <tr>
+                            <td>
+                                <div class="form-check">
+                                    <input type="checkbox" name="SelectedRecordIds" class="form-check-input" value="@item.Id" />
+                                </div>                                
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.SerialNumber)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Type.Description)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Number)
+                            </td>
+                            <td>
+                                @if (item.IsActive)
+                                {
+                                    <span class="badge rounded-pill text-bg-success"> Active</span>
+
+                                }
+                                else
+                                {
+                                    <span class="badge rounded-pill text-bg-warning">In Active</span>
+                                }
+                            </td>
+
+                            <td>
+                                @if (item.Blacklisted)
+                                {
+                                    <span class="badge rounded-pill text-bg-danger"> Yes</span>
+                                }
+                                else
+                                {
+                                    <span class="badge rounded-pill text-bg-success"> No</span>
+                                }
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.LastActivityDate)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CreatedOn)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CreatedBy.DisplayName)
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </form>
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12">
+                    Page @(Model.Devices.PageCount < Model.Devices.PageNumber ? 0 : Model.Devices.PageNumber) of @Model.Devices.PageCount, Showing @(((Model.Devices.PageNumber - 1) * Model.Devices.PageSize) + @Model.Devices.Count) of @Model.Devices.TotalItemCount
+                    @Html.PagedListPager(Model.Devices, page => Url.Action("Index", new { page = page }))
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<partial name="Common/_BackToList"></partial>
+@section Scripts
+{
+    <partial name="Common/_TableSelectRowsScript"></partial>
+}
+
+
+
+

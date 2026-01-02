@@ -1,0 +1,162 @@
+﻿@model USR.ViewModels.Enumerators.SelfRegisterEnumeratorViewModel
+@{
+    ViewBag.Title = "Register as an Enumerator / Supervisor";
+    Layout = "_LayoutPublic";
+
+}
+
+<section class="page-feature-7">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <div class="page-feature-7__header text-center py-10">
+                    <h3 class="fs-1 lh-60 mb-6">Self registration</h3>
+                    <p class="lead text-gray-700">Please fill out this form to register as one of our data collection team.</p>
+
+                    <div class="text-danger">@ViewBag.Error</div>
+                    <div class="text-success">@ViewBag.Success</div>
+                </div>
+                <div class="page-feature-7__body pb-24">
+                    <form class="form-horizontal" asp-action="Enumerators" method="post" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="row row-cols-1 row-cols-md-3">
+                            <div class="form-group col accesstype">
+                                <label asp-for="UserTypeId" class="control-label"></label><span class="text-red font-bold">*</span>
+                                <select asp-for="UserTypeId" class="form-control form-select" asp-items="ViewBag.UserTypeId" required>
+                                    <option value="">Select</option>
+                                </select>
+                                <span asp-validation-for="UserTypeId" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group col">
+                                <label asp-for="FirstName" class="control-label"></label><span class="text-red font-bold">*</span>
+                                <input asp-for="FirstName" class="form-control" required />
+                                <span asp-validation-for="FirstName" class="text-danger"></span>
+                            </div>
+                            <div class="form-group col">
+                                <label asp-for="MiddleName" class="control-label"></label><span class="text-red font-bold">*</span>
+                                <input asp-for="MiddleName" class="form-control" required />
+                                <span asp-validation-for="MiddleName" class="text-danger"></span>
+                            </div>
+                            <div class="form-group col">
+                                <label asp-for="LastName" class="control-label"></label><span class="text-red font-bold">*</span>
+                                <input asp-for="LastName" class="form-control" required />
+                                <span asp-validation-for="LastName" class="text-danger"></span>
+                            </div>
+                            <div class="form-group col">
+                                <label asp-for="OtherName" class="control-label"></label><span class="text-red font-bold">*</span>
+                                <input asp-for="OtherName" class="form-control" required />
+                                <span asp-validation-for="OtherName" class="text-danger"></span>
+                            </div>
+                            <div class="form-group col">
+                                <label asp-for="IdNumber" class="control-label"></label><span class="text-red font-bold">*</span>
+                                <input asp-for="IdNumber" class="form-control" required />
+                                <span asp-validation-for="IdNumber" class="text-danger"></span>
+                            </div>
+                            <div class="form-group col">
+                                <label asp-for="PhoneNumber" class="control-label"></label><span class="text-red font-bold">*</span>
+                                <input asp-for="PhoneNumber" class="form-control" maxlength="12" placeholder='e.g.0912345678' required />
+                                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                            </div>
+                            <div class="form-group col">
+                                <label asp-for="Email" class="control-label"></label><span class="text-red font-bold">*</span>
+                                <input asp-for="Email" class="form-control" required />
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+                            <div class="form-group col">
+                                <label asp-for="SexId" class="control-label"></label><span class="text-red font-bold">*</span>
+                                <select asp-for="SexId" class="form-control form-select" required asp-items="ViewBag.SexId">
+                                    <option value="">Select</option>
+                                </select>
+                                <span asp-validation-for="SexId" class="text-danger"></span>
+                            </div>
+                            <div class="form-group col">
+                                <label asp-for="DateOfBirth" class="control-label"></label><span class="text-red font-bold">*</span>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fa fa-regular fa-calendar"></i>
+                                    </span>
+                                    <input type="text" asp-for="DateOfBirth" autocomplete="off" class="form-control dob-txt no-typing date-picker date-past" required />
+                                </div>
+                                <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                            </div>
+                            <div class="form-group col">
+                                <label asp-for="StateId" class="control-label"></label><span class="text-red font-bold">*</span>
+                                <select asp-for="StateId" class="form-control form-select get-regions" asp-items="ViewBag.StateId" required>
+                                    <option value="">Select</option>
+                                </select>
+                                <span asp-validation-for="StateId" class="text-danger"></span>
+                            </div>
+                            <div class="form-group col">
+                                <label asp-for="RegionId" class="control-label"></label><span class="text-red font-bold">*</span>
+                                <select asp-for="RegionId" class="form-control form-select get-districts" asp-items="ViewBag.RegionId" required>
+                                    <option value="">Select</option>
+                                </select>
+                                <span asp-validation-for="RegionId" class="text-danger"></span>
+                            </div>
+                            <div class="form-group col">
+                                <label asp-for="DistrictId" class="control-label"></label><span class="text-red font-bold">*</span>
+                                <select asp-for="DistrictId" class="form-control form-select get-communities filter-list" asp-items="ViewBag.DistrictId" required>
+                                    <option value="">Select</option>
+                                </select>
+                                <span asp-validation-for="DistrictId" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group col">
+                                <label asp-for="PartnerId" class="control-label"></label><span class="text-red font-bold">*</span>
+                                <select asp-for="PartnerId" class="form-control filter-list form-select get-partnercommunities required" asp-items="ViewBag.PartnerId" required>
+                                    <option value="">Select</option>
+                                </select>
+                                <span asp-validation-for="PartnerId" class="text-danger"></span>
+                            </div>
+                            <div class="form-group col">
+                                <label asp-for="File" class="control-label"></label><span class="text-red font-bold">*</span>
+                                <input asp-for="File" type="file" class="form-control" id="filecontrol" name="file" accept="application/pdf" required />
+                                <span asp-validation-for="File" class="text-danger"></span>
+                                <input type="hidden" asp-for="Document" />
+                            </div>
+                            <div class="col form-group">
+                                <label for="Pdf preview" class="control-label">Qualification Document Preview</label>
+                                <div id="pdfPreview"></div>
+                            </div>
+                        </div>
+                        <div class="form-group col required d-flex flex-row align-items-start gap-2">
+                            <input id="accept_terms" name="accept_terms" type="checkbox" class="required mt-2" required>
+                            <div for="accept_terms" class="control-label">
+                                I have read and understood and shall adhere to the<a class="accept-terms-link" href="~/uploads/usr-terms-and-conditions.pdf" target="_blank"> terms and conditions </a><span class="text-red font-bold">*</span>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center " style="width: 100%;">
+                            <button type="submit" id="buttonSave" class="btn btn-primary fs-7 lh-20">
+                                <i class="fa fa-paper-plane"></i>
+                                Submit
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@section scripts
+{
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#filecontrol").change(function (event) {
+                let file = event.target.files[0];
+                let previewContainer = $("#pdfPreview");
+                previewContainer.empty();
+
+                if (file && file.type === "application/pdf") {
+                    let url = URL.createObjectURL(file);
+                    previewContainer.html(`<embed src="${url}" type="application/pdf" width="100%" height="500px" class="border rounded shadow">`);
+                } else {
+                    previewContainer.html(`<p class="text-danger">Please upload a valid PDF file.</p>`);
+                }
+            });
+        });
+        $(document).on("change", "#RoleId", function (e) {
+
+        });
+    </script>
+}

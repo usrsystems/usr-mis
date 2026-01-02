@@ -1,0 +1,135 @@
+﻿@model USR.ViewModels.Reports.DeviceListViewModel
+
+@{
+    ViewBag.Title = "Latest Device positions ";
+    Layout = "_Layout";
+}
+
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form asp-action="Index" class="form-paginated">
+            <partial name="Common/_ExportButtons"></partial>
+            <input type="hidden" id="option" asp-for="ExportOption" value="List">
+            <div class="row row-cols-1 row-cols-md-4">
+                <div class="col form-group">
+                    <label asp-for="PartnerId" class="control-label"></label>
+                    <select asp-for="PartnerId" class="form-select get-registrationplans" asp-items="ViewBag.PartnerId">
+                        <option value="">All</option>
+                    </select>
+                    <span asp-validation-for="PartnerId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="RegistrationPlanId" class="control-label"></label>
+                    <select asp-for="RegistrationPlanId" class="form-control  filter-list  form-select get-centres" asp-items="ViewBag.RegistrationPlanId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="RegistrationPlanId" class="text-danger"></span>
+                </div>
+
+                <div class="col form-group">
+                    <label asp-for="SupervisorId" class="control-label"></label>
+                    <select asp-for="SupervisorId" class="form-control filter-list form-select get-enumerators" asp-items="ViewBag.SupervisorId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="SupervisorId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="EnumeratorId" class="control-label"></label>
+                    <select asp-for="EnumeratorId" class="form-control filter-list form-select form-select" asp-items="ViewBag.EnumeratorId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="EnumeratorId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="DeviceId" class="control-label"></label>
+                    <select asp-for="DeviceId" class="form-control form-select" asp-items="ViewBag.DeviceId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="DeviceId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="SerialNumber" class="control-label"></label>
+                    <input asp-for="SerialNumber" class="form-control" />
+                    <span asp-validation-for="SerialNumber" class="text-danger"></span>
+                </div>
+
+                <div class="col form-group">
+                    <label asp-for="PageSize" class="control-label"></label>
+                    <select asp-for="PageSize" class="form-control form-select" asp-items="ViewBag.PageSize">
+                    </select>
+                    <span asp-validation-for="PageSize" class="text-danger"></span>
+                </div>
+                <partial name="Common/_FilterButtons" />
+            </div>
+
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead>
+                    <tr>
+                      @*   <th>#</th> *@
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">Serial Number</th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">Device Name</th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">Is Device Active </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">First Name</th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">Middle Name</th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">Last Name</th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">ID Number</th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">Username</th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">Phone Number</th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">Email</th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">Longitude</th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">Latitude</th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">Altitude</th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">Accuracy</th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">Is Online</th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">Time</th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.LatestDevicePositions)
+                    {
+                        <tr>
+                           @*  <td>@item.Id</td> *@
+                            <td>@item.SerialNumber</td>
+                            <td>@item.DeviceName</td>
+                            <td>@(item.IsActiveDevice ? "Yes" : "No")</td>
+                            <td>@item.FirstName</td>
+                            <td>@item.MiddleName</td>
+                            <td>@item.LastName</td>
+                            <td>@item.IdNumber</td>
+                            <td>@item.Username</td>
+                            <td>@item.PhoneNumber</td>
+                            <td>@item.Email</td>
+                            <td>@item.Longitude</td>
+                            <td>@item.Latitude</td>
+                            <td>@item.Altitude</td>
+                            <td>@item.Accuracy</td>
+                            <td>@(item.IsOnline ? "Yes" : "No")</td>
+                            <td>@item.DeviceTime.ToString("yyyy-MM-dd HH:mm:ss")</td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12">
+                    Page @(Model.LatestDevicePositions.PageCount < Model.LatestDevicePositions.PageNumber ? 0 : Model.LatestDevicePositions.PageNumber) of @Model.LatestDevicePositions.PageCount, Showing @(((Model.LatestDevicePositions.PageNumber - 1) * Model.LatestDevicePositions.PageSize) + @Model.LatestDevicePositions.Count) of @Model.LatestDevicePositions.TotalItemCount
+                    @Html.PagedListPager(Model.LatestDevicePositions, page => Url.Action("Index", new { page = page }))
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<a asp-area="reports" asp-controller="reports" asp-action="Index" class="btn btn-default">
+    <i class="fa fa-arrow-circle-left me-2"></i>@Localizer["Back to List"]
+</a>

@@ -1,0 +1,219 @@
+﻿@using X.Web.PagedList
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model USR.ViewModels.DataSharing.DataRequestListViewModel
+@{
+    ViewData["Title"] = "Data Requests";
+    var userProfile = User.FindFirst("UserProfile").Value;
+    var canMakeDataRequests = userProfile.Contains("DATA REQUESTS:ENTRY");
+    var canApprove = userProfile.Contains("DATA REQUESTS:APPROVAL");
+}
+
+@section buttons {
+    @if (canMakeDataRequests)
+    {
+        <partial name="Common/_AddButton" />
+    }
+}
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form asp-action="Index" class="form-paginated">
+            <div class="row row-cols-1 row-cols-md-4">
+                <div class="col form-group">
+                    <label asp-for="PartnerName" class="control-label"></label>
+                    <input asp-for="PartnerName" class="form-control" />
+                    <span asp-validation-for="PartnerName" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="DataFormatId" class="control-label"></label>
+                    <select asp-for="DataFormatId" class="form-control form-select" asp-items="ViewBag.DataFormatId">
+                        <option value=""></option>
+                    </select>
+                    <span asp-validation-for="DataFormatId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="StatusId" class="control-label"></label>
+                    <select asp-for="StatusId" class="form-control form-select" asp-items="ViewBag.StatusId">
+                        <option value=""></option>
+                    </select>
+                    <span asp-validation-for="StatusId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="PageSize" class="control-label"></label>
+                    <select asp-for="PageSize" class="form-control  form-select" asp-items="ViewBag.PageSize">
+                    </select>
+                    <span asp-validation-for="PageSize" class="text-danger"></span>
+                </div>
+                <partial name="Common/_FilterButtons" />
+            </div>
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-3">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th>
+                            @Html.DisplayNameFor(model => model.PartnerName)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.DataRequest.CreatedOn)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.DataFormatId)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.TargetHouseholds)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.HouseholdsQueryResults)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.DataRequestCode)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.DataUrgency)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ExcludePreviousHouseholdsId)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.DataRequest.StatusId)
+                        </th>
+                        <th class="text-center" style="width: 10%">File</th>
+                        <th class="text-center" style="width: 5%">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.DataRequests)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Partner.PartnerName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CreatedOn)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.DataFormat.Code)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.TargetHouseholds)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.HouseholdsQueryResults)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.DataRequestCode)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.DataUrgency.Description)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ExludePreviousHouseholds.Description)
+                            </td>
+                            <td>
+                                @if (item.Status.Code == "Approved")
+                                {
+                                    <span class="badge rounded-pill text-bg-success">
+                                        @Html.DisplayFor(modelItem => item.Status.Description)
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge rounded-pill text-bg-warning">
+                                        @Html.DisplayFor(modelItem => item.Status.Description)
+                                    </span>
+                                }
+                            </td>
+                            <td class="text-center">
+
+                                @if (item.DataFormat.Code != "API" && item.Processed == true && item.FileName != null)
+                                {
+                                    <a asp-action="Download" asp-route-id="@item.Id">Download file</a>
+                                }
+                            </td>
+                            <td>
+                                <div class="dropdown">
+                                    <button class="btn btn-text btn-text-warning fs-5" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-arrow-down-square"></i></button>
+                                    <div class="dropdown-menu shadow-sm border-gray-300 py-0 mt-2">
+                                        <ul class="list-group list-group-flush">
+                                            <li>
+                                                <a class="dropdown-item" asp-action="Details" asp-route-id="@item.Id">
+                                                    <i class="fa fa-eye fa-sm fa-fw mr-2 text-success"></i>
+                                                    View
+                                                </a>
+                                            </li>
+                                            @if (canApprove && item.CreatedById != User.GetUserId())
+                                            {
+                                                @if (item.Status.Code == "Pending")
+                                                {
+                                                    <li>
+                                                        <a class="dropdown-item" asp-action="Approve" asp-route-id="@item.Id">
+                                                            <i class="fa fa-check-circle fa-sm fa-fw mr-2 text-success"></i>
+                                                            Approve
+                                                        </a>
+                                                    </li>
+                                                    <li>
+                                                        <a class="dropdown-item" asp-action="Reject" asp-route-id="@item.Id">
+                                                            <i class="fa fa-times-circle fa-sm fa-fw mr-2 text-danger"></i>
+                                                            Reject
+                                                        </a>
+                                                    </li>
+                                                    <li>
+                                                        <a class="dropdown-item" asp-action="PreviewHouseholds" asp-route-id="@item.Id">
+                                                            <i class="fa fa-check-circle fa-sm fa-fw mr-2 text-success"></i>
+                                                            Preview Households
+                                                        </a>
+                                                    </li>
+                                                }
+                                                else
+                                                {
+                                                    <li>
+                                                        <a class="dropdown-item" asp-action="ApprovedHouseholds" asp-route-id="@item.Id">
+                                                            <i class="fa fa-check-circle fa-sm fa-fw mr-2 text-success"></i>
+                                                            Approved Households
+                                                        </a>
+                                                    </li>
+
+                                                    @if (string.IsNullOrEmpty(item.FileName) && item.DataFormat.Code != "API")
+                                                    {
+                                                        <li>
+                                                            <a class="dropdown-item modal-link" asp-action="GenerateFile" asp-route-id="@item.Id">
+                                                                <i class="fa fa-check-circle fa-sm fa-fw mr-2 text-success"></i>
+                                                                Generate File
+                                                            </a>
+                                                        </li>
+                                                    }
+                                                    else
+                                                    {
+                                                        <li>
+                                                            <a class="dropdown-item modal-link" asp-action="GenerateFile" asp-route-id="@item.Id">
+                                                                <i class="fa fa-check-circle fa-sm fa-fw mr-2 text-success"></i>
+                                                                Re-Generate File
+                                                            </a>
+                                                        </li>
+                                                    }
+                                                }
+                                            }
+                                        </ul>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12">
+                    Page @(Model.DataRequests.PageCount < Model.DataRequests.PageNumber ? 0 : Model.DataRequests.PageNumber) of @Model.DataRequests.PageCount, Showing @(((Model.DataRequests.PageNumber - 1) * Model.DataRequests.PageSize) + @Model.DataRequests.Count) of @Model.DataRequests.TotalItemCount
+                    @Html.PagedListPager(Model.DataRequests, page => Url.Action("Index", new { page = page }))
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

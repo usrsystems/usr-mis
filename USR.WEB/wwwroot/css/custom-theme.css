@@ -1,0 +1,238 @@
+/*body * {
+    font-family: "Rubik", sans-serif;
+}*/
+#site-header-menu a {
+    font-size: 14px;
+    font-weight: 500;
+    font-family: "Rubik", sans-serif;
+}
+.menu, .ttm-rt-contact, .ttm-header-icon, .header-btn, .ttm-custombutton {
+    float: left;
+    margin-left: 30px;
+    font-family: "Rubik", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+}
+#site-header-menu #site-navigation .menu ul > li > a {
+    font-size: 14px;
+    font-weight: 500;
+    color: #17314B;
+    padding: 0 31px;
+}
+.site-branding {
+    float: left;
+    height: 100px;
+    line-height: 100px;
+    position: relative;
+    display: block;
+    z-index: 1;
+}
+.ttm-btn span, .nav-link span, .cart-info a i, .site-branding img, .site-branding a, .panel-title > a span, .ttm-header-icon.ttm-header-cart-link .navbar-form span, ul.products li.product .ttm-shop-icon a i {
+    -webkit-transition: all 0s ease-in-out 0s;
+    -moz-transition: all 0s ease-in-out 0s;
+    -ms-transition: all 0s ease-in-out 0s;
+    -o-transition: all 0s ease-in-out 0s;
+    transition: all 0s ease-in-out 0s;
+}
+.site-navigation {
+    position: relative;
+}
+
+article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, section {
+    display: block;
+}
+#site-header-menu #site-navigation .menu ul {
+    padding: 0px;
+    margin: 0px;
+}
+
+.ttm-search-overlay, .ttm-rounded-shadow-box, div.product ul.tabs li.active a:before, .coupon_toggle .coupon_code, #payment .payment_box, .tooltip-top:before, .tooltip:before, [data-tooltip]:before, .section-title.with-desc .title-header:before, #site-header-menu #site-navigation .menu > ul {
+    border-top-color: #4288dd !important;
+}
+#site-header-menu #site-navigation .menu > ul > li {
+    display: inline-block;
+    position: relative;
+}
+
+
+
+
+
+
+
+
+
+
+
+.ttm-header-icons .ttm-header-search-link a, .ttm-header-icons .ttm-header-search-link a:hover {
+    color: #17314B !important;
+    background: #fff !important;
+    width: auto;
+}
+.ttm-header-style-01 .fixed-header .site-branding img,.usr-logo {
+    max-height: 60px;
+}
+.b-welcome {
+    padding-top: 98px;
+    position: relative;
+    min-height: 750px;
+    background: #17314b;
+    background: -moz-linear-gradient(-45deg, #17314b 32%, #22626f 56%, #b6eee7 99%);
+    background: -webkit-linear-gradient(-45deg, #17314b 32%,#22626f 56%,#b6eee7 99%);
+    background: linear-gradient(135deg, #17314b 32%,#22626f 56%,#b6eee7 99%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#17314b', endColorstr='#b6eee7',GradientType=1 );
+    color: #fff;
+}
+.site-header-menu {
+    background-color: rgba(255,255,255,0.8);
+    height: auto;
+}
+.about-usr img {
+    -ms-border-radius: 5px;
+    border-radius: 5px;
+}
+.about-usr img.one {
+        position: relative;
+        z-index: 10;
+    }
+.about-usr img.two {
+    position: absolute;
+    left: 60px;
+    top: 300px;
+    z-index: 0;
+}
+.partner-logo img {
+    max-width: 150px;
+}
+.partner-footer {
+    background: url(.~/img/partners-bg.png) center center;
+}
+.ttm-page-title-row *{color: #ffffff}
+.front select.form-control {
+    padding: 10px 21px;
+}
+#site-header-menu #site-navigation .menu ul > li.active > a {
+    color: #4288dd
+}
+
+.ttm-header-style-01 .fixed-header .site-branding img, .usr-logo {
+    max-height: 75px;
+}
+.ttm-header-style-01 #site-header-menu .ttm-stickable-header.fixed-header #site-navigation > .menu > ul > li > a, .ttm-header-style-01 .ttm-stickable-header.fixed-header .site-branding, .ttm-header-style-01 .ttm-stickable-header.fixed-header .ttm-header-icons, .ttm-header-style-01 .ttm-stickable-header.fixed-header .ttm-header-icon, .ttm-header-style-01 .ttm-stickable-header.fixed-header .header-btn {
+    height: 100px;
+    line-height: 100px;
+}
+.banner-bg-layer {
+    background-color: rgba(24,35,51,0.6);
+    padding-top: 195px;
+    padding-bottom: 110px;
+}
+rs-sbg {
+    background-position: 0 50% !important;
+}
+
+
+.breadcrumb-wrapper * {
+    visibility: visible;
+    text-align: left;
+    line-height: 70px;
+    letter-spacing: 0px;
+    font-weight: 600 !important;
+    font-size: 40px !important;
+    border-color: rgb(110, 110, 110);
+    border-style: none;
+    margin: 0px;
+    border-radius: 0px;
+    padding: 0px;
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+    white-space: nowrap;
+    width: auto;
+    height: auto;
+    min-height: 0px;
+    min-width: 0px;
+    max-height: none;
+    max-width: none;
+    opacity: 1;
+    transform-origin: 50% 50% 0px;
+    transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
+}
+.ttm-row {
+    padding: 40px 0;
+}
+header:not(.ttm-header-style-02) #site-header-menu #site-navigation .menu ul.dropdown > li > a:before {
+    height: 4px;
+}
+rs-arrow{display: none !important}
+.banner-body {
+    position: relative;
+    margin-top: -70px;
+    background: white;
+    z-index: 99;
+}
+.banner-body h2.title {
+    padding-top: 10px;
+}
+
+.banner-body .col-lg-9.content-area.order-lg-2, .banner-body .col-lg-3.widget-area {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+header#masthead {
+    border-bottom: 1px solid #E6E9ED;
+}
+a.home-link {
+    margin-left: -2px;
+}
+nav#menu {
+    width: 100%;
+    margin-left: 0;
+}
+#site-header-menu #site-navigation .menu ul{float: left}
+#site-header-menu #site-navigation .menu ul li.flag img {
+    height: 30px;
+}
+#site-header-menu #site-navigation .menu ul li.flag a { padding: 0; }
+    #site-header-menu #site-navigation .menu ul li.last-flag a {
+        padding: 0 30px 0 0;
+    }
+#site-header-menu #site-navigation .menu ul > li.lnk-home > a{
+    padding: 0
+}
+.ttm-bgcolor-white, .ttm-bgcolor-white > .ttm-bg-layer, .ttm-bgcolor-white > .ttm-bg-layer > .ttm-bg-layer-inner, .ttm-bgcolor-skincolor .ttm-btn.ttm-btn-bgcolor-darkgrey:hover, .ttm-btn.ttm-btn-style-border.ttm-bgcolor-white, .ttm-btn.ttm-btn-color-white.ttm-btn-style-border:hover, .ttm-bgcolor-darkgrey .ttm-custombutton.ttm-btn-bgcolor-skincolor:hover, .ttm-btn-bgcolor-white, .ttm-col-bgcolor-skincolor .inside.ttm-fid-view-topicon h3:after, .ttm-bgcolor-skincolor .inside.ttm-fid-view-topicon h3:after, .ttm-header-style-01 .ttm-stickable-header.fixed-header, .header-btn .ttm-btn.ttm-btn-bgcolor-skincolor:hover, .ttm-icon_element-bgcolor-white {
+    background-color: #fff;
+}
+
+.dropdown-usermenu li {
+    float: left;
+    border-bottom: 1px solid #E6E9ED;
+    width: 100%;
+    text-align: left;
+    padding: 10px 0;
+}
+.dropdown-usermenu li button {
+        font-size: 14px;
+        font-weight: 500;
+        color: #17314B;
+        padding: 0 31px;
+    }
+    .dropdown-usermenu li a {float: left }
+        .dropdown-usermenu li button:hover, .dropdown-usermenu li a:hover {
+        background-color: #ffffff !important;
+    }
+.dropdown-usermenu form {
+    margin-bottom: 0;
+}
+.x_title h2 { font-weight: bold }
+.table .tfoot td {
+    font-weight: bold
+}
+table tfoot td {
+    font-weight: bold
+}
+#wdr-pivot-view .wdr-grid-layout div.wdr-scroll-pane {
+    overflow: scroll;
+}
+#wdr-pivot-view .wdr-grid-layout div.wdr-scroll-pane div.wdr-scroll-content {
+    overflow: scroll;
+}

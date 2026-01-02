@@ -1,0 +1,119 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@using X.Web.PagedList;
+@model USR.ViewModels.ThirdParty.ThirdPartyViewModel
+@inject IViewLocalizer Localizer
+
+@{
+    ViewData["Title"] = "Generated Sample Geolocations";
+    var userProfile = User.FindFirst("UserProfile").Value;
+}
+<div class="col-md-12">
+    <div class="card">
+        <div class="card-body p-3">
+            <form asp-action="GeneratedSampleGeoLocations" class="form-paginated">
+                <div asp-validation-summary="All" class="text-danger"></div>
+                <div class="row">
+                    <div class="col-md-3 form-group">
+                        <label asp-for="StateId" class="control-label"></label>
+                        <select asp-for="StateId" class="form-control  get-regions" asp-items="ViewBag.StateId">
+                            <option value="">Select State</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <label asp-for="RegionId" class="control-label"></label>
+                        <select asp-for="RegionId" class="form-control get-districts" asp-items="ViewBag.RegionId">
+                            <option value="">Select Region</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <label asp-for="DistrictId" class="control-label"></label>
+                        <select asp-for="DistrictId" class="form-control get-communities">
+                            <option value="">Select District</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <label asp-for="PageSize" class="control-label"></label>
+                        <select asp-for="PageSize" class="form-control" asp-items="ViewBag.PageSize">
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-2 form-group">
+                    <partial name="Common/_FilterButtons" />
+                </div>
+                <input type="hidden" name="Page" id="pagination-page" value="1" />
+            </form>
+        </div>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body p-3">
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-3">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.StateId)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.RegionId)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.DistrictId)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Percentage)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.SampleHouseholds)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.StatusId)
+                        </th>
+                        <th>
+                            View
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.GeneratedSampleGeoLocations)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.State)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Region)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.District)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Percentage)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.SampleHouseholds)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Status)
+                            </td>
+                            <td>
+                                <a asp-action="GeneratedSampleHouseholds" class="dropdown-item" asp-route-id="@item.HeaderId"><i class="fa fa-eye"></i></a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<div class="card-footer px-6 py-3 bg-white">
+    <div class="data-table-card-table-pagination">
+        <div class="row">
+            <div class="col-md-12">
+                Page @(Model.GeneratedSampleGeoLocations.PageCount < Model.GeneratedSampleGeoLocations.PageNumber ? 0 : Model.GeneratedSampleGeoLocations.PageNumber) of @Model.GeneratedSampleGeoLocations.PageCount, Showing @(((Model.GeneratedSampleGeoLocations.PageNumber - 1) * Model.GeneratedSampleGeoLocations.PageSize) + @Model.GeneratedSampleGeoLocations.Count) of @Model.GeneratedSampleGeoLocations.TotalItemCount
+                @Html.PagedListPager(Model.GeneratedSampleGeoLocations, page => Url.Action("GeneratedSampleGeoLocations", new { page = page }))
+            </div>
+        </div>
+    </div>
+</div>

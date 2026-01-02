@@ -1,0 +1,74 @@
+﻿@model USR.Business.Models.CRFQuestion
+
+@{
+    ViewData["Title"] = "Add New CRF Question";
+}
+<div class="card">
+    <div class="card-body">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="row row-cols-1 row-cols-md-12">
+                <div class="row">
+                    <div class="form-group col-md-6">
+                        <label asp-for="QuestionCode" class="control-label"></label>
+                        <input asp-for="QuestionCode" class="form-control" />
+                        <span asp-validation-for="QuestionCode" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label asp-for="QuestionName" class="control-label"></label>
+                        <input asp-for="QuestionName" class="form-control" />
+                        <span asp-validation-for="QuestionName" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label asp-for="QuestionTypeId" class="control-label"></label>
+                        <select asp-for="QuestionTypeId" class="form-control" asp-items="ViewBag.QuestionTypeId">
+                            <option value="">Select Option</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label asp-for="ResponseOptionId" class="control-label"></label>
+                        <select asp-for="ResponseOptionId" class="form-control" asp-items="ViewBag.ResponseOptionId">
+                            <option value="">Select Option</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label asp-for="QuestionTargetId" class="control-label"></label>
+                        <select asp-for="QuestionTargetId" class="form-control" asp-items="ViewBag.QuestionTargetId">
+                            <option value="">Select Option</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label asp-for="ParentQuestionId" class="control-label"></label>
+                        <select asp-for="ParentQuestionId" class="form-control" asp-items="ViewBag.SkipQuestionId">
+                            <option value="">Select Option</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group col-md-6">
+                        <label asp-for="DatabaseColumn" class="control-label"></label>
+                        <input asp-for="DatabaseColumn" class="form-control" />
+                        <span asp-validation-for="DatabaseColumn" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-md-6 form-check">
+                        <label class="form-check-label">
+                            <input class="form-check-input" asp-for="IsActive" /> @Html.DisplayNameFor(model => model.IsActive)
+                        </label>
+                    </div>
+                    <div class="form-group col-md-6 form-check">
+                        <label class="form-check-label">
+                            <input class="form-check-input" asp-for="IsRandomizable" /> @Html.DisplayNameFor(model => model.IsRandomizable)
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group col">
+                <partial name="Common/_SaveFooter" />
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

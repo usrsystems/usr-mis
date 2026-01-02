@@ -1,0 +1,135 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model USR.ViewModels.Registration.RegistrationPlanListVm
+@inject IViewLocalizer Localizer
+@{
+    ViewData["Title"] = "Registration Plans";
+    var userProfile = User.FindFirst("UserProfile").Value;
+}
+
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form method="get" class="mb-3">
+            <div class="row row-cols-1 row-cols-md-4 align-items-end">
+                <div class="col form-group">
+                    <label asp-for="PlanName" class="form-label"></label>
+                    <input asp-for="PlanName" class="form-control" />
+                    <span asp-validation-for="PlanName" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="PageSize" class="control-label"></label>
+                    <select asp-for="PageSize" class="form-control form-select" asp-items="ViewBag.PageSize">
+                    </select>
+                    <span asp-validation-for="PageSize" class="text-danger"></span>
+                </div>
+                <partial name="Common/_FilterButtons" />
+            </div>
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table id="table-filter" class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.RegistrationPlans.FirstOrDefault().Name)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.RegistrationPlans.FirstOrDefault().StartDate)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.RegistrationPlans.FirstOrDefault().EndDate)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.RegistrationPlans.FirstOrDefault().Status)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.RegistrationPlans.FirstOrDefault().CreatedById)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            Remaining Days
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            Actions
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.RegistrationPlans)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.StartDate)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.EndDate)
+                            </td>
+                            <td>
+                                @if (item.Status.Code == "Open")
+                                {
+                                    <span class="badge rounded-pill text-bg-success"> @Html.DisplayFor(modelItem => item.Status.Description)</span>
+
+                                }
+                                else
+                                {
+                                    <span class="badge rounded-pill text-bg-warning">@Html.DisplayFor(modelItem => item.Status.Description)</span>
+                                }
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CreatedBy.DisplayName) on @Html.DisplayFor(modelItem => item.CreatedOn)
+                            </td>
+                            <td>
+                                @if (item.EndDate > DateTime.Now)
+                                {
+                                    var daysSinceCreated = (item.EndDate - DateTime.Now).Days;
+
+                                    <span class="badge rounded-pill text-bg-success">
+                                        <span class="broadcast-wave online"></span>
+                                        @daysSinceCreated Days Remaining
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge rounded-pill text-bg-warning">
+                                        <span class="broadcast-wave offline"></span>
+                                        Closed Registration
+                                    </span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                <div class="dropdown min-h-0">
+                                    <button class="btn btn-text btn-text-warning fs-5" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-arrow-down-square"></i></button>
+                                    <div class="dropdown-menu shadow-sm border-gray-300 py-0 mt-2">
+                                        <ul class="list-group list-group-flush">
+                                            <li>
+                                                <a asp-action="EnumerationArea" class="dropdown-item" asp-route-id="@item.Id"><i class="fa fa-list"></i> View Enumeration Areas</a>
+                                            </li>
+                                            @* <li>
+                                                <a asp-action="RegistrationPlansPerformance" class="dropdown-item" asp-route-id="@item.Id"><i class="fa fa-eye"></i> Registration Performance</a>
+                                            </li> *@
+                                        </ul>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12">
+                    Page @(Model.RegistrationPlans.PageCount < Model.RegistrationPlans.PageNumber ? 0 : Model.RegistrationPlans.PageNumber) of @Model.RegistrationPlans.PageCount, Showing @(((Model.RegistrationPlans.PageNumber - 1) * Model.RegistrationPlans.PageSize) + @Model.RegistrationPlans.Count) of @Model.RegistrationPlans.TotalItemCount
+                    @Html.PagedListPager(Model.RegistrationPlans, page => Url.Action("Index", new { page = page }))
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

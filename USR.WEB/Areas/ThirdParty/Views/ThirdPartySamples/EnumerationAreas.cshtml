@@ -1,0 +1,257 @@
+﻿@using Microsoft.AspNetCore.Mvc.TagHelpers
+@using USR.ViewModels.ThirdParty
+@using X.Web.PagedList
+@model ThirdPartyViewModel
+
+@{
+    ViewData["Title"] = "Generated Samples";
+    var userProfile = User.FindFirst("UserProfile").Value;
+    var canModify = userProfile.Contains("QUALITY ASSURANCE FIRM:MODIFIER");
+    var canCreate = userProfile.Contains("QUALITY ASSURANCE FIRM:ENTRY");
+    var partnerId = User.GetPartnerId();
+}
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <div class="row g-3 mb-5">
+            <!-- Total Samples -->
+            <div class="col-sm-6 col-lg-4">
+                <div class="card shadow-sm text-white h-100 stat-card" style="background: linear-gradient(135deg,#3b82f6,#1d4ed8);">
+                    <div class="card-body d-flex align-items-center justify-content-between">
+                        <div>
+                            <h5 class="fw-semibold stat-title">Total Households Samples</h5>
+                            <h3 class="fw-bold mb-0">@Html.DisplayFor(model => model.QASampleStatistic.SampleHouseholds)</h3>
+                        </div>
+                        <i class="fas fa-vials stat-icon"></i>
+                    </div>
+                </div>
+            </div>
+            <!-- Closed Enumeration Areas -->
+            <div class="col-sm-6 col-lg-4">
+                <div class="card shadow-sm text-white h-100 stat-card" style="background: linear-gradient(135deg,#16a34a,#0d7a32);">
+                    <div class="card-body d-flex align-items-center justify-content-between">
+                        <div>
+                            <h5 class="fw-semibold stat-title">Closed Enumeration Areas</h5>
+                            <h3 class="fw-bold mb-0">@Html.DisplayFor(model => model.QASampleStatistic.ClosedEnumerationAreas)</h3>
+                        </div>
+                        <i class="fas fa-map-marked-alt stat-icon"></i>
+                    </div>
+                </div>
+            </div>
+            <!-- Declined Households -->
+            <div class="col-sm-6 col-lg-4">
+                <div class="card shadow-sm text-white h-100 stat-card" style="background: linear-gradient(135deg,#ef4444,#b91c1c);">
+                    <div class="card-body d-flex align-items-center justify-content-between">
+                        <div>
+                            <h5 class="fw-semibold stat-title">Declined Households</h5>
+                            <h3 class="fw-bold mb-0">@Html.DisplayFor(model => model.QASampleStatistic.TotalDeclinedHouseholds)</h3>
+                        </div>
+                        <i class="fas fa-door-closed stat-icon"></i>
+                    </div>
+                </div>
+            </div>
+            <!-- Total Registered Households -->
+            <div class="col-sm-6 col-lg-4">
+                <div class="card shadow-sm text-white h-100 stat-card" style="background: linear-gradient(135deg,#16a34a,#0d7a32);">
+                    <div class="card-body d-flex align-items-center justify-content-between">
+                        <div>
+                            <h5 class="fw-semibold stat-title">Registered Households</h5>
+                            <h3 class="fw-bold mb-0">@Html.DisplayFor(model => model.QASampleStatistic.TotalEnumeratedHouseholds)</h3>
+                        </div>
+                        <i class="fas fa-users stat-icon"></i>
+                    </div>
+                </div>
+            </div>
+            <!-- Covered Households -->
+            <div class="col-sm-6 col-lg-4">
+                <div class="card shadow-sm text-white h-100 stat-card" style="background: linear-gradient(135deg,#06b6d4,#0284c7);">
+                    <div class="card-body d-flex align-items-center justify-content-between">
+                        <div>
+                            <h5 class="fw-semibold stat-title">Households Covered</h5>
+                            <h3 class="fw-bold mb-0">@Html.DisplayFor(model => model.QASampleStatistic.TotalHouseholdsCovered)</h3>
+                        </div>
+                        <i class="fas fa-user-check stat-icon"></i>
+                    </div>
+                </div>
+            </div>
+            <!-- Pending Households -->
+            <div class="col-sm-6 col-lg-4">
+                <div class="card shadow-sm text-white h-100 stat-card" style="background: linear-gradient(135deg,#ef4444,#b91c1c );">
+                    <div class="card-body d-flex align-items-center justify-content-between">
+                        <div>
+                            <h5 class="fw-semibold stat-title">Pending Households</h5>
+                            <h3 class="fw-bold mb-0">@Html.DisplayFor(model => model.QASampleStatistic.TotalRemainingHouseholds)</h3>
+                        </div>
+                        <i class="fas fa-hourglass-half stat-icon"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <form asp-action="EnumerationAreas" class="form-paginated">
+            <input type="hidden" asp-for="DistrictId" />
+            <div class="row row-cols-1 row-cols-md-4">
+                @if (partnerId == null)
+                {
+                    <div class="col form-group">
+                        <label asp-for="PartnerId" class="control-label"></label>
+                        <select asp-for="PartnerId" class="form-control form-select" asp-items="ViewBag.PartnerId">
+                            <option value="">All</option>
+                        </select>
+                        <span asp-validation-for="PartnerId" class="text-danger"></span>
+                    </div>
+                    <div class="col form-group">
+                        <label asp-for="EnumerationAreaId" class="control-label"></label>
+                        <select asp-for="EnumerationAreaId" class="form-control form-select" asp-items="ViewBag.EnumerationAreaId">
+                            <option value="">All</option>
+                        </select>
+                        <span asp-validation-for="EnumerationAreaId" class="text-danger"></span>
+                    </div>
+                    <div class="col form-group">
+                        <label asp-for="PageSize" class="control-label"></label>
+                        <select asp-for="PageSize" class="form-control form-select" asp-items="ViewBag.PageSize">
+                        </select>
+                        <span asp-validation-for="PageSize" class="text-danger"></span>
+                    </div>
+                    <partial name="Common/_FilterButtons" />
+                }
+            </div>
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.EnumerationArea)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.SampleHouseholds)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.TargetHouseholds)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.EnumeratedHouseholds)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DeclinedHouseholds)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.TotalHouseholdsCovered)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.ProgressPercentage)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Variance)
+                        </th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.ThirdPartySampleHeaders)
+                    {
+                        <tr>
+                            <td>
+                                <a asp-area="Registration" asp-controller="EnumerationAreas" asp-action="Details" asp-route-id="@item.EnumerationAreaId">
+                                    @Html.DisplayFor(modelItem => item.EnumerationArea)
+                                </a>
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.SampleHouseholds)
+                            </td>
+                            <td style="background-color:green; color:white">
+                                @item.TargetHouseholds
+                            </td>
+                            <td style="background-color:@((item.EnumeratedHouseholds >= item.TargetHouseholds) ? "green" : "red"); color:white">
+                                @item.EnumeratedHouseholds
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.DeclinedHouseholds)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.TotalHouseholdsCovered)
+                            </td>
+                            <td>
+                                @{
+                                    decimal percentage = 0;
+                                    if (item.TargetHouseholds > 0)
+                                    {
+                                        percentage = (decimal)item.EnumeratedHouseholds / item.TargetHouseholds * 100;
+                                    }
+                                    string color = percentage < 60 ? "red" :
+                                    percentage < 80 ? "orange" : "green";
+                                }
+                                <div style="  width:100px; height:18px; border-radius:4px; background-color:#e0e0e0; position:relative;">
+                                    <div style=" width:@percentage%; height:100%; background-color:@color; border-radius:4px;">
+                                    </div>
+                                </div>
+                                <span style="font-weight:bold; margin-left:6px;">
+                                    @percentage.ToString("0.000")%
+                                </span>
+                            </td>
+                            <td>
+                                @(item.Variance != null ? item.Variance?.ToString("F1") : "To be calculated")
+                            </td>
+                            <td>
+                                <div class="dropdown min-h-0">
+                                    <button class="btn btn-text btn-text-warning fs-5" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-arrow-down-square"></i></button>
+                                    <div class="dropdown-menu shadow-sm border-gray-300 py-0 mt-2">
+                                        <ul class="list-group list-group-flush">
+                                            <li>
+                                                <a asp-action="GeneratedSampleHouseholds" class="dropdown-item" asp-route-id="@item.SampleHeaderId"><i class="fa fa-list"></i> Sample Households</a>
+                                            </li>
+                                            <li>
+                                                <a asp-action="AssignedEnumeratorHouseholds" class="dropdown-item" asp-route-id="@item.SampleHeaderId"><i class="fa fa-eye"></i> Enumerator Households</a>
+                                            </li>
+                                            <li>
+                                                <a asp-action="DeclinedRegistrations" class="dropdown-item" asp-route-id="@item.EnumerationAreaId"><i class="fa fa-eye"></i> Declined Registrations</a>
+                                            </li>
+                                            @if (item.StatusCode != "Closed")
+                                            {
+                                                <li>
+                                                    <a asp-action="GenerateAdditionalSamples" class="dropdown-item modal-link" asp-route-id="@item.SampleHeaderId"><i class="fa fa-plus"></i> Generate Additional Samples</a>
+                                                </li>
+                                                <li>
+                                                    <a asp-action="AutoAssignHouseholdsToEnumerators" class="dropdown-item modal-link" asp-route-id="@item.SampleHeaderId"><i class="fa fa-user-cog"></i> Auto Assign Households</a>
+                                                </li>
+                                                @if ((item.EnumeratedHouseholds + item.DeclinedHouseholds) == item.SampleHouseholds)
+                                                {
+                                                    <li>
+                                                        <a asp-action="CloseQAOnEnumerationArea" class="dropdown-item modal-link" asp-route-id="@item.SampleHeaderId"><i class="fa-solid fa-xmark"></i> Close QA on sample</a>
+                                                    </li>
+                                                }
+                                            }
+
+                                            <li>
+                                                <a asp-area="Variability" asp-controller="VariabilityCheck" asp-action="HouseholdVariabilitySummary" class="dropdown-item" asp-route-id="@item.SampleHeaderId"><i class="fa fa-list"></i> Variability Summary</a>
+                                            </li>
+                                            <li>
+                                                <a  asp-action="RunVariabilityCheck" class="dropdown-item modal-link" asp-route-id="@item.SampleHeaderId"><i class="fa fa-user-cog"></i> Run Variability</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-12 d-flex">
+                        <span class="flex-grow-1">Page @(Model.ThirdPartySampleHeaders.PageCount < Model.ThirdPartySampleHeaders.PageNumber ? 0 : Model.ThirdPartySampleHeaders.PageNumber) of @Model.ThirdPartySampleHeaders.PageCount, Showing @(((Model.ThirdPartySampleHeaders.PageNumber - 1) * Model.ThirdPartySampleHeaders.PageSize) + @Model.ThirdPartySampleHeaders.Count) of @Model.ThirdPartySampleHeaders.TotalItemCount</span>
+
+                        @Html.PagedListPager(Model.ThirdPartySampleHeaders, page => Url.Action("EnumerationAreas", new { page = page }))
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<a asp-action="Index" class="btn btn-default"><i class="fa fa-arrow-circle-left"></i> Back to List</a>

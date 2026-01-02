@@ -1,0 +1,90 @@
+﻿@model USR.ViewModels.Registration.EditQAPlanDistrictVm
+@{
+    Layout = "_LayoutPopupBig";
+    ViewBag.Title = "Edit Quality Assurance Plan District";
+}
+<form asp-route-id="@Model.RegistrationPlanDistrict.Id" method="post">
+    <div class="modal-body">
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <div class="row row-cols-1 row-cols-md-4 align-items-end">
+            <div class="form-group col required">
+                <label class="control-label">Name</label>
+                <input asp-for="RegistrationPlanDistrict.District.Name" class="form-control" disabled />
+            </div>
+            <div class="form-group col required">
+                <label asp-for="QAStartDate" class="control-label"></label>
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="fa-regular fa-calendar"></i>
+                    </span>
+                    <input type="text" asp-for="QAStartDate" autocomplete="off" class="form-control required no-typing date-future" disabled/>
+                </div>
+                <span asp-validation-for="QAStartDate" class="text-danger"></span>
+            </div>
+            <div class="form-group col required">
+                <label asp-for="QAEndDate" class="control-label"></label>
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="fa-regular fa-calendar"></i>
+                    </span>
+                    <input type="text" asp-for="QAEndDate" autocomplete="off" class="form-control required no-typing date-future" disabled />
+                 
+                </div>
+                <span asp-validation-for="QAEndDate" class="text-danger"></span>
+            </div>
+            <div class="form-group col required">
+                <label asp-for="QAHouseholdSample" class="control-label"></label>
+                <input asp-for="QAHouseholdSample" class="form-control" disabled />
+                <span asp-validation-for="QAHouseholdSample" class="text-danger"></span>
+                
+            </div>
+            <div class="form-group col required">
+                <label asp-for="StatusId" class="control-label"></label>
+                <select asp-for="StatusId" class="form-control form-select" asp-items="ViewBag.StatusId" disabled></select>
+                <span asp-validation-for="StatusId" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <div class="d-flex justify-content-between align-items-center " style="width: 100%;">
+            <a asp-action="Districts"
+            asp-route-id="@Model.RegistrationPlanDistrict.RegistrationPlanState.RegistrationPlanId" 
+            class="btn btn-default btn-white">
+                <i class="fa fa-step-backward"></i> Back to Districts
+            </a>
+           @*  <button type="submit" id="buttonSave" class="btn btn-primary fs-7 lh-20">
+                <i class="fa fa-paper-plane"></i>
+                Save
+            </button> *@
+        </div>
+    </div>
+
+
+</form>
+<input type="hidden" id="hdnPopulation" value="@ViewBag.planPopulation" />
+
+
+
+@section scripts {
+    <script type="text/javascript" src="~/js/bootstrap-multiselect.js"></script>
+    <link rel="stylesheet" href="~/css/bootstrap-multiselect.css" type="text/css" />
+    <script>
+        function ValidatePopulation() {
+            
+            const householdCount = document.querySelector('[name="HouseholdPopulation"]').value;
+  
+            const communityPopulation = document.getElementById('hdnPopulation').value;
+            //alert(communityPopulation);
+
+            if(householdCount > 0 && communityPopulation>0)
+            {
+                // Calculate percentage deviation
+                const percentageDeviation = ((householdCount - communityPopulation) / communityPopulation) * 100;
+
+                // Display the result
+                alert("Percentage Deviation between cluster households population and district household population is: " + percentageDeviation.toFixed(2) + "%");
+            }
+
+        }
+    </script>
+}

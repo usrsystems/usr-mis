@@ -1,0 +1,41 @@
+﻿@model USR.ViewModels.ThirdParty.ThirdPartyViewModel
+
+@{
+    ViewData["Title"] = "Third Party Sample Details";
+}
+
+<div class="col-md-12">
+    <table class="data-table-card-table table mb-0">
+        <tbody>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Description)
+                </th>
+                <td> @Html.DisplayFor(model => model.ThirdPartySampleHeader.Description) </td>
+                <td>
+                    @Html.DisplayNameFor(model => model.Percentage)
+                </td>
+                <td> @Html.DisplayFor(model => model.ThirdPartySampleHeader.Percentage) </td>
+            </tr>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.ThirdPartySampleHeader.EnumerationArea)
+                </th>
+                <td> @Html.DisplayFor(model => model.ThirdPartySampleHeader.EnumerationArea.Name) </td>
+                <th>
+                    @Html.DisplayNameFor(model => model.CreatedById)
+                </th>
+                <td> @Html.DisplayFor(model => model.ThirdPartySampleHeader.CreatedBy.FullName) </td>
+            </tr>
+            <tr>
+                <td>
+                    <strong> @Html.DisplayNameFor(model => model.CreatedOn) </strong>
+                </td>
+                <td> @Html.DisplayFor(model => model.ThirdPartySampleHeader.CreatedOn) </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div class="col-md-2">
+    <partial name="Common/_BackToList" />
+</div>

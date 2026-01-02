@@ -1,0 +1,24 @@
+﻿@model USR.ViewModels.Account.RolesViewModel
+
+@{
+    ViewData["Title"] = @Localizer["Create User Group"];
+}
+
+
+<div class="card">
+    <form asp-action="Create" class="card-body">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="row row-cols-1 row-cols-md-2">
+            <div class="form-group col">
+                <label asp-for="Name" class="control-label"> @Localizer["User Group Name"]</label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group col">
+                <label asp-for="AccessLevelId" class="control-label"></label>
+                <select asp-for="AccessLevelId" class="form-control filter-list form-select" asp-items="ViewBag.AccessLevelId"></select>
+            </div>
+        </div>
+        <partial name="Common/_SaveFooter" />
+    </form>
+</div>

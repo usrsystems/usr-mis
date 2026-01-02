@@ -1,0 +1,38 @@
+﻿@model USR.Business.Models.SystemSetting
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="key" class="control-label"></label>
+                <input asp-for="key" class="form-control" />
+                <span asp-validation-for="key" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Value" class="control-label"></label>
+                <textarea asp-for="Value" class="form-control"></textarea>
+                <span asp-validation-for="Value" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MinValue" class="control-label"></label>
+                <textarea asp-for="MinValue" class="form-control"></textarea>
+                <span asp-validation-for="MinValue" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MaxValue" class="control-label"></label>
+                <textarea asp-for="MaxValue" class="form-control"></textarea>
+                <span asp-validation-for="MaxValue" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <a asp-action="Index" class="btn btn-white pull-left fs-7 lh-20 me-3"><i class="fa fa-chevron-circle-left"></i> @Localizer["Back"]</a>
+               <button type="submit" class="btn btn-primary pull-right fs-7 lh-20"> Save</button>
+            </div>
+        </form>
+    </div>
+</div>

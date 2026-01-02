@@ -1,0 +1,40 @@
+﻿@model USR.ViewModels.Registration.SynchronizeViewModel
+@{
+    ViewBag.Title = "Synchronize with USR Database";
+    Layout = "_LayoutPopup";
+}
+<form enctype="multipart/form-data" asp-action="Synchronize">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-md-12">
+                @if (Model.Id == null)
+                {
+                    <p class="text-danger">Select a Registration Plan to Synchronize</p>
+                }
+                else if (Model.Registered > 0)
+                {
+                    <p><strong>@Html.DisplayFor(modelItem => Model.Registered) Approved Household(s)</strong> </p>
+                }
+                else
+                {
+                    <p>No approved households found</p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        @if (Model.Registered > 0 && Model.Id != null)
+        {
+            <partial name="Common/_SaveButton" />
+
+        }
+        else
+        {
+            <button type="button" class="btn btn-default pull-right" data-bs-dismiss="modal">Close</button>
+        }
+    </div>
+
+</form>

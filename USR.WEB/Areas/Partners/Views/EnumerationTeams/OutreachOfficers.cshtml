@@ -1,0 +1,89 @@
+﻿@using X.PagedList
+@model IPagedList<ApplicationUser>
+@{
+    ViewData["Title"] = "Outreach Officers";
+}
+<form class="data-table-card card overflow-hidden" method="post">
+    <div class="card-header bg-white">
+        <div class="row row-cols-1 row-cols-md-4 align-items-end">
+            <div class="col form-group">
+                <label asp-for="PageSize" class="control-label"></label>
+                <select asp-for="PageSize" class="form-control form-select" asp-items="ViewBag.PageSize">
+                </select>
+                <span asp-validation-for="PageSize" class="text-danger"></span>
+            </div>
+            <partial name="Common/_FilterButtons" />
+        </div>
+        <input type="hidden" name="Page" id="pagination-page" value="1" />
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(Model => Model.FirstOrDefault().FullName)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(Model => Model.FirstOrDefault().PartnerUsers.FirstOrDefault().Partner.PartnerName)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(Model => Model.FirstOrDefault().UserName)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(Model => Model.FirstOrDefault().Email)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(Model => Model.FirstOrDefault().PhoneNumber)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(Model => Model.FirstOrDefault().District)
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.FullName)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.PartnerUsers.FirstOrDefault().Partner.PartnerName)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.UserName)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Email)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.PhoneNumber)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.District.Name)
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr><td colspan="7" class="text-center">No available outreach officers found.</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12">
+                    Page @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber) of @Model.PageCount, Showing @(((Model.PageNumber - 1) * Model.PageSize) + @Model.Count) of @Model.TotalItemCount
+                    @Html.PagedListPager(Model, page => Url.Action("Index", new { page = page }))
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,287 @@
+@{
+    ViewData["Title"] = @Localizer["Dashboard"];
+    Layout = "_LayoutNewTheme";
+}
+<section class="page-layout d-flex">
+    <partial name="Common/_DashboardsSidebar" />
+
+    <section class="page-content flex-grow-1 p-3 p-md-8 w-100">
+
+        <div class="page-content-header mb-8 d-flex flex-column flex-md-row align-items-start">
+            <div class="page-content-header-text d-flex align-items-start">
+
+                <header>
+                    <h1 class="page-content-header-text-title h3 fw-semibold lh-38 text-gray-900 mb-0">
+                        Dashboard
+                    </h1>
+                    <p class="page-content-header-text-subtitle">
+                        Welcome back, Mohamed
+                    </p>
+                </header>
+
+            </div>
+            <div class="page-content-header-misc  ms-md-auto align-items-start">
+                <div class="search-input input-group flex-nowrap">
+                    <span class="input-group-text text-gray-600 bg-transparent border-end-0 pe-0">
+
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M17.5 17.5L14.5834 14.5833M16.6667 9.58333C16.6667 13.4954 13.4954 16.6667 9.58333 16.6667C5.67132 16.6667 2.5 13.4954 2.5 9.58333C2.5 5.67132 5.67132 2.5 9.58333 2.5C13.4954 2.5 16.6667 5.67132 16.6667 9.58333Z" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                    <input type="search" class="form-control border-start-0 fs-6 lh-24 ps-2" placeholder="Search">
+                </div>
+
+                <button class="languages-selector btn btn-white d-flex align-items-center fs-7 lh-24 dropdown-toggle" data-bs-toggle="dropdown">
+                    <span class="btn-icon-flags rounded-circle overflow-hidden text-gray-800 lh-1 me-2">
+                        <img src="~/front/assets/imgs/content-images/australia-flag-square-medium.jpg" alt="English Language">
+                    </span>
+                    <span class="btn-text fw-medium pe-1 text-gray-900">En</span>
+                </button>
+
+                <div class="dropdown-menu">
+                    <ul class="dropdown-menu-actions list-unstyled mb-0">
+                        <li class="mb-0">
+                            <a href="#" class="dropdown-menu-action d-flex align-items-center text-gray-800">
+                                <span class="me-2 btn-icon-flags rounded-circle overflow-hidden">
+                                    <img src="~/front/assets/imgs/content-images/australia-flag-square-medium.jpg" alt="English Language">
+                                </span>
+                                <span class="fw-medium fs-7 lh-20">En</span>
+                            </a>
+                        </li>
+                        <li class="mb-0">
+                            <a href="#" class="dropdown-menu-action d-flex align-items-center text-gray-800">
+                                <span class="me-2 btn-icon-flags rounded-circle overflow-hidden">
+                                    <img src="~/front/assets/imgs/content-images/somalia-flag-square-medium.jpg" alt="English Language">
+                                </span>
+                                <span class="fw-medium fs-7 lh-20">So</span>
+                            </a>
+                        </li>
+
+                    </ul>
+                </div>
+
+                <button class="notifications-selector btn btn-dark-2 d-flex align-items-center fs-7 lh-24" data-bs-toggle="dropdown">
+                    <span class="btn-icon lh-1 me-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
+                            <path d="M6.73609 13.9997C7.20618 14.4146 7.82367 14.6663 8.49997 14.6663C9.17627 14.6663 9.79377 14.4146 10.2639 13.9997M12.5 5.33301C12.5 4.27214 12.0785 3.25473 11.3284 2.50458C10.5783 1.75444 9.56084 1.33301 8.49997 1.33301C7.43911 1.33301 6.42169 1.75444 5.67154 2.50458C4.9214 3.25473 4.49997 4.27214 4.49997 5.33301C4.49997 7.39313 3.98029 8.80365 3.39975 9.73662C2.91006 10.5236 2.66521 10.9171 2.67419 11.0268C2.68413 11.1484 2.70988 11.1947 2.80782 11.2674C2.89628 11.333 3.29503 11.333 4.09254 11.333H12.9074C13.7049 11.333 14.1037 11.333 14.1921 11.2674C14.2901 11.1947 14.3158 11.1484 14.3258 11.0268C14.3347 10.9171 14.0899 10.5236 13.6002 9.73662C13.0197 8.80365 12.5 7.39313 12.5 5.33301Z" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                    <span class="btn-text fw-medium pe-1">16</span>
+                </button>
+
+
+                <div class="dropdown-menu">
+                    <div class="notifications p-6">
+                        <div class="notifications-header mb-6">
+                            <span class="fw-semibold lh-28 fs-5 text-gray-900">Notifications</span>
+                        </div>
+
+                        <div class="notifications-body">
+                            <div class="notifications-list">
+                                <a class="notifications-list-item notifications-list-item-unread" href="#">
+
+                                    <figure class="notifications-list-item-icon rounded-circle overflow-hidden me-3">
+                                        <img src="~/front/assets/imgs/content-images/img-1.jpg" class="img-fluid" alt="">
+                                    </figure>
+
+                                    <div class="notifications-list-item-text">
+
+                                        <div class="notifications-list-item-text-row">
+                                            <span class="notifications-from fs-7 fw-medium lh-20 me-5 text-gray-800">Phoenix
+                                                Baker</span>
+
+                                            <span class="notifications-date text-gray-700">Just Now</span>
+                                        </div>
+
+                                        <div class="notifications-list-item-text-row">
+                                            <span class="notifications-status text-gray-700 lh-20 fs-7 me-1">Approved</span>
+                                            <span class="notifications-project lh-20 fs-7 fw-medium">Human
+                                                capital project</span>
+                                        </div>
+                                    </div>
+
+
+                                </a>
+
+                                <a class="notifications-list-item notifications-list-item-unread" href="#">
+
+                                    <figure class="notifications-list-item-icon rounded-circle overflow-hidden me-3">
+                                        <img src="~/front/assets/imgs/content-images/img-1.jpg" class="img-fluid" alt="">
+                                    </figure>
+
+                                    <div class="notifications-list-item-text">
+
+                                        <div class="notifications-list-item-text-row">
+                                            <span class="notifications-from fs-7 fw-medium lh-20 me-5 text-gray-800">Lana
+                                                Steiner</span>
+
+                                            <span class="notifications-date text-gray-700">2 mins ago</span>
+                                        </div>
+
+                                        <div class="notifications-list-item-text-row">
+                                            <span class="notifications-status text-gray-700 lh-20 fs-7 me-1">Closed</span>
+                                            <span class="notifications-project lh-20 fs-7 fw-medium">Human
+                                                capital project</span>
+                                        </div>
+                                    </div>
+
+
+                                </a>
+
+                                <a class="notifications-list-item notifications-list-item-unread" href="#">
+
+                                    <figure class="notifications-list-item-icon rounded-circle overflow-hidden me-3">
+                                        <img src="~/front/assets/imgs/content-images/img-1.jpg" class="img-fluid" alt="">
+                                    </figure>
+
+                                    <div class="notifications-list-item-text">
+
+                                        <div class="notifications-list-item-text-row">
+                                            <span class="notifications-from fs-7 fw-medium lh-20 me-5 text-gray-800">Demi
+                                                Wikinson</span>
+
+                                            <span class="notifications-date text-gray-700">2 mins ago</span>
+                                        </div>
+
+                                        <div class="notifications-list-item-text-row">
+                                            <span class="notifications-status text-gray-700 lh-20 fs-7 me-1">Waiting
+                                                Approval</span>
+                                            <span class="notifications-project lh-20 fs-7 fw-medium">Human
+                                                capital project</span>
+                                        </div>
+                                    </div>
+
+
+                                </a>
+
+                                <a class="notifications-list-item" href="#">
+
+                                    <figure class="notifications-list-item-icon rounded-circle overflow-hidden me-3">
+                                        <img src="~/front/assets/imgs/content-images/img-1.jpg" class="img-fluid" alt="">
+                                    </figure>
+
+                                    <div class="notifications-list-item-text">
+
+                                        <div class="notifications-list-item-text-row">
+                                            <span class="notifications-from fs-7 fw-medium lh-20 me-5 text-gray-800">Candice
+                                                Wu</span>
+
+                                            <span class="notifications-date text-gray-700">2 mins ago</span>
+                                        </div>
+
+                                        <div class="notifications-list-item-text-row">
+                                            <span class="notifications-status text-gray-700 lh-20 fs-7 me-1">Waiting
+                                                Approval</span>
+                                            <span class="notifications-project lh-20 fs-7 fw-medium">Human
+                                                capital project</span>
+                                        </div>
+                                    </div>
+
+
+                                </a>
+                                <a class="notifications-list-item" href="#">
+
+                                    <figure class="notifications-list-item-icon rounded-circle overflow-hidden me-3">
+                                        <img src="~/front/assets/imgs/content-images/img-1.jpg" class="img-fluid" alt="">
+                                    </figure>
+
+                                    <div class="notifications-list-item-text">
+
+                                        <div class="notifications-list-item-text-row">
+                                            <span class="notifications-from fs-7 fw-medium lh-20 me-5 text-gray-800">Natalie
+                                                Craig</span>
+
+                                            <span class="notifications-date text-gray-700">2 mins ago</span>
+                                        </div>
+
+                                        <div class="notifications-list-item-text-row">
+                                            <span class="notifications-status text-gray-700 lh-20 fs-7 me-1">Closed</span>
+                                            <span class="notifications-project lh-20 fs-7 fw-medium">Human
+                                                capital project</span>
+                                        </div>
+                                    </div>
+
+
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="dropdown d-grid">
+                    <button class="btn btn-lg btn-outline-gray-400 text-gray-800 dropdown-toggle d-flex align-items-center justify-content-center" id="color-mode-theme" type="button" aria-expanded="false" data-bs-toggle="dropdown" data-bs-display="static" aria-label="Toggle theme (auto)">
+
+                        <span class="theme-icon-active">
+                            <i class="text-gray-800"></i>
+                        </span>
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="color-mode-theme-text">
+                        <li>
+                            <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light" aria-pressed="false">
+
+
+                                <span class="me-3 fs-6 color-mode-theme-item-icon">
+                                    <i class="bi bi-brightness-high"></i>
+                                </span>
+                                <span class="fw-medium fs-7 lh-20 color-mode-theme-item-text">Light</span>
+
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark" aria-pressed="false">
+
+                                <span class="me-3 fs-6 color-mode-theme-item-icon">
+                                    <i class="bi bi-moon"></i>
+                                </span>
+                                <span class="fw-medium fs-7 lh-20 color-mode-theme-item-text">Dark</span>
+
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="auto" aria-pressed="true">
+
+                                <span class="me-3 fs-6 color-mode-theme-item-icon">
+                                    <i class="bi bi-laptop"></i>
+                                </span>
+                                <span class="fw-medium fs-7 lh-20 color-mode-theme-item-text">Auto</span>
+
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <button class="icon-holder p-0 rounded-circle flex-shrink-0 overflow-hidden" data-bs-toggle="dropdown">
+                    <img src="~/front/assets/imgs/content-images/avatar-sample.png" class="img-fluid">
+                </button>
+
+                <div class="dropdown-menu">
+                    <ul class="dropdown-menu-actions list-unstyled mb-0">
+                        <li class="mb-0">
+                            <a href="#" class="dropdown-menu-action d-flex align-items-center text-gray-800">
+                                <span class="me-3 fs-5">
+                                    <i class="bi bi-box-arrow-right"></i>
+                                </span>
+                                <span class="fw-medium fs-7 lh-20">Log Out</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-content-body">
+            <div class="data-tabs">
+                <partial name="Common/_DashboardsMenu" />
+
+                <div class="data-tabs-body">
+                    @RenderBody()
+                </div>
+            </div>
+        </div>
+    </section>
+</section>
+@section scripts {
+    @RenderSection("scripts", required: false)
+}

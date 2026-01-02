@@ -1,0 +1,93 @@
+﻿@model USR.ViewModels.Registration.ClusterDistrictsListVm
+@{
+    ViewData["Title"] = $"Cluster Districts";
+    ViewData["Subtitle"] = $"\"{Model.Cluster.ClusterName}\" Cluster";
+}
+
+<div class="card">
+    <div class="card-header bg-white">
+        <form class="form-paginated">
+            <div class="row row-cols-1 row-cols-md-4">
+                <div class="col form-group">
+                    <label asp-for="DistrictName" class="control-label"></label>
+                    <input asp-for="DistrictName" class="form-control" />
+                    <span asp-validation-for="DistrictName" class="text-danger"></span>
+                </div>
+                <partial name="Common/_FilterButtons" />
+            </div>
+
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+    </div>
+    <div class="card-body p-0">
+        <table class="data-table-card-table table mb-0">
+            <thead class="table-light fs-7 lh-18 border-gray-300">
+                <tr>
+                    <th class="text-dark fw-medium bg-gray-300" scope="col">
+                        @Html.DisplayNameFor(model => model.ClusterDistricts.FirstOrDefault().StateName)
+                    </th>
+                    <th class="text-dark fw-medium bg-gray-300" scope="col">
+                        @Html.DisplayNameFor(model => model.ClusterDistricts.FirstOrDefault().DistrictName)
+                    </th>
+                    <th class="text-dark fw-medium bg-gray-300" scope="col">
+                        @Html.DisplayNameFor(model => model.ClusterDistricts.FirstOrDefault().NumberOfCommunities)
+                    </th>
+
+                    @* <th class="text-dark fw-medium bg-gray-300" scope="col">
+                        Actions
+                    </th> *@
+                </tr>
+            </thead>
+            <tbody class="fs-7 lh-20">
+                @foreach (var item in Model.ClusterDistricts)
+                {
+                    <tr>
+                        <td>
+                             @Html.DisplayFor(model => item.StateName)
+                            
+                        </td>
+                        <td>
+                            <a class="dropdown-item link" asp-action="ClusterCommunities" asp-route-id="@item.ClusterId" asp-route-StateId="@item.StateId" asp-route-RegionId="@item.RegionId" asp-route-DistrictId="@item.DistrictId">
+                                @Html.DisplayFor(model => item.DistrictName)
+                            </a>
+                        </td>
+                        <td>
+                            @Html.DisplayFor(model => item.NumberOfCommunities)
+                        </td>
+                        @* <td>
+                            <div class="dropdown min-h-0">
+                                <button class="btn btn-text btn-text-warning fs-5" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-arrow-down-square"></i></button>
+                                <div class="dropdown-menu shadow-sm border-gray-300 py-0 mt-2">
+                                    <ul class="list-group list-group-flush">
+                                        <li>
+                                            <a class="dropdown-item" asp-action="ClusterCommunities" asp-route-id="@Model.Cluster.Id" asp-route-StateId="@item.District.Region.StateId" asp-route-RegionId="@item.District.RegionId" asp-route-DistrictId="@item.DistrictId">
+                                                <i class="fa-solid fa-list"></i> Communities
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </td> *@
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12 d-flex">
+                    <span class="flex-grow-1">Page @(Model.ClusterDistricts.PageCount < Model.ClusterDistricts.PageNumber ? 0 : Model.ClusterDistricts.PageNumber) of @Model.ClusterDistricts.PageCount, Showing @(((Model.ClusterDistricts.PageNumber - 1) * Model.ClusterDistricts.PageSize) + @Model.ClusterDistricts.Count) of @Model.ClusterDistricts.TotalItemCount</span>
+                    <div class="col-1 ms-5">
+                        <label asp-for="PageSize" class="control-label"></label>
+                        <select asp-for="PageSize" class="form-control form-select auto-page-size" asp-items="ViewBag.PageSize">
+                        </select>
+                        <span asp-validation-for="PageSize" class="text-danger"></span>
+                    </div>
+                    @Html.PagedListPager(Model.ClusterDistricts, page => Url.Action("ClusterDistricts", new { page = page }))
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<a asp-action="Details" asp-route-id="@Model.Cluster.Id" class="btn btn-default"><i class="fa fa-step-backward"></i> Back to Cluster Details & States</a>

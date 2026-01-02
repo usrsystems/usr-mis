@@ -1,0 +1,92 @@
+﻿@model USR.ViewModels.Dashboards.HouseholdsDashboardsViewModel
+
+@{ ViewData["Title"] = "Households Dashboards"; }
+
+<div id="container">
+    <div class="row">
+        <div class="col-md-12">
+            <partial name="Common/_DashboardsMenu" />
+        </div>
+    </div>
+    <div class="row m-tb-30">
+        <partial name="_FilterForm"/>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card panel-primary">
+                <div class="card-body">
+                    <div class="chart col-md-12" id="households-barchart">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @*<div class="col-md-12">
+            <div class="card panel-primary">
+                <div class="card-body">
+                    <div class="chart col-md-12" id="households-piechart">
+                    </div>
+
+                </div>
+            </div>
+        </div>*@
+    </div>
+
+
+</div>
+
+
+@section scripts
+{
+    <partial name="_HighCharts"/>
+    <script type="text/javascript">
+
+        $(document).ready(function() {
+            var data = JSON.parse($('#data').val());
+           // console.log(data);
+            householdsChart(data);
+            function householdsChart(data) {
+                var title = "Households";
+                Highcharts.chart('households-barchart',
+                    {
+                        chart: {
+                            type: 'column',styledMode: true,
+                        },
+                        title: {
+                            text: title
+                        },
+
+                        xAxis: {
+                            /**/
+                            categories: data.States,
+                            /**/
+                            crosshair: true
+                        },
+                        yAxis: {
+                            min: 0,
+                            title: {
+                                text: 'No.'
+                            }
+                        },
+                        tooltip: {
+                            headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
+                            pointFormat: '<tr><td style="color:{series.color};padding:0">{series.name}: </td>' +
+                                '<td style="padding:0"><b>{point.y}</b></td></tr>',
+                            footerFormat: '</table>',
+                            shared: true,
+                            useHTML: true
+                        },
+                        plotOptions: {
+                            column: {
+                                pointPadding: 0.2,
+                                borderWidth: 0,
+                                maxPointWidth: 40
+                            }
+                        },
+                        series: data.Data
+                    });
+            }
+        });
+
+    </script>
+}

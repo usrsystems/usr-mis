@@ -1,0 +1,165 @@
+﻿@model USR.ViewModels.ProfilesViewModel
+@{
+    ViewBag.Title = @Localizer["Profiles &  Privileges"];
+    var userProfile = User.FindFirst("UserProfile").Value;
+}
+
+<div class=" profiles">
+    <div class="col-md-12 col-sm-12 col-xs-12">
+        <form asp-action="Save" class="form-horizontal">
+
+
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="row">
+
+                <div class="form-group col-md-12">
+                    <label asp-for="RoleId" class="control-label"></label>
+                    <select asp-for="RoleId" class="form-control form-select onchange" asp-items="ViewBag.RoleId"></select>
+                    <a class="CurrentRootUrl" href="~/admin/profiles/"></a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div id="tree">
+                        <ul id="treeData" class="hummingbird-treeview" style="display: block">
+                            <li>
+                                <i class="fa fa-caret-down"></i>
+                                <input class="grandparent" rel="0" value="0" name="AllRights[]" type="checkbox" />
+
+                                <i class="fa fa-folder"></i> All Modules
+                                <ul>
+                                    @foreach (var item in Model.SystemTasks)
+                                    {
+                                        <li id="@item.Id" class="folder">
+                                            <i class="fa fa-caret-down"></i>
+                                            @if (Model.RoleProfileIds.Contains(item.Id))
+                                            {
+                                                <input class="parent" rel="@item.Id" value="@item.Id" name="Ids[]" type="checkbox" checked="checked" />
+                                            }
+                                            else
+                                            {
+                                                <input class="parent" rel="@item.Id" value="@item.Id" name="Ids[]" type="checkbox" />
+                                            }
+                                            <i class="fa fa-folder-open"></i> <span>@item.Name </span>
+                                            <ul>
+                                                @foreach (var child in item.Children.OrderBy(c => c.Order))
+                                                {
+
+                                                    <li id="3">
+                                                        <i class="fa fa-caret-down"></i>
+                                                        @if (Model.RoleProfileIds.Contains(child.Id))
+                                                        {
+                                                            <input class="parent" value="@child.Id" name="Ids[]" type="checkbox" checked="checked" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <input class="parent" value="@child.Id" name="Ids[]" type="checkbox" />
+                                                        }
+                                                        @if (!child.Children.Any())
+                                                        {
+
+                                                            <span><i class="fa fa-file"> </i> @child.Name</span>
+                                                        }
+                                                        else
+                                                        {
+                                                            <i class="fa fa-folder"> </i>
+                                                            <span>@child.Name</span>
+                                                            <ul>
+                                                                @foreach (var childInner in child.Children.OrderBy(c => c.Order))
+                                                                {
+                                                                    <li class="file">
+                                                                        @if (Model.RoleProfileIds.Contains(childInner.Id))
+                                                                        {
+                                                                            <input value="@childInner.Id" name="Ids[]" type="checkbox" checked="checked" />
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            <input value="@childInner.Id" name="Ids[]" type="checkbox" />
+                                                                        }
+
+                                                                        @if (!childInner.Children.Any())
+                                                                        {
+
+                                                                            <i class="fa fa-file"> </i> @childInner.Name
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            <i class="fa fa-folder"> </i>
+                                                                            <span>@childInner.Name</span>
+                                                                            <ul>
+                                                                                @foreach (var childInner2 in childInner.Children.OrderBy(c => c.Order))
+                                                                                {
+                                                                                    <li class="file">
+                                                                                        @if (Model.RoleProfileIds.Contains(childInner2.Id))
+                                                                                        {
+                                                                                            <input value="@childInner2.Id" name="Ids[]" type="checkbox" checked="checked" />
+                                                                                        }
+                                                                                        else
+                                                                                        {
+                                                                                            <input value="@childInner2.Id" name="Ids[]" type="checkbox" />
+                                                                                        }
+                                                                                        <i class="fa fa-file"> </i> @childInner2.Name
+                                                                                    </li>
+                                                                                }
+                                                                            </ul>
+                                                                        }
+                                                                    </li>
+                                                                }
+                                                            </ul>
+                                                        }
+                                                    </li>
+
+                                                }
+                                            </ul>
+                                        </li>
+                                    }
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            @if (userProfile.Contains("USER PROFILES:MODIFIER"))
+            {
+                <div class="row">
+                    <div class="col-md-12">
+                        <p>&nbsp;</p>
+                        <button type="submit" class="btn btn-primary pull-right fs-7 lh-20">
+                            <i class="glyphicon glyphicon-ok-sign"></i> Save
+                        </button>
+                    </div>
+                </div>
+            }
+        </form>
+    </div>
+</div>
+@section scripts{
+    <script type="text/javascript">
+        $('.onchange').on('change', function () {
+            window.location = $('.CurrentRootUrl').attr('href') + $(".onchange option:selected").val();
+        });
+        $('input').on('ifChanged', function (event) {
+            $(event.target).trigger('change');
+        });
+        $('input.parent, input.grandparent, input.child').change(function () {
+            $(this).siblings().find("input[type='checkbox']").prop('checked', this.checked);
+        });
+        //$('body').on('click', '#treeData input', function () {
+        //    $(this).parent('li').parent('li')
+        //        .find(".parent")
+        //        .prop('checked',false);
+        //});
+        $(".hummingbird-treeview i.fa.fa-caret-right,.hummingbird-treeview i.fa.fa-caret-down ").click(function () {
+            $(this).parent().find('ul').slideToggle();
+            if ($(this).hasClass('fa-caret-right')) {
+                $(this).addClass('fa-caret-down');
+                $(this).removeClass('fa-caret-right');
+            } else {
+                $(this).addClass('fa-caret-right');
+                $(this).removeClass('fa-caret-down');
+            }
+        });
+    </script>
+}

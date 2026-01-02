@@ -1,0 +1,152 @@
+﻿@model CreateEnumeratorDevicesViewModel
+@{
+    ViewData["Title"] = "Assign Device";
+}
+
+<div class="card">
+    <div class="card-body mb-3">
+        <form asp-action="Assign">
+            <legend class="fs-5 p-0 text-primary">Filter Enumerators / Supervisors</legend>
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="row row-cols-1 row-cols-md-4">
+                <div class="form-group col">
+                    <label asp-for="UserTypeId" class="control-label"></label>
+                    <select asp-for="UserTypeId" class="form-control form-select" asp-items="ViewBag.RoleId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="UserTypeId" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="PhoneNumber" class="control-label"></label>
+                    <input asp-for="PhoneNumber" class="form-control" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="Email" class="control-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="StateId" class="control-label"></label>
+                    <select asp-for="StateId" class="form-control form-select get-regions" asp-items="ViewBag.StateId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="StateId" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="RegionId" class="control-label"></label>
+                    <select asp-for="RegionId" class="form-control form-select get-districts" asp-items="ViewBag.RegionId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="RegionId" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="DistrictId" class="control-label"></label>
+                    <select asp-for="DistrictId" class="form-control form-select get-centres" asp-items="ViewBag.DistrictId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="DistrictId" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="RegistrationCentreId" class="control-label"></label>
+                    <select asp-for="RegistrationCentreId" class="form-control form-select" asp-items="ViewBag.RegistrationCentreId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="RegistrationCentreId" class="text-danger"></span>
+                </div>
+                <div class="form-group col d-flex flex-row align-items-end">
+                    <button type="submit" class="btn btn-primary pull-right fs-7 lh-20">
+                        <i class="glyphicon glyphicon-search"></i> Filter
+                    </button>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+        <hr>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="alert alert-info">
+                    <strong>Notice</strong>  Your active registration plan spans between @Model.RegistrationPeriod.StartDate.ToString("dd/MM/yyyy") and @Model.RegistrationPeriod.EndDate.ToString("dd/MM/yyyy"). Device assignment must fall within this period.
+                </div>
+            </div>
+        </div>
+
+        <form asp-action="CreateSave">
+            <legend class="fs-5 p-0 text-primary">Assign device</legend>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="row row-cols-1 row-cols-3">
+                <div class="form-group col required">
+                    <label asp-for="EnumeratorId" class="control-label"></label>
+                    <select asp-for="EnumeratorId" class="form-control filter-list form-select" asp-items="ViewBag.EnumeratorId" required="required">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="EnumeratorId" class="text-danger"></span>
+                </div>
+                <div class="form-group col required">
+                    <label asp-for="DeviceId" class="control-label"></label>
+                    <select asp-for="DeviceId" class="form-control filter-list form-select" asp-items="ViewBag.DeviceId" required="required">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="DeviceId" class="text-danger"></span>
+                </div>
+                <div class="form-group col required">
+                    <label asp-for="IssuedOn" class="control-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-regular fa-calendar"></i>
+                        </span>
+                        <input type="text" asp-for="IssuedOn" autocomplete="off" class="form-control required no-typing date-issue"  />
+                    </div>
+                    <span asp-validation-for="IssuedOn" class="text-danger"></span>
+                </div>
+                <div class="form-group col required">
+                    <label asp-for="ToBeReturnedOn" class="control-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-regular fa-calendar"></i>
+                        </span>
+                        <input type="text" asp-for="ToBeReturnedOn" autocomplete="off" class="form-control required no-typing date-toreturn" />
+                    </div>
+                    <span asp-validation-for="ToBeReturnedOn" class="text-danger"></span>
+                </div>
+
+            </div>
+            <partial name="Common/_SaveFooter" />
+        </form>
+    </div>
+</div>
+
+
+
+
+@section scripts
+{
+    <script type="text/javascript">
+
+        $(window).on("load",
+            function() {
+
+                $(".date-issue").flatpickr({
+                    allowInput: true,
+                    format: 'YYYY-MM-DD',
+                    useCurrent: true,
+                    minDate: '@Model.RegistrationPeriod.StartDate.ToString("yyyy-MM-dd")',
+                    maxDate:  '@Model.RegistrationPeriod.EndDate.ToString("yyyy-MM-dd")',
+                });
+
+
+                $(".date-toreturn").flatpickr({
+                    allowInput: true,
+                    format: 'YYYY-MM-DD',
+                    useCurrent: true,
+                    minDate: '@Model.RegistrationPeriod.StartDate.ToString("yyyy-MM-dd")',
+                    maxDate:  '@Model.RegistrationPeriod.EndDate.ToString("yyyy-MM-dd")',
+                });
+            });
+
+
+    </script>
+}
+
+

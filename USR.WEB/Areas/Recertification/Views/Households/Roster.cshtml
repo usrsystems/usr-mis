@@ -1,0 +1,105 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model USR.ViewModels.Registration.MemberListViewModel
+@inject IViewLocalizer Localizer
+@{ ViewData["Title"] = "Household Roster"; }
+
+<partial name="_Menu" />
+
+@if ((ViewBag.StatusId.Equals(173) || ViewBag.StatusId.Equals(118)) && Model.CurrentMembers != Model.MembersCount) // Pending or rejected
+{
+    @section buttons{
+        <a class="btn btn-primary lnk-modal" asp-action="AddRoosterMember" asp-route-householdId="@ViewBag.HouseHoldId" asp-route-id="">
+            @Localizer["Add Member"]
+        </a>
+    }
+
+
+    <div class="cont-instructions mt-3">
+        <p><strong>NOTE:</strong></p>
+        <ol>
+            <li>Start with the Head of Household (HoH), then other members inorder of their Age </li>
+        </ol>
+    </div> }
+else
+{
+    <p>&nbsp;</p>
+}
+<hr />
+<p><strong>@Model.CurrentMembers / @Model.MembersCount</strong> Members</p>
+
+<div class="table-responsive">
+    <table class="table table-striped table-bordered">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Member.SerialNumber)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Member.FirstName)
+                </th>
+
+                <th>
+                    @Html.DisplayNameFor(model => model.Member.MiddleName)
+                </th>
+
+                <th>
+                    @Html.DisplayNameFor(model => model.Member.LastName)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Member.OtherNames)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Member.SexId)
+                </th>
+                @if (ViewBag.StatusId.Equals(173) || ViewBag.StatusId.Equals(118)) // Pending or rejected
+                {
+                    <th>@Localizer["Edit"]</th>
+                }
+                <th>@Localizer["View"]</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Members)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.SerialNumber)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.FirstName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.MiddleName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.LastName)
+                    </td>
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.OtherNames)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Sex.Description)
+                    </td>
+                    @if (ViewBag.StatusId.Equals(173) || ViewBag.StatusId.Equals(118)) // Pending or rejected
+                    {
+                        <td class="fit">
+                            <a class="fa fa-pencil lnk-modal" asp-action="AddRoosterMember" asp-route-id="@item.Id" asp-route-householdId="@ViewBag.HouseHoldId"></a>
+                        </td>
+                    }
+                    <td class="fit">
+
+                        <a class="fa fa-eye lnk-modal" asp-action="MemberRoosterDetails" asp-route-id="@item.Id" asp-route-householdId="@ViewBag.HouseHoldId"></a>
+
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
+
+<a asp-action="Create" asp-route-id="@ViewBag.HouseHoldId"  class="btn btn-default pull-left"><i class="fa fa-step-backward"></i> Back to List</a>
+<a  asp-action="Members" asp-route-id="@ViewBag.HouseHoldId"  class="btn btn-success pull-right"> <i class="fa fa-step-forward"></i> Next </a>
+
+

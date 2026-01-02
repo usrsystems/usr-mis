@@ -1,0 +1,146 @@
+﻿@* @model USR.ViewModels.Registration.EnumerationAreaTeamsVm
+
+@{
+    ViewData["Title"] = "Enumeration Area Details";
+    ViewData["Subtitle"] = $"Enumeration Area: {Model.EnumerationArea.Name}";
+    Layout = "_Layout";
+}
+
+@section Buttons {
+    <a asp-action="PastEnumerationTeamAssignments" asp-route-id="@Model.EnumerationArea.Id" class="btn btn-outline-dark">
+        <i class="fa fa-list"></i> Past Team Assignments
+    </a>
+    <a asp-action="AssignTeamsToEnumerationArea" asp-route-id="@Model.EnumerationArea.Id" class="btn btn-outline-dark">
+        <i class="fa-solid fa-users-rectangle"></i> Assign Teams
+    </a>
+}
+
+<div class="col-md-12">
+    <table class="table table-bordered table-striped table-hover">
+        <tbody>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(item => item.EnumerationArea.Name)
+                </th>
+                <td>
+                    @Html.DisplayFor(item => item.EnumerationArea.Name)
+                </td>
+                <th>
+                    @Html.DisplayNameFor(item => item.EnumerationArea.Status)
+                </th>
+                <td>
+                    @Html.DisplayFor(item => item.EnumerationArea.Status.Description)
+                </td>
+            </tr>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(item => item.EnumerationArea.EstimatedPopulation)
+                </th>
+                <td>
+                    @(Model.EnumerationArea.EstimatedPopulation)
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="mb-3 d-flex flex-row gap-3">
+    <div class="card shadow-sm bg-secondary text-white">
+        <div class="card-body">
+            <h6 class="m-0 fw-semibold">Proposed Teams</h6>
+            <h4 class="fw-bold m-0">@(Model.EnumerationArea.ProposedNoOfDataCollectionTeams)</h4>
+        </div>
+    </div>
+    <div class="card shadow-sm bg-dark text-white">
+        <div class="card-body">
+            <h6 class="m-0 fw-semibold">Current Teams</h6>
+            <h4 class="fw-bold m-0">@Model.AssignedEnumerationTeams.Count()</h4>
+        </div>
+    </div>
+</div>
+
+<form class="data-table-card card overflow-hidden" method="post" asp-action="UnassignTeamsFromEnumerationArea" asp-route-id="@Model.EnumerationArea.Id">
+    <div class="card-header bg-white">
+        <h5 class="m-0">Assigned Enumeration Teams</h5>
+        <div class="d-flex flex-row align-items-center justify-content-between mb-3">
+            <div class="text-muted">
+                <span id="SelectedRecordsNumber">0</span> record(s) selected
+            </div>
+            <button type="submit" class="btn btn-primary" id="SubmitSelectedRecords">Remove Selected Teams</button>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table id="table-filter" class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            <div class="form-check ms-1">
+                                <input type="checkbox" name="SelectAll" class="form-check-input" value="" />
+                            </div>
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.AssignedEnumerationTeams.FirstOrDefault().TeamName)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            No of Members
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            Supervisor
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.AssignedEnumerationTeams.FirstOrDefault().CreatedById)
+                        </th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @if (Model.AssignedEnumerationTeams != null && Model.AssignedEnumerationTeams.Any())
+                    {
+                        foreach (var team in Model.AssignedEnumerationTeams)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="form-check">
+                                        <input type="checkbox" name="SelectedRecordIds" class="form-check-input" value="@team.Id" />
+                                    </div>
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(item => team.TeamName)
+                                </td>
+                                <td>
+                                    @team.Members.Count()
+                                </td>
+                                <td>
+                                    @(team.Members.Where(i => i.Enumerator.UserType.Code == "Supervisors").Select(i => i.Enumerator.FullName).FirstOrDefault() ?? "None yet")
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => team.CreatedBy.DisplayName) on @Html.DisplayFor(modelItem => team.CreatedOn)
+                                </td>
+                                <td class="text-center">
+                                    <div class="dropdown min-h-0">
+                                        <button class="btn btn-text btn-text-warning fs-5" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-arrow-down-square"></i></button>
+                                        <div class="dropdown-menu shadow-sm border-gray-300 py-0 mt-2">
+                                            <ul class="list-group list-group-flush">
+                                                <li>
+                                                    <a asp-controller="EnumerationTeams" asp-action="Details" asp-route-id="@team.Id" class="dropdown-item">
+                                                        <i class="fa fa-list"></i> Manage Team
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr><td colspan="5" class="text-center">No teams assigned.</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</form> *@

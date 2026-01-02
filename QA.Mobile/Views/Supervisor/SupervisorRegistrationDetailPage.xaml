@@ -1,0 +1,1347 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="QA.Mobile.Views.Supervisor.SupervisorRegistrationDetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:resource="clr-namespace:QA.Mobile.Translations"
+    xmlns:sf="http://schemas.syncfusion.com/maui/toolkit"
+    Title="{x:Static resource:AppResources.HouseHoldDetails}"
+    Visual="Material">
+    <ContentPage.Resources />
+    <ScrollView>
+        <VerticalStackLayout Margin="5,10,0,10" Spacing="10">
+            <ActivityIndicator Margin="5" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" 
+             VerticalOptions="Center"
+             HorizontalOptions="Center"
+             HeightRequest="30"  
+             Scale="2.0" />
+            <VerticalStackLayout 
+            Margin="5"
+            Spacing="15"
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill">
+                <Button
+            BackgroundColor="{StaticResource SomaliaBlue}"
+            BorderColor="Silver"
+            BorderWidth="1"
+            Command="{Binding RandomSurveyResponsesCommand}"
+            CornerRadius="18"
+            FontAttributes="Bold"
+            HeightRequest="50"
+            Text="{x:Static resource:AppResources.SupRandomResponses}"
+            TextColor="White"
+            HorizontalOptions="Fill" />
+                <Button
+            BackgroundColor="{StaticResource SomaliaOrange}"
+            BorderColor="Silver"
+            BorderWidth="1"
+            Command="{Binding HouseholdFamilyTreeCommand}"
+            CornerRadius="18"
+            FontAttributes="Bold"
+            HeightRequest="50"
+            Text="{x:Static resource:AppResources.SupHouseholdFamilyTree}"
+            TextColor="White"
+            HorizontalOptions="Fill" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout  Margin="8,0,0,8" IsVisible="{Binding IsPossibleDuplicate}"  Spacing="10">
+                <Label
+                TextColor="{StaticResource KenyaRed}"
+                FontAttributes="Bold"
+                FontSize="14"
+                Text="{x:Static resource:AppResources.PotentialDuplicate}" />
+                <Label
+                TextColor="Gray"
+                FontSize="18"
+                Text="{x:Static resource:AppResources.ReviewPossibleDuplicates}" />
+            </VerticalStackLayout>
+            <Label
+            Margin="10,0,0,10"
+            Text="{x:Static resource:AppResources.TrackingNumber}"
+            Style="{StaticResource BolHalfMediumStyle}"
+            TextColor="{x:StaticResource BlackColor}" />
+
+            <Label
+                Margin="10,0,0,10"
+                FlexLayout.AlignSelf="Stretch"
+                Style="{StaticResource BolHalfMediumStyle}"
+                Text="{Binding Household.TrackingNo,Mode=TwoWay}"
+                TextColor="{StaticResource SomaliaBlue}" />
+
+            <VerticalStackLayout Margin="8,0,0,8" Spacing="15">
+                <Label Style="{StaticResource SubtitleStyle}" Text="{x:Static resource:AppResources.SurveyInformation}" />
+                <Label
+                Margin="5,0,0,5"
+                Style="{StaticResource BolHalfMediumStyle}"
+                Text="{x:Static resource:AppResources.SupStateHomePage}" />
+
+                <Label
+               Margin="10,0,0,10"
+               FlexLayout.AlignSelf="Stretch"
+               Style="{StaticResource BolHalfMediumStyle}"
+               Text="{Binding SelectedState.Name,Mode=TwoWay}"
+               TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+
+
+                <Label
+              Margin="5,0,0,5"
+              Style="{StaticResource BolHalfMediumStyle}"
+              Text="{x:Static resource:AppResources.SupDistrictNameHomepage}" />
+
+                <Label
+                 Margin="10,0,0,10"
+                 FlexLayout.AlignSelf="Stretch"
+                 Style="{StaticResource BolHalfMediumStyle}"
+                 Text="{Binding SelectedDistrict.Name,Mode=TwoWay}"
+                 TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+
+                <Label
+                 Margin="5,0,0,5"
+                 Style="{StaticResource BolHalfMediumStyle}"
+                 Text="{x:Static resource:AppResources.SupCommunityHomePage}" />
+                <Label
+               Margin="10,0,0,10"
+               FlexLayout.AlignSelf="Stretch"
+               Style="{StaticResource BolHalfMediumStyle}"
+               Text="{Binding SelectedCommunity.Name,Mode=TwoWay}"
+               TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+
+
+                <Label
+                Margin="5,0,0,5"
+                Style="{StaticResource BolHalfMediumStyle}"
+                Text="{x:Static resource:AppResources.SupAddress}" />
+                <Label
+                Margin="10,0,0,10"
+                FlexLayout.AlignSelf="Stretch"
+                Style="{StaticResource BolHalfMediumStyle}"
+                Text="{Binding Household.Address, Mode=TwoWay}"
+                TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+
+
+                <Label
+                Margin="5,0,0,5"
+                Style="{StaticResource BolHalfMediumStyle}"
+                Text="{x:Static resource:AppResources.SupResidesinCommunity}" />
+
+                <Label
+                Margin="10,0,0,10"
+                FlexLayout.AlignSelf="Stretch"
+                Style="{StaticResource BolHalfMediumStyle}"
+                Text="{Binding SelectedResidesInCommunity.Description, Mode=TwoWay}"
+                TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}" />
+
+                <VerticalStackLayout IsVisible="{Binding IsCommunityResident}">
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupResidentialPeriod}" />
+
+                    <Label
+                 Margin="10,0,0,10"
+                 FlexLayout.AlignSelf="Stretch"
+                 Style="{StaticResource BolHalfMediumStyle}"
+                 Text="{Binding SelectedResidentialPeriod.Description, Mode=TwoWay}"
+                 TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout IsVisible="{Binding IsNotCommunityResident}">
+                    <Label
+                   Margin="5,0,0,5"
+                   Style="{StaticResource BolHalfMediumStyle}"
+                   Text="{x:Static resource:AppResources.SupIsNomadicHousehold}" />
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedIsNomadicHousehold.Description, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+
+
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupIsNomadicHouseholdLocatedTogether}" />
+
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedAdultsLocatedTogether.Description, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+                </VerticalStackLayout>
+
+                <Label
+                Margin="5,0,0,5"
+                Style="{StaticResource BolHalfMediumStyle}"
+                Text="{x:Static resource:AppResources.SupTelephoneNumber}" />
+                <Label
+                Margin="10,0,0,10"
+                FlexLayout.AlignSelf="Stretch"
+                Style="{StaticResource BolHalfMediumStyle}"
+                IsEnabled="False"
+                Text="{Binding Household.PhoneNumber, Mode=TwoWay}"
+                TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+
+                <Label
+                  Margin="5,0,0,5"
+                  Style="{StaticResource BolHalfMediumStyle}"
+                  Text="{x:Static resource:AppResources.SupPhoneNumberOwnership}" />
+                <Label
+              Margin="10,0,0,10"
+              FlexLayout.AlignSelf="Stretch"
+              Style="{StaticResource BolHalfMediumStyle}"
+              Text="{Binding SelectedPhoneOwnership.Description, Mode=TwoWay}"
+              TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+
+                <Label
+               Margin="5,0,0,5"
+               Style="{StaticResource BolHalfMediumStyle}"
+               Text="{x:Static resource:AppResources.SupAlternatePhoneNumber}" />
+
+                <Label
+                Margin="10,0,0,10"
+                FlexLayout.AlignSelf="Stretch"
+                Style="{StaticResource BolHalfMediumStyle}"
+                Text="{Binding SelectedAlternativePhoneOption.Description, Mode=TwoWay}"
+                TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+
+                <VerticalStackLayout IsVisible="{Binding HasAlternatePhone}">
+                    <Label
+                     Margin="5,0,0,5"
+                     Style="{StaticResource BolHalfMediumStyle}"
+                     Text="{x:Static resource:AppResources.SupAlternatePhoneNumberOwnership}" />
+
+                    <Label
+                     Margin="10,0,0,10"
+                     FlexLayout.AlignSelf="Stretch"
+                     Style="{StaticResource BolHalfMediumStyle}"
+                     Text="{Binding Household.AlternativePhoneNumber, Mode=TwoWay}"
+                     TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+                    <Label
+                     Margin="5,0,0,5"
+                     Style="{StaticResource BolHalfMediumStyle}"
+                     Text="{x:Static resource:AppResources.SupPhoneNumberAlternateOwnership}" />
+                    <Label
+                     Margin="10,0,0,10"
+                     FlexLayout.AlignSelf="Stretch"
+                     Style="{StaticResource BolHalfMediumStyle}"
+                     Text="{Binding SelectedOtherPhoneOwnership.Description, Mode=TwoWay}"
+                     TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+                </VerticalStackLayout>
+
+                <Label
+                 Margin="10"
+                Style="{StaticResource BolHalfMediumStyle}"
+                Text="{x:Static resource:AppResources.SupHouseholdStructurePhoto}" />
+                <Image
+                   x:Name="StructurePhoto"
+                   Margin="10"
+                   Aspect="AspectFill"
+                   HeightRequest="350"
+                   Source="{Binding HouseholdStructureImagePath}" />
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupNumberofHouseholdMembers}" />
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding Household.NumberOfHouseholdMembers}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupExperiencedLossOfChild}" />
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedLossOfChildUnder5Years.Description, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}" />
+
+                <VerticalStackLayout
+                     Margin="0"
+                     Padding="0"
+                     IsVisible="{Binding IsLostChildrenUnder5Years}">
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupNumberofChildrenDied}" />
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding Household.NumberOfChildrenDied, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+                </VerticalStackLayout>
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupWomanDiedDuringCHildBirth}" />
+
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedLossWomenDuringBirth.Description, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}" />
+                <VerticalStackLayout
+                 Margin="0"
+                 Padding="0"
+                 IsVisible="{Binding IsWomanDiedDuringBirth}">
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupNumberofWomenWhoDied}" />
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding Household.NumberOfWomenDied, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+                </VerticalStackLayout>
+
+                <Label Style="{StaticResource SubtitleStyle}" Text="{x:Static resource:AppResources.Displacement}" />
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupIsIdphousehold}" />
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    IsEnabled="False"
+                    Text="{Binding SelectedIsIdpHousehold.Description, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+
+                <VerticalStackLayout IsVisible="{Binding IsIdp}" Spacing="10">
+
+                    <Label
+                  Margin="5,0,0,5"
+                  Style="{StaticResource BolHalfMediumStyle}"
+                  Text="{x:Static resource:AppResources.SupIDPYears}" />
+
+                    <Label
+                  Margin="10,0,0,10"
+                  FlexLayout.AlignSelf="Stretch"
+                  Style="{StaticResource BolHalfMediumStyle}"
+                  IsEnabled="False"
+                  Text="{Binding Characteristics.YearsDisplaced, Mode=TwoWay}"
+                  TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+
+
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupOriginStateId}" />
+
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedRelocationState.Name}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupOriginDistrictId}" />
+
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedRelocationDistrict.Name, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+
+
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupIsLivingInIDPCamp}" />
+
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    IsEnabled="False"
+                    Text="{Binding SelectedIsLivingInIdpCamp.Description, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+
+                    <VerticalStackLayout IsVisible="{Binding IsLivingInIdpCamp}">
+                        <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupIdpCampId}" />
+
+                        <Label
+                        Margin="10,0,0,10"
+                        FlexLayout.AlignSelf="Stretch"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        IsEnabled="False"
+                        Text="{Binding SelectedIdpCamp.Description, Mode=TwoWay}"
+                        TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout IsVisible="{Binding IsNotIdp}">
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupIsNonIdpLivingAroundCamp}" />
+
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedIsNonLivingInIdpCamp.Description, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupIsHouseholdReturnee}" />
+
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedIsHouseHoldReturnee.Description, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout IsVisible="{Binding IsReturnee}">
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupReturneeFromId}" />
+
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedIdpReturningArea.Description, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black,  Light={StaticResource SomaliaBlue}}" />
+
+                    <VerticalStackLayout IsVisible="{Binding IsSomaliaReturnee}" Spacing="10">
+                        <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupReturneeStateId}" />
+
+                        <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedReturneeStateId.Name, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}" />
+
+                        <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupReturneeDistrictId}" />
+
+                        <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedReturneeDistrictId.Name, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout IsVisible="{Binding IsNotSomaliaReturnee}">
+                        <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupReturneeCountryId}" />
+
+                        <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedReturningCountry.Description, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}" />
+                    </VerticalStackLayout>
+
+
+                    <VerticalStackLayout IsVisible="{Binding IsOtherReturneeCountry}">
+                        <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupOtherReturneeCountry}" />
+                        <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding HouseholdCharacteristics.OtherReturneeCountry}"
+                    TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+
+                <VerticalStackLayout IsVisible="{Binding IsNotReturnee}">
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupIsRefugeeId}" />
+
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedIsRefugee.Description, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout IsVisible="{Binding IsRefugee}">
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupRefugeeCountryId}" />
+
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedRefugeeCountry.Description, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black,  Light={StaticResource SomaliaBlue}}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout IsVisible="{Binding IsOtherRefugeeCountry}">
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupOtherRefugeeCountry}" />
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding HouseholdCharacteristics.OtherRefugeeCountry}"
+                    TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}" />
+                </VerticalStackLayout>
+
+
+                <Label Style="{StaticResource SubtitleStyle}" Text="{x:Static resource:AppResources.Housing}" />
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupHousetypeid}" />
+
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedHouseType.Description, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}" />
+
+                <VerticalStackLayout IsVisible="{Binding OtherTypeOfHouse}">
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupOtherTypeOfHouse}" />
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding Characteristics.HouseTypeOther, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+                </VerticalStackLayout>
+
+
+                <VerticalStackLayout IsVisible="{Binding IsNotHomeless}">
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupHouseOwnershipId}" />
+
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedHouseOwnership.Description,Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+                </VerticalStackLayout>
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupWaterSourceId}" />
+
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedWaterSource.Description,Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}" />
+
+
+                <VerticalStackLayout IsVisible="{Binding OtherMainSourceOfWater}">
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupOtherMainSourceOfWater}" />
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding Characteristics.WaterSourceOther,Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+                </VerticalStackLayout>
+
+
+                <VerticalStackLayout IsVisible="{Binding IsWaterSourceTime}">
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupWaterSourceTimeId}" />
+
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedWaterSourceTime.Description,Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}" />
+                </VerticalStackLayout>
+
+
+                <Label
+                Margin="5,0,0,5"
+                Style="{StaticResource BolHalfMediumStyle}"
+                Text="{x:Static resource:AppResources.SupDrySeasonSourceofDrinkingWater}" />
+
+                <Label
+                 Margin="10,0,0,10"
+                 FlexLayout.AlignSelf="Stretch"
+                 Style="{StaticResource BolHalfMediumStyle}"
+                 Text="{Binding SelectedDryWaterSourceSameAsRainySeason.Description,Mode=TwoWay}"
+                 TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+
+                <VerticalStackLayout IsVisible="{Binding DrySeasonWaterSourceNotSameAsRainySeason}">
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupSameDrySeasonSourceofDrinkingWater}" />
+
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedDryWaterSource.Description}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+
+                    <VerticalStackLayout IsVisible="{Binding OtherDryWaterSource}">
+                        <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupOtherDrySeasonSourceOfWater}" />
+                        <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding HouseholdCharacteristics.DrySeasonWaterSourceOther, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout IsVisible="{Binding IsWalkingtoWaterSource}">
+                        <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupWaterSourceTimeDuringDrySeason}" />
+                        <Label
+                        Margin="10,0,0,10"
+                        FlexLayout.AlignSelf="Stretch"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{Binding SelectedDrySeasonWaterSourceTime.Description, Mode=TwoWay}"
+                        TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupElectricitySourceId}" />
+
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedElectricitySource.Description}"
+                    TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}" />
+
+                <VerticalStackLayout IsVisible="{Binding OtherMainSourceOfElectricity}">
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupOtherMainSourceOfElectricity}" />
+
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                     Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding Characteristics.ElectricitySourceOther}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+                </VerticalStackLayout>
+
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupLightingSource}" />
+
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedLightingSource.Description}"
+                    TextColor="{AppThemeBinding Dark=Black,  Light={StaticResource SomaliaBlue}}" />
+
+
+
+                <VerticalStackLayout IsVisible="{Binding OtherSourceOfLightingSource}">
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupLightingSourceOther}" />
+
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding HouseholdCharacteristics.LightingSourceOther, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+                </VerticalStackLayout>
+
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupCookingEnergySource}" />
+
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedEnergySource.Description}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+
+
+                <VerticalStackLayout IsVisible="{Binding OtherMainSourceOfCookingEnergy}">
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupOtherMainSourceOfCookingEnergy}" />
+
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding Characteristics.EnergySourceOther}"
+                    TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}" />
+                </VerticalStackLayout>
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupHasToiletFacility}" />
+
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    IsEnabled="False"
+                    Text="{Binding SelectedToiletType.Description}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+
+                <VerticalStackLayout IsVisible="{Binding OtherTypeofToilet}">
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupOtherToiletFacility}" />
+
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding Characteristics.ToiletOther, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout IsVisible="{Binding CanShareToiletWithOthers}">
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupToiletSharedId}" />
+
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedHouseholdSharedToilet.Description, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}" />
+
+                    <VerticalStackLayout IsVisible="{Binding IsToiletSharedbyOthers}">
+                        <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupHouseholdsSharingToilet}" />
+
+                        <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding Characteristics.ToiletFacilitySharedBy, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout IsVisible="{Binding IsNotHomeless}">
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupTypeofRoofId}" />
+
+
+
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedHouseholdRoofType.Description}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+
+
+                    <VerticalStackLayout IsVisible="{Binding OtherRoofBool}">
+                        <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupOtherRoof}" />
+                        <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding Characteristics.RoofOther}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+                    </VerticalStackLayout>
+
+
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupTypeofFloorId}" />
+
+
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedHouseholdFloorType.Description}"
+                    TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}" />
+
+
+                    <VerticalStackLayout IsVisible="{Binding OtherFloorBool}">
+                        <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupOtherFloor}" />
+
+                        <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding Characteristics.FloorOther}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+                    </VerticalStackLayout>
+
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupTypeofWalls}" />
+
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedHouseholdWallType.Description}"
+                    TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}" />
+
+
+                    <VerticalStackLayout IsVisible="{Binding OtherWall}">
+                        <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupOtherWalls}" />
+
+                        <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding Characteristics.WallTypeOther}"
+                    TextColor="{AppThemeBinding Dark=Black,  Light={StaticResource SomaliaBlue}}" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <Label
+             Margin="5,0,0,5"
+             Style="{StaticResource BolHalfMediumStyle}"
+             Text="{x:Static resource:AppResources.SupNumberofRooms}" />
+
+                <Label
+             Margin="10,0,0,10"
+             FlexLayout.AlignSelf="Stretch"
+             Style="{StaticResource BolHalfMediumStyle}"
+             Text="{Binding Characteristics.NumberOfRooms, StringFormat='{0:0}'}"
+             TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+                <Label Style="{StaticResource SubtitleStyle}" Text="{x:Static resource:AppResources.SourcesofIncome}" />
+                <VerticalStackLayout
+                    Padding="0"
+                    Spacing="10">
+                    <Label Style="{StaticResource BolHalfMediumStyle}" Text="{x:Static resource:AppResources.SupWhatareSourceOfIncome}" />
+                    <ListView
+                        x:Name="Incomes"
+                        HeightRequest="400"
+                        ItemsSource="{Binding LoadedSourceOfIncome}">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <ViewCell>
+                                    <Grid ColumnSpacing="4">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition />
+                                            <ColumnDefinition />
+                                        </Grid.ColumnDefinitions>
+                                        <VerticalStackLayout
+                                            Grid.Column="0"
+                                            Padding="5">
+                                            <Label
+                                                Margin="0,3,0,3"
+                                                HeightRequest="30"
+                                                HorizontalOptions="Start"
+                                                Text="{Binding Item.Description, Mode=TwoWay}"
+                                                TextColor="Black" />
+                                        </VerticalStackLayout>
+                                        <VerticalStackLayout
+                                            Grid.Column="1"
+                                            Padding="5">
+                                            <Switch
+                                                Margin="0,0,0,3"
+                                                HorizontalOptions="End"
+                                                IsEnabled="False"
+                                                IsToggled="{Binding IsSelected, Mode=TwoWay}"
+                                                OnColor="Orange" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </ViewCell>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout IsVisible="{Binding HasOtherSourcesOfIncome}">
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupOtherIncomeSource}" />
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding Characteristics.OtherIncomeSources}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout  IsVisible="{Binding IsReceivingHumaniterianAid }">
+                    <Label 
+                       Text="{x:Static resource:AppResources.SupervisorHumaniterianAidPhoneNumber}"
+                       Style="{StaticResource BolHalfMediumStyle}"
+                       Margin="5,0,0,5"/>
+                    <Label
+                     Margin="10,0,0,10"
+                     FlexLayout.AlignSelf="Stretch"
+                     Style="{StaticResource BolHalfMediumStyle}"
+                     Text="{Binding Characteristics.DigitalPaymentsPhoneNumber, Mode=TwoWay}"
+                     TextColor="{AppThemeBinding Dark=Black,  Light={StaticResource SomaliaBlue}}" />
+                   </VerticalStackLayout>
+                   <VerticalStackLayout IsVisible="{Binding DoesDaytoDayPurchases}">
+                    <Label 
+                    Text="{x:Static resource:AppResources.DayToDayPhoneNumberPurchasesSupervisor}"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Margin="5,0,0,5"/>
+                    <Label
+                  Margin="10,0,0,10"
+                  FlexLayout.AlignSelf="Stretch"
+                  Style="{StaticResource BolHalfMediumStyle}"
+                  Text="{Binding SelectedUsesPhoneNumberForPurchases.Description}"
+                  TextColor="{AppThemeBinding Dark=Black,  Light={StaticResource SomaliaBlue}}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout IsVisible="{Binding IsUsingMobileMoney}">
+                    <Label 
+                Text="{x:Static resource:AppResources.MainDayToDayPhoneNumberSupervisor}"
+                Style="{StaticResource BolHalfMediumStyle}"
+                Margin="5,0,0,5"/>
+                    <Label
+                 Margin="10,0,0,10"
+                 FlexLayout.AlignSelf="Stretch"
+                 Style="{StaticResource BolHalfMediumStyle}"
+                 Text="{Binding Characteristics.PurchasesPhoneNumber, Mode=TwoWay}"
+                 TextColor="{AppThemeBinding Dark=Black,  Light={StaticResource SomaliaBlue}}" />
+                </VerticalStackLayout>
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupMainIncomeSource}" />
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                     Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedMainIncome.Description}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupLivingArrangment}" />
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedMovedLivingArrangement.Description}"
+                    TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}" />
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupHouseholdEngagedFishing}" />
+
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedMemberFishing.Description}"
+                    TextColor="{AppThemeBinding Dark=Black,  Light={StaticResource SomaliaBlue}}" />
+
+
+                <Label Style="{StaticResource SubtitleStyle}" Text="{x:Static resource:AppResources.HouseholdAssets}" />
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupHasLandAccess}" />
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    IsEnabled="False"
+                    Text="{Binding SelectedHasLandAccess.Description}"
+                    TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}" />
+
+
+                <VerticalStackLayout
+                    IsVisible="{Binding HasAgricultruralLand}">
+                    <Label
+                     Margin="5,0,0,5"
+                     Style="{StaticResource BolHalfMediumStyle}"
+                     Text="{x:Static resource:AppResources.SupNumberofPlots}" />
+
+                    <Label
+                     Margin="10,0,0,10"
+                     FlexLayout.AlignSelf="Stretch"
+                     Style="{StaticResource BolHalfMediumStyle}"
+                     IsEnabled="False"
+                     Text="{Binding Characteristics.NumberOfPlots}"
+                     TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+
+
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupTotalPlotArea}" />
+
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    IsEnabled="False"
+                    Text="{Binding Characteristics.TotalPlotsArea}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupLandUnitofMeasure}" />
+
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    IsEnabled="False"
+                    Text="{Binding SelectedUnitOfMeasure.Description}"
+                    TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}" />
+                </VerticalStackLayout>
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupAccessToPastoralLand}" />
+
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    IsEnabled="False"
+                    Text="{Binding SelectedAccessPastoralLand.Description}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupAccessAnyOtherLand}" />
+
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    IsEnabled="False"
+                    Text="{Binding SelectedHasNonAgriculturalLand.Description}"
+                    TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}" />
+
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupHasRealEstate}" />
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    IsEnabled="False"
+                    Text="{Binding SelectedHasRealEstate.Description}"
+                    TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}" />
+
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupHouseholdOwnLivestock}" />
+
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedRaiseLivestock.Description}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+
+                <VerticalStackLayout 
+                    IsVisible="{Binding HasLivestock}"
+                    Margin="0"
+                    Padding="0">
+                    <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.SupTypesofLivestocks}" />
+                    <ListView
+                        x:Name="livestocks"
+                        HeightRequest="300"
+                        ItemsSource="{Binding LoadedLivestocks,Mode=TwoWay}">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <ViewCell>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition />
+                                            <ColumnDefinition />
+                                        </Grid.ColumnDefinitions>
+                                        <StackLayout
+                                            Grid.Column="0"
+                                            Padding="5">
+                                            <Label Style="{StaticResource BolHalfMediumStyle}" Text="{Binding Description, Mode=TwoWay}" />
+                                        </StackLayout>
+                                        <StackLayout
+                                            Grid.Column="1"
+                                            Padding="5"
+                                            VerticalOptions="End">
+                                            <Label
+                                                FontSize="14"
+                                                Text="{Binding amount, Mode=TwoWay, StringFormat='{0:0}'}"
+                                                TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}" />
+                                        </StackLayout>
+                                    </Grid>
+                                </ViewCell>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout
+                    Margin="0"
+                    Padding="10">
+                    <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.SupDurablegoods}" />
+                    <ListView
+                        x:Name="durablegoods"
+                        HeightRequest="500"
+                        ItemsSource="{Binding LoadedAllDurableGoods}">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <ViewCell>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition />
+                                            <ColumnDefinition />
+                                        </Grid.ColumnDefinitions>
+                                        <VerticalStackLayout HeightRequest="60" Grid.Column="0">
+                                            <Label Style="{StaticResource BolHalfMediumStyle}"
+                                            Margin="0,3,0,3" 
+                                            HorizontalOptions="Fill"
+                                            LineBreakMode="WordWrap"
+                                            TextColor="Black"
+                                            Text="{Binding Item.Description,Mode=TwoWay}" />
+                                        </VerticalStackLayout>
+                                        <VerticalStackLayout VerticalOptions="End" Grid.Column="1">
+                                            <sf:SfTextInputLayout  InputViewPadding="8,5,0,5" HeightRequest="52">
+                                                <Switch Margin="6,4,0,6"  
+                                            OnColor="Orange" 
+                                            WidthRequest="100" 
+                                            HeightRequest="100" 
+                                            IsEnabled="False"
+                                            IsToggled="{Binding IsSelected,Mode=TwoWay}" />
+                                            </sf:SfTextInputLayout>
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </ViewCell>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </VerticalStackLayout>
+                <Label
+                     x:Name="lblAssetPhoto"
+                     Margin="5,0,0,5"
+                     Style="{StaticResource BolHalfMediumStyle}"
+                     Text="{x:Static resource:AppResources.SupFixedAssetPhoto}"
+                     HorizontalOptions="Fill"
+                     VerticalOptions="Fill" />
+                   <Label
+                    x:Name="lblAssetPhotoTaken"
+                    Margin="5,0,0,5"
+                    FontAttributes="Italic"
+                    Style="{StaticResource BolHalfLiteEnd}"
+                    Text="{Binding AssetImageTaken,Mode=TwoWay}"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Fill" />
+                <Image
+                     x:Name="AssetPhoto"
+                     Margin="15"
+                     Aspect="AspectFill"
+                     HeightRequest="350"
+                     IsVisible="{Binding HasAssetPhoto}"
+                     Source="{Binding AssetImagePath, Mode=TwoWay}" />
+
+                <Label
+                    Margin="10"
+                    Padding="10"
+                    Style="{StaticResource SubtitleStyle}"
+                    Text="{x:Static resource:AppResources.AccesstoServices}" />
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupPrimarySchoolNearbyId}" />
+
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedTimeWalkedNearestPrimarySchool.Description, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupQuaranicPrimarySchool}" />
+
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedQuranicPrimarySchoolNearby.Description}"
+                    TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}" />
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupHealthFacilityTravelTimeId}" />
+
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedHealthFacilityTime.Description, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}" />
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupHealthFacilityDistance}" />
+
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                   Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding HouseholdService.HealthFacilityDistance}"
+                    TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}" />
+
+
+                <VerticalStackLayout
+                    x:Name="HealthFrequencyVisit"
+                    IsVisible="{Binding HasPublicHealthMoreThan5KM }">
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupClinicFrequencyId}" />
+
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedClinicFrequency.Description, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}" />
+                </VerticalStackLayout>
+
+                <Label
+                 Margin="10"
+                 Style="{StaticResource BolHalfMediumStyle}"
+                 Text="{x:Static resource:AppResources.SupHouseholdTrackingPhoto}" />
+                <Image
+                x:Name="TrackingReceiptPhoto"
+                Margin="10"
+                Aspect="AspectFill"
+                HeightRequest="350"
+                Source="{Binding HouseholdNumberImagePath}" />
+
+            </VerticalStackLayout>
+            <HorizontalStackLayout Spacing="50"
+                    Padding="10"
+                    HorizontalOptions="Fill">
+                <!-- Reject Button -->
+                <Button
+                Padding="10"  
+                HeightRequest="50"
+                WidthRequest="220"
+                BackgroundColor="Red"
+                HorizontalOptions="Fill" 
+                Command="{Binding RejectHouseholdCommand}"
+                Text="{x:Static resource:AppResources.RejectHousehold}" />
+
+                <!-- Approve Button -->
+                <Button
+                    Padding="10"
+                    HeightRequest="50"
+                     HorizontalOptions="Fill" 
+                    WidthRequest="240"
+                    BackgroundColor="{StaticResource KenyaGreen}"
+                    Command="{Binding ApproveHouseholdCommand}"
+                    Text="{x:Static resource:AppResources.ApproveHousehold}" />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

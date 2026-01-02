@@ -1,0 +1,32 @@
+﻿<ul class="nav nav-tabs">
+    <li class="create">
+        <a asp-action="create" asp-route-householdId="@ViewBag.HouseHoldId">
+            1. @Localizer["Applicant Data"]
+        </a>
+        <i class="fa fa-chevron-right"></i>
+    </li>
+    <li class="roster">
+        <a asp-action="Roster" asp-route-id="@ViewBag.HouseHoldId">
+            2. @Localizer["Household Roster"]
+        </a>
+        <i class="fa fa-chevron-right"></i>
+    </li>
+    <li class="members">
+        <a asp-action="Members" asp-route-id="@ViewBag.HouseHoldId">
+            3.  @Localizer["Household Member Data"]
+        </a>
+        <i class="fa fa-chevron-right"></i>
+    </li>
+    <li class="householddata">
+        <a asp-action="HouseholdData" asp-route-id="@ViewBag.HouseHoldId">
+            4. @Localizer["Household Data"]
+        </a>
+        <i class="fa fa-chevron-right"></i>
+    </li>
+    <li class="complete">
+        <a asp-action="Complete" asp-route-id="@ViewBag.HouseHoldId">
+            5. @Localizer["Complete Registration"]
+        </a>
+     
+    </li>
+</ul>

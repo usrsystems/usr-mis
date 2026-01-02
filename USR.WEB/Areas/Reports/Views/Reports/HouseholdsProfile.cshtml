@@ -1,0 +1,114 @@
+﻿@model USR.ViewModels.Reports.HouseholdsProfileByGeolocationViewModel
+@{
+    ViewData["Title"] = "Households Profile";
+}
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form asp-action="HouseholdsProfile" class="form-paginated">
+            <div class="row row-cols-1 row-cols-md-4">
+                <div class="col form-group">
+                    <label asp-for="StateId" class="control-label"></label>
+                    <select asp-for="StateId" class="form-control form-select get-regions filter-list" asp-items="ViewBag.StateId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="StateId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="RegionId" class="control-label"></label>
+                    <select asp-for="RegionId" class="form-control form-select get-districts filter-list" asp-items="ViewBag.RegionId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="RegionId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="DistrictId" class="control-label"></label>
+                    <select asp-for="DistrictId" class="form-control form-select get-centres filter-list" asp-items="ViewBag.DistrictId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="DistrictId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="RegistrationCentreId" class="control-label"></label>
+                    <select asp-for="RegistrationCentreId" class="form-control form-select get-supervisors filter-list" asp-items="ViewBag.RegistrationCentreId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="RegistrationCentreId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="PageSize" class="control-label"></label>
+                    <select asp-for="PageSize" class="form-control form-select" asp-items="ViewBag.PageSize">
+                    </select>
+                </div>
+                <partial name="Common/_FilterButtons" />
+            </div>
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.StateId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DistrictId)
+                        </th>
+
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.RegisteredHouseholds)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.HouseholdMembers)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.MaleCount)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.FemaleCount)
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.HouseholdsProfileByGeolocations)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(model => item.State)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.District)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.RegisteredHouseholds)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.HouseholdMembers)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.MaleCount)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.FemaleCount)
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer px-6 py-3 bg-white">
+            <div class="data-table-card-table-pagination">
+                <div class="row">
+                    <div class="col-md-12">
+                        Page @(Model.HouseholdsProfileByGeolocations.PageCount < Model.HouseholdsProfileByGeolocations.PageNumber ? 0 : Model.HouseholdsProfileByGeolocations.PageNumber) of @Model.HouseholdsProfileByGeolocations.PageCount, Showing @(((Model.HouseholdsProfileByGeolocations.PageNumber - 1) * Model.HouseholdsProfileByGeolocations.PageSize) + @Model.HouseholdsProfileByGeolocations.Count) of @Model.HouseholdsProfileByGeolocations.TotalItemCount
+                        @Html.PagedListPager(Model.HouseholdsProfileByGeolocations, page => Url.Action("HouseholdsProfile", new { page = page }))
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="d-flex flex-row justify-content-between align-items-center">
+    <partial name="Common/_BackToList"></partial>
+</div>

@@ -1,0 +1,110 @@
+﻿@{
+
+    string areaName = ViewContext.RouteData.Values["area"].ToString();
+    string controllerName = ViewContext.RouteData.Values["Controller"].ToString();
+    string actionName = ViewContext.RouteData.Values["Action"].ToString();
+
+    var controller = @ViewContext.RouteData.Values["controller"]?.ToString().ToLower();
+    var area = @ViewContext.RouteData.Values["area"]?.ToString().ToLower();
+    var action = @ViewContext.RouteData.Values["action"]?.ToString().ToLower();
+
+}
+
+
+<div class="scripts hidden">
+    <script type="text/javascript" src="~/lib/jquery/jquery.min.js"></script>
+    <script type="text/javascript" src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="~/front/vendor/swiper/swiper-bundle.min.js"></script>
+    <script type="text/javascript" src="~/front/vendor/selectize.js/dist/js/selectize.min.js"></script>
+    <script type="text/javascript" src="~/front/vendor/smooth-scrollbar/dist/smooth-scrollbar.js"></script>
+    <script type="text/javascript" src="~/front/vendor/flatpickr/dist/flatpickr.min.js"></script>
+    <script type="text/javascript" src="~/front/vendor/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script type="text/javascript" src="~/front/vendor/jquery-validation/dist/additional-methods.min.js"></script>
+    <script type="text/javascript" src="~/front/vendor/intl-tel-input/build/js/intlTelInput.min.js"></script>
+    <script type="text/javascript" src="~/front/vendor/intl-tel-input/build/js/utils.js"></script>
+    <script type="text/javascript" src="~/front/vendor/dropzone/dist/dropzone-min.js"></script>
+    <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+    <script type="text/javascript" src="~/front/assets/js/usr.js" asp-append-version="true"></script>
+    <script type="text/javascript" src="~/front/assets/js/main.js" asp-append-version="true"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script type="text/javascript" src="~/js/bootstrap-multiselect.js" asp-append-version="true"></script>
+    <script src="~/js/loadingoverlay.min.js"></script>
+    <script src="~/js/jquery.dataTables.min.js"></script>
+    <script src="~/js/datatables/dataTables.bootstrap.min.js"></script>
+    <script src="~/js/datatables/dataTables.buttons.min.js"></script>
+    <script src="~/js/datatables/jszip/jszip.min.js"></script>
+    <script src="~/js/datatables/pdfmake/pdfmake.min.js"></script>
+    <script src="~/js/datatables/pdfmake/vfs_fonts.js"></script>
+    <script src="~/js/datatables/buttons.html5.js"></script>
+    <script src="~/js/datatables/header.image.js"></script>
+    <script src="~/js/sweetalert2@11.js"></script>
+    <script type="text/javascript" src="https://cdn.webdatarocks.com/latest/webdatarocks.highcharts.js"></script>
+    <script type ="text/javascript" src="https://cdn.webdatarocks.com/latest/webdatarocks.toolbar.min.js"></script>
+    <script type="text/javascript"  src="https://cdn.webdatarocks.com/latest/webdatarocks.js"></script>
+    <script type="text/javascript" src="~/js/webdatarocks.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="~/front/assets/js/rowSelect.js" asp-append-version="true"></script>
+
+</div>
+
+@if (!string.IsNullOrEmpty(controller))
+{
+    <script type="text/javascript">
+        $(window).on("load", function () {
+            let $controller = $('.@area-@controller-@action');
+
+            if ($controller.length) {
+                $controller
+                    .addClass('active')
+                    .closest("div.collapse").addClass('show')
+                    .siblings("a[data-bs-toggle='collapse']").attr("aria-expanded", "true");
+                $controller[0].scrollIntoView();
+            } else {
+                $controller = $('.@area-@controller');
+                if ($controller.length) {
+                    $controller
+                        .addClass('active')
+                        .closest("div.collapse").addClass('show')
+                        .siblings("a[data-bs-toggle='collapse']").attr("aria-expanded", "true");
+                    $controller[0].scrollIntoView();
+                }
+            }
+        });
+    </script>
+}
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('.btn-reset').click(function () {
+            const parentForm = $(this).closest('form');
+            if (parentForm.length) {
+                Array.from(parentForm[0].elements).forEach(element => {
+                    if (element instanceof HTMLInputElement) {
+                        switch (element.type) {
+                            case 'hidden':
+                                break;
+                            case 'checkbox':
+                            case 'radio':
+                                element.defaultChecked = false;
+                                element.defaultValue = '';
+                                break;
+                            default:
+                                element.defaultValue = '';
+                                break;
+                        }
+                    } else if (element instanceof HTMLSelectElement) {
+                        Array.from(element.options).forEach(option => {
+                            option.defaultSelected = false;
+                        });
+                    } else if (element instanceof HTMLTextAreaElement) {
+                        element.defaultValue = '';
+                    }
+                });
+            }
+        });
+    });
+</script>
+
+<input type="hidden" id="lblViewBagTitle" value="@ViewBag.Title" />
+<input type="hidden" id="UserAccessLevel" value="@ViewBag.UserAccessLevel" />

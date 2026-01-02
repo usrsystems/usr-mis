@@ -1,0 +1,70 @@
+﻿@model USR.ViewModels.Dashboards.HouseholdsDashboardsViewModel
+
+@{
+    ViewData["Title"] = "Dashboards";
+    ViewBag.Active = ".registrations";
+}
+
+
+
+@section scripts
+{
+    <partial name="_HighCharts" />
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('.ajax-loader').fadeIn();
+            $.post( '/dashboards/filter')
+                .done(function (data) {
+                    $('.ajax-loader').fadeOut();
+                    setTimeout(function () {
+                        householdsChart(data);
+                    },10);
+                })
+                .fail(ajaxError);
+
+            function householdsChart(data) {
+                var title = "Households";
+                Highcharts.chart('households-barchart',
+                    {
+                        chart: {
+                            type: 'column',styledMode: true,
+                        },
+                        title: {
+                            text: title
+                        },
+
+                        xAxis: {
+                            /**/
+                            categories: data.states,
+                            /**/
+                            crosshair: true
+                        },
+                        yAxis: {
+                            min: 0,
+                            title: {
+                                text: 'No.'
+                            }
+                        },
+                        tooltip: {
+                            headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
+                            pointFormat: '<tr><td style="color:{series.color};padding:0">{series.name}: </td>' +
+                                '<td style="padding:0"><b>{point.y}</b></td></tr>',
+                            footerFormat: '</table>',
+                            shared: true,
+                            useHTML: true
+                        },
+                        plotOptions: {
+                            column: {
+                                pointPadding: 0.2,
+                                borderWidth: 0
+                            }
+                        },
+                        series: data.data
+                    });
+            }
+
+
+        });
+
+    </script>
+}

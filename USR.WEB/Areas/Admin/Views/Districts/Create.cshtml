@@ -1,0 +1,35 @@
+﻿@model USR.Business.Models.District
+
+@{
+    ViewData["Title"] = "Create District";
+}
+
+<div class="card">
+    <div class="card-body">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="row row-cols-1 row-cols-md-3">
+                <div class="form-group col required">
+                    <label asp-for="Code" class="control-label"></label>
+                    <input asp-for="Code" class="form-control required" />
+                    <span asp-validation-for="Code" class="text-danger"></span>
+                </div>
+                <div class="form-group col required">
+                    <label asp-for="Name" class="control-label"></label>
+                    <input asp-for="Name" class="form-control required" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="RegionId" class="control-label"></label>
+                    <select asp-for="RegionId" class ="form-control form-select filter-list required" asp-items="ViewBag.RegionId"></select>
+                </div>
+            </div>
+            <div class="form-group">
+                <partial name="Common/_CreateFooter"/>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+

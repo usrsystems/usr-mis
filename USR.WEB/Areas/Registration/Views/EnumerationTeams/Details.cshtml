@@ -1,0 +1,76 @@
+﻿@model USR.Business.Models.EnumerationTeam
+
+@{
+    ViewBag.Title = $"Team \"{Model.TeamName}\"";
+    var assignedEnumerationArea = Model.EnumerationTeamAreas.Select(i => i.EnumerationArea).FirstOrDefault();
+}
+
+<ul class="nav nav-tabs mb-4">
+    <li class="nav-item">
+        <a class="nav-link active" aria-current="page">Details</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" asp-action="Members" asp-route-id="@Model.Id">Members</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" asp-action="AddMembers" asp-route-id="@Model.Id">Partner Members</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" asp-action="PastMembers" asp-route-id="@Model.Id">Past Members</a>
+    </li>
+</ul>
+
+<div class="col-md-12">
+    <table class="table table-bordered table-striped table-hover">
+        <tbody>
+            <tr>
+                <th>
+                    <strong>@Html.DisplayNameFor(model => model.TeamName)</strong>
+                </th>
+                <td>@Html.DisplayFor(model => model.TeamName)</td>
+                <th>
+                    <strong>@Html.DisplayNameFor(model => model.Partner)</strong>
+                </th>
+                <td>@Html.DisplayFor(model => model.Partner.PartnerName)</td>
+            </tr>
+            <tr>
+                <th>
+                    <strong>@Html.DisplayNameFor(model => model.CreatedOn)</strong>
+                </th>
+                <td>@Html.DisplayFor(model => model.CreatedOn)</td>
+                <th>
+                    <strong>@Html.DisplayNameFor(model => model.CreatedBy)</strong>
+                </th>
+                <td>@Html.DisplayFor(model => model.CreatedBy.DisplayName)</td>
+            </tr>
+            <tr>
+                <th>
+                    <strong>@Html.DisplayNameFor(model => model.ModifiedOn)</strong>
+                </th>
+                <td>@Html.DisplayFor(model => model.ModifiedOn)</td>
+                <th>
+                    <strong>@Html.DisplayNameFor(model => model.ModifiedBy)</strong>
+                </th>
+                <td>@Html.DisplayFor(model => model.ModifiedBy.DisplayName)</td>
+            </tr>
+            <tr>
+                <th>
+                    <strong>Assigned to Enumeration Area</strong>
+                </th>
+                @if (assignedEnumerationArea != null)
+                {
+                    <td>
+                        <a asp-controller="EnumerationAreas" asp-action="Details" asp-route-id="@assignedEnumerationArea.Id">
+                            @assignedEnumerationArea.Name
+                        </a>
+                    </td>
+                }
+                else
+                {
+                    <td class="text-muted">None yet</td>
+                }
+            </tr>
+        </tbody>
+    </table>
+</div>
+<partial name="Common/_BackToList"></partial>

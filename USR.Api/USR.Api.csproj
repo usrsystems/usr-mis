@@ -1,0 +1,71 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+	<PropertyGroup>
+		<TargetFramework>net9.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<PlatformTarget>AnyCPU</PlatformTarget>
+		<AccelerateBuildsInVisualStudio>true</AccelerateBuildsInVisualStudio>
+		<SatelliteResourceLanguages>en-US,ar-SO</SatelliteResourceLanguages>
+		<FastUpToDateCheckEnabled>true</FastUpToDateCheckEnabled>
+		<UserSecretsId>a2685f32-6592-4513-8099-423580ae45ec</UserSecretsId>
+	</PropertyGroup>
+	<PropertyGroup Condition=" '$(RunConfiguration)' == 'https' " />
+	<PropertyGroup Condition=" '$(RunConfiguration)' == 'http' " />
+	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+		<WarningLevel>4</WarningLevel>
+		<DocumentationFile>bin\Debug\net9.0\USR.Api.xml</DocumentationFile>
+	</PropertyGroup>
+	<ItemGroup>
+		<Compile Remove="Wrappers\**" />
+		<Content Remove="Wrappers\**" />
+		<EmbeddedResource Remove="Wrappers\**" />
+		<None Remove="Wrappers\**" />
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Asp.Versioning.Mvc" Version="8.1.0" />
+		<PackageReference Include="Dahomey.Cbor" Version="1.24.3" />
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.5" />
+		<PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="9.0.5" />
+		<PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="9.0.5" />
+		<PackageReference Include="Microsoft.Data.SqlClient" Version="6.0.2" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.5" />
+		<PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.12.0" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+		<PackageReference Include="SixLabors.ImageSharp" Version="3.1.12" />
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="8.1.4" />
+		<PackageReference Include="Swashbuckle.AspNetCore.Swagger" Version="8.1.4" />
+		<PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="8.1.4" />
+		<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.12.0" />
+		<PackageReference Include="X.Extensions.PagedList.EF" Version="10.1.2" />
+		<PackageReference Include="X.PagedList" Version="10.5.7" />
+		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.5" />
+		<PackageReference Include="X.Web.PagedList" Version="10.1.2" />
+	</ItemGroup>
+	<ItemGroup>
+		<Folder Include="Services\" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\USR.Essentials\USR.Essentials.csproj" />
+		<ProjectReference Include="..\USR.Services\USR.Services.csproj" />
+		<ProjectReference Include="..\USR.Business\USR.Business.csproj" />
+		<ProjectReference Include="..\USR.ViewModels\USR.ViewModels.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Reference Include="SourceAFIS">
+	    <HintPath>..\SOURCE AFIS\SourceAFIS.dll</HintPath>
+	  </Reference>
+	</ItemGroup>
+	<ItemGroup>
+		<Compile Update="WeatherForecast.cs">
+			<Generator>DtsGenerator</Generator>
+			<LastGenOutput>WeatherForecast.cs.d.ts</LastGenOutput>
+		</Compile>
+	</ItemGroup>
+	<ItemGroup>
+		<None Update="WeatherForecast.cs.d.ts">
+			<DesignTime>True</DesignTime>
+			<AutoGen>True</AutoGen>
+			<DependentUpon>WeatherForecast.cs</DependentUpon>
+		</None>
+	</ItemGroup>
+</Project>

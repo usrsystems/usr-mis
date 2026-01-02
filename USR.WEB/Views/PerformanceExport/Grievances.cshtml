@@ -1,0 +1,150 @@
+@model ReportGenerateViewModel<USR.ViewModels.Grievances.GrievancesListViewModel>
+@{
+    Layout = "_LayoutExport";
+    var daysDiff = 0;
+}
+<table class="table table-striped table-bordered table-responsive">
+    <thead class="table-light fs-7 lh-18 border-gray-300">
+        <tr>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.GrievanceNumber)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.DateReceived)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.ReceiverName)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.ReceiverAddress)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.ReceiverTelephone)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.DistrictId)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.GrievanceCategoryId)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.StatusId)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.GrievanceStatusId)
+            </th>
+            <th>
+                SLA Days
+            </th>
+            <th>
+                Meets SLA?
+            </th>
+            <th class="text-dark fw-medium bg-gray-300 fit" scope="col">
+                Tracking
+            </th>
+        </tr>
+    </thead>
+    <tbody class="fs-7 lh-20">
+        @foreach (var item in Model.Model.GrievancesList)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(model => item.GrievanceNumber)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.DateReceived)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.ReceiverName)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.ReceiverAddress)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.ReceiverTelephone)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.District.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.GrievanceCategory.Name)
+                </td>
+                <td>
+                    @if (item.Status != null && item.Status.Code == "A")
+                    {
+                        <span class="badge rounded-pill text-bg-success"> @Html.DisplayFor(model => item.Status.Description)</span>
+                    }
+                    else
+                    {
+                        <span class="badge rounded-pill text-bg-warning"> @Html.DisplayFor(model => item.Status.Description)</span>
+                    }
+                </td>
+                <td>
+                    @if (item.GrievanceStatus.Code == "Open" || item.GrievanceStatus.Code == "Follow Up" || item.GrievanceStatus.Code == "Pending")
+                    {
+                        <span class="badge rounded-pill" style="background-color: darkorange; display: inline-block;">@Html.DisplayFor(model => item.GrievanceStatus.Description)</span>
+                    }
+                    @if (item.GrievanceStatus.Code == "Escalated")
+                    {
+                        <span class="badge rounded-pill" style="background-color: yellow; display: inline-block;">@Html.DisplayFor(model => item.GrievanceStatus.Description)</span>
+                    }
+                    @if (item.GrievanceStatus.Code == "Resolved" || item.GrievanceStatus.Code == "Feedback")
+                    {
+                        <span class="badge rounded-pill" style="background-color: green; display: inline-block;">@Html.DisplayFor(model => item.GrievanceStatus.Description)</span>
+                    }
+                    @if (item.GrievanceStatus.Code == "Rejected")
+                    {
+                        <span class="badge rounded-pill" style="background-color: red; display: inline-block;">@Html.DisplayFor(model => item.GrievanceStatus.Description)</span>
+                    }
+                    @if (item.GrievanceStatus.Code == "Closed")
+                    {
+                        <span class="badge rounded-pill" style="background-color: blue; display: inline-block;">@Html.DisplayFor(model => item.GrievanceStatus.Description)</span>
+                    }
+
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.GrievanceCategory.SLA ) Days
+                </td>
+                <td class="bold @(((item.DateClosed??DateTime.Today).Day - item.DateReceived.Day)< item.GrievanceCategory.SLA ? "text-success" :"text-danger")">
+                    @if (item.DateClosed != null)
+                    {
+                        daysDiff = (item.DateClosed.Value - item.DateReceived).Days;
+                    }
+                    else
+                    {
+                        daysDiff = (DateTime.Today - item.DateReceived).Days;
+                    }
+                    <span> @(daysDiff < item.GrievanceCategory.SLA ? "Yes" : "No")   </span>
+                    <span class="bold @(daysDiff< item.GrievanceCategory.SLA ? "text-success " :"text-danger")">
+                        <span> @(Math.Abs(item.GrievanceCategory.SLA - daysDiff)) days </span>
+                        <span> @(daysDiff < item.GrievanceCategory.SLA ? "Remaining" : "Past SLA Date")  </span>
+                    </span>
+                </td>
+                <td>
+                    <div id="traffic-light">
+                        @if (item.GrievanceStatus.Code == "Open" || item.GrievanceStatus.Code == "Follow Up" || item.GrievanceStatus.Code == "Pending")
+                        {
+                            <span style="height: 25px; width: 25px; background-color: #aaa; border-radius: 50%; display: inline-block;"></span>
+                        }
+                        @if (item.GrievanceStatus.Code == "Escalated")
+                        {
+                            <span style="height: 25px; width: 25px; background-color: yellow; border-radius: 50%; display: inline-block;"></span>
+                        }
+                        @if (item.GrievanceStatus.Code == "Resolved" || item.GrievanceStatus.Code == "Feedback")
+                        {
+                            <span style="height: 25px; width: 25px; background-color: green; border-radius: 50%; display: inline-block;"></span>
+                        }
+                        @if (item.GrievanceStatus.Code == "Rejected")
+                        {
+                            <span style="height: 25px; width: 25px; background-color: red; border-radius: 50%; display: inline-block;"></span>
+                        }
+                        @if (item.GrievanceStatus.Code == "Closed")
+                        {
+                            <span style="height: 25px; width: 25px; background-color: blue; border-radius: 50%; display: inline-block;"></span>
+                        }
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

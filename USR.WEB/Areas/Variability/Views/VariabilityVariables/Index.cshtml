@@ -1,0 +1,70 @@
+﻿@using X.Web.PagedList;
+@model USR.ViewModels.VariabilityCheck.VariabilityCheckViewModel
+@{
+    ViewData["Title"] = "Variability Variables";
+}
+@section buttons {
+    <partial name="Common/_AddButton" />
+}
+<div class="card-body p-0">
+    <div class="table-responsive">
+        <input type="hidden" name="Page" id="pagination-page" value="1" />
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.VariabilityVariable.Code)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.VariabilityVariable.Name)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.VariabilityVariable.ComparisonType)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.VariabilityVariable.Status)
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.VariabilityVariables)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Code)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ComparisonType.Description)
+                            </td>
+                            <td>
+                                @if (item.Status.Code=="Active")
+                                {
+                                    <span class="badge rounded-pill text-bg-success">  @Html.DisplayFor(modelItem => item.Status.Description)</span>
+
+                                }
+                                else
+                                {
+                                    <span class="badge rounded-pill text-bg-warning"> @Html.DisplayFor(modelItem => item.Status.Description)</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<div class="card-footer px-6 py-3 bg-white">
+    <div class="data-table-card-table-pagination">
+        <div class="row">
+            <div class="col-md-12">
+                Page @(Model.VariabilityVariables.PageCount < Model.VariabilityVariables.PageNumber ? 0 : Model.VariabilityVariables.PageNumber) of @Model.VariabilityVariables.PageCount, Showing @(((Model.VariabilityVariables.PageNumber - 1) * Model.VariabilityVariables.PageSize) + @Model.VariabilityVariables.Count) of @Model.VariabilityVariables.TotalItemCount
+                @Html.PagedListPager(Model.VariabilityVariables, page => Url.Action("Index", new { page = page }))
+            </div>
+        </div>
+    </div>
+</div>

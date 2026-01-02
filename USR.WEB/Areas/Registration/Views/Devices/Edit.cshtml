@@ -1,0 +1,99 @@
+﻿@model USR.Business.Models.Device
+
+@{
+    ViewData["Title"] = "Update Device";
+}
+
+<div class="col-md-12">
+    <form asp-action="Edit" class="edit-device">
+        <div class="row">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group col-md-6 required">
+                <label asp-for="SerialNumber" class="control-label"></label>
+                <input asp-for="SerialNumber" class="form-control" />
+                <span asp-validation-for="SerialNumber" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-6 required">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-6 required">
+                <label asp-for="OperatingSystemType" class="control-label"></label>
+                <input asp-for="OperatingSystemType" class="form-control" />
+                <span asp-validation-for="OperatingSystemType" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-6 required">
+                <label asp-for="BrandName" class="control-label"></label>
+                <input asp-for="BrandName" class="form-control" />
+                <span asp-validation-for="BrandName" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-6 required">
+                <label asp-for="ModelName" class="control-label"></label>
+                <input asp-for="ModelName" class="form-control" />
+                <span asp-validation-for="ModelName" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-6 required">
+                <label asp-for="APILevel" class="control-label"></label>
+                <input asp-for="APILevel" class="form-control" type="number" />
+                <span asp-validation-for="APILevel" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-6 required">
+                <label asp-for="TypeId" class="control-label"></label>
+                <select asp-for="TypeId" class="form-control form-select" asp-items="ViewBag.TypeId"></select>
+            </div>
+            <div class="form-group col-md-6">
+                <label asp-for="Number" class="control-label"></label>
+                <input asp-for="Number" class="form-control" />
+                <span asp-validation-for="Number" class="text-danger"></span>
+            </div>
+            <div class="form-group col">
+                <label asp-for="BluetoothAddress" class="control-label"></label>
+                <input asp-for="BluetoothAddress" class="form-control" required />
+                <span asp-validation-for="BluetoothAddress" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-6 remarks-cont">
+                <label asp-for="Remarks" class="control-label"></label>
+                <input asp-for="Remarks" class="form-control" />
+                <span asp-validation-for="Remarks" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-6">
+                <label asp-for="IsActive" class="control-label"></label>
+                <div class="checkbox-cont">
+                    <label>
+                        <input asp-for="IsActive" />
+                    </label>
+                </div>
+            </div>
+            <partial name="Common/_SaveFooter" />
+        </div>
+    </form>
+</div>
+@section scripts {
+    <script type="text/javascript">
+        $(document).ready(function() {
+            if ($('#IsActive').prop("checked") == true){
+                $('.remarks-cont').removeClass('required');
+                $('#Remarks').rules('remove', 'required');
+            }
+            else{
+                $('.remarks-cont').addClass('required');
+                $('#Remarks').rules('add', { required: true });
+            }
+            $('#IsActive').click(function () {
+                if($(this).prop("checked") == true){
+                    $('.remarks-cont').removeClass('required');
+                    $('#Remarks').rules('remove', 'required');
+                }
+                else {
+                    $('.remarks-cont').addClass('required');
+                    $('#Remarks').rules('add', { required: true });
+                }
+            });
+        });
+    </script>
+}
+
+
+

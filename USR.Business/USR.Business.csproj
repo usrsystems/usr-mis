@@ -1,0 +1,184 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <GenerateRuntimeConfigurationFiles>True</GenerateRuntimeConfigurationFiles>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AccelerateBuildsInVisualStudio>true</AccelerateBuildsInVisualStudio>
+    <SatelliteResourceLanguages>en-US,ar-SO</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Models\NewFolder\**" />
+    <Compile Remove="ViewModels\**" />
+    <EmbeddedResource Remove="Models\NewFolder\**" />
+    <EmbeddedResource Remove="ViewModels\**" />
+    <None Remove="Models\NewFolder\**" />
+    <None Remove="ViewModels\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Migrations\20210628133403_LocalizationResources.cs" />
+    <Compile Remove="Migrations\20210628133403_LocalizationResources.Designer.cs" />
+    <Compile Remove="Migrations\20210702062843_nullableFields3.cs" />
+    <Compile Remove="Migrations\20210702062843_nullableFields3.Designer.cs" />
+    <Compile Remove="Migrations\20210705121636_UserGeoFields.cs" />
+    <Compile Remove="Migrations\20210705121636_UserGeoFields.Designer.cs" />
+    <Compile Remove="Migrations\20210709063216_RegistrationTimeSpanFailedCount.cs" />
+    <Compile Remove="Migrations\20210709063216_RegistrationTimeSpanFailedCount.Designer.cs" />
+    <Compile Remove="Migrations\20210709063859_Temp.cs" />
+    <Compile Remove="Migrations\20210709063859_Temp.Designer.cs" />
+    <Compile Remove="Migrations\20210723021106_RegistrationPoints.cs" />
+    <Compile Remove="Migrations\20210723021106_RegistrationPoints.Designer.cs" />
+    <Compile Remove="Migrations\20210723021556_RegistrationPointsPost.cs" />
+    <Compile Remove="Migrations\20210723021556_RegistrationPointsPost.Designer.cs" />
+    <Compile Remove="Migrations\20210804085416_SurveyDateDateTime.cs" />
+    <Compile Remove="Migrations\20210804085416_SurveyDateDateTime.Designer.cs" />
+    <Compile Remove="Migrations\20210826073349_ApplicantId.cs" />
+    <Compile Remove="Migrations\20210826073349_ApplicantId.Designer.cs" />
+    <Compile Remove="Migrations\20210826073607_ApplicantId.cs" />
+    <Compile Remove="Migrations\20210826073607_ApplicantId.Designer.cs" />
+    <Compile Remove="Migrations\20210902041218_UserRegistrationCentreId.cs" />
+    <Compile Remove="Migrations\20210902041218_UserRegistrationCentreId.Designer.cs" />
+    <Compile Remove="Migrations\20210902041413_UserRegistrationCentreId.cs" />
+    <Compile Remove="Migrations\20210902041413_UserRegistrationCentreId.Designer.cs" />
+    <Compile Remove="Migrations\20210902041901_UserRegistrationCentreId.cs" />
+    <Compile Remove="Migrations\20210902041901_UserRegistrationCentreId.Designer.cs" />
+    <Compile Remove="Migrations\20210902050206_UserRegistrationCentreId4.cs" />
+    <Compile Remove="Migrations\20210902050206_UserRegistrationCentreId4.Designer.cs" />
+    <Compile Remove="Migrations\20210902051003_UserRegistrationCentreId4.cs" />
+    <Compile Remove="Migrations\20210902051003_UserRegistrationCentreId4.Designer.cs" />
+    <Compile Remove="Migrations\20210902060440_RegistrationCentreCreateFields.cs" />
+    <Compile Remove="Migrations\20210902060440_RegistrationCentreCreateFields.Designer.cs" />
+    <Compile Remove="Migrations\20210902065310_RegistrationCentreCreateFields2.cs" />
+    <Compile Remove="Migrations\20210902065310_RegistrationCentreCreateFields2.Designer.cs" />
+    <Compile Remove="Migrations\20210902115811_UserGeoIds.cs" />
+    <Compile Remove="Migrations\20210902115811_UserGeoIds.Designer.cs" />
+    <Compile Remove="Migrations\20211006072950_ClinicFrequencyIdNullable.cs" />
+    <Compile Remove="Migrations\20211006072950_ClinicFrequencyIdNullable.Designer.cs" />
+    <Compile Remove="Migrations\20211014125934_OnlineEnumerators2.cs" />
+    <Compile Remove="Migrations\20211014125934_OnlineEnumerators2.Designer.cs" />
+    <Compile Remove="Migrations\20211101053914_EnumeratorTestData.cs" />
+    <Compile Remove="Migrations\20211101053914_EnumeratorTestData.Designer.cs" />
+    <Compile Remove="Migrations\20220216122219_HouseholdMonthsAway.cs" />
+    <Compile Remove="Migrations\20220216122219_HouseholdMonthsAway.Designer.cs" />
+    <Compile Remove="Migrations\20220420130119_updateRegistrationModel.cs" />
+    <Compile Remove="Migrations\20220420130119_updateRegistrationModel.Designer.cs" />
+    <Compile Remove="Migrations\20220421065752_UpdateHoouseHoldCharacteristics3.cs" />
+    <Compile Remove="Migrations\20220421065752_UpdateHoouseHoldCharacteristics3.Designer.cs" />
+    <Compile Remove="Migrations\20220421105516_UpdateHouseHoldCharacteristics3.cs" />
+    <Compile Remove="Migrations\20220421105516_UpdateHouseHoldCharacteristics3.Designer.cs" />
+    <Compile Remove="Migrations\20220421122410_UpdateHouseholdCharacteristics3.cs" />
+    <Compile Remove="Migrations\20220421122410_UpdateHouseholdCharacteristics3.Designer.cs" />
+    <Compile Remove="Migrations\20220512130804_ChangedTableName.cs" />
+    <Compile Remove="Migrations\20220512130804_ChangedTableName.Designer.cs" />
+    <Compile Remove="Migrations\20220519095724_AddCoeffiecientTable.cs" />
+    <Compile Remove="Migrations\20220519095724_AddCoeffiecientTable.Designer.cs" />
+    <Compile Remove="Models\ApplicationGroup.cs" />
+    <Compile Remove="Models\ApplicationGroupRole.cs" />
+    <Compile Remove="Models\ApplicationGroupStore.cs" />
+    <Compile Remove="Models\ApplicationGroupUser.cs" />
+    <Compile Remove="Models\BeneficiaryAccountActivity.cs" />
+    <Compile Remove="Models\Class1.cs" />
+    <Compile Remove="Models\IdentityExtensions.cs" />
+    <Compile Remove="Models\MultipleUpdate.cs" />
+    <Compile Remove="Models\PrepayrollDuplicateId.cs" />
+    <Compile Remove="Models\PrepayrollIneligible.cs" />
+    <Compile Remove="Models\PrepayrollInvalidId.cs" />
+    <Compile Remove="Models\PrepayrollInvalidPaymentAccount.cs" />
+    <Compile Remove="Models\PrepayrollInvalidPaymentCard.cs" />
+    <Compile Remove="Models\PrepayrollSuspicious.cs" />
+    <Compile Remove="Models\WorkProcess.cs" />
+    <Compile Remove="Models\WorkProcessType.cs" />
+    <Compile Remove="TestDataDbContext.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-net472\cs\System.CommandLine.resources.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-net472\de\System.CommandLine.resources.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-net472\es\System.CommandLine.resources.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-net472\fr\System.CommandLine.resources.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-net472\it\System.CommandLine.resources.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-net472\ja\System.CommandLine.resources.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-net472\ko\System.CommandLine.resources.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-net472\Microsoft.Build.Locator.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-net472\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.exe" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-net472\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.exe.config" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-net472\Microsoft.IO.Redist.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-net472\Newtonsoft.Json.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-net472\pl\System.CommandLine.resources.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-net472\pt-BR\System.CommandLine.resources.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-net472\ru\System.CommandLine.resources.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-net472\System.Buffers.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-net472\System.Collections.Immutable.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-net472\System.CommandLine.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-net472\System.Memory.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-net472\System.Numerics.Vectors.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-net472\System.Runtime.CompilerServices.Unsafe.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-net472\System.Threading.Tasks.Extensions.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-net472\tr\System.CommandLine.resources.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-net472\zh-Hans\System.CommandLine.resources.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-net472\zh-Hant\System.CommandLine.resources.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-netcore\cs\System.CommandLine.resources.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-netcore\de\System.CommandLine.resources.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-netcore\es\System.CommandLine.resources.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-netcore\fr\System.CommandLine.resources.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-netcore\it\System.CommandLine.resources.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-netcore\ja\System.CommandLine.resources.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-netcore\ko\System.CommandLine.resources.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-netcore\Microsoft.Build.Locator.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-netcore\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.deps.json" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-netcore\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-netcore\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.dll.config" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-netcore\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.runtimeconfig.json" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-netcore\Newtonsoft.Json.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-netcore\pl\System.CommandLine.resources.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-netcore\pt-BR\System.CommandLine.resources.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-netcore\ru\System.CommandLine.resources.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-netcore\System.Collections.Immutable.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-netcore\System.CommandLine.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-netcore\tr\System.CommandLine.resources.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-netcore\zh-Hans\System.CommandLine.resources.dll" />
+    <Content Remove="C:\Users\BonifaceKibicho\.nuget\packages\microsoft.codeanalysis.workspaces.msbuild\4.14.0\contentFiles\any\any\BuildHost-netcore\zh-Hant\System.CommandLine.resources.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="14.0.0" />
+    <PackageReference Include="LocalizationProvider.AdminUI.AspNetCore" Version="8.2.4" />
+    <PackageReference Include="LocalizationProvider.AspNetCore" Version="8.2.4" />
+    <PackageReference Include="LocalizationProvider.Storage.SqlServer" Version="8.2.4" />
+    <PackageReference Include="Microsoft.Build" Version="17.14.28" />
+    <PackageReference Include="Microsoft.Build.Tasks.Core" Version="17.14.28" />
+
+    <PackageReference Include="Microsoft.CodeAnalysis" Version="4.14.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis.Common" Version="4.14.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.14.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Features" Version="4.14.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="4.14.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis.VisualBasic" Version="4.14.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis.Workspaces.Common" Version="4.14.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" Version="4.14.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Analyzers" Version="9.0.5" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="9.0.5" />
+    <PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.12.0" />
+    <PackageReference Include="X.Extensions.PagedList.EF" Version="10.1.2" />
+    <PackageReference Include="X.PagedList" Version="10.5.7" />
+    <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="9.0.5" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="9.0.5" />
+    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="9.0.5" />
+    <PackageReference Include="Microsoft.Bcl.HashCode" Version="6.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.5" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Abstractions" Version="9.0.5" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.5">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.5" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.5">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.Identity.Stores" Version="9.0.5" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.5" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Context\" />
+  </ItemGroup>
+</Project>

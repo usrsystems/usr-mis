@@ -1,0 +1,143 @@
+﻿@model MasterNameImportsViewModel
+
+@{
+    ViewData["Title"] = "Names Dictionary Master";
+    var userTasks = User.GetProfile();
+}
+
+@section buttons
+{
+    <a asp-action="Create" class=" btn btn-primary btn-sm  "><i class="fa fa-plus-circle "></i> New import batch  </a>
+}
+
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form asp-action="Index" class="form-paginated filter-form row">
+            <div class="col-md-12">
+                <div class="panel panel-primary">
+                    <div class="panel-body">
+                        <div class="filter-cont">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <label class="form-label text-gray-800 fs-7 fw-medium lh-20 mb-2"> Name </label>
+                                    <input type="text" class="form-control" asp-for="Name" placeholder="Search" />
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label asp-for="StatusId" class="form-label text-gray-800 fs-7 fw-medium lh-20 mb-2"></label>
+                                    <select class="form-select form-control" asp-items="@ViewBag.StatusId" asp-for="StatusId">
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label asp-for="PageSize" class="form-label text-gray-800 fs-7 fw-medium lh-20 mb-2"></label>
+                                    <select class="form-select form-control" asp-items="@ViewBag.PageSize" asp-for="PageSize">
+                                    </select>
+                                </div>
+
+                                <input type="hidden" name="Page" id="pagination-page" value="1" />
+                                <partial name="Common/_FilterButtons" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-auto"> </div>
+
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th>
+                            @Html.DisplayNameFor(model => model.MasterNameImport.Description)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.MasterNameImport.FileName)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.MasterNameImport.StatusId)
+                        </th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.MasterNameImports)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Description)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.FileName)
+                            </td>
+                            <td>
+                                @if (item.Status.Code == "Approved")
+                                {
+                                    <span class="badge rounded-pill text-bg-success"> @Html.DisplayFor(modelItem => item.Status.Description)</span>
+                                }
+                                else
+                                {
+                                    <span class="badge rounded-pill text-bg-warning"> @Html.DisplayFor(modelItem => item.Status.Description)</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="dropdown">
+                                    <button class="btn btn-text btn-text-warning fs-5" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-arrow-down-square"></i></button>
+                                    <div class="dropdown-menu shadow-sm border-gray-300 py-0 mt-2">
+                                        <ul class="list-group list-group-flush">
+                                            <li>
+                                                <a asp-action="Details" class="dropdown-item" asp-route-id="@item.Id"><i class="fa fa-eye"> </i> Details </a>
+                                            </li>
+
+                                            @if (item.Status.Code == "Upload" && item.CreatedById == User.GetUserId())
+                                            {
+                                                <li>
+                                                    <a asp-action="Import" class="dropdown-item" asp-route-id="@item.Id"><i class="fa fa-eye"> </i> Import </a>
+                                                </li>
+                                            }
+                                            @if (item.Status.Code == "Upload" && item.CreatedById != User.GetUserId())
+                                            {
+                                                <li><a class="user-limited dropdown-item" href="#"><i class="fa fa-send"></i> Import </a></li>
+
+                                            }
+                                            @if (item.Status.Code == "Review")
+                                            {
+                                                <li><a asp-action="Approve" class="dropdown-item" asp-route-id="@item.Id"><i class="fa fa-send"> </i> Review & Approve </a></li>
+                                                <li role="separator" class="divider"></li>
+
+                                                @*  @if (item.CreatedById == User.GetUserId())
+                                                {
+                                                    <li><a class="maker-checker dropdown-item" href="#"><i class="fa fa-send"></i> Approval</a></li>
+                                                    <li role="separator" class="divider"></li>
+                                                }
+                                                else
+                                                {
+                                                    <li><a asp-action="Approve"  class="dropdown-item" asp-route-id="@item.Id"><i class="fa fa-send"> </i> Review & Approve </a></li>
+                                                    <li role="separator" class="divider"></li>
+                                                } *@
+                                            }
+                                        </ul>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12">
+                    Page @(Model.MasterNameImports.PageCount < Model.MasterNameImports.PageNumber ? 0 : Model.MasterNameImports.PageNumber) of @Model.MasterNameImports.PageCount, Showing @(((Model.MasterNameImports.PageNumber - 1) * Model.MasterNameImports.PageSize) + @Model.MasterNameImports.Count) of @Model.MasterNameImports.TotalItemCount
+                    <div class="pull-right">
+                        @Html.PagedListPager(Model.MasterNameImports, page => Url.Action("Index", new { page = page }))
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

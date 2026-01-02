@@ -1,0 +1,390 @@
+﻿@model USR.ViewModels.Dashboards.DashboardsFilterViewModel
+
+@{ ViewData["Title"] = "Grievances"; }
+
+<div id="container">
+    <div class="row">
+        <div class="col-md-12">
+            <partial name="Common/_DashboardsMenu" />
+        </div>
+    </div>
+    <div class="row m-tb-30">
+        <form asp-action="Index" class="form-paginated">
+            <div class="col-md-12 ">
+                <div class="card panel-primary">
+                    <div class="card-body">
+                        <div class="filter-cont">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <label asp-for="CategoryId" class="control-label"></label>
+                                    <select id="CategoryId" asp-for="CategoryId" class="form-control  form-select required" asp-items="ViewBag.GrievanceCategoryId">
+                                        <option value="">All Categories</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-1">
+                                    <label class="control-label"></label>
+                                    <button type="submit" name="Register" value="Filter" class="btn btn-success margin-top-15 pull-left btn-filter inline">
+                                        <i class="glyphicon glyphicon-search"></i> Filter
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card panel-primary">
+                <div class="card-body">
+                    <div class="chart col-md-12" id="totals-barchart">
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card panel-primary">
+                <div class="card-body">
+                    <div class="chart col-md-12" id="totals-piechart">
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card panel-primary">
+                <div class="card-body">
+                    <div class="chart col-md-12" id="allocated-barchart">
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card panel-primary">
+                <div class="card-body">
+                    <div class="chart col-md-12" id="sla-barchart">
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card panel-primary">
+                <div class="card-body">
+                    <div class="chart col-md-12" id="cat-barchart">
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<input type="hidden" id="max" />
+@section scripts
+{
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="https://code.highcharts.com/modules/exporting.js"></script>
+    <script src="https://code.highcharts.com/modules/export-data.js"></script>
+    <script src="https://code.highcharts.com/modules/accessibility.js"></script>
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            var e = document.getElementById("CategoryId");
+            var categoryId = e.options[e.selectedIndex].text;
+            var max = parseInt(@Model.Total);
+            var title = categoryId;
+
+            Highcharts.chart('totals-barchart', {
+                chart: {
+                    type: 'column',styledMode: true,
+                },
+                title: {
+                    text: title,
+                     style: {
+                         fontWeight: 'bold',
+                         fontSize: '14px'
+                     }
+                },
+                //colors: colors,
+                xAxis: {
+                    crosshair: true,
+                    categories: ['']
+                },
+                yAxis: {
+                    min: 0,
+                    max: max,
+                    
+                    title: {
+                        text: 'number of grievances'
+                    },
+                    stackLabels: {
+                        enabled: true,
+                        style: {
+                            fontWeight: 'bold',
+                            color: (Highcharts.theme && Highcharts.theme.textColor) || 'gray'
+                        }
+                    }
+                },
+                legend: {
+                    align: 'center',
+                    //x: -30,
+                    verticalAlign: 'bottom',
+                    y: 5,
+                    floating: false,
+                    backgroundColor: (Highcharts.theme && Highcharts.theme.background2) || 'white',
+                    borderColor: '#CCC',
+                    borderWidth: 1,
+                    shadow: false
+                },
+                tooltip: {
+                    headerFormat: ' ',
+                    pointFormat: '<b>{series.name}</b>: {point.y}'
+                },
+                plotOptions: {
+                    column: {
+                        pointWidth: 65,
+                        cursor: 'pointer',
+                        dataLabels: {
+                            enabled: true,
+                            color: (Highcharts.theme && Highcharts.theme.dataLabelsColor) || 'gray'
+                        }
+                    }
+                },
+                series: [{
+                    name: 'Open',
+                    data: [@Model.Open]
+                }, {
+                    name: 'Closed',
+                    data: [@Model.Closed]
+                }, {
+                    name: 'Total',
+                    data: [@Model.Total]
+                }]
+            });
+
+            Highcharts.chart('totals-piechart', {
+                chart: {
+                    type: 'pie'
+                },
+                title: {
+                    text: '% ' + title
+                },
+                //colors: colors,
+                tooltip: {
+                    pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>'
+                },
+
+                plotOptions: {
+                    pie: {
+                        allowPointSelect: true,
+                        showInLegend: true,
+                        cursor: 'pointer',
+                        dataLabels: {
+                            enabled: true,
+                            format: '<b>{point.name}</b>: {point.percentage:.1f} %',
+                            style: {
+                                color: (Highcharts.theme && Highcharts.theme.contrastTextColor) || 'black'
+                            }
+                        }
+                    }
+                },
+                series: [{
+                    name: 'Total',
+                    colorByPoint: true,
+                    data: [
+                        {
+                            name: 'Open',
+                            y: @Model.Open
+                        },
+                        {
+                            name: 'Closed',
+                            y: @Model.Closed
+                        }
+                    ]
+                }]
+            });
+
+            Highcharts.chart('allocated-barchart', {
+
+              chart: {
+                type: 'column',styledMode: true,
+              },
+
+              title: {
+                text: 'Grievances by Allocation'
+                },
+                subtitle: {
+                    text: title
+                },
+
+              xAxis: {
+                categories: @Html.Raw(ViewBag.assigness)
+              },
+
+              yAxis: {
+                allowDecimals: false,
+                min: 0,
+                title: {
+                  text: 'Grievances'
+                }
+              },
+
+              tooltip: {
+                formatter: function () {
+                  return '<b>' + this.x + '</b><br/>' +
+                    this.series.name + ': ' + this.y + '<br/>' +
+                    'Total: ' + this.point.stackTotal;
+                }
+              },
+
+              plotOptions: {
+                column: {
+                  stacking: 'normal'
+                }
+              },
+
+              series: [{
+                name: 'Open',
+                data: @Html.Raw(ViewBag.openAssignments)
+              }, {
+                name: 'Closed',
+                data: @Html.Raw(ViewBag.closedAssignments)
+              }]
+            });
+
+            Highcharts.chart('sla-barchart', {
+                chart: {
+                    type: 'column',styledMode: true,
+                },
+                title: {
+                    text: 'Based on SLA',
+                     style: {
+                         fontWeight: 'bold',
+                         fontSize: '14px'
+                     }
+                },
+                subtitle: {
+                    text: title
+                },
+                //colors: colors,
+                xAxis: {
+                    crosshair: true,
+                    categories: ['']
+                },
+                yAxis: {
+                    min: 0,
+                    max: max,
+                    
+                    title: {
+                        text: 'number of grievances'
+                    },
+                    stackLabels: {
+                        enabled: true,
+                        style: {
+                            fontWeight: 'bold',
+                            color: (Highcharts.theme && Highcharts.theme.textColor) || 'gray'
+                        }
+                    }
+                },
+                legend: {
+                    align: 'center',
+                    //x: -30,
+                    verticalAlign: 'bottom',
+                    y: 5,
+                    floating: false,
+                    backgroundColor: (Highcharts.theme && Highcharts.theme.background2) || 'white',
+                    borderColor: '#CCC',
+                    borderWidth: 1,
+                    shadow: false
+                },
+                tooltip: {
+                    headerFormat: ' ',
+                    pointFormat: '<b>{series.name}</b>: {point.y}'
+                },
+                plotOptions: {
+                    column: {
+                        pointWidth: 65,
+                        cursor: 'pointer',
+                        dataLabels: {
+                            enabled: true,
+                            color: (Highcharts.theme && Highcharts.theme.dataLabelsColor) || 'gray'
+                        }
+                    }
+                },
+                series: [{
+                    name: 'Open Within SLA',
+                    data: @Html.Raw(ViewBag.openWithin)
+                }, {
+                    name: 'Open Outside SLA',
+                    data: @Html.Raw(ViewBag.openOutside)
+                }, {
+                    name: 'Closed Within SLA',
+                    data: @Html.Raw(ViewBag.closedWithin)
+                }, {
+                    name: 'Closed Outside SLA',
+                    data: @Html.Raw(ViewBag.closedOutside)
+                }]
+            });
+
+            Highcharts.chart('cat-barchart', {
+
+              chart: {
+                type: 'column',styledMode: true,
+              },
+
+              title: {
+                text: 'Average Closing Days'
+                },
+                subtitle: {
+                    text: title
+                },
+
+              xAxis: {
+                categories: @Html.Raw(ViewBag.categories)
+              },
+
+              yAxis: {
+                allowDecimals: false,
+                min: 0,
+                title: {
+                  text: 'Average Days to Close'
+                }
+              },
+
+              tooltip: {
+                formatter: function () {
+                  return '<b>' + this.x + '</b><br/>' +
+                    this.series.name + ': ' + this.y + '<br/>' +
+                    'Total: ' + this.point.stackTotal;
+                }
+              },
+
+              plotOptions: {
+                column: {
+                  stacking: 'normal'
+                }
+              },
+
+              series: [{
+                name: 'Closed',
+                data: @Html.Raw(ViewBag.closedAverage)
+              }]
+            });
+
+        });
+
+    </script>
+}

@@ -1,0 +1,328 @@
+﻿@model USR.ViewModels.Registration.RegistrationPlanDistrictsVm
+@{
+    ViewData["Title"] = "Registration Plan Districts";
+    ViewData["Subtitle"] = $"Plan: {Model.Plan.Name}";
+    var total = Model.StateId != null ? (double)Model.TotalDistrictsInClusterState : (double)Model.TotalDistrictsInClusters;
+    var count = (double)Model.AddedDistricts;
+    var progress = total > 0 ? (int)Math.Round(count / total * 100, MidpointRounding.AwayFromZero) : 0;
+    var userProfile = User.FindFirst("UserProfile").Value;
+    var userPartnerType = User.GetPartnerType();
+    string colorCode = "bg-danger";
+    if (progress > 66)
+        colorCode = "bg-success";
+    else if (progress > 33)
+        colorCode = "bg-warning";
+    string StatusColorCode(string status)
+    {
+        if (status == "Active") return "text-bg-success";
+        else return "text-bg-danger";
+    }
+    string StatusPlanColorCode(string status)
+    {
+        if (status == "Approved") return "text-bg-success";
+        else return "text-bg-danger";
+    }
+    int TakeTenPercent(int n)
+    {
+        if (n == 0) return 0;
+        return Math.Max(1, (int)Math.Floor(n * 0.1));
+    }
+}
+<div class="card p-4 col-md-6 flex flex-column gap-2 mb-2">
+    @if (Model.StateId == null)
+    {
+        <div class="fw-medium">Districts Added in Plan / Total Districts in Plan Clusters</div>
+    }
+    else
+    {
+        <div class="fw-medium">Districts Added in Plan State / Total Districts Plan State</div>
+    }
+    <div class="progress">
+        <div class="progress-bar @(colorCode)" role="progressbar" style="width: @(progress)%" aria-valuenow="@progress" aria-valuemin="0" aria-valuemax="100"></div>
+    </div>
+    <small class="align-self-end">@count / @total</small>
+</div>
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form method="get" class="mb-1" asp-route-id="@Model.Plan.Id">
+            <div class="row row-cols-1 row-cols-md-5 align-items-end">
+                <div class="col form-group">
+                    <label asp-for="DistrictName" class="form-label"></label>
+                    <input asp-for="DistrictName" class="form-control" />
+                </div>
+                <partial name="Common/_FilterButtons" />
+            </div>
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table id="table-filter" class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        @* <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            State
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            Region
+                        </th> *@
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            District
+                        </th>
+                        @* <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            District Household Population
+                        </th> *@
+                        @if (userPartnerType != "QUALITYASSURANCE")
+                        {
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                No. Of Households
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                Households Population Deviation
+                            </th>
+                        }
+                        @if (userPartnerType != "DATACOLLECTION")
+                        {
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                No. Of QA Households
+                            </th>
+                        }
+                        @if (userPartnerType != "QUALITYASSURANCE")
+                        {
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.RegistrationPlanDistricts.FirstOrDefault().StartDate)
+                            </th>
+                        
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.RegistrationPlanDistricts.FirstOrDefault().EndDate)
+                            </th>
+                        }
+                        @if (userPartnerType != "DATACOLLECTION")
+                        {
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.RegistrationPlanDistricts.FirstOrDefault().QAStartDate)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.RegistrationPlanDistricts.FirstOrDefault().QAEndDate)
+                            </th>
+                        }
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            Ongoing Activity
+                        </th>
+                        @* <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.RegistrationPlanDistricts.FirstOrDefault().CreatedById)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.RegistrationPlanDistricts.FirstOrDefault().CreatedOn)
+                        </th> *@
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.RegistrationPlanDistricts.FirstOrDefault().Status)
+                        </th>
+                        @if (userPartnerType != "QUALITYASSURANCE")
+                        {
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.RegistrationPlanDistricts.FirstOrDefault().PlanChangeApprovalStatus)
+                            </th>
+                        }
+                        @if (userPartnerType != "DATACOLLECTION")
+                        {
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.RegistrationPlanDistricts.FirstOrDefault().QAPlanChangeApprovalStatus)
+                            </th>
+                        }
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            Actions
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.RegistrationPlanDistricts)
+                    {
+                        var householdEstimates = item.TotalPopulation; // Assuming this is your HouseholdEstimates
+                        var enteredEstimates = item.HouseholdPopulation; // Assuming this is your EnteredEstimates
+                        string deviationClass = string.Empty;
+                        string deviationText = string.Empty;
+
+                        if (enteredEstimates != null)
+                        {
+                             var deviation = ((int)enteredEstimates - (int)householdEstimates);
+
+                            if (deviation < 0)
+                            {
+                                deviationClass = "text-danger"; // Red
+                                deviationText = $"{deviation:F0}";
+                            }
+                            else
+                            {
+                                deviationClass = "text-success"; // Green
+                                deviationText = $"{deviation:F0}";
+                            }
+
+                            // Format to 2 decimal places
+                        }
+                        
+
+                        <tr>
+                            @* <td>
+                                @Html.DisplayFor(modelItem => item.StateName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.RegionName)
+                            </td> *@
+
+                            <td>
+                                <a class="dropdown-item link" asp-controller="EnumerationAreas" asp-action="Index" asp-route-id="@item.RegistrationPlanDistrictId">
+                                    @Html.DisplayFor(modelItem => item.DistrictName)
+                                </a>
+                            </td>
+                            @* <td>
+                                @Html.DisplayFor(modelItem => item.HouseholdPopulation)
+                            </td> *@
+                            @if (userPartnerType != "QUALITYASSURANCE")
+                            {
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.TotalPopulation)
+                                </td>
+                            
+                                <td class="@deviationClass">
+                                    @if (string.IsNullOrEmpty(deviationText))
+                                    {
+                                        <span></span> <!-- Blank if enteredEstimates is null -->
+                                    }
+                                    else
+                                    {
+                                        @deviationText
+                                    }
+                                </td>
+                            }
+                            @if (userPartnerType != "DATACOLLECTION")
+                            {
+                                <td>
+                                    @TakeTenPercent(item.TotalPopulation)
+                                </td>
+                            }
+                            @if (userPartnerType != "QUALITYASSURANCE")
+                            {
+                                <td>
+                                    @item.StartDate?.ToString("dd/MM/yyyy")
+                                </td>
+                                <td>
+                                    @item.EndDate?.ToString("dd/MM/yyyy")
+                                </td>
+                            }
+
+                            @if (userPartnerType != "DATACOLLECTION")
+                            {
+                                <td>
+                                    @item.QAStartDate?.ToString("dd/MM/yyyy")
+                                </td>
+                                <td>
+                                    @item.QAEndDate?.ToString("dd/MM/yyyy")
+                                </td>
+                            }
+                            <td>
+                                @Html.DisplayFor(modelItem => item.RegistrationStatus)
+                            </td>
+                            @* <td>
+                                @Html.DisplayFor(modelItem => item.CreatedByName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CreatedOn)
+                            </td> *@
+                            <td>
+                                <span class="badge rounded-pill @StatusColorCode(item.Status)">
+                                    @Html.DisplayFor(modelItem => item.Status)
+                                </span>
+                            </td>
+                            @if (userPartnerType != "QUALITYASSURANCE")
+                            {
+                                <td>
+                                    @if (item.PlanChangeApprovalStatus != null)
+                                    {
+                                        <span class="badge rounded-pill @StatusPlanColorCode(item.PlanChangeApprovalStatus)">
+                                            @Html.DisplayFor(modelItem => item.PlanChangeApprovalStatus)
+                                        </span>
+                                    }
+                                </td>
+                            }
+                            @if (userPartnerType != "DATACOLLECTION")
+                            {
+                                <td>
+                                    @if (item.QAPlanChangeApprovalStatus != null)
+                                    {
+                                        <span class="badge rounded-pill @StatusPlanColorCode(item.QAPlanChangeApprovalStatus)">
+                                            @Html.DisplayFor(modelItem => item.QAPlanChangeApprovalStatus)
+                                        </span>
+                                    }
+                                </td>
+                            }
+                            <td>
+                                <div class="dropdown min-h-0">
+                                    <button class="btn btn-text btn-text-warning fs-5" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-arrow-down-square"></i></button>
+                                    <div class="dropdown-menu shadow-sm border-gray-300 py-0">
+                                        <ul class="list-group list-group-flush">
+                                            @* <li>
+                                                <a class="dropdown-item" asp-controller="EnumerationAreas" asp-action="Index" asp-route-id="@item.RegistrationPlanDistrictId"><i class="fa fa-eye"></i> View Enumeration Areas</a>
+                                            </li> *@
+                                            @if (userProfile.Contains("PLAN DISTRICTS:MODIFIER") && item.Approval != "Pending Approval")
+                                            {
+                                                <li>
+                                                    <a class="dropdown-item modal-link" asp-action="EditPlanDistrict" asp-route-id="@item.RegistrationPlanDistrictId"><i class="fa-regular fa-clipboard"></i> Update District Plan</a>
+                                                </li>
+                                            }                                             
+                                           @*  @if (userProfile.Contains("ENUMERATION AREAS:ENTRY"))
+                                            {
+                                                <li>
+                                                    <a class="dropdown-item" asp-controller="EnumerationAreas" asp-action="Create" asp-route-id="@item.RegistrationPlanDistrictId"><i class="fa fa-plus"></i> Add Enumeration Area</a>
+                                                </li>
+                                            }  *@                                            
+                                            @if (item.Approval != "Approved" && userProfile.Contains("PLAN DISTRICTS:APPROVE"))
+                                            {
+                                                @* <li>
+                                                    <a class="dropdown-item modal-link" asp-action="RequestPlanChangeDistrict" asp-route-id="@item.RegistrationPlanDistrictId" asp-route-Districtid="@item.RegistrationPlanDistrictId"><i class="fa fa-edit"></i> Request Plan Change</a>
+                                                </li> *@
+                                                <li>
+                                                    <a class="dropdown-item modal-link" asp-action="ApprovePlanDistrict" asp-route-id="@item.RegistrationPlanDistrictId" asp-route-Districtid="@item.RegistrationPlanDistrictId"><i class="fa-regular fa-thumbs-up"></i> Review District Plan</a>
+                                                </li>
+                                            }
+
+                                            @* <li>
+                                                <a class="dropdown-item modal-link" asp-action="EditQAPlanDistrict" asp-route-id="@item.RegistrationPlanDistrictId"><i class="fa fa-eye"></i> View QA District Plan</a>
+                                                </li> *@
+                                            @if (userProfile.Contains("PLAN DISTRICTS:BULK SECURITY ACTION"))
+                                            {
+                                                <li>
+                                                    <a class="dropdown-item" asp-controller="EnumerationAreas" asp-action="Security" asp-route-id="@item.RegistrationPlanDistrictId"><i class="fa-solid fa-shield-halved"></i> Bulk Security Action</a>
+                                                </li>
+                                            }
+                                        </ul>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12 d-flex">
+                    <span class="flex-grow-1">Page @(Model.RegistrationPlanDistricts.PageCount < Model.RegistrationPlanDistricts.PageNumber ? 0 : Model.RegistrationPlanDistricts.PageNumber) of @Model.RegistrationPlanDistricts.PageCount, Showing @(((Model.RegistrationPlanDistricts.PageNumber - 1) * Model.RegistrationPlanDistricts.PageSize) + @Model.RegistrationPlanDistricts.Count) of @Model.RegistrationPlanDistricts.TotalItemCount</span>
+                    <div class="col-1 ms-5">
+                        <label asp-for="PageSize" class="control-label"></label>
+                        <select asp-for="PageSize" class="form-control form-select auto-page-size" asp-items="ViewBag.PageSize">
+                        </select>
+                        <span asp-validation-for="PageSize" class="text-danger"></span>
+                    </div>
+                    @Html.PagedListPager(Model.RegistrationPlanDistricts, page => Url.Action("Index", new { page = page, pageSize = ViewBag.PageSize }))
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<a asp-action="States" asp-route-id="@Model.Plan.Id" class="btn btn-default"><i class="fa fa-arrow-circle-left"></i> Back to States</a>
+

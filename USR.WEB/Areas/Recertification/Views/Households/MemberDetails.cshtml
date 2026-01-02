@@ -1,0 +1,385 @@
+﻿@model USR.ViewModels.Registration.HouseholdMemberViewModel
+
+@{ ViewData["Title"] = "Household Member Details";
+
+ Layout = "~/Views/Shared/_LayoutPopupBig.cshtml"; }
+
+<form asp-action="#">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="HouseholdId" />
+    <input type="hidden" asp-for="SerialNumber" />
+    <input type="hidden" asp-for="Id" />
+    @if (Model.IsApplicant)
+    {
+<input type="hidden" asp-for="IdentityNumber" />
+<input type="hidden" asp-for="IdentityTypeId" />
+<input type="hidden" asp-for="FirstName" />
+<input type="hidden" asp-for="MiddleName" />
+<input type="hidden" asp-for="LastName" />
+<input type="hidden" asp-for="OtherNames" />
+}
+    <div class="form-group col-md-4 required">
+        <label asp-for="IdentityNumber" class="control-label"></label>
+        <input asp-for="IdentityNumber" class="form-control required" disabled="@(Model.IsApplicant?"disabled":null)" />
+        <span asp-validation-for="IdentityNumber" class="text-danger"></span>
+    </div>
+    <div class="form-group col-md-4">
+        <label asp-for="IdentityTypeId" class="control-label"></label>
+        <select asp-for="IdentityTypeId" class="form-control form-select" asp-items="ViewBag.IdentityTypeId" disabled="@(Model.IsApplicant?"disabled":null)">
+            <option value="">Select</option>
+        </select>
+        <span asp-validation-for="IdentityTypeId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group col-md-4 required">
+        <label asp-for="FirstName" class="control-label"></label>
+        <input asp-for="FirstName" class="form-control required" disabled="@(Model.IsApplicant?"disabled":null)" />
+        <span asp-validation-for="FirstName" class="text-danger"></span>
+    </div>
+    <div class="form-group col-md-4 required">
+        <label asp-for="MiddleName" class="control-label"></label>
+        <input asp-for="MiddleName" class="form-control required" disabled="@(Model.IsApplicant?"disabled":null)" />
+        <span asp-validation-for="MiddleName" class="text-danger"></span>
+    </div>
+    <div class="form-group col-md-4 required">
+        <label asp-for="LastName" class="control-label"></label>
+        <input asp-for="LastName" class="form-control required" disabled="@(Model.IsApplicant?"disabled":null)" />
+        <span asp-validation-for="LastName" class="text-danger"></span>
+    </div>
+    <div class="form-group col-md-4">
+        <label asp-for="OtherNames" class="control-label"></label>
+        <input asp-for="OtherNames" class="form-control" disabled="@(Model.IsApplicant?"disabled":null)" />
+        <span asp-validation-for="OtherNames" class="text-danger"></span>
+    </div>
+    <div class="form-group col-md-4 required">
+        <label asp-for="SexId" class="control-label"></label>
+        <select asp-for="SexId" class="form-control form-select required" asp-items="ViewBag.SexId">
+            <option value="">Select</option>
+        </select>
+        <span asp-validation-for="SexId" class="text-danger"></span>
+    </div>
+    <div class="form-group col-md-3 required">
+        <label asp-for="DateOfBirth" class="control-label"></label>
+        <div class="input-group">
+            <span class="input-group-text">
+                <i class="fa-regular fa-calendar"></i>
+            </span>
+            <input asp-for="DateOfBirth" id="dob" type="text" autocomplete="off" class="form-control dob-txt required no-typing date-picker" />
+        </div>
+        <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+    </div>
+    <div class="form-group col-md-1">
+        <label asp-for="Age" class="control-label"></label>
+        <input asp-for="Age" class="form-control age" disabled="disabled" />
+    </div>
+    <div class="form-group col-md-4 required">
+        <label asp-for="RelationshipId" class="control-label"></label>
+        <select asp-for="RelationshipId" class="form-control form-select" asp-items="ViewBag.RelationshipId">
+            <option value="">Select</option>
+        </select>
+        <span asp-validation-for="RelationshipId" class="text-danger"></span>
+    </div>
+    <div class="form-group col-md-4 required">
+        <label asp-for="IsMotherResidentId" class="control-label"></label>
+        <select asp-for="IsMotherResidentId" class="form-control form-select required" asp-items="ViewBag.IsMotherResidentId">
+            <option value="">Select</option>
+        </select>
+        <span asp-validation-for="IsMotherResidentId" class="text-danger"></span>
+    </div>
+    <div class="form-group col-md-4 MotherId">
+        <label asp-for="MotherId" class="control-label"></label>
+        <select asp-for="MotherId" class="form-control form-select" asp-items="ViewBag.MotherId">
+            <option value="">Select</option>
+        </select>
+        <span asp-validation-for="MotherId" class="text-danger"></span>
+    </div>
+    <div class="form-group col-md-4 required">
+        <label asp-for="IsFatherResidentId" class="control-label"></label>
+        <select asp-for="IsFatherResidentId" class="form-control form-select" asp-items="ViewBag.IsFatherResidentId">
+            <option value="">Select</option>
+        </select>
+        <span asp-validation-for="IsFatherResidentId" class="text-danger"></span>
+    </div>
+    <div class="form-group col-md-4 FatherId">
+        <label asp-for="FatherId" class="control-label"></label>
+        <select asp-for="FatherId" class="form-control form-select" asp-items="ViewBag.FatherId">
+            <option value="">Select</option>
+        </select>
+        <span asp-validation-for="FatherId" class="text-danger"></span>
+    </div>
+    <div class="form-group MaritalStatusId col-md-4 required">
+        <label asp-for="MaritalStatusId" class="control-label"></label>
+        <select asp-for="MaritalStatusId" class="form-control form-select required" asp-items="ViewBag.MaritalStatusId">
+            <option value="">Select</option>
+        </select>
+        <span asp-validation-for="MaritalStatusId" class="text-danger"></span>
+    </div>
+    <div class="form-group col-md-4 required IsPregnantId">
+        <label asp-for="IsPregnantId" class="control-label"></label>
+        <select asp-for="IsPregnantId" class="form-control form-select required" asp-items="ViewBag.IsPregnantId">
+            <option value="">Select</option>
+        </select>
+        <span asp-validation-for="IsPregnantId" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-12">
+        <h2 class="lbl-title">@Html.DisplayNameFor(model => model.Section3) </h2>
+        <hr />
+    </div>
+    <div class="col-md-12 education">
+        <div class="row">
+            <div class="form-group col-md-4 required">
+                <label asp-for="MemberCanReadId" class="control-label"></label>
+                <select asp-for="MemberCanReadId" class="form-control form-select required" asp-items="ViewBag.MemberCanReadId">
+                    <option value="">Select</option>
+                </select>
+                <span asp-validation-for="MemberCanReadId" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-4 required">
+                <label asp-for="MemberCanWriteId" class="control-label"></label>
+                <select asp-for="MemberCanWriteId" class="form-control form-select required" asp-items="ViewBag.MemberCanWriteId">
+                    <option value="">Select</option>
+                </select>
+                <span asp-validation-for="MemberCanWriteId" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-4 required">
+                <label asp-for="IsAttendingSchoolId" class="control-label"></label>
+                <select asp-for="IsAttendingSchoolId" class="form-control form-select required" asp-items="ViewBag.IsAttendingSchoolId">
+                    <option value="">Select</option>
+                </select>
+                <span asp-validation-for="IsAttendingSchoolId" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-4 required CurrentSchoolLevelId">
+                <label asp-for="CurrentSchoolLevelId" class="control-label"></label>
+                <select asp-for="CurrentSchoolLevelId" class="form-control form-select required" asp-items="ViewBag.CurrentSchoolLevelId">
+                    <option value="">Select</option>
+                </select>
+                <span asp-validation-for="CurrentSchoolLevelId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group col-md-4 required HasAttendedSchoolId">
+                <label asp-for="HasAttendedSchoolId" class="control-label"></label>
+                <select asp-for="HasAttendedSchoolId" class="form-control form-select required" asp-items="ViewBag.HasAttendedSchoolId">
+                    <option value="">Select</option>
+                </select>
+                <span asp-validation-for="HasAttendedSchoolId" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-4 required HighestSchoolLevelId">
+                <label asp-for="HighestSchoolLevelId" class="control-label"></label>
+                <select asp-for="HighestSchoolLevelId" class="form-control form-select required" asp-items="ViewBag.HighestSchoolLevelId">
+                    <option value="">Select</option>
+                </select>
+                <span asp-validation-for="HighestSchoolLevelId" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <h2 class="lbl-title">@Html.DisplayNameFor(model => model.Section4) </h2>
+    </div>
+    <div class="col-md-12 children-under-5">
+        <div class="row">
+            <div class="form-group col-md-4 required">
+                <label asp-for="IsMalnutritionedId" class="control-label"></label>
+                <select asp-for="IsMalnutritionedId" class="form-control form-select" asp-items="ViewBag.IsMalnutritionedId">
+                    <option value="">Select</option>
+                </select>
+                <span asp-validation-for="IsMalnutritionedId" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-4 required">
+                <label asp-for="HasReceivedTreatmentId" class="control-label"></label>
+                <select asp-for="HasReceivedTreatmentId" class="form-control form-select" asp-items="ViewBag.HasReceivedTreatmentId">
+                    <option value="">Select</option>
+                </select>
+                <span asp-validation-for="HasReceivedTreatmentId" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12">
+        <hr />
+    </div>
+    <div class="form-group col-md-4 required vaccination">
+        <label asp-for="HasReceivedVaccineId" class="control-label"></label>
+        <select asp-for="HasReceivedVaccineId" class="form-control form-select required" asp-items="ViewBag.HasReceivedVaccineId">
+            <option value="">Select</option>
+        </select>
+        <span asp-validation-for="HasReceivedVaccineId" class="text-danger"></span>
+    </div>
+    <div class="form-group col-md-8 required HasReceivedPreNatalCareId">
+        <label asp-for="HasReceivedPreNatalCareId" class="control-label"></label>
+        <select asp-for="HasReceivedPreNatalCareId" class="form-control form-select required" asp-items="ViewBag.HasReceivedVaccineId">
+            <option value="">Select</option>
+        </select>
+        <span asp-validation-for="HasReceivedPreNatalCareId" class="text-danger"></span>
+    </div>
+    <div class="col-md-12">
+        <hr />
+    </div>
+  
+    <div class="form-group col-md-4 required">
+        <label asp-for="HasDisabilityId" class="control-label"></label>
+        <select asp-for="HasDisabilityId" class="form-control form-select required" asp-items="ViewBag.HasDisabilityId">
+            <option value="">Select</option>
+        </select>
+        <span asp-validation-for="HasDisabilityId" class="text-danger"></span>
+    </div>
+    <div class="form-group col-md-4 required">
+        <label asp-for="HasChronicIllnessId" class="control-label"></label>
+        <select asp-for="HasChronicIllnessId" class="form-control form-select required" asp-items="ViewBag.HasChronicIllnessId">
+            <option value="">Select</option>
+        </select>
+        <span asp-validation-for="HasChronicIllnessId" class="text-danger"></span>
+    </div>
+    <div class="form-group col-md-4 required">
+        <label asp-for="HasHealthInsuranceId" class="control-label"></label>
+        <select asp-for="HasHealthInsuranceId" class="form-control form-select required" asp-items="ViewBag.HasHealthInsuranceId">
+            <option value="">Select</option>
+        </select>
+        <span asp-validation-for="HasHealthInsuranceId" class="text-danger"></span>
+    </div>
+    <div class="col-md-12">
+        <h2 class="lbl-title">@Html.DisplayNameFor(model => model.Section5) </h2>
+        <hr />
+    </div>
+    <div class="col-md-12 employment">
+        <div class="row">
+            <div class="form-group col-md-4 required">
+                <label asp-for="HasWorkedInMonthId" class="control-label"></label>
+                <select asp-for="HasWorkedInMonthId" class="form-control form-select required" asp-items="ViewBag.HasWorkedInMonthId">
+                    <option value="">Select</option>
+                </select>
+                <span asp-validation-for="HasWorkedInMonthId" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-4 working required">
+                <label asp-for="MonthMainActivityId" class="control-label"></label>
+                <select asp-for="MonthMainActivityId" class="form-control form-select required" asp-items="ViewBag.MonthMainActivityId">
+                    <option value="">Select</option>
+                </select>
+                <span asp-validation-for="MonthMainActivityId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group col-md-4 working required">
+                <label asp-for="SectorId" class="control-label"></label>
+                <select asp-for="SectorId" class="form-control with-other required" asp-items="ViewBag.SectorId">
+                    <option value="">Select</option>
+                </select>
+                <span asp-validation-for="SectorId" class="text-danger"></span>
+                <input asp-for="SectorOther" class="form-control" />
+            </div>
+            <div class="form-group col-md-4 IsJobSearchingId required">
+                <label asp-for="IsJobSearchingId" class="control-label"></label>
+                <select asp-for="IsJobSearchingId" class="form-control form-select required" asp-items="ViewBag.IsJobSearchingId">
+                    <option value="">Select</option>
+                </select>
+                <span asp-validation-for="IsJobSearchingId" class="text-danger"></span>
+                
+            </div>
+@*            <div class="form-group col-md-4 required">
+                <label asp-for="HasWorkedInYearId" class="control-label"></label>
+                <select asp-for="HasWorkedInYearId" class="form-control form-select required" asp-items="ViewBag.HasWorkedInYearId">
+                    <option value="">Select</option>
+                </select>
+                <span asp-validation-for="HasWorkedInYearId" class="text-danger"></span>
+            </div>
+            <div class="form-group YearMainActivityId col-md-4 required">
+                <label asp-for="YearMainActivityId" class="control-label"></label>
+                <select asp-for="YearMainActivityId" class="form-control form-select required" asp-items="ViewBag.YearMainActivityId">
+                    <option value="">Select</option>
+                </select>
+                <span asp-validation-for="YearMainActivityId" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-4 MonthsWorked required">
+                <label asp-for="MonthsWorked" class="control-label"></label>
+              <input asp-for="MonthsWorked" max="12" min="0" class="form-control required" />
+                <span asp-validation-for="MonthsWorked" class="text-danger"></span>
+            </div>*@
+        </div>
+    </div>
+
+
+   
+</form>
+@section scripts{
+
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $(".form-control").prop("disabled", true);
+            globalCheck();
+            var selected = $('.with-other').find('option:selected').text();
+            if (selected.indexOf('Other') > -1) {
+                $(this).parent().find('.form-control-other').prop("disabled", false);
+                $(this).parent().find('.form-control-other').rules('add', { required: true });
+                $(this).parent().find('.other-cont').fadeIn();
+            } else {
+                $(this).parent().find('.form-control-other').prop('disabled', 'disabled');
+                $(this).parent().find('.other-cont').fadeOut();
+                $(this).parent().find('.form-control-other').rules('remove', 'required');;
+            }
+        });
+        function globalCheck() {
+
+            var years = moment().diff($('.dob-txt').val(), 'years');
+            $('.age').val(years);
+            if (years > 5) {
+                $('.children-under-5').addClass('hidden');
+                if ($('#SexId').val() === '28' && $('.IsPregnantId').val() !== '5') {
+                    $('.vaccination').addClass('hidden');
+                }
+            } else {
+                $('.education').addClass('hidden');
+                $('.education .form-group').removeClass('required');
+            }
+            if (years < 10) {
+                $('.employment').addClass('hidden');
+                $('.employment .form-group').removeClass('required');
+            } 
+            if (years < 12) {
+                $('.MaritalStatusId').addClass('hidden');
+                $('.MaritalStatusId .form-group').removeClass('required');
+
+                $('.HasReceivedPreNatalCareId').addClass('hidden');
+                $('.HasReceivedPreNatalCareId .form-group').removeClass('required');
+
+            }
+            if ($('#SexId').val() === '28') { //Male
+                $('.IsPregnantId').addClass('hidden');
+                $('.HasReceivedPreNatalCareId').addClass('hidden');
+            } 
+            if ($('#IsMotherResidentId').val() === '6') { // No
+                $('.MotherId').addClass('hidden');
+            } 
+            if ($('#IsFatherResidentId').val() === '6') { // No
+                $('.FatherId').addClass('hidden');
+            } 
+
+            if ($('#IsPregnantId').val() !== '5') { // No
+                $('.HasReceivedPreNatalCareId').addClass('hidden');
+            } 
+            if (years > 5) {
+                if ($('#IsAttendingSchoolId').val() !== '5') { // No
+                    $('.CurrentSchoolLevelId').addClass('hidden');
+                } else {
+                    $('.HasAttendedSchoolId').addClass('hidden');
+                    $('.HighestSchoolLevelId').addClass('hidden');
+                }
+                if ($('#HasAttendedSchoolId').val() !== '5') { // No
+                    $('.HighestSchoolLevelId').addClass('hidden');
+                } 
+            }
+            if (years > 10) {
+                if ($('#HasWorkedInMonthId').val() !== '5') { // No
+                    $('.working').addClass('hidden');
+                } else {
+                    $('.IsJobSearchingId').addClass('hidden');
+                }
+                if ($('#HasWorkedInYearId').val() !== '5') { // No
+                    $('.YearMainActivityId ').addClass('hidden');
+                    $('.MonthsWorked').addClass('hidden');
+                } 
+            }
+
+
+        }
+
+    </script>
+}

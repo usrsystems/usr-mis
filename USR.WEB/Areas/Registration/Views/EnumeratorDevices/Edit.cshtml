@@ -1,0 +1,94 @@
+﻿@model USR.Business.Models.EnumeratorDevice
+
+@{
+    ViewData["Title"] = "Update Enumerator Device";
+}
+
+<div class="col-md-12">
+    <form asp-action="Edit">
+        <div class="row">
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="CreatedOn" />
+            <input type="hidden" asp-for="CreatedById" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group col-md-6 required">
+                <label asp-for="EnumeratorId" class="control-label"></label>
+                <select asp-for="EnumeratorId" class="form-control filter-list form-select" asp-items="ViewBag.EnumeratorId"></select>
+            </div>
+            <div class="form-group col-md-6 required">
+                <label asp-for="DeviceId" class="control-label"></label>
+                <select asp-for="DeviceId" class="form-control filter-list form-select" asp-items="ViewBag.DeviceId"></select>
+            </div>
+            <div class="form-group col-md-6 required">
+                <label asp-for="IssuedOn" class="control-label"></label>
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="fa-regular fa-calendar"></i>
+                    </span>
+                    <input type="text" asp-for="IssuedOn" autocomplete="off" class="form-control start required no-typing date-picker" />
+                </div>
+                <span asp-validation-for="IssuedOn" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-6 required input-daterange">
+                <label asp-for="ToBeReturnedOn" class="control-label"></label>
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="fa-regular fa-calendar"></i>
+                    </span>
+                    <input type="text" asp-for="ToBeReturnedOn" autocomplete="off" class="form-control end no-typing date-future" />
+                </div>
+                <span asp-validation-for="ToBeReturnedOn" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-6 required input-daterange">
+                <label asp-for="ReturnedOn" class="control-label"></label>
+                <div class="input-group date" id="End">
+                    <span class="input-group-text">
+                        <i class="fa-regular fa-calendar"></i>
+                    </span>
+                    <input type="text" asp-for="ReturnedOn" autocomplete="off" class="form-control end no-typing date-picker" />
+                </div>
+                <span asp-validation-for="ReturnedOn" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-6 required">
+                <label asp-for="StatusId" class="control-label"></label>
+                <select asp-for="StatusId" class="form-control form-select required" asp-items="ViewBag.StatusId">
+                    <option value="">Select</option>
+                </select>
+            </div>
+            <div class="form-group col-md-6" id="ReasonIdContainer">
+                <label asp-for="ReasonId" class="control-label"></label>
+                <select asp-for="ReasonId" class="form-control form-select required" asp-items="ViewBag.ReasonId">
+                    <option value="">Select</option>
+                </select>
+            </div>
+            <partial name="Common/_SaveFooter" />
+        </div>
+    </form>
+</div>
+
+@section scripts {
+
+    <script type="text/javascript" src="~/js/bootstrap-multiselect.js"></script>
+    <link rel="stylesheet" href="~/css/bootstrap-multiselect.css" type="text/css" />
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const statusSelect = document.getElementById("StatusId");
+            const reasonContainer = document.getElementById("ReasonIdContainer");
+            reasonContainer.style.display = "block";
+
+            function toggleReasonVisibility() {
+                if (statusSelect.value == "305") {
+                    reasonContainer.style.display = "none"; // Hide ReasonId
+                } else {
+                    reasonContainer.style.display = "block"; // Show ReasonId
+                }
+            }
+
+            // Initial check on page load
+            toggleReasonVisibility();
+
+            // Add event listener for changes to StatusId
+            statusSelect.addEventListener("change", toggleReasonVisibility);
+        });
+    </script>
+}

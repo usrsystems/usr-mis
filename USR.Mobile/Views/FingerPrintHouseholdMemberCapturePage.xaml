@@ -1,0 +1,557 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="USR.Mobile.Views.FingerPrintHouseholdMemberCapturePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewModels="clr-namespace:USR.Mobile.ViewModels"
+    xmlns:m="clr-namespace:USR.Mobile.Database"
+    xmlns:sf="http://schemas.syncfusion.com/maui/toolkit"
+     xmlns:resource="clr-namespace:USR.Mobile.Translations"
+    x:DataType="viewModels:FingerPrintHouseholdMemberCaptureViewModel"
+    Title="Register Member Biometrics">
+    <ScrollView>
+        <VerticalStackLayout Padding="10" Spacing="10">
+            <VerticalStackLayout Padding="10" Spacing="8">
+                <Label
+            FontAttributes="Bold"
+            FontSize="16"
+            HorizontalTextAlignment="Center"
+            Text="{Binding SelectedMember.MemberFullName, StringFormat='Dear {0}'}"
+            TextColor="{AppThemeBinding Dark=Black, Light={StaticResource Blue300Accent}}" />
+
+                <Border Padding="10" BackgroundColor="WhiteSmoke" >
+                    <Label 
+                   FontSize="16" 
+                   LineBreakMode="WordWrap"
+                   TextColor="Black"
+                   Text="{x:Static resource:AppResources.FingerprintConsent}" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout>
+                <Label
+                 Margin="5,0,0,5"
+                 Style="{StaticResource BolHalfMediumStyle}"
+                 Text="{x:Static resource:AppResources.ApplicantConsentNote}" />
+
+                <sf:SfTextInputLayout Hint="Select Option" InputViewPadding="6,5,0,5">
+                    <Picker
+                     Title="{x:Static resource:AppResources.Select}"
+                     FlexLayout.AlignSelf="Stretch"
+                     FontSize="Small"
+                     HeightRequest="40"
+                     ItemDisplayBinding="{Binding Description}"
+                     ItemsSource="{Binding LoadedBooleanOptions}"
+                     SelectedItem="{Binding SelectedApplicantConsentNote, Mode=TwoWay}" />
+                </sf:SfTextInputLayout>
+                <VerticalStackLayout IsVisible="{Binding IsApplicantNotConsented, Mode=TwoWay}">
+                    <Label
+                     Margin="5,0,0,5"
+                     Style="{StaticResource BolHalfMediumStyle}"
+                     Text="{x:Static resource:AppResources.NotConsentingReasons}" />
+                    <sf:SfTextInputLayout Hint="Select Option" InputViewPadding="6,5,0,5">
+                        <Picker
+                        Title="{x:Static resource:AppResources.Select}"
+                        FlexLayout.AlignSelf="Stretch"
+                        FontSize="Small"
+                        HeightRequest="40"
+                        ItemDisplayBinding="{Binding Description}"
+                        ItemsSource="{Binding LoadedConsentReasonsOptions}"
+                        SelectedItem="{Binding SelectedConsentReasons, Mode=TwoWay}" />
+                    </sf:SfTextInputLayout>
+                    <VerticalStackLayout IsVisible="{Binding IsApplicantConsentedOther, Mode=TwoWay}">
+                        <Label Style="{StaticResource BolHalfMediumStyle}" Text="{x:Static resource:AppResources.OtherCOnsentReasons}" />
+                        <sf:SfTextInputLayout Hint="Type Reasons" InputViewPadding="6,5,0,5">
+                            <Entry
+                             FlexLayout.AlignSelf="Stretch"
+                             FontSize="Small"
+                             HeightRequest="40"
+                            Text="{Binding Member.ApplicantConsentOther, Mode=TwoWay}" />
+                        </sf:SfTextInputLayout>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+            <AbsoluteLayout HeightRequest="190" IsVisible="{Binding IsMemberConsented}" WidthRequest="500">
+                <Label
+                    Padding="0"
+                    FontAttributes="Bold"
+                    FontSize="18"
+                    HorizontalTextAlignment="Center"
+                    Text="Right hand"
+                    TextColor="{AppThemeBinding Dark=Black,
+                                                Light={StaticResource Gray}}"
+                    WidthRequest="500" />
+
+                <Border
+                    AbsoluteLayout.LayoutBounds="20, 30, 80, 100"
+                    HorizontalOptions="Center"
+                    StrokeThickness="4">
+                    <Image
+                        HeightRequest="100"
+                        Source="{Binding RightThumbFingerImagePath}"
+                        WidthRequest="75" />
+                </Border>
+
+                <Border
+                    AbsoluteLayout.LayoutBounds="120, 30, 80, 100"
+                    HorizontalOptions="Center"
+                    StrokeThickness="4">
+                    <Image
+                        HeightRequest="100"
+                        Source="{Binding RightIndexFingerImagePath}"
+                        WidthRequest="75" />
+                </Border>
+                <Border
+                    AbsoluteLayout.LayoutBounds="220, 30, 80, 100"
+                    HorizontalOptions="Center"
+                    StrokeThickness="4">
+                    <Image
+                        HeightRequest="100"
+                        Source="{Binding RightMiddleFingerImagePath}"
+                        WidthRequest="75" />
+                </Border>
+                <Border
+                    AbsoluteLayout.LayoutBounds="320, 30, 80, 100"
+                    HorizontalOptions="Center"
+                    StrokeThickness="4">
+                    <Image
+                        HeightRequest="100"
+                        Source="{Binding RightRingFingerImagePath}"
+                        WidthRequest="75" />
+                </Border>
+                <Border
+                    AbsoluteLayout.LayoutBounds="420, 30, 80, 100"
+                    HorizontalOptions="Center"
+                    StrokeThickness="4">
+                    <Image
+                        HeightRequest="100"
+                        Source="{Binding RightPinkyFingerImagePath}"
+                        WidthRequest="75" />
+                </Border>
+
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="20, 110, 80, 100"
+                    Command="{Binding RemoveRightThumbFingerPrintCommand}"
+                    CommandParameter="Right_Thumb"
+                    IsEnabled="{Binding IsRemoveRightThumbEnabled}"
+                    Style="{StaticResource ButtonRemoveFp}"
+                    Text="Remove" />
+                <Button
+                    AbsoluteLayout.LayoutBounds="120, 110, 80, 100"
+                    Command="{Binding RemoveRightIndexFingerPrintCommand}"
+                    CommandParameter="Right_Index"
+                    IsEnabled="{Binding IsRemoveRightIndexEnabled}"
+                    Style="{StaticResource ButtonRemoveFp}"
+                    Text="Remove" />
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="220, 110, 80, 100"
+                    Command="{Binding RemoveRightMiddleFingerPrintCommand}"
+                    CommandParameter="Right_Middle"
+                    IsEnabled="{Binding IsRemoveRightMiddleEnabled}"
+                    Style="{StaticResource ButtonRemoveFp}"
+                    Text="Remove" />
+                <Button
+                    AbsoluteLayout.LayoutBounds="320, 110, 80, 100"
+                    Command="{Binding RemoveRightRingFingerPrintCommand}"
+                    CommandParameter="Right_Ring"
+                    IsEnabled="{Binding IsRemoveRightRingEnabled}"
+                    Style="{StaticResource ButtonRemoveFp}"
+                    Text="Remove" />
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="420, 110, 80, 100"
+                    Command="{Binding RemoveRightPinkyFingerPrintCommand}"
+                    CommandParameter="Right_Pinky"
+                    IsEnabled="{Binding IsRemoveRightPinkyEnabled}"
+                    Style="{StaticResource ButtonRemoveFp}"
+                    Text="Remove" />
+            </AbsoluteLayout>
+
+            <AbsoluteLayout
+                BackgroundColor="Transparent"
+                HeightRequest="500" IsVisible="{Binding IsMemberConsented}" 
+                WidthRequest="500">
+
+                <Image
+                    AbsoluteLayout.LayoutBounds="0, 0, 1, 1"
+                    AbsoluteLayout.LayoutFlags="All"
+                    Aspect="AspectFit"
+                    Source="right_hand.svg" />
+                <Button
+                    AbsoluteLayout.LayoutBounds="60, 245, 45, 45"
+                    AbsoluteLayout.LayoutFlags="None"
+                    Command="{Binding CaptureRightThumbCommand}"
+                    CornerRadius="20"
+                    FontSize="10"
+                    Text="RT" >
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen}" />
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button"
+                                      Binding="{Binding IsRemoveRightThumbEnabled }" Value="False">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="165, 75, 45, 45"
+                    AbsoluteLayout.LayoutFlags="None"
+                    Command="{Binding CaptureRightIndexCommand}"
+                    CornerRadius="20"
+                    FontSize="10"
+                    Text="RI" >
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen}" />
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button"
+                                     Binding="{Binding IsRemoveRightIndexEnabled }" Value="False">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Gray300 }" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="255,35, 45, 45"
+                    AbsoluteLayout.LayoutFlags="None"
+                    BackgroundColor="{StaticResource Gray300}"
+                    Command="{Binding CaptureRightMiddleCommand}"
+                    CornerRadius="20"
+                    FontSize="10"
+                    Text="RM" >
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen}" />
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button"
+                                   Binding="{Binding IsRemoveRightMiddleEnabled }" Value="False">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="325,75, 45, 45"
+                    AbsoluteLayout.LayoutFlags="None"
+                    Command="{Binding CaptureRightRingCommand}"
+                    CornerRadius="20"
+                    FontSize="10"
+                    Text="RR" >
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button"
+                                    Binding="{Binding IsRemoveRightRingEnabled }" Value="False">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="398, 160, 45, 45"
+                    AbsoluteLayout.LayoutFlags="None"
+                    Command="{Binding CaptureRightPinkyCommand}"
+                    CornerRadius="20"
+                    FontSize="10"
+                    Text="RP" >
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button"
+                                      Binding="{Binding IsRemoveRightPinkyEnabled }" Value="False">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+
+
+
+            </AbsoluteLayout>
+
+            <AbsoluteLayout HeightRequest="190" WidthRequest="500" IsVisible="{Binding IsMemberConsented}" >
+                <Label
+                    Padding="0"
+                    FontAttributes="Bold"
+                    FontSize="18"
+                    HorizontalTextAlignment="Center"
+                    Text="Left hand"
+                    TextColor="{AppThemeBinding Dark=Black,
+                                                Light={StaticResource Gray}}"
+                    WidthRequest="500" />
+                <Border
+                    AbsoluteLayout.LayoutBounds="20, 30, 80, 100"
+                    HorizontalOptions="Center"
+                    StrokeThickness="4">
+                    <Image
+                        HeightRequest="100"
+                        Source="{Binding LeftPinkyFingerImagePath}"
+                        WidthRequest="75" />
+                </Border>
+                <Border
+                    AbsoluteLayout.LayoutBounds="120, 30, 80, 100"
+                    HorizontalOptions="Center"
+                    StrokeThickness="4">
+                    <Image
+                        HeightRequest="100"
+                        Source="{Binding LeftRingFingerImagePath}"
+                        WidthRequest="75" />
+                </Border>
+                <Border
+                    AbsoluteLayout.LayoutBounds="220, 30, 80, 100"
+                    HorizontalOptions="Center"
+                    StrokeThickness="4">
+                    <Image
+                        HeightRequest="100"
+                        Source="{Binding LeftMiddleFingerImagePath}"
+                        WidthRequest="75" />
+                </Border>
+                <Border
+                    AbsoluteLayout.LayoutBounds="320, 30, 60, 100"
+                    HorizontalOptions="Center"
+                    StrokeThickness="4">
+                    <Image
+                        HeightRequest="100"
+                        Source="{Binding LeftIndexFingerImagePath}"
+                        WidthRequest="75" />
+                </Border>
+                <Border
+                    AbsoluteLayout.LayoutBounds="420, 30, 60, 100"
+                    HorizontalOptions="Center"
+                    StrokeThickness="4">
+                    <Image
+                        HeightRequest="100"
+                        Source="{Binding LeftThumbFingerImagePath}"
+                        WidthRequest="75" />
+                </Border>
+
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="20, 110, 80, 100"
+                    Command="{Binding RemoveLeftPinkyFingerPrintCommand}"
+                    CommandParameter="Left_Pinky"
+                    IsEnabled="{Binding IsRemoveLeftPinkyEnabled}"
+                    Style="{StaticResource ButtonRemoveFp}"
+                    Text="Remove" />
+                <Button
+                    AbsoluteLayout.LayoutBounds="120, 110, 80, 100"
+                    Command="{Binding RemoveLeftRingFingerPrintCommand}"
+                    CommandParameter="Left_Ring"
+                    IsEnabled="{Binding IsRemoveLeftRingEnabled}"
+                    Style="{StaticResource ButtonRemoveFp}"
+                    Text="Remove" />
+                <Button
+                    AbsoluteLayout.LayoutBounds="220, 110, 80, 100"
+                    Command="{Binding RemoveLeftMiddleFingerPrintCommand}"
+                    CommandParameter="Left_Middle"
+                    IsEnabled="{Binding IsRemoveLeftMiddleEnabled}"
+                    Style="{StaticResource ButtonRemoveFp}"
+                    Text="Remove" />
+                <Button
+                    AbsoluteLayout.LayoutBounds="320, 110, 60, 100"
+                    Command="{Binding RemoveLeftIndexFingerPrintCommand}"
+                    CommandParameter="Left_Index"
+                    IsEnabled="{Binding IsRemoveLeftIndexEnabled}"
+                    Style="{StaticResource ButtonRemoveFp}"
+                    Text="Remove" />
+                <Button
+                    AbsoluteLayout.LayoutBounds="420, 110, 60, 100"
+                    Command="{Binding RemoveLeftThumbFingerPrintCommand}"
+                    CommandParameter="Left_Thumb"
+                    IsEnabled="{Binding IsRemoveLeftThumbEnabled}"
+                    Style="{StaticResource ButtonRemoveFp}"
+                    Text="Remove" />
+
+
+            </AbsoluteLayout>
+
+            <AbsoluteLayout
+                BackgroundColor="Transparent" IsVisible="{Binding IsMemberConsented}" 
+                HeightRequest="500"
+                WidthRequest="500">
+
+                <Image
+                    AbsoluteLayout.LayoutBounds="0, 0, 1, 1"
+                    AbsoluteLayout.LayoutFlags="All"
+                    Aspect="AspectFit"
+                    Source="left_hand.svg" />
+
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="395, 240, 45, 45"
+                    AbsoluteLayout.LayoutFlags="None"
+                    Command="{Binding CaptureLeftThumbCommand}"
+                    CornerRadius="20"
+                    FontSize="10"
+                    Text="LT" >
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button"
+                                    Binding="{Binding IsRemoveLeftThumbEnabled }" Value="False">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Gray300 }" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="295, 70, 45, 45"
+                    AbsoluteLayout.LayoutFlags="None"
+                    Command="{Binding CaptureLeftIndexCommand}"
+                    CornerRadius="20"
+                    FontSize="10"
+                    Text="LI" >
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button"
+                                    Binding="{Binding IsRemoveLeftIndexEnabled }" Value="False">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Gray300 }" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="202,30, 45, 45"
+                    AbsoluteLayout.LayoutFlags="None"
+                    Command="{Binding CaptureLeftMiddleCommand}"
+                    CornerRadius="20"
+                    FontSize="10"
+                    Text="LM" >
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen}" />
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button"
+                                     Binding="{Binding IsRemoveLeftMiddleEnabled }" Value="False">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Gray300 }" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="130,75, 45, 45"
+                    AbsoluteLayout.LayoutFlags="None"
+                    Command="{Binding CaptureLeftRingCommand}"
+                    CornerRadius="20"
+                    FontSize="10"
+                    Text="LR" >
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button"
+                                     Binding="{Binding IsRemoveLeftRingEnabled }" Value="False">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Gray300 }" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="60, 160, 45, 45"
+                    AbsoluteLayout.LayoutFlags="None"
+                    Command="{Binding CaptureLeftPinkyCommand}"
+                    CornerRadius="20"
+                    FontSize="10"
+                    Text="LP" >
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button"
+                                      Binding="{Binding IsRemoveLeftPinkyEnabled }" Value="False">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Gray300 }" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </AbsoluteLayout>
+            <HorizontalStackLayout IsVisible="{Binding IsMemberConsented}" >
+                <Label
+                    Margin="0,0,0,10"
+                    FontAttributes="Bold"
+                    Text="Please provide a reason for missing fingerprint:" />
+            </HorizontalStackLayout>
+            <HorizontalStackLayout IsVisible="{Binding IsMemberConsented}" >
+                <ListView
+                x:Name="MissingFingerReasons"
+                HeightRequest="850"
+                ItemsSource="{Binding LoadeMissingFingerReasons,Mode=TwoWay}"
+                HasUnevenRows="True">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <ViewCell>
+                                <Grid ColumnSpacing="4">
+                                    <Grid.ColumnDefinitions >
+                                        <ColumnDefinition Width="*"  />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <VerticalStackLayout HeightRequest="100"  Padding="5" Grid.Column="0">
+                                        <Label Margin="0,3,0,3"  
+                                   HeightRequest="100" 
+                                   TextColor="Black" 
+                                   Text="{Binding Item.Description,Mode=TwoWay}" />
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout  Padding="5"  Grid.Column="1">
+                                        <sf:SfTextInputLayout
+                                        Hint="Tap Here"
+                                        HeightRequest="60">
+                                    <Switch Margin="6,4,0,6"  
+                                    OnColor="Orange" 
+                                    WidthRequest="100" 
+                                    HeightRequest="100" 
+                                    IsToggled="{Binding IsSelected,Mode=TwoWay}" />
+                                        </sf:SfTextInputLayout>
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </ViewCell>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </HorizontalStackLayout>
+            <Button
+         BackgroundColor="{StaticResource KenyaGreen}"
+         Command="{Binding SaveMemberFingerPrintsCommand}"
+         CornerRadius="30"
+         FontAttributes="Bold"
+         HorizontalOptions="Center"
+         HeightRequest="50"
+         Text="SAVE MEMBER FINGERPRINTS"
+         TextColor="White" />
+        </VerticalStackLayout>
+        
+    </ScrollView>
+</ContentPage>

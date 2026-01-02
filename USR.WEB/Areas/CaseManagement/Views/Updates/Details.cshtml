@@ -1,0 +1,306 @@
+﻿@model USR.ViewModels.Updates.ChangeDetailsViewModel
+@inject IViewLocalizer Localizer
+@{
+    ViewData["Title"] = @Localizer["Update Details"];
+    var userProfile = User.FindFirst("UserProfile").Value;
+}
+@section buttons {
+    @if (Model.Change.Status.Code.Equals("Pending") && userProfile.Contains("UPDATES:APPROVAL"))
+    {
+        <div class="btn-group">
+            <button type="button" class="btn btn-primary dropdown-toggle text-white" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true" id="actionsDropdown">
+                Actions
+            </button>
+            <div class="dropdown-menu" aria-labelledby="actionsDropdown">
+                <a class="dropdown-item modal-link" asp-action="Approve" asp-route-id="@Model.Change.Id"> Approve </a>
+                <a class="dropdown-item modal-link" asp-action="Reject" asp-route-id="@Model.Change.Id"> Reject </a>
+            </div>
+        </div>
+    }
+}
+
+<div class="row">
+    <div class="col-md-12 col-sm-12 col-xs-12">
+        <div class="card card-default">
+            <div class="card-body">
+                <div class="card-heading">
+                    <h3 class="text-gray-900 h5 mb-4 card-title ">Change Summary</h3>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="table-responsive-min">
+                            <table class="table table-bordered">
+                                <tr>
+                                    <th>@Localizer["Update #"]</th>
+                                    <td><span>@Html.DisplayFor(model => model.Change.Id) </span></td>
+
+                                    <th>@Html.DisplayNameFor(model => model.Change.ReporterDistrictId)</th>
+                                    <td><span>@Html.DisplayFor(model => model.Change.ReporterDistrict.Name)</span></td>
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayNameFor(model => model.Change.ReportedByName)</th>
+                                    <td><span>@Html.DisplayFor(model => model.Change.ReportedByName)</span></td>
+                                    <th>@Html.DisplayNameFor(model => model.Change.ReportedBySexId)</th>
+                                    <td><span>@Html.DisplayFor(model => model.Change.ReportedBySex.Description)</span></td>
+
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayNameFor(model => model.Change.ReportedByIdNo)</th>
+                                    <td><span>@Html.DisplayFor(model => model.Change.ReportedByIdNo)</span></td>
+                                    <th>@Html.DisplayNameFor(model => model.Change.ReportedByPhone)</th>
+                                    <td><span>@Html.DisplayFor(model => model.Change.ReportedByPhone)</span></td>
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayNameFor(model => model.Change.Household.Srn)</th>
+                                    <td><span>@Html.DisplayFor(model => model.Change.Household.Srn)</span></td>
+                                    <th>@Html.DisplayNameFor(model => model.Change.Status)</th>
+                                    <td><span>@Html.DisplayFor(model => model.Change.Status.Description)</span></td>
+                                </tr>
+                                <tr>
+
+                                    <th>@Html.DisplayNameFor(model => model.Change.ReceivedBy)</th>
+                                    <td><span>@Html.DisplayFor(model => model.Change.ReceivedBy)</span></td>
+
+                                    <th>@Html.DisplayNameFor(model => model.Change.ReceivedOn)</th>
+                                    <td><span>@Html.DisplayFor(model => model.Change.ReceivedOn)</span></td>
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayNameFor(model => model.Change.CreatedBy)</th>
+                                    <td><span>@Html.DisplayFor(model => model.Change.CreatedBy.DisplayName)</span></td>
+
+                                    <th>@Html.DisplayNameFor(model => model.Change.CreatedOn)</th>
+                                    <td><span> @Html.DisplayFor(model => model.Change.CreatedOn) </span></td>
+                                </tr>
+                                @if (Model.Change.ModifiedBy != null)
+                                {
+
+                                    <tr>
+                                        <th>@Html.DisplayNameFor(model => model.Change.ModifiedBy)</th>
+                                        <td><span>@Html.DisplayFor(model => model.Change.ModifiedBy.DisplayName)</span></td>
+
+                                        <th>@Html.DisplayNameFor(model => model.Change.ModifiedOn)</th>
+                                        <td><span>@Html.DisplayFor(model => model.Change.ModifiedOn)</span></td>
+                                    </tr>
+                                }
+                                @if (Model.Change.ApprovedById != null)
+                                {
+                                    <tr>
+                                        <th>@Html.DisplayNameFor(model => model.Change.ApprovedById)</th>
+                                        <td><span>@Html.DisplayFor(model => model.Change.ApprovedBy.DisplayName)</span></td>
+
+                                        <th>@Html.DisplayNameFor(model => model.Change.ApprovedOn)</th>
+                                        <td><span>@Html.DisplayFor(model => model.Change.ApprovedOn)</span></td>
+                                    </tr>
+
+                                }
+
+
+
+
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <h3 class="text-gray-900 h5 mb-4 card-title">@Html.DisplayFor(model => model.Change.ChangeType.Description) </h3>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="row">
+                        <div class="col-md-12">
+
+                            @if (Model.Change.ChangeType.Code == "WithdrawConsent")
+                            {
+                                <div class="table-responsive-min">
+                                    <table class="table table-bordered table-hover">
+                                        <tr>
+                                            <th>@Html.DisplayNameFor(model => model.Change.Reason)</th>
+                                            <td><span>@Html.DisplayFor(model => model.Change.Reason) </span></td>
+
+                                        </tr>
+                                    </table>
+                                </div>
+                            }
+                            @if (Model.Change.ChangeType.Code == "DeceasedMember")
+                            {
+                                <div class="table-responsive-min">
+                                    <table class="table table-bordered table-hover">
+                                        <tr>
+                                            <th>@Html.DisplayNameFor(model => model.Change.DeceasedMemberId)</th>
+                                            <td><span>@Html.DisplayFor(model => model.Change.DeceasedMember.MemberFullName) </span></td>
+
+                                        </tr>
+                                    </table>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="table-responsive-min">
+                                    <table class="table table-striped table-bordered table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th></th>
+                                                <th> <strong>Change Details</strong></th>
+                                                <th> <strong>Original Record</strong></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                            @if (Model.Change.ChangeType.Code == "PermanentAddress")
+                                            {
+                                                <tr>
+                                                    <td><strong> @Html.DisplayNameFor(model => model.Change.Community.District.Region.StateId)</strong></td>
+                                                    <td><span>@Html.DisplayFor(model => model.Change.Community.District.Region.State.Name) </span></td>
+                                                    <td><span>@Html.DisplayFor(model => model.ChangeHistory.Community.District.Region.State.Name) </span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>@Html.DisplayNameFor(model => model.Change.Community.District.RegionId)</strong></td>
+                                                    <td><span>@Html.DisplayFor(model => model.Change.Community.District.Region.Name) </span></td>
+                                                    <td><span>@Html.DisplayFor(model => model.ChangeHistory.Community.District.Region.Name) </span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>@Html.DisplayNameFor(model => model.Change.Community.DistrictId)</strong></td>
+                                                    <td><span>@Html.DisplayFor(model => model.Change.Community.District.Name) </span></td>
+                                                    <td><span>@Html.DisplayFor(model => model.ChangeHistory.Community.District.Name) </span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>@Html.DisplayNameFor(model => model.Change.CommunityId)</strong></td>
+                                                    <td><span>@Html.DisplayFor(model => model.Change.Community.Name) </span></td>
+                                                    <td><span>@Html.DisplayFor(model => model.ChangeHistory.Community.Name) </span></td>
+                                                </tr>
+                                            }
+                                            @if (Model.Change.ChangeType.Code == "PhoneNumber")
+                                            {
+                                                <tr>
+                                                    <td><strong>@Html.DisplayNameFor(model => model.Change.PhoneNumber)</strong></td>
+                                                    <td><span>@Html.DisplayFor(model => model.Change.PhoneNumber) </span></td>
+                                                    <td><span>@Html.DisplayFor(model => model.ChangeHistory.PhoneNumber) </span></td>
+                                                </tr>
+
+                                            }
+                                            @if (Model.Change.ChangeType.Code == "MemberUpdate")
+                                            {
+                                                <tr>
+                                                    <td><strong>@Html.DisplayNameFor(model => model.Change.IdentityTypeId)</strong></td>
+                                                    <td><span>@Html.DisplayFor(model => model.Change.IdentityType.Description) </span></td>
+                                                    <td><span>@Html.DisplayFor(model => model.ChangeHistory.IdentityType.Description) </span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>@Html.DisplayNameFor(model => model.Change.IdentityNumber)</strong></td>
+                                                    <td><span>@Html.DisplayFor(model => model.Change.IdentityNumber) </span></td>
+                                                    <td><span>@Html.DisplayFor(model => model.ChangeHistory.IdentityNumber) </span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>@Html.DisplayNameFor(model => model.Change.DateOfBirth)</strong></td>
+                                                    <td><span>@Html.DisplayFor(model => model.Change.DateOfBirth) </span></td>
+                                                    <td><span>@Html.DisplayFor(model => model.ChangeHistory.DateOfBirth) </span></td>
+                                                </tr>
+                                            }
+
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            }
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            @if (Model.ChangeNotes.Any())
+            {
+                <div class="card-body">
+                    <div class="card-heading">
+                        <h3 class="text-gray-900 h5 mb-4 card-title">
+                            @Localizer["Change Notes"]
+                        </h3>
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="table-responsive-min">
+                        <table class="table table-striped table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th> @Html.DisplayNameFor(model => Model.ChangeNote.CreatedOn)</th>
+                                    <th> @Html.DisplayNameFor(model => Model.ChangeNote.CreatedById)</th>
+                                    <th> @Html.DisplayNameFor(model => Model.ChangeNote.CreatedOn)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.ChangeNotes)
+                                {
+                                    <tr>
+
+                                        <td>@Html.DisplayFor(modelItem => item.CreatedOn)</td>
+                                        <td>@Html.DisplayFor(modelItem => item.CreatedBy.FullName)</td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Note)
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            }
+            <div class="card-body">
+                <div class="card-heading">
+                    <h3 class="text-gray-900 h5 mb-4 card-title">Change Documents </h3>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="table-responsive-min">
+                    <table class="table table-striped table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th>@Localizer["Download"]</th>
+                                <th>@Localizer["Date Created"]</th>
+                                <th>@Localizer["Created By"]</th>
+                                <th>@Localizer["FileName"]</th>
+                                <th>@Localizer["Preview"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.ChangeDocuments)
+                            {
+                                <tr>
+                                    <td>
+                                        <a asp-action="Download" asp-route-id="@item.Id" class="btn btn-sm btn-primary">
+                                            <i class="fa fa-cloud-download"></i>
+                                        </a>
+                                    </td>
+                                    <td>@Html.DisplayFor(modelItem => item.CreatedOn)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.CreatedBy.FullName)</td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.FileName)
+                                    </td>
+                                    <td align="center">
+                                        <a asp-action="SupportingDocs" asp-route-id="@item.Id" class="modal-link">
+                                            <i class="fa fa-eye"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                            @if (!Model.ChangeDocuments.Any())
+                            {
+                                <tr>
+                                    <td colspan="5">
+                                        <p class="text-danger">
+                                            No data found.
+                                        </p>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12 m-tb-30">
+        <partial name="Common/_BackToList" />
+    </div>
+</div>

@@ -1,0 +1,238 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+@{
+    var returnUrl = string.IsNullOrEmpty(Context.Request.Path) ? "~/" : $"~{Context.Request.Path.Value}";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <title>@Localizer["Unified Social Registry - Somalia"]</title>
+
+    <!-- favicon icon -->
+    <link rel="shortcut icon" href="~/front/img/somalia-logo.png" />
+
+    <!-- bootstrap -->
+    <link rel="stylesheet" type="text/css" href="~/front/css/bootstrap.min.css" />
+
+    <!-- animate -->
+    <link rel="stylesheet" type="text/css" href="~/front/css/animate.css" />
+
+    <!-- owl-carousel -->
+    <link rel="stylesheet" type="text/css" href="~/front/css/owl.carousel.css">
+
+    <!-- fontawesome -->
+    <link rel="stylesheet" type="text/css" href="~/front/css/font-awesome.css" />
+
+    <!-- themify -->
+    <link rel="stylesheet" type="text/css" href="~/front/css/themify-icons.css" />
+
+    <!-- flaticon -->
+    <link rel="stylesheet" type="text/css" href="~/front/css/flaticon.css" />
+
+    <link rel="preconnect" href="~/https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;1,400;1,500;1,600&display=swap" rel="stylesheet">
+
+    <!-- shortcodes -->
+    <link rel="stylesheet" type="text/css" href="~/front/css/shortcodes.css" />
+
+
+    <!-- main -->
+    <link rel="stylesheet" type="text/css" href="~/front/css/main.css?v=2" />
+
+    <!-- responsive -->
+    <link rel="stylesheet" type="text/css" href="~/front/css/responsive.css?v=2" />
+    <link rel="stylesheet" type="text/css" href="~/front/css/custom.css?v=5" />
+</head>
+
+<body class="login">
+    <style>
+
+        footer.footer.widget-footer.clearfix {
+            width: 100%;
+        }
+
+        .ttm-page-title-row {
+            height: 200px;
+        }
+
+        .banner-body {
+            padding-top: 50px;
+            min-height: 500px;
+        }
+
+        i.fa.fa-lock {
+            padding: 2px;
+        }
+
+        .password-field {
+            cursor: pointer;
+        }
+    </style>
+    <!--page start-->
+    <div class="page">
+        <!-- preloader start -->
+        <div id="preloader">
+            <div id="status">&nbsp;</div>
+        </div>
+        <!-- preloader end -->
+        <!--header start-->
+        <header id="masthead" class="header ttm-header-style-01">
+
+            <div class="ttm-header-wrap">
+                <!-- ttm-stickable-header-w -->
+                <div id="ttm-stickable-header-w">
+                    <div id="site-header-menu" class="site-header-menu">
+                        <div class="site-header-menu-inner ttm-stickable-header visible-title fixed-header">
+                            <div class="container">
+                                <!-- site-branding -->
+                                <div class="site-branding">
+                                    <a class="home-link" href="~/" title="Unified Social Registry" rel="home">
+                                        <img id="logo-img" class="img-fluid" src="~/front/img/somalia-logo.png" alt="logo">
+                                    </a>
+                                </div><!-- site-branding end -->
+                                <!--site-navigation -->
+                                <div id="site-navigation" class="site-navigation">
+                                    <nav id="menu" class="menu">
+                                        <ul class="dropdown">
+                                            <li class="lnk-home"><a href="~/">@Localizer["At a Glance"]</a></li>
+                                            <li class="lnk-dashboards"><a asp-area="" asp-controller="Dashboards" asp-action="Index" asp-route-id="">@Localizer["Dashboards"]</a></li>
+                                            <li class="lnk-reports"><a asp-area="" asp-controller="Reports" asp-action="Index">@Localizer["Reports"]</a></li>
+                                            <li class="lnk-partners">
+                                                <a asp-area="DataShare" asp-controller="Partners" asp-action="Register">@Localizer["Partners"]</a>
+                                            </li>
+                                            <li class="lnk-complaints">
+                                                <a asp-area="Grievances" asp-controller="Grievances" asp-action="Complaints">@Localizer["Complaints"]</a>
+                                            </li>
+                                            <li>
+
+                                                @*<div class="ttm-header-search-link">
+                                                        <a title="Search" href="#">
+                                                            <i class="ti ti-search"></i> @Localizer["Search"]
+                                                        </a>
+                                                        <div class="ttm-search-overlay">
+                                                            <form method="get" class="ttm-site-searchform" action="#">
+                                                                <div class="w-search-form-h">
+                                                                    <div class="w-search-form-row">
+                                                                        <div class="w-search-input">
+                                                                            <input type="search" class="field searchform-s" name="s" placeholder="Type Word Then Enter...">
+                                                                            <button type="submit">
+                                                                                <i class="ti ti-search"></i>
+
+                                                                            </button>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </form>
+                                                        </div>
+                                                    </div>*@
+                                            </li>
+                                            <li><a href="~/"><i class="fa fa-lock"></i> @Localizer["Login"]</a></li>
+                                            <li><img class="usr-logo" src="~/front/img/usr-logo.png" /></li>
+                                            <li class="flag english">
+                                                <a href="~/home/SetLanguage?culture=en&returnUrl=@returnUrl">
+                                                    EN
+                                                </a>
+                                            </li>
+                                            <li class="flag-seperator"><a>/</a></li>
+                                            <li class="flag last-flag">
+                                                <a href="~/home/SetLanguage?culture=ar&returnUrl=@returnUrl">
+                                                    SO
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </nav>
+                                </div><!-- site-navigation end-->
+
+                            </div>
+                        </div>
+                    </div>
+                </div><!-- ttm-stickable-header-w end-->
+            </div><!--ttm-header-wrap end -->
+
+        </header><!--header end-->
+        <!-- page-title -->
+
+        <div class="site-main">
+            <div class="ttm-page-title-row" style="background-image: url(/front/img/dashboards-bg.jpg)">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="title-box text-center section-title with-desc">
+                                <div class="title-header front-title-header">
+                                    <h2 class="title">@ViewBag.Title</h2>
+                                </div>
+
+                            </div>
+                        </div><!-- /.col-md-12 -->
+                    </div><!-- /.row -->
+                </div><!-- /.container -->
+            </div><!-- page-title end-->
+            <!-- sidebar -->
+            <div class="sidebar ttm-sidebar ttm-bgcolor-white clearfix">
+                <div class="container-fluid banner-body">
+                    @RenderBody()
+                </div>
+            </div>
+            <!-- sidebar end -->
+        </div><!--site-main end-->
+        <!--footer start-->
+        <footer class="footer widget-footer clearfix">
+            <div class="bottom-footer-text ttm-bgcolor-darkgrey ttm-textcolor-white">
+                <div class="container">
+                    <div class="row copyright">
+                        <div class="col-md-6">
+                            <div class="">
+                                <span>Copyright © @DateTime.Now.Year&nbsp;<a href="#">MOLSA</a> All Rights Reserved</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="text-md-right res-767-mt-10">
+                                <div class="d-lg-inline-flex">
+                                    <ul id="menu-footer-menu" class="footer-nav-menu">
+                                        <li><a href="#">About</a></li>
+                                        <li><a href="#">Terms & Conditions</a></li>
+                                        <li><a href="#">Privacy Policy</a></li>
+                                    </ul>
+                                    <!--<div class="float-md-right ml-20 res-767-ml-0">
+                                        <img src="images/footer-payment-img.png" class=" " alt="payment-img">
+                                    </div>-->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!--footer end-->
+        <!--back-to-top start-->
+        <a id="totop" href="#top">
+            <i class="fa fa-angle-up"></i>
+        </a>
+        <!--back-to-top end-->
+
+    </div><!-- page end -->
+    <!-- jQuery -->
+    <script src="~/admin/vendors/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+    <script src="~/front/js/main.js"></script>
+
+    <!-- added this for region dropdowns to work -->
+    <script src="~/js/angular.min.js"></script>
+    <script src="~/admin/vendors/moment/min/moment.min.js"></script>
+    <script src="~/js/jquery.dataTables.min.js"></script>
+    <script src="~/js/select2.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="~/js/main.js?v=6"></script>
+    @RenderSection("scripts", required: false)
+    <script type="text/javascript">
+        $(window).on('load',function() {
+                $('@ViewBag.Active').addClass('active');
+        })
+    </script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+﻿@model USR.ViewModels.Dashboards.HouseholdsDashboardsViewModel
+
+@{ ViewData["Title"] = @Localizer["Employment"]; }
+
+<div id="container">
+    <div class="row">
+        <div class="col-md-12">
+            <partial name="Common/_DashboardsMenu" />
+        </div>
+    </div>
+    <div class="row m-tb-30">
+        <partial name="_FilterForm"/>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card panel-primary">
+                <div class="card-body">
+                    <div class="chart col-md-12" id="month">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card panel-primary">
+                <div class="card-body">
+                    <div class="chart col-md-12" id="job-searching">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card panel-primary">
+                <div class="card-body">
+                    <div class="chart col-md-12" id="sectors">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card panel-primary">
+                <div class="card-body">
+                    <div class="chart col-md-12" id="activities">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+
+@section scripts
+{
+    <partial name="_HighCharts"/>
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            var data = JSON.parse($('#data').val());
+            householdsChart(data);
+
+            function householdsChart(data) {
+
+                console.log(':::::::::::::::::::::::::');
+                console.log(data.activities);
+                Highcharts.chart('month', {
+                    chart: {
+                        type: 'pie'
+                    },
+                    exporting: {
+                        showTable: true
+                    },
+                    title: {
+                        text: 'Member Worked Last 30 Days' 
+                    },
+                    colors: colors,
+                    tooltip: {
+                        pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>'
+                    },
+
+                    plotOptions: {
+                        pie: {
+                            allowPointSelect: true,
+                            showInLegend: true,
+                            cursor: 'pointer',
+                            dataLabels: {
+                                enabled: true,
+                                format: '<b>{point.name}</b>: {point.percentage:.1f} %',
+                                style: {
+                                    color: (Highcharts.theme && Highcharts.theme.contrastTextColor) || 'black'
+                                }
+                            }
+                        }
+                    },
+                    series: [{
+                        name: 'Total',
+                        colorByPoint: true,
+                        data: [
+                            {
+                                name: 'Yes',
+                                y: data.rs.WorkedInMonthYes
+                            },
+                            {
+                                name: 'No',
+                                y: data.rs.WorkedInMonthNo
+                            }
+                        ]
+                    }]
+                });
+                Highcharts.chart('job-searching', {
+                    chart: {
+                        type: 'pie'
+                    },
+                    exporting: {
+                        showTable: true
+                    },
+                    title: {
+                        text: 'Member Willing to Find Job' 
+                    },
+                    colors: colors,
+                    tooltip: {
+                        pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>'
+                    },
+
+                    plotOptions: {
+                        pie: {
+                            allowPointSelect: true,
+                            showInLegend: true,
+                            cursor: 'pointer',
+                            dataLabels: {
+                                enabled: true,
+                                format: '<b>{point.name}</b>: {point.percentage:.1f} %',
+                                style: {
+                                    color: (Highcharts.theme && Highcharts.theme.contrastTextColor) || 'black'
+                                }
+                            }
+                        }
+                    },
+                    series: [{
+                        name: 'Total',
+                        colorByPoint: true,
+                        data: [
+                            {
+                                name: 'Yes',
+                                y: data.rs.JobSearchingYes
+                            },
+                            {
+                                name: 'No',
+                                y: data.rs.JobSearchingNo
+                            }
+                        ]
+                    }]
+                });
+                Highcharts.chart('sectors', {
+                    chart: {
+                        type: 'pie'
+                    },
+                    exporting: {
+                        showTable: true
+                    },
+                    title: {
+                        text: 'Employment Sector'
+                    },
+                    colors: colors,
+                    tooltip: {
+                        pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>'
+                    },
+
+                    plotOptions: {
+                        pie: {
+                            allowPointSelect: true,
+                            showInLegend: true,
+                            cursor: 'pointer',
+                            dataLabels: {
+                                enabled: true,
+                                format: '<b>{point.name}</b>: {point.percentage:.1f} %',
+                                style: {
+                                    color: (Highcharts.theme && Highcharts.theme.contrastTextColor) || 'black'
+                                }
+                            }
+                        }
+                    },
+                    series: [{
+                        name: 'Total',
+                        colorByPoint: true,
+                        data: [
+                            {
+                                name: 'Tourism',
+                                y: data.rs.Tourism
+                            },
+                            {
+                                name: 'Mining',
+                                y: data.rs.Mining
+                            },
+                            {
+                                name: 'Fishing',
+                                y: data.rs.Fishing
+                            },
+                            {
+                                name: 'Agriculture',
+                                y: data.rs.Mining
+                            },
+                            {
+                                name: 'Telecom',
+                                y: data.rs.Telecom
+                            },
+                            {
+                                name: 'Other',
+                                y: data.rs.Other
+                            }
+                        ]
+                    }]
+                });
+                Highcharts.chart('activities', {
+                    chart: {
+                        type: 'bar'
+                    },
+                    title: {
+                        text: 'Employment Activities'
+                    },
+                    exporting: {
+                        showTable: true
+                    },
+                    xAxis: {
+                        categories: ['Wage labor', 'Labor paid in kind', 'Non-farm Own-account work', 'Farming',
+                            'Herding', 'Hunting or fishing at own account', 'Help on family farm', 'Unpaid apprenticeship or training'],
+                        title: {
+                            text: ''
+                        }
+                    },
+                    colors: colors,
+                    yAxis: {
+                        min: 0,
+                        title: {
+                            text: '.',
+                            align: 'high'
+                        },
+                        labels: {
+                            overflow: 'justify'
+                        }
+                    },
+                    tooltip: {
+                        valueSuffix: ''
+                    },
+                    plotOptions: {
+                        bar: {
+                            dataLabels: {
+                                enabled: true
+                            }
+                        }
+                    },
+                    legend: {
+                        layout: 'vertical',
+                        align: 'right',
+                        verticalAlign: 'top',
+                        x: -40,
+                        y: 80,
+                        floating: true,
+                        borderWidth: 1,
+                        backgroundColor:
+                            Highcharts.defaultOptions.legend.backgroundColor || '#FFFFFF',
+                        shadow: true
+                    },
+                    credits: {
+                        enabled: false
+                    },
+                    series: data.activities
+                });
+
+}
+
+
+});
+
+    </script>
+}

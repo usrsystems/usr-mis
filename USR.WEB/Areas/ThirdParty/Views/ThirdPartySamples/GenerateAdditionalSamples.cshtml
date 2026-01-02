@@ -1,0 +1,14 @@
+@{
+    Layout = "~/Views/Shared/_LayoutPopupBig.cshtml";
+    ViewData["Title"] = "Generate Additional Samples";
+}
+<div class="modal-body">
+    <div class="alert alert-info mb-4">
+        <strong>Note:</strong> Additional samples are generated in case of households declined QA or not found.
+    </div>
+    <form asp-action="GenerateAdditionalSamples" asp-route-id="@ViewBag.HeaderId" method="post" class="d-flex justify-content-end gap-2">
+        <input type="hidden" name="returnUrl" value="@Context.Request.Headers["Referer"]" />
+        <button type="submit" class="btn btn-primary">Generate</button>
+        <button type="button" class="btn btn-secondary" onclick="window.location.href = window.location.href">Cancel</button>
+    </form>
+</div>

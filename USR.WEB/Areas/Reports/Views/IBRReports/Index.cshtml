@@ -1,0 +1,118 @@
+@model USR.ViewModels.Reports.EnrolmentViewModel
+@{
+    ViewData["Title"] = "Beneficiary Registry Reports";
+}
+<div class="card">
+    <div class="card-body">
+        <form asp-action="Index" class="form-paginated">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="row row-cols-1 row-cols-md-4">
+                <div class="form-group col">
+                    <label asp-for="ReportTypeId" class="control-label"></label>
+                    <select asp-for="ReportTypeId" class="form-control form-select" asp-items="ViewBag.ReportTypeId"></select>
+                </div>
+                <div class="col form-group group-by">
+                    <label asp-for="GroupBy" class="control-label"></label>
+                    <select asp-for="GroupBy" class="form-control form-select" asp-items="ViewBag.GroupBy">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="StateIds" class="control-label"></label>
+                    <select multiple asp-for="StateIds" class="form-control form-select multiple get-multipleregions" id="StateId" asp-items="ViewBag.StateId">
+                    </select>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="DistrictId" class="control-label"></label>
+                    <select multiple asp-for="DistrictId" class="form-control form-select multiple get-multiplecommunities" id="DistrictId" asp-items="ViewBag.DistrictId">
+                    </select>
+                </div>
+            </div>
+            <partial name="Common/_FilterButtons"></partial>
+        </form>
+        <hr>
+        <input type="hidden" value="@ViewBag.Data" id="strData" />
+        <input type="hidden" value="@ViewBag.title" id="title" />
+        @if (Model.ReportTypeId == 2)
+        {
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card panel-primary">
+                        <div class="card-body">
+                            <div id="wdr-component"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @section scripts{
+                <script src="https://code.highcharts.com/4.2.2/highcharts.js"></script>
+                <script src="https://code.highcharts.com/4.2.2/highcharts-more.js"></script>
+                <script src="https://cdn.webdatarocks.com/latest/webdatarocks.highcharts.js"></script>
+
+                <script type="text/javascript">
+                    $(document).ready(function () {
+                        check();
+                        $('#ReportTypeId').on('change', function () {
+                            check();
+                        });
+                    });
+                    function check() {
+                        if ($('#ReportTypeId').val() == '3') {
+                            $('.data-type').show();
+                        } else {
+                            $('.data-type').hide();
+                        }
+                    }
+
+                    var state = $("#StateId").val().join(", ");
+                    var district = $("#DistrictId").val().join(", ");
+
+                    // var str = $("#ReportTypeId option:selected").text();
+
+                 var str = $('#title').val();
+
+
+                    jsonData = JSON.parse($('#strData').val());
+
+                    var pivot = new WebDataRocks({
+                        container: "#wdr-component",
+                        toolbar: true,
+                        width: 850,
+                        report: {
+                            dataSource: {
+                                dataSourceType: "json",
+                                data: jsonData
+                            },
+                            slice: {
+                                rows: [{
+                                    uniqueName: "State"
+                                }, {
+                                    uniqueName: "Measures"
+                                }],
+                                measures: [{
+                                    uniqueName: "Count"
+                                }]
+                            }
+                        },
+
+                        reportcomplete: function () {
+                            pivot.off("reportcomplete");
+                            createChart();
+                        }
+                    });
+                </script>
+            }
+        }
+        else
+        {
+            <div class="row">
+                <div class="col-md-12">
+                    <div id="wdr-component"></div>
+                </div>
+            </div>
+            @section scripts{
+                <partial name="_DetailedScripts" />
+            }
+        }
+    </div>
+</div>

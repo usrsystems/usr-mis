@@ -1,0 +1,100 @@
+﻿@model MasterNamesListViewModel
+
+@{
+    ViewData["Title"] = "Master Names";
+}
+
+@section buttons {
+    @*  <partial name="Common/_AddButton" /> *@
+}
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form asp-action="Index" class="form-paginated filter-form">
+            <div class="col-md-12">
+                <div class="panel panel-primary">
+                    <div class="panel-body">
+                        <div class="filter-cont">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <label asp-for="Name" class="form-label text-gray-800 fs-7 fw-medium lh-20 mb-2"> </label>
+                                    <input type="text" class="form-control" asp-for="Name" />
+                                </div>
+                                <div class="col-md-3">
+                                    <label asp-for="PageSize" class="form-label text-gray-800 fs-7 fw-medium lh-20 mb-2"></label>
+                                    <select class="form-select form-control" asp-items="@ViewBag.PageSize" asp-for="PageSize">
+                                    </select>
+                                </div>
+                                <partial name="Common/_FilterButtons" />
+                                <input type="hidden" name="Page" id="pagination-page" value="1" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-auto"> </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table id="table-filter" class="data-table-card-table table mb-3">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Name)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.LanguageId)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.GenderId)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.IsActive)
+                        </th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.MasterNames)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Language.Code)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Gender.Code)
+                            </td>
+                            <td>
+                                @if (item.IsActive)
+                                {
+                                    <span class="badge rounded-pill text-bg-success">Yes</span>
+                                }
+                                else
+                                {
+                                    <span class="badge rounded-pill text-bg-warning">No</span>
+                                }
+                            </td>
+                            <td>
+                                <a asp-action="Edit" class="btn btn-sm btn-primary" asp-route-id="@item.Id"> <i class="fa fa-pencil"></i> </a>
+                                <a asp-action="Delete" class="btn btn-sm btn-danger" asp-route-id="@item.Id"> <i class="fa fa-times-circle"></i> </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer px-6 py-3 bg-white">
+            <div class="data-table-card-table-pagination">
+                <div class="row">
+                    <div class="col-md-12">
+                        Page @(Model.MasterNames.PageCount < Model.MasterNames.PageNumber ? 0 : Model.MasterNames.PageNumber) of @Model.MasterNames.PageCount, Showing @(((Model.MasterNames.PageNumber - 1) * Model.MasterNames.PageSize) + @Model.MasterNames.Count) of @Model.MasterNames.TotalItemCount
+                        @Html.PagedListPager(Model.MasterNames, page => Url.Action("Index", new { page = page }))
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

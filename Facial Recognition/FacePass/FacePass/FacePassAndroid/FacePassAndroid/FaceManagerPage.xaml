@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FacePassAndroid.FaceManagerPage"
+             Title="Face Manager"
+             BackgroundColor="#F8F9FA">
+
+    <Grid RowDefinitions="Auto,Auto,*"
+          Padding="0">
+
+        <!-- Header Section with Gradient Background -->
+        <Frame Grid.Row="0"
+               BackgroundColor="#007AFF"
+               CornerRadius="0"
+               HasShadow="True"
+               Padding="20,40,20,25"
+               Margin="0">
+            <StackLayout Spacing="8">
+                <Label Text="👥 Face Manager"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       HorizontalOptions="Center"/>
+                <Label Text="Manage registered faces and users"
+                       FontSize="14"
+                       TextColor="#E3F2FD"
+                       HorizontalOptions="Center"/>
+
+                <!-- User Count with Icons -->
+                <HorizontalStackLayout Spacing="8"
+                                       HorizontalOptions="Center"
+                                       Margin="0,12,0,0">
+                    <Label Text="👤"
+                            FontSize="16"
+                            TextColor="#E3F2FD"
+                            VerticalOptions="Center"/>
+                    <Label Text="{Binding UserCountText}"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+            </StackLayout>
+        </Frame>
+
+        <!-- Action Buttons Section -->
+        <StackLayout Grid.Row="1"
+                     Padding="20,20,20,10"
+                     Spacing="12">
+
+            <!-- Enroll Button -->
+            <Button x:Name="btnEnroll"
+                    Text="➕ Enroll New Face"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    BackgroundColor="#34C759"
+                    TextColor="White"
+                    CornerRadius="12"
+                    HeightRequest="50"
+                    Clicked="OnEnrollClicked">
+                <Button.Shadow>
+                    <Shadow Brush="#34C759"
+                            Opacity="0.3"
+                            Radius="8"
+                            Offset="0,4"/>
+                </Button.Shadow>
+            </Button>
+
+            <!-- Clear All Button (conditionally visible) -->
+            <Button x:Name="btnClearAll"
+                    Text="🗑️ Clear All Faces"
+                    FontSize="14"
+                    BackgroundColor="#FF3B30"
+                    TextColor="White"
+                    CornerRadius="10"
+                    HeightRequest="42"
+                    IsVisible="{Binding HasUsers}"
+                    Clicked="OnClearAllClicked">
+                <Button.Shadow>
+                    <Shadow Brush="#FF3B30"
+                            Opacity="0.3"
+                            Radius="6"
+                            Offset="0,3"/>
+                </Button.Shadow>
+            </Button>
+        </StackLayout>
+
+        <!-- Users List Section -->
+        <RefreshView Grid.Row="2"
+                     IsRefreshing="{Binding IsRefreshing}"
+                     Command="{Binding RefreshCommand}">
+            <CollectionView x:Name="usersListView"
+                            ItemsSource="{Binding RegisteredUsers}"
+                            BackgroundColor="Transparent"
+                            SelectionMode="None">
+
+                <!-- Empty State -->
+                <CollectionView.EmptyView>
+                    <StackLayout Padding="40"
+                                 Spacing="20"
+                                 VerticalOptions="Center">
+                        <Label Text="👤"
+                               FontSize="64"
+                               HorizontalOptions="Center"
+                               TextColor="#B0BEC5"/>
+                        <Label Text="No Users Registered"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="#757575"
+                               HorizontalOptions="Center"/>
+                        <Label Text="Tap 'Enroll New Face' to get started"
+                               FontSize="14"
+                               TextColor="#9E9E9E"
+                               HorizontalOptions="Center"/>
+                    </StackLayout>
+                </CollectionView.EmptyView>
+
+                <!-- User Item Template -->
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BackgroundColor="White"
+                               CornerRadius="16"
+                               HasShadow="True"
+                               Margin="20,8,20,8"
+                               Padding="0">
+                            <Frame.Shadow>
+                                <Shadow Brush="#000000"
+                                        Opacity="0.1"
+                                        Radius="12"
+                                        Offset="0,4"/>
+                            </Frame.Shadow>
+
+                            <Grid ColumnDefinitions="Auto,*,Auto"
+                                  Padding="20,16"
+                                  ColumnSpacing="15">
+
+                                <!-- User Avatar -->
+                                <Frame Grid.Column="0"
+                                       BackgroundColor="#007AFF"
+                                       CornerRadius="25"
+                                       WidthRequest="50"
+                                       HeightRequest="50"
+                                       Padding="0"
+                                       HasShadow="False">
+                                    <Label Text="👤"
+                                           FontSize="24"
+                                           TextColor="White"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"/>
+                                </Frame>
+
+                                <!-- User Info -->
+                                <StackLayout Grid.Column="1"
+                                             Spacing="4"
+                                             VerticalOptions="Center">
+                                    <Label Text="{Binding Name}"
+                                           FontAttributes="Bold"
+                                           FontSize="18"
+                                           TextColor="#212529"/>
+                                    <Label Text="{Binding GroupName}"
+                                           FontSize="12"
+                                           TextColor="#6C757D"
+                                           FontAttributes="Italic"/>
+                                    <Label Text="{Binding FaceToken}"
+                                           FontSize="10"
+                                           TextColor="#ADB5BD"
+                                           LineBreakMode="TailTruncation"/>
+                                </StackLayout>
+
+                                <!-- Delete Button -->
+                                <Button Grid.Column="2"
+                                        Text="🗑"
+                                        FontSize="16"
+                                        BackgroundColor="#FF3B30"
+                                        TextColor="White"
+                                        CornerRadius="20"
+                                        WidthRequest="40"
+                                        HeightRequest="40"
+                                        Padding="0"
+                                        Clicked="OnDeleteClicked"
+                                        CommandParameter="{Binding}"
+                                        VerticalOptions="Center">
+                                    <Button.Shadow>
+                                        <Shadow Brush="#FF3B30"
+                                                Opacity="0.3"
+                                                Radius="6"
+                                                Offset="0,2"/>
+                                    </Button.Shadow>
+                                </Button>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

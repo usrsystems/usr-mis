@@ -1,0 +1,210 @@
+﻿@inject IViewLocalizer Localizer
+@model USR.ViewModels.Account.ListUserViewModel
+@{
+    ViewData["Title"] = @Localizer["Users"];
+
+    ViewBag.AddClass = "no-button-margin";
+    var userProfile = User.FindFirst("UserProfile").Value;
+}
+@section buttons
+{
+    @if (userProfile.Contains("USERS:ENTRY"))
+    {
+        <partial name="Common/_AddButton" />
+    }
+}
+
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form asp-action="Index" class="form-paginated">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="row row-cols-1 row-cols-md-6">
+                <div class="form-group col">
+                    <label asp-for="RoleCode" class="control-label"></label>
+                    <select asp-for="RoleCode" class="form-control form-select required" asp-items="ViewBag.Role">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="RoleCode" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="Name" class="control-label"></label>
+                    <input asp-for="Name" class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="PageSize" class="form-label text-gray-800 fs-7 fw-medium lh-20 mb-2"></label>
+                    <select class="form-select form-control" asp-items="@ViewBag.PageSize" asp-for="PageSize">
+                    </select>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="Email" class="control-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                </div>
+                <partial name="Common/_FilterButtons" />
+            </div>
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+    </div>
+
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col"> @Html.DisplayNameFor(model => model.User.RoleId)</th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.User.FullName)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.User.UserName)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.User.PhoneNumber)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.User.NationalIdNo)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.User.Email)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.User.IsActive)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.User.IsApproved)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.User.ApprovedOn)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.User.ApprovedById)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.User.ExpiryDate)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.Users)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Role.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.FullName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.UserName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.PhoneNumber)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.NationalIdNo)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Email)
+                            </td>
+                            <td>
+                            @if (item.IsActive)
+                            {
+                                <span class="badge rounded-pill text-bg-success"> Yes </span>
+                            }
+                            else 
+                            {
+                                <span class="badge rounded-pill text-bg-danger "> Yes </span>
+                            }
+                            </td>
+                            <td>
+                            @if (item.IsApproved)
+                            {
+                                <span class="badge rounded-pill text-bg-success"> Approved </span>
+                            }
+                            else
+                            {
+                                <span class="badge rounded-pill text-bg-danger "> Pending </span>
+                            }
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ApprovedOn)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ApprovedBy.DisplayName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ExpiryDate)
+                            </td>
+                            <td>
+                                <div class="dropdown">
+                                    <button class="btn btn-text btn-text-warning fs-5" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-arrow-down-square"></i></button>
+                                    <div class="dropdown-menu shadow-sm border-gray-300 py-0 mt-2">
+                                        <ul class="list-group list-group-flush">
+                                            <li>
+                                                <a asp-action="Details" class="dropdown-item" asp-route-id="@item.Id"><i class="fa fa-eye"></i> View</a>
+                                            </li>
+                                            @if (User.GetPartnerId() == null || Model.CanManageRoles.Contains(item.Role.Code)) // only super admin or user with manageable roles can approve/activate/deactivate/edit
+                                            {
+                                                @if (!item.IsApproved && userProfile.Contains("USERS:APPROVAL"))
+                                                {
+                                                    <li>
+                                                        <a asp-action="Approve" class="dropdown-item modal-link" asp-route-id="@item.Id"><i class="fa fa-check"></i> Approve</a>
+                                                    </li>
+
+                                                }
+                                                @if (!item.IsActive && item.IsApproved && userProfile.Contains("USERS:ACTIVATION")) //Activate
+                                                {
+                                                    <li>
+                                                        <a asp-action="Activate" class="dropdown-item modal-link" asp-route-id="@item.Id"><i class="fa fa-check"></i>Activate</a>
+                                                    </li>
+
+                                                }
+                                                else if (item.IsActive && userProfile.Contains("USERS:DEACTIVATION"))
+                                                {
+                                                    <li>
+                                                        <a asp-action="Deactivate" class="dropdown-item modal-link" asp-route-id="@item.Id"><i class="fa fa-times-circle"></i>Deactivate</a>
+                                                    </li>
+
+                                                }
+                                                @if (userProfile.Contains("USERS:MODIFIER"))
+                                                {
+                                                    <li>
+                                                        <a asp-action="Edit" class="dropdown-item" asp-route-id="@item.Id"><i class="fa fa-edit"></i>Edit</a>
+                                                    </li>
+
+                                                    <li>
+                                                        <a asp-action="ChangePassword" class="dropdown-item" asp-route-id="@item.Id"><i class="fa fa-scissors"></i>Change Password</a>
+                                                    </li>
+
+                                                }
+
+                                                @if (item.LoginDate == null && userProfile.Contains("USERS:MODIFIER"))
+                                                {
+                                                    <li>
+                                                        <a asp-action="ResendActivationEmail" class="dropdown-item" asp-route-id="@item.Id"><i class="fa fa-recycle"></i>Resend Activation Email</a>
+                                                    </li>
+                                                }
+                                            }
+                                        </ul>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12">
+                    Page @(Model.Users.PageCount < Model.Users.PageNumber ? 0 : Model.Users.PageNumber) of @Model.Users.PageCount, Showing @(((Model.Users.PageNumber - 1) * Model.Users.PageSize) + @Model.Users.Count) of @Model.Users.TotalItemCount
+                    @Html.PagedListPager(Model.Users, page => Url.Action("Index", new { page = page }))
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

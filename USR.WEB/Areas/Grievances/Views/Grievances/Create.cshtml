@@ -1,0 +1,507 @@
+﻿@model USR.Business.Models.Grievance
+
+@{
+    ViewData["Title"] = "Create Grievance";
+}
+
+<div class="row">
+    <div class="col-md-12 ">
+        @if (ViewBag.IsHousehold == null)
+        {
+            <form asp-action="Beneficiaries" class="form-paginated">
+                <div asp-validation-summary="All" class="text-danger"></div>
+                <input type="hidden" asp-for="GrievanceCommunicationModeId" />
+                <div class="col-md-2">
+                    <label class="control-label">SRN / Telephone #</label>
+                    <input name="OtherRejectionReason" class="form-control" />
+                </div>
+                <div class="col-md-2 col-sm-3 form-group">
+                    <button type="submit" class="btn btn-primary pull-right fs-7 lh-20">
+                        <i class="glyphicon glyphicon-search"></i> Search
+                    </button>
+                    <button type="button" class="btn btn-default btn-reset pull-left btn-filter inline">
+                        <i class="fa fa-eraser"></i> Clear
+                    </button>
+                </div>
+            </form>
+        }
+
+        <form enctype="multipart/form-data" class="form-horizontal" asp-action="Create">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="HouseholdId" />
+            <div class="row">
+                @if (ViewBag.IsHousehold < 1) // General Grievance
+                {
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <div class="card panel-default">
+                            <div class="card-body">
+                                <div class="card-heading">
+                                    <h3 class="card-title">GRIEVANCE DETAILS </h3>
+                                    <div class="clearfix"></div>
+                                </div>
+                                <div class="row row-cols-1 row-cols-md-3">
+                                    <div class="form-group col-md-4">
+                                        <label asp-for="ReceiverName" class="control-label"></label>
+                                        <input asp-for="ReceiverName" class="form-control" />
+                                        <span asp-validation-for="ReceiverName" class="text-danger"></span>
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <label asp-for="ReceiverAddress" class="control-label"></label>
+                                        <input asp-for="ReceiverAddress" type="email" class="form-control" />
+                                        <span asp-validation-for="ReceiverAddress" class="text-danger"></span>
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <label asp-for="ReceiverTelephone" class="control-label"></label>
+                                        <input asp-for="ReceiverTelephone" type="number" min="10" maxlength="15" class="form-control" />
+                                        <span asp-validation-for="ReceiverTelephone" class="text-danger"></span>
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <label asp-for="NationalId" class="control-label"></label>
+                                        <input asp-for="NationalId" class="form-control" />
+                                        <span asp-validation-for="NationalId" class="text-danger"></span>
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <strong><label asp-for="IsAppeal" class="control-label"></label></strong>
+                                        <div class="checkbox-cont-only">
+                                            <label>
+                                                <input asp-for="IsAppeal" />
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <label asp-for="GrievanceId" class="control-label">Select Grievance Number</label>
+                                        <select asp-for="GrievanceId" class="form-control form-select" asp-items="ViewBag.GrievanceId">
+                                            <option value="">Select</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <hr />
+                                    </div>
+                                    <div class="form-group col-md-4 required custom-select-wrap">
+                                        <label asp-for="GrievanceCategoryId" class="control-label"></label>
+                                        <select data-custom-select asp-for="GrievanceCategoryId" class="form-select form-control required" asp-items="ViewBag.GrievanceCategoryId">
+                                            <option value="">Select</option>
+                                        </select>
+                                        <span asp-validation-for="GrievanceCategoryId" class="text-danger"></span>
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <label asp-for="DateIncidentOccurred" class="control-label"></label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">
+                                                <i class="fa-regular fa-calendar"></i>
+                                            </span>
+                                            <input type="text" asp-for="DateIncidentOccurred" asp-format=" yyyy-mm-dd" autocomplete="off" class="form-control date-picker no-typing bg-transparent" data-date-picker />
+                                        </div>
+                                        <span asp-validation-for="DateIncidentOccurred" class="text-danger"></span>
+                                    </div>
+
+                                    <div class="form-group col-md-4 required">
+                                        <label asp-for="DateReceived" class="control-label"></label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">
+                                                <i class="fa-regular fa-calendar"></i>
+                                            </span>
+                                            <input type="text" asp-for="DateReceived" autocomplete="off" class="form-control no-typing date-picker" />
+                                        </div>
+                                        <span asp-validation-for="DateReceived" class="text-danger"></span>
+                                    </div>
+                                    <div class="form-group col-md-4 required custom-select-wrap">
+                                        <label asp-for="GrievanceCommunicationModeId" class="control-label"></label>
+                                        <select data-custom-select asp-for="GrievanceCommunicationModeId" readonly="readonly" class="form-select form-control required" asp-items="ViewBag.GrievanceCommunicationModeId">
+                                            <option value="">Select</option>
+                                        </select>
+                                        <span asp-validation-for="GrievanceCommunicationModeId" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-4 form-group">
+                                        <label asp-for="StateId" class="control-label"></label>
+                                        <select asp-for="StateId" class="form-select get-regions filter-list" asp-items="ViewBag.StateId">
+                                            <option value="">Select</option>
+                                        </select>
+                                        <span asp-validation-for="StateId" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-4 form-group">
+                                        <label asp-for="RegionId" class="control-label"></label>
+                                        <select asp-for="RegionId" class="form-select get-districts filter-list" asp-items="ViewBag.RegionId">
+                                            <option value="">Select</option>
+                                        </select>
+                                        <span asp-validation-for="RegionId" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-4 form-group required">
+                                        <label asp-for="DistrictId" class="control-label"></label>
+                                        <select asp-for="DistrictId" class="form-select get-centres filter-list" asp-items="ViewBag.DistrictId">
+                                            <option value="">Select</option>
+                                        </select>
+                                        <span asp-validation-for="DistrictId" class="text-danger"></span>
+                                    </div>
+                                    <div class="form-group col-md-4 required">
+                                        <label asp-for="IsAnonymousId" class="control-label"></label>
+                                        <select asp-for="IsAnonymousId" class="form-select" asp-items="ViewBag.IsAnonymousId">
+                                            <option value="">Select</option>
+                                        </select>
+                                        <span asp-validation-for="IsAnonymousId" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-12 anonymousreporting d-none">
+                                        <div class="row">
+                                            <div class="form-group col-md-4">
+                                                <label asp-for="ClaimantFullName" class="control-label"></label>
+                                                <input asp-for="ClaimantFullName" class="form-control" />
+                                                <span asp-validation-for="ClaimantFullName" class="text-danger"></span>
+                                            </div>
+
+                                            <div class="form-group col-md-4">
+                                                <label asp-for="ClaimantAddress" class="control-label"></label>
+                                                <input asp-for="ClaimantAddress" class="form-control" type="email" />
+                                                <span asp-validation-for="ClaimantAddress" class="text-danger"></span>
+                                            </div>
+
+                                            <div class="form-group col-md-4">
+                                                <label asp-for="ClaimantTelephone" class="control-label"></label>
+                                                <input asp-for="ClaimantTelephone" class="form-control" type="number" min="10" maxlength="15" />
+                                                <span asp-validation-for="ClaimantTelephone" class="text-danger"></span>
+                                            </div>
+
+                                            <div class="form-group col-md-4">
+                                                <label asp-for="ClaimantNationalId" class="control-label"></label>
+                                                <input asp-for="ClaimantNationalId" class="form-control" />
+                                                <span asp-validation-for="ClaimantNationalId" class="text-danger"></span>
+                                            </div>
+
+                                            <div class="form-group col-md-4">
+                                                <label asp-for="ClaimantGenderId" class="control-label"></label>
+                                                <select asp-for="ClaimantGenderId" class="form-control form-select" asp-items="ViewBag.SexId">
+                                                    <option value="">Select</option>
+                                                </select>
+                                                <span asp-validation-for="ClaimantGenderId" class="text-danger"></span>
+                                            </div>
+
+                                            <div class="form-group col-md-4">
+                                                <label asp-for="ClaimantTypeId" class="control-label"></label>
+                                                <select asp-for="ClaimantTypeId" class="form-control form-select" asp-items="ViewBag.ClaimantTypeId">
+                                                    <option value="">Select</option>
+                                                </select>
+                                                <span asp-validation-for="ClaimantTypeId" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group col-md-4">
+                                                <label asp-for="ReasonId" class="control-label"></label>
+                                                <select asp-for="ReasonId" class="form-control form-select" asp-items="ViewBag.ReasonId">
+                                                    <option value="">Select</option>
+                                                </select>
+                                                <span asp-validation-for="ReasonId" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group col-md-4">
+                                                <label asp-for="Comments" class="control-label"></label>
+                                                <input asp-for="Comments" class="form-control" />
+                                                <span asp-validation-for="Comments" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-12 required">
+                                        <label asp-for="GrievanceDescription" class="control-label"></label>
+                                        <textarea asp-for="GrievanceDescription" class="form-control required"></textarea>
+
+                                        <span asp-validation-for="GrievanceDescription" class="text-danger"></span>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label asp-for="DocumentTypeId" class="control-label"></label>
+                                        <select asp-for="DocumentTypeId" class="form-control form-select" asp-items="ViewBag.DocumentTypeId">
+                                            <option value="">Select</option>
+                                        </select>
+                                        <span asp-validation-for="DocumentTypeId" class="text-danger"></span>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label asp-for="DocumentName" class="control-label col-md-12"></label>
+                                        <div class="form-group">
+                                            <div class="col-md-12">
+                                                <input type="file" name="file" class="form-control" accept="application/pdf" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <partial name="Common/_SaveFooter"></partial>
+                            </div>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="col-md-4 col-sm-12 col-xs-12">
+                        <div class="card panel-default">
+                            <div class="card-body">
+                                <div class="card-heading">
+                                    <h3 class="card-title">1.  HOUSEHOLD SUMMARY INFORMATION</h3>
+                                    <div class="clearfix"></div>
+                                </div>
+                                <div class="form-horizontal">
+                                    <div class="table-responsive">
+                                        <table class="data-table-card-table table mb-0">
+                                            <tr>
+                                                <td class="text-bold fit">@Html.DisplayNameFor(model => model.Household.Srn)</td>
+                                                <td>@Html.DisplayFor(model => model.Household.Srn)</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-bold fit">@Html.DisplayNameFor(model => model.Household.FirstName)</td>
+                                                <td>@Html.DisplayFor(model => model.Household.FirstName)</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-bold fit">@Html.DisplayNameFor(model => model.Household.OtherNames)</td>
+                                                <td>@Html.DisplayFor(model => model.Household.OtherNames)</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-bold fit">@Html.DisplayNameFor(model => model.Household.LastName)</td>
+                                                <td>@Html.DisplayFor(model => model.Household.LastName)</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-bold fit">@Html.DisplayNameFor(model => model.Household.IdentityNumber)</td>
+                                                <td>@Html.DisplayFor(model => model.Household.IdentityNumber)</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-bold fit">@Html.DisplayNameFor(model => model.Household.PhoneNumber)</td>
+                                                <td>@Html.DisplayFor(model => model.Household.PhoneNumber)</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-bold fit">@Html.DisplayNameFor(model => model.Household.OtherPhoneNumber)</td>
+                                                <td>@Html.DisplayFor(model => model.Household.OtherPhoneNumber)</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-bold fit">@Html.DisplayNameFor(model => model.Household.IdentityTypeId)</td>
+                                                <td>
+                                                    @Html.DisplayFor(model => model.Household.IdentityType.Description)
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-bold fit">@Html.DisplayNameFor(model => model.Household.DistrictId)</td>
+                                                <td>  @Html.DisplayFor(model => model.Household.District.Name)</td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8 col-sm-12 col-xs-12">
+                        <div class="card panel-default">
+                            <div class="card-body">
+                                <div class="card-heading">
+                                    <h3 class="card-title">2. GRIEVANCE DETAILS </h3>
+                                    <div class="clearfix"></div>
+                                </div>
+                                <div class="form-horizontal">
+                                    <div class="row row-cols-1 row-cols-md-3">
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="ReceiverName" class="control-label"></label>
+                                            <input asp-for="ReceiverName" class="form-control" />
+                                            <span asp-validation-for="ReceiverName" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="ReceiverAddress" class="control-label"></label>
+                                            <input asp-for="ReceiverAddress" class="form-control" type="email" />
+                                            <span asp-validation-for="ReceiverAddress" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="ReceiverTelephone" class="control-label"></label>
+                                            <input asp-for="ReceiverTelephone" class="form-control" type="number" min="10" maxlength="15" />
+                                            <span asp-validation-for="ReceiverTelephone" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="NationalId" class="control-label"></label>
+                                            <input asp-for="NationalId" class="form-control" />
+                                            <span asp-validation-for="NationalId" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <strong><label asp-for="IsAppeal" class="control-label"></label></strong>
+                                            <div class="checkbox-cont-only">
+                                                <input asp-for="IsAppeal" class="form-check-input" type="checkbox" />
+                                            </div>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="GrievanceId" class="control-label">Select Grievance Number</label>
+                                            <select asp-for="GrievanceId" class="form-control form-select" asp-items="ViewBag.GrievanceId">
+                                                <option value="">Select</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6 required custom-select-wrap">
+                                            <label asp-for="GrievanceCategoryId" class="control-label"></label>
+                                            <select data-custom-select asp-for="GrievanceCategoryId" class="form-select form-control required" asp-items="ViewBag.GrievanceCategoryId">
+                                                <option value="">Select</option>
+                                            </select>
+                                            <span asp-validation-for="GrievanceCategoryId" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="DateIncidentOccurred" class="control-label"></label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">
+                                                    <i class="fa-regular fa-calendar"></i>
+                                                </span>
+                                                <input type="text" asp-for="DateIncidentOccurred" autocomplete="off" class="form-control date-picker no-typing bg-transparent" data-date-picker />
+                                            </div>
+                                            <span asp-validation-for="DateIncidentOccurred" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="form-group col-md-6 required custom-select-wrap">
+                                            <label asp-for="GrievanceCommunicationModeId" class="control-label"></label>
+                                            <select data-custom-select asp-for="GrievanceCommunicationModeId" readonly="readonly" class="form-select form-control required" asp-items="ViewBag.GrievanceCommunicationModeId">
+                                                <option value="">Select</option>
+                                            </select>
+                                            <span asp-validation-for="GrievanceCommunicationModeId" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="form-group col-md-6 required">
+                                            <label asp-for="DateReceived" class="control-label disableFuturedate"></label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">
+                                                    <i class="fa-regular fa-calendar"></i>
+                                                </span>
+                                                <input type="text" asp-for="DateReceived" asp-format=" yyyy-mm-dd" autocomplete="off" class="form-control no-typing date-picker" />
+                                            </div>
+                                            <span asp-validation-for="DateReceived" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-6 form-group">
+                                            <label asp-for="StateId" class="control-label"></label>
+                                            <select asp-for="StateId" class="form-select get-regions filter-list" asp-items="ViewBag.StateId">
+                                                <option value="">Select</option>
+                                            </select>
+                                            <span asp-validation-for="StateId" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-6 form-group">
+                                            <label asp-for="RegionId" class="control-label"></label>
+                                            <select asp-for="RegionId" class="form-select get-districts filter-list" asp-items="ViewBag.RegionId">
+                                                <option value="">Select</option>
+                                            </select>
+                                            <span asp-validation-for="RegionId" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-6 form-group">
+                                            <label asp-for="DistrictId" class="control-label"></label>
+                                            <select asp-for="DistrictId" class="form-select get-centres filter-list" asp-items="ViewBag.DistrictId">
+                                                <option value="">Select</option>
+                                            </select>
+                                            <span asp-validation-for="DistrictId" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6 required">
+                                            <label asp-for="IsAnonymousId" class="control-label"></label>
+                                            <select asp-for="IsAnonymousId" class="form-select" asp-items="ViewBag.IsAnonymousId">
+                                                <option value="">Select</option>
+                                            </select>
+                                            <span asp-validation-for="IsAnonymousId" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="ClaimantFullName" class="control-label"></label>
+                                            <input asp-for="ClaimantFullName" class="form-control" />
+                                            <span asp-validation-for="ClaimantFullName" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="ClaimantAddress" class="control-label"></label>
+                                            <input asp-for="ClaimantAddress" class="form-control" type="email" />
+                                            <span asp-validation-for="ClaimantAddress" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="ClaimantTelephone" class="control-label"></label>
+                                            <input asp-for="ClaimantTelephone" class="form-control" type="number" min="10" maxlength="15" />
+                                            <span asp-validation-for="ClaimantTelephone" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="ClaimantNationalId" class="control-label"></label>
+                                            <input asp-for="ClaimantNationalId" class="form-control" />
+                                            <span asp-validation-for="ClaimantNationalId" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="ClaimantGenderId" class="control-label"></label>
+                                            <select asp-for="ClaimantGenderId" class="form-control form-select" asp-items="ViewBag.SexId">
+                                                <option value="">Select</option>
+                                            </select>
+                                            <span asp-validation-for="ClaimantGenderId" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="ClaimantTypeId" class="control-label"></label>
+                                            <select asp-for="ClaimantTypeId" class="form-control form-select" asp-items="ViewBag.ClaimantTypeId">
+                                                <option value="">Select</option>
+                                            </select>
+                                            <span asp-validation-for="ClaimantTypeId" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="IsUsrRegisteredId" class="control-label"></label>
+                                            <select asp-for="IsUsrRegisteredId" class="form-select" asp-items="ViewBag.IsUsrRegisteredId">
+                                                <option value="">Select</option>
+                                            </select>
+                                            <span asp-validation-for="IsUsrRegisteredId" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="HouseholdMemberId" class="control-label"></label>
+                                            <select asp-for="HouseholdMemberId" class="form-control form-select" asp-items="ViewBag.HouseholdMemberId">
+                                                <option value="">Select</option>
+                                            </select>
+                                            <span asp-validation-for="HouseholdMemberId" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="form-group col-md-12 required">
+                                            <label asp-for="GrievanceDescription" class="control-label"></label>
+                                            <textarea asp-for="GrievanceDescription" class="form-control"></textarea>
+
+                                            <span asp-validation-for="GrievanceDescription" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="DocumentTypeId" class="control-label"></label>
+                                            <select asp-for="DocumentTypeId" class="form-control " asp-items="ViewBag.DocumentTypeId">
+                                                <option value="">Select</option>
+                                            </select>
+                                            <span asp-validation-for="DocumentTypeId" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="DocumentName" class="control-label col-md-12"></label>
+                                            <div class="form-group">
+                                                <div class="col-md-12">
+                                                    <input type="file" name="file" class="form-control" accept="application/pdf" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <partial name="Common/_SaveFooter" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </form>
+    </div>
+</div>
+@section scripts {
+    <script type="text/javascript">
+        $(document).ready(function () {
+                    $('#IsAnonymousId').on('change', function ()
+                   {
+                      var selectedText = $("#IsAnonymousId option:selected").text();
+
+                    if (selectedText.includes("No"))
+                    {
+                         // Show
+                        document.querySelector('.anonymousreporting').classList.remove('d-none');
+                        // Add validation rules
+                        $('#ClaimantFullName').rules('add', { required: true });
+                        $('#ClaimantTelephone').rules('add', { required: true });
+                        $('#ClaimantNationalId').rules('add', { required: true });
+                        $('#ClaimantGenderId').rules('add', { required: true });
+                        $('#ClaimantTypeId').rules('add', { required: true });
+
+                    } else
+                    {
+                        // Show
+                        document.querySelector('.anonymousreporting').classList.add('d-none');
+
+                        // Add validation rules
+                        $('#ClaimantFullName').rules('remove', 'required');
+                        $('#ClaimantTelephone').rules('remove', 'required');
+                        $('#ClaimantNationalId').rules('remove', 'required');
+                        $('#ClaimantGenderId').rules('remove', 'required');
+                        $('#ClaimantTypeId').rules('remove', 'required');
+                    }
+                });
+                });</script>
+}

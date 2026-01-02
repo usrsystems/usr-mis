@@ -1,0 +1,37 @@
+﻿@model USR.Business.Models.GrievanceCategoryTask
+
+@{
+    ViewData["Title"] = "Edit Grievance Tasks";
+    Layout = "_LayoutPopup";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <form asp-action="Edit">
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="CreatedById" />
+            <input type="hidden" asp-for="CreatedOn" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="CategoryId" class="control-label"></label>
+                <select asp-for="CategoryId" class="form-control form-select filter-list---" asp-items="ViewBag.CategoryId"></select>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="OrderNo" class="control-label"></label>
+                <input asp-for="OrderNo" class="form-control" autocomplete="off" />
+                <span asp-validation-for="OrderNo" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <partial name="Common/_SaveFooterModal" />
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,47 @@
+﻿
+@using USR.Business.Models
+@model PartnerUser
+
+@{
+    ViewData["Title"] = "Approve Third Party User";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <form asp-action="ApprovePartnerUser">
+            <input type="hidden" asp-for="Id"/>
+            <div class="form-group col-md-6 col-xs-6">
+                <label asp-for="Email" class="control-label"></label>
+                <label class="form-control">@Model.Email</label>
+            </div>
+            <div class="clearfix"></div>
+            <div class="form-group col-md-6 col-xs-6">
+                <label asp-for="FirstName" class="control-label"></label>
+                <label class="form-control">@Model.FirstName</label>
+            </div>
+            <div class="form-group col-md-6 col-xs-6">
+                <label asp-for="SecondName" class="control-label"></label>
+                <label class="form-control">@Model.SecondName</label>
+            </div>
+            <div class="form-group col-md-6 col-xs-6">
+                <label asp-for="ThirdName" class="control-label"></label>
+                <label class="form-control">@Model.ThirdName</label>
+            </div>
+            <div class="form-group col-md-6 col-xs-6">
+                <label asp-for="Telephone" class="control-label"></label>
+                <label class="form-control">@Model.Telephone</label>
+            </div>
+            <div class="form-group col-md-6 col-xs-6">
+                <label asp-for="IsAdmin" class="control-label"></label>
+                <input type="checkbox" asp-for="IsAdmin" disabled="disabled"/>
+            </div>
+
+            <div class="form-group col-md-12 col-xs-12">
+                <a asp-action="UsersList" asp-route-id="@Model.PartnerId" class="btn btn-danger glyphicon glyphicon-step-backward pull-left">Back</a>
+                <button type="submit" class="btn btn-primary pull-right fs-7 lh-20">
+                    <i class="fa fa-thumbs-up"></i> Approve
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

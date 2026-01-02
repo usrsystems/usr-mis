@@ -1,0 +1,58 @@
+﻿
+@model USR.ViewModels.Registration.MigrationViewModel
+@{
+    var title = @Localizer["Relax Exception Rules"];
+    ViewData["Title"] = @title;
+
+    var userProfile = User.FindFirst("UserProfile").Value;
+    var canRemove = userProfile.Contains("HOUSEHOLDS:APPROVAL");
+    Layout = "_LayoutPopup";
+}
+
+<div class="form-group">
+    @if (canRemove)
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <tr>
+                    <td> <strong> @Html.DisplayNameFor(modelItem => Model.SummaryException.RuleId)</strong></td>
+                    <td>
+                        @Html.DisplayFor(modelItem => Model.SummaryException.RuleId)
+                    </td>
+                </tr>
+                <tr>
+                    <td> <strong> @Html.DisplayNameFor(modelItem => Model.SummaryException.Exception)</strong></td>
+                    <td>
+                        @Html.DisplayFor(modelItem => Model.SummaryException.Exception)
+                    </td>
+                </tr>
+
+                <tr>
+                    <td> <strong> @Html.DisplayNameFor(modelItem => Model.SummaryException.AffectedRecords)</strong></td>
+                    <td>
+                        @Html.DisplayFor(modelItem => Model.SummaryException.AffectedRecords)
+                    </td>
+                </tr>
+
+            </table>
+        </div>
+        <div class="alert alert-warning" role="alert">
+            Note: Rleaxing this rule will allow the data to be migrated to USR Database. Ensure to have confirm the implication of removing this rule.
+        </div>
+        <form asp-action="RuleRelaxConfirmed">
+            <input type="hidden" asp-for="@Model.SummaryException.RuleId" />
+            <input type="hidden" asp-for="@Model.Id" />
+            <input type="hidden" asp-for="@Model.FileTypeId" />
+            <div class="form-group padding-top-30">
+                <partial name="Common/_SaveFooterModal" />
+            </div>
+        </form>
+    }
+    else
+    {
+        <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-bs-dismiss="modal">Close</button>
+        </div>
+
+    }
+</div>

@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage Padding="10"
+              xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:USR.Mobile.Converters"
+             x:Class="USR.Mobile.Views.Supervisor.SupervisorRegistrationsApprovalsPage"
+             xmlns:resource="clr-namespace:USR.Mobile.Translations"
+             xmlns:sf="http://schemas.syncfusion.com/maui/toolkit"
+            Title="{x:Static resource:AppResources.RegistrationApprovals}">
+
+    <ContentPage.Content>
+        <ScrollView >
+            <VerticalStackLayout Margin="8,0,0,8" Spacing="10">
+                <Label 
+                    Text="{x:Static resource:AppResources.RejectionReasons}"
+                    FontSize="20"
+                    HorizontalOptions="Center"
+                    Margin="5,0,0,5"/>
+                <ListView
+                     Margin="8,0,0,8"
+                    x:Name="RejectionReasons"
+                    HeightRequest="500"
+                    ItemsSource="{Binding LoadedRejectionReasonsOptions,Mode=TwoWay}"
+                    HasUnevenRows="True">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <ViewCell>
+                                <Grid ColumnSpacing="4">
+                                    <Grid.ColumnDefinitions >
+                                        <ColumnDefinition Width="*"  />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <VerticalStackLayout HeightRequest="100"  Padding="5" Grid.Column="0">
+                                        <Label Margin="0,3,0,3"  
+                                               HeightRequest="100" 
+                                                   FontSize="15"
+                                               TextColor="Black" 
+                                               Text="{Binding Item.Description,Mode=TwoWay}" />
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout  Padding="5"  Grid.Column="1">
+                                        <sf:SfTextInputLayout
+                                            Hint="Tap Here"
+                                            HeightRequest="60">
+                                            <Switch Margin="6,4,0,6"  
+                                                OnColor="Orange" 
+                                                WidthRequest="100" 
+                                                HeightRequest="60" 
+                                                IsToggled="{Binding IsSelected,Mode=TwoWay}" />
+                                        </sf:SfTextInputLayout>
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </ViewCell>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+                <VerticalStackLayout Margin="8,0,0,8" Spacing="10">
+                    <sf:SfTextInputLayout Hint="{x:Static resource:AppResources.SupervisorComments}" InputViewPadding="6,5,0,5">
+                        <Entry
+                          FlexLayout.AlignSelf="Stretch"
+                          FontSize="Small"
+                          HeightRequest="40"
+                          Text="{Binding Registration.SupervisorComments, Mode=TwoWay}" />
+                    </sf:SfTextInputLayout>
+                </VerticalStackLayout>
+                <Button
+                Margin="10,0,0,10"
+                HeightRequest="50"
+                WidthRequest="400"
+                IsEnabled="{Binding IsNotBusy}"
+                Text="{x:Static resource:AppResources.RejectHousehold}" 
+                CornerRadius="10"
+                Command="{Binding RejectHouseholdCommand}"
+                BackgroundColor="{StaticResource KenyaRed}">
+                </Button>
+                <ActivityIndicator IsRunning="{Binding IsBusy}" StyleClass="quarter" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

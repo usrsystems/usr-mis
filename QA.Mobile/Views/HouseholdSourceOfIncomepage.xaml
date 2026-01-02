@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QA.Mobile.Views.HouseholdSourceOfIncomepage"
+             xmlns:resource="clr-namespace:QA.Mobile.Translations"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:sf="http://schemas.syncfusion.com/maui/toolkit"
+              Title="{x:Static resource:AppResources.SourcesofIncome}">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Command="{Binding HouseholdQRCodeCommand}" Text="+ QR Code" />
+    </ContentPage.ToolbarItems>
+    <ContentPage.Content   >
+        <ScrollView>
+            <VerticalStackLayout Margin="8,0,0,8" Padding="10" Spacing="10">
+                <ActivityIndicator Margin="5" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" 
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                HeightRequest="30"  
+                Scale="2.0" />
+                <VerticalStackLayout>
+                    <Label
+                        Text="{x:Static resource:AppResources.WhatareSourceOfIncome}"
+                         Style="{StaticResource BolHalfMediumStyle}"/>
+                    <ListView
+                            x:Name="SoureOfIncomess"
+                            HeightRequest="850"
+                            ItemsSource="{Binding LoadedSourceOfIncome,Mode=TwoWay}"
+                            HasUnevenRows="True">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <ViewCell>
+                                    <Grid ColumnSpacing="4">
+                                        <Grid.ColumnDefinitions >
+                                            <ColumnDefinition Width="*"  />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <VerticalStackLayout HeightRequest="100"  Padding="5" Grid.Column="0">
+                                            <Label Margin="0,3,0,3"  
+                                                   HeightRequest="100" 
+                                                   TextColor="Black" 
+                                                   Text="{Binding Item.Description,Mode=TwoWay}" />
+                                        </VerticalStackLayout>
+                                        <VerticalStackLayout  Padding="5"  Grid.Column="1">
+                                            <sf:SfTextInputLayout
+                                                Hint="Tap Here"
+                                                HeightRequest="60">
+                                                <Switch Margin="6,4,0,6"  
+                                                    OnColor="Orange" 
+                                                    WidthRequest="100" 
+                                                    HeightRequest="100" 
+                                                    Toggled="OnSwitchToggled"
+                                                    IsToggled="{Binding IsSelected,Mode=TwoWay}" />
+                                            </sf:SfTextInputLayout>
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </ViewCell>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout
+                    IsVisible="False"
+                    x:Name="txtOtherIncomeSources">
+                    <Label 
+                    Text="{x:Static resource:AppResources.OtherIncomeSource}"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Margin="5,0,0,5"/>
+                    <sf:SfTextInputLayout 
+                    InputViewPadding="6,5,0,5">
+                        <Entry
+                    FlexLayout.AlignSelf="Stretch"
+                    Text="{Binding HouseholdCharacteristics.OtherIncomeSources,Mode=TwoWay}"
+                    FontSize="Small"
+                    HeightRequest="40"/>
+                    </sf:SfTextInputLayout>
+                </VerticalStackLayout>
+
+
+                <VerticalStackLayout  
+        IsVisible="False"  
+        x:Name="HumaniterianAid">
+                    <Label 
+      Text="{x:Static resource:AppResources.HumaniterianAid}"
+      Style="{StaticResource BolHalfMediumStyle}"
+      Margin="5,0,0,5"/>
+
+                    <sf:SfTextInputLayout 
+       InputViewPadding="6,5,0,5"
+       Hint="Select Option">
+                        <Picker
+          FlexLayout.AlignSelf="Stretch"
+          ItemsSource="{Binding LoadedBooleanAnswers,Mode=TwoWay}"
+          ItemDisplayBinding="{Binding Description}"
+          SelectedItem="{Binding SelectedReceiveHumanitarianAid,Mode=TwoWay}"
+          FontSize="Small"
+          Title="{x:Static resource:AppResources.Select}"
+          HeightRequest="40"/>
+                    </sf:SfTextInputLayout>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout IsVisible="{Binding IsReceivingHumaniterianAid}">
+                    <Label 
+                    Text="{x:Static resource:AppResources.HumaniterianAidPhoneNumber}"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Margin="5,0,0,5"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <sf:SfTextInputLayout Grid.Column="0" InputViewPadding="15,5,0,5">
+                            <Entry
+                          x:Name="countryCode"
+                          FlexLayout.AlignSelf="Stretch"
+                          FontSize="Small"
+                          HeightRequest="40"
+                          IsEnabled="False"
+                          Text="+252" />
+                        </sf:SfTextInputLayout>
+
+                        <sf:SfTextInputLayout  Hint="Enter Phone Number" Grid.Column="2" InputViewPadding="6,5,0,5">
+                            <Entry
+                          x:Name="txtPhoneNumber"
+                          FlexLayout.AlignSelf="Stretch"
+                          FontSize="Small"
+                          HeightRequest="40"
+                          Keyboard="Numeric"
+                          MaxLength="9"
+                          Style="{StaticResource BolHalfMediumStyle}"
+                          Text="{Binding HouseholdCharacteristics.DigitalPaymentsPhoneNumber,Mode=TwoWay}" />
+                        </sf:SfTextInputLayout>
+                    </Grid>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout IsVisible="False"  x:Name="DayToDayPurchases">
+                    <Label 
+                    Text="{x:Static resource:AppResources.DayToDayPhoneNumberPurchases}"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Margin="5,0,0,5"/>
+                    <sf:SfTextInputLayout 
+                    InputViewPadding="6,5,0,5"
+                    Hint="Select Option">
+                        <Picker x:Name="PhoneNumberPurchases"
+                        FlexLayout.AlignSelf="Stretch"
+                        ItemsSource="{Binding LoadedBooleanAnswers,Mode=TwoWay}"
+                        ItemDisplayBinding="{Binding Description}"
+                        SelectedItem="{Binding SelectedUsesPhoneNumberForPurchases,Mode=TwoWay}"
+                        FontSize="Small"
+                        Title="{x:Static resource:AppResources.Select}"
+                        HeightRequest="40"/>
+                    </sf:SfTextInputLayout>
+
+                    <VerticalStackLayout IsVisible="{Binding IsUsingMobileMoney}">
+                        <Label 
+                         Text="{x:Static resource:AppResources.MainDayToDayPhoneNumber}"
+                         Style="{StaticResource BolHalfMediumStyle}"
+                         Margin="5,0,0,5"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <sf:SfTextInputLayout Grid.Column="0" InputViewPadding="15,5,0,5">
+                                <Entry
+                            x:Name="PurchasescountryCode"
+                            FlexLayout.AlignSelf="Stretch"
+                            FontSize="Small"
+                            HeightRequest="40"
+                            IsEnabled="False"
+                            Text="{Binding Registration.CountryCode}" />
+                            </sf:SfTextInputLayout>
+                            <sf:SfTextInputLayout Grid.Column="2" InputViewPadding="6,5,0,5">
+                                <Entry
+                            x:Name="PurchasestxtPhoneNumber"
+                            FlexLayout.AlignSelf="Stretch"
+                            FontSize="Small"
+                            HeightRequest="40"
+                            Keyboard="Numeric"
+                            MaxLength="9"
+                            Style="{StaticResource BolHalfMediumStyle}"
+                            Text="{Binding HouseholdCharacteristics.PurchasesPhoneNumber, Mode=TwoWay}"/>
+                            </sf:SfTextInputLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <Label 
+                Text="{x:Static resource:AppResources.MainIncomeSource}"
+                Style="{StaticResource BolHalfMediumStyle}"
+                Margin="5,0,0,5"/>
+
+                <sf:SfTextInputLayout 
+                 InputViewPadding="6,5,0,5"
+                 Hint="{x:Static resource:AppResources.SelectOption}">
+                    <Picker x:Name="MainSourcesofIncome"
+                    FlexLayout.AlignSelf="Stretch"
+                    ItemsSource="{Binding LoadMainIncomes,Mode=TwoWay}"
+                    ItemDisplayBinding="{Binding Description}"
+                    SelectedItem="{Binding SelectedMainIncome,Mode=TwoWay}"
+                    FontSize="Small"
+                    Title="{x:Static resource:AppResources.Select}"
+                    HeightRequest="40"/>
+                </sf:SfTextInputLayout>
+
+                <Label 
+                    Text="{x:Static resource:AppResources.LivingArrangment}"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Margin="5,0,0,5"/>
+
+                <sf:SfTextInputLayout 
+                  InputViewPadding="6,5,0,5"
+                  Hint="{x:Static resource:AppResources.SelectOption}">
+                    <Picker
+                FlexLayout.AlignSelf="Stretch"
+                ItemsSource="{Binding LoadedMovedLivingArrangement,Mode=TwoWay}"
+                ItemDisplayBinding="{Binding Description}"
+                SelectedItem="{Binding SelectedMovedLivingArrangement,Mode=TwoWay}"
+                FontSize="Small"
+                Title="{x:Static resource:AppResources.Select}"
+                HeightRequest="40"/>
+                </sf:SfTextInputLayout>
+
+
+                <Label 
+                  Text="{x:Static resource:AppResources.HouseholdEngagedFishing}"
+                  Style="{StaticResource BolHalfMediumStyle}"
+                  Margin="5,0,0,5"/>
+
+                <sf:SfTextInputLayout 
+                InputViewPadding="6,5,0,5"
+                Hint="{x:Static resource:AppResources.SelectOption}">
+                    <Picker
+                FlexLayout.AlignSelf="Stretch"
+                ItemsSource="{Binding LoadedHouseholdFishingMembers}"
+                ItemDisplayBinding="{Binding Description}"
+                SelectedItem="{Binding SelectedMemberFishing,Mode=TwoWay}"
+                FontSize="Small"
+                Title="{x:Static resource:AppResources.Select}"
+                HeightRequest="40"/>
+                </sf:SfTextInputLayout>
+
+                <ActivityIndicator Scale="2.0" 
+                HeightRequest="30" 
+                IsRunning="{Binding IsBusy}" 
+                IsVisible="{Binding IsBusy}" />
+
+                <Grid RowDefinitions="Auto,Auto" Padding="5,0">
+                    <Grid ColumnDefinitions="Auto,*" 
+                          HorizontalOptions="Fill" 
+                          Grid.Row="1" 
+                          Margin="0,0,0,20">
+                        <Button 
+                            Grid.Column="0"
+                            Text="{x:Static resource:AppResources.Previous}"
+                            HorizontalOptions="Start"
+                            CornerRadius="18"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            Command="{Binding BackToHouseHoldHousingCommand}"
+                            BackgroundColor="{StaticResource SomaliaOrange}"
+                            WidthRequest="150"
+                            BorderWidth="0">
+                        </Button>
+
+                        <Button
+                        Grid.Column="1"
+                        Text="{x:Static resource:AppResources.NextSection}"
+                        HorizontalOptions="End"
+                        BackgroundColor="{StaticResource SomaliaBlue}"
+                        Command="{Binding SaveHouseHoldIncomeCommand}"
+                        WidthRequest="150"
+                        CornerRadius="18"
+                        FontAttributes="Bold"
+                        TextColor="White"
+                        BorderColor="Silver"
+                        Margin="0,0,10,0"
+                        HeightRequest="50"
+                        BorderWidth="0">
+                        </Button>
+                    </Grid>
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

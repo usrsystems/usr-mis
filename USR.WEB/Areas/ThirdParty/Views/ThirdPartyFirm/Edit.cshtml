@@ -1,0 +1,104 @@
+﻿@model USR.Business.Models.Partner
+
+@{
+    ViewData["Title"] = "Quality Assurance Firm Details";
+
+    var userProfile = User.FindFirst("UserProfile").Value;
+    var canApprove = userProfile.Contains("QUALITY ASSURANCE FIRM:APPROVAL");
+}
+
+<style>
+    .form-group.required .control-label:after {
+        content: " *";
+        color: red;
+    }
+</style>
+
+<div class="card">
+    <form asp-action="Edit" class="card-body">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="row row-cols-1 row-cols-md-4">
+            <div class="col form-group required">
+                <label asp-for="PartnerName" class="control-label"></label>
+                <label class="form-control">@Model.PartnerName</label>
+            </div>
+            <div class="col form-group">
+                <label asp-for="PartnerTypeId" class="control-label"></label>
+
+                @if (userProfile.Contains("DATA REQUESTS:SHARING MATRIX"))
+                {
+                    <select asp-for="PartnerTypeId" class="form-control form-select" asp-items="ViewBag.PartnerTypeId" required>
+                        <option>@Localizer["Select"]</option>
+                    </select>
+                }
+                else
+                {
+                    <label class="form-control">@Model.PartnerType.Description</label>
+                }
+
+            </div>
+            <div class="col form-group">
+                <label asp-for="Address" class="control-label"></label>
+                <input asp-for="Address" class="form-control" required />
+                <span asp-validation-for="Address" class="text-danger"></span>
+            </div>
+            <div class="col form-group">
+                <label asp-for="Email" class="control-label">@Localizer["Official Email"]</label>
+                <label class="form-control">@Model.Email</label>
+            </div>
+            <div class="col form-group">
+                <label asp-for="StateId" class="control-label"></label>
+                <select id="StateId" class="form-control form-select get-regions" asp-items="ViewBag.StateId" required>
+                </select>
+                <span asp-validation-for="StateId" class="text-danger"></span>
+            </div>
+
+            <div class="col form-group">
+                <label asp-for="RegionId" class="control-label"></label>
+                <select id="RegionId" class="form-control form-select get-districts" asp-items="ViewBag.RegionId" required>
+                </select>
+                <span asp-validation-for="RegionId" class="text-danger"></span>
+            </div>
+
+            <div class="col form-group">
+                <label asp-for="DistrictId" class="control-label"></label>
+                <select asp-for="DistrictId" id="DistrictId" name="DistrictId" class="form-control form-select" asp-items="ViewBag.DistrictId" required>
+                </select>
+                <span asp-validation-for="DistrictId" class="text-danger"></span>
+            </div>
+            <input type="hidden" asp-for="Id" value="@Model.Id" />
+            <div class="col form-group">
+                <label asp-for="Telephone" class="control-label"></label>
+                <input asp-for="Telephone" class="form-control" required />
+                <span asp-validation-for="Telephone" class="text-danger"></span>
+            </div>
+            <div class="col form-group">
+                <label asp-for="ContactPersonName" class="control-label"></label>
+                <input asp-for="ContactPersonName" class="form-control" required />
+                <span asp-validation-for="ContactPersonName" class="text-danger"></span>
+            </div>
+
+            <div class="col form-group">
+                <label asp-for="FocalPersonTelephone" class="control-label"></label>
+                <input asp-for="FocalPersonTelephone" class="form-control" required />
+                <span asp-validation-for="FocalPersonTelephone" class="text-danger"></span>
+            </div>
+
+            <div class="col form-group">
+                <label asp-for="FocalPersonEmail" class="control-label">@Localizer["Contact Person Email"]</label>
+                <input asp-for="FocalPersonEmail" class="form-control" type="email" required />
+                <span asp-validation-for="FocalPersonEmail" class="text-danger"></span>
+            </div>
+            <div class="col form-group required">
+                <label asp-for="RegistrationReasonId" class="control-label"></label>
+                <label class="form-control">@Model.RegistrationReason.Description</label>
+            </div>
+            <div class="col form-group required">
+                <label asp-for="Remarks" class="control-label"></label>
+                <label class="form-control">@Model.Remarks</label>
+            </div>
+        </div>
+       par
+    </form>
+</div>

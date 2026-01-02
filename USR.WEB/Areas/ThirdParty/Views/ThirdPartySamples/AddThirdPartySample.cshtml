@@ -1,0 +1,42 @@
+﻿@model USR.ViewModels.ThirdParty.ThirdPartyViewModel
+
+@{
+    ViewBag.Title = $"Generate Random Samples";
+    Layout = "_LayoutPopup";
+}
+<form enctype="multipart/form-data" asp-action="AddThirdPartySampleConfirmed" >
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <div class="modal-body modal-lg">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="form-group row">
+                    <div class="col-md-6">
+                        <label asp-for="GeneratedSampleGeoLocation.State" class="control-label"></label>
+                        <input asp-for="GeneratedSampleGeoLocation.State" class="form-control" disabled />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="GeneratedSampleGeoLocation.Region" class="control-label"></label>
+                        <input asp-for="GeneratedSampleGeoLocation.Region" class="form-control" disabled />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="GeneratedSampleGeoLocation.District" class="control-label"></label>
+                        <input asp-for="GeneratedSampleGeoLocation.District" class="form-control" disabled />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="GeneratedSampleGeoLocation.SampleHouseholds" class="control-label"></label>
+                        <input asp-for="GeneratedSampleGeoLocation.SampleHouseholds" class="form-control" disabled />
+                    </div>
+                    <div class="col-md-12">
+                        <label asp-for="NoOfHouseholds" class="control-label"></label>
+                        <input asp-for="NoOfHouseholds" class="form-control" required />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-bs-dismiss="modal">Dismiss</button>
+        <button type="submit" class="btn btn-primary pull-right fs-7 lh-20"> Generate More Households</button>
+    </div>
+</form>

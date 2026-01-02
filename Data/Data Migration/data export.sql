@@ -1,0 +1,1 @@
+SELECT export_to_csv('select * from Household_Members_Data_View', 'C:\Backups\file.csv');

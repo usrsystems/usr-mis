@@ -1,0 +1,56 @@
+﻿@model IEnumerable<USR.Business.Models.HouseholdEnrolmentDetail>
+@{
+    ViewData["Title"] = "Benefits Details";
+    var isAdminUser = User.IsInRole("Admin");
+}
+
+<div class="card-body p-0">
+    <div class="table-responsive">
+        <table id="table-filter" class="data-table-card-table table mb-3">
+            <thead class="table-light fs-7 lh-18 border-gray-300">
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Id)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.BenefitTypeId)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.BenefitName)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Amount)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.DateReceived)
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Id)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.BenefitType.Description)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.BenefitName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Amount)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.DateReceived)
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+<a asp-area="Feedback" asp-controller="Feedback" asp-action="Enrolments" class="btn btn-default">
+    <i class="fa fa-arrow-circle-left"></i> @Localizer["Back to List"]
+</a>

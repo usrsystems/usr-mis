@@ -1,0 +1,89 @@
+﻿@{ ViewData["Title"] = "Maps"; }
+<link href="~/css/dashboard.css" rel="stylesheet" />
+<div id="container">
+    <div class="row">
+        <div class="col-md-12">
+            <partial name="Common/_DashboardsMenu" />
+        </div>
+    </div>
+    <div class="row mb-4">
+        <partial name="_FilterForm" />
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card panel-primary">
+                <div class="card-body">
+                    <div class="chart col-md-12" id="vaccination">
+                        <div id="map-container"></div>
+                        <input type="hidden" id="geojson" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts
+{
+    <script src="https://code.highcharts.com/maps/highmaps.js"></script>
+    <script src="https://code.highcharts.com/modules/data.js"></script>
+    <script src="https://code.highcharts.com/maps/modules/exporting.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('.btn-filter-dashboard').on('click', getData);
+
+            setTimeout(function () {
+                $.getJSON('/gis/SO_States_2019.json', function (geojson) {
+                    $('#geojson').val(JSON.stringify(geojson));
+                    getData();
+                });
+            }, 100);
+        });
+
+        function ajaxError(xhr, status, error) {
+            console.error('AJAX Error:', status, error);
+            alert('Failed to load map data. Please try again.');
+        }
+
+        function getData() {
+            $.post('Maps/FirstChart', {
+                'id': $('#StatusId').val()
+            })
+            .done(function (data) {
+                console.log("Fetched data:", data);
+                BeneficiariesMaps(data);
+            })
+            .fail(ajaxError);
+        }
+
+        function BeneficiariesMaps(data) {
+            $('.ajax-loader').fadeOut();
+            Highcharts.mapChart('map-container', {
+                title: { text: 'Registered Households' },
+                mapNavigation: { enabled: true },
+                tooltip: {
+                    headerFormat: '',
+                    pointFormat: '{point.properties.NAME}<br>No. of Households: {point.value}'
+                },
+                colorAxis: {
+                    minColor: '#d9f0a3',
+                    maxColor: '#005a32'
+                },
+                series: [{
+                    data: data,
+                    mapData: JSON.parse($('#geojson').val()),
+                    joinBy: ["State_code", "code"],
+                    name: 'State Data',
+                    states: {
+                        hover: { color: '#a4edba' }
+                    },
+                    dataLabels: {
+                        enabled: true,
+                        format: '{point.properties.NAME}<br />{point.value}'
+                    }
+                }]
+            });
+        }
+    </script>
+}

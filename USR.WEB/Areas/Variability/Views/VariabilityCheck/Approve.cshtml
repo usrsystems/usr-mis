@@ -1,0 +1,60 @@
+﻿@model USR.ViewModels.VariabilityCheck.VariabilityCheckViewModel
+
+@{
+    ViewBag.Title = $"Approve Variability Check";
+    Layout = "_LayoutPopup";
+}
+<form enctype="multipart/form-data" asp-action="ApproveConfirmed">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="DistrictId" />
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="form-group row">
+                    <div class="col-sm-6">
+                        <label class="control-label"> State</label>
+                        <input asp-for="VariabilityLocation.State" class="form-control" disabled />
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="control-label"> Region</label>
+                        <input asp-for="VariabilityLocation.Region" class="form-control" disabled />
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="control-label"> District</label>
+                        <input asp-for="VariabilityLocation.District" class="form-control" disabled />
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="control-label">Partner Name</label>
+                        <input asp-for="VariabilityLocation.PartnerName" class="form-control" disabled />
+                    </div>
+                    <div class="col-sm-12">
+                        <label asp-for="ApprovalStatusId" class="control-label"></label>
+                        <select asp-for="ApprovalStatusId" class="form-control filter-list form-select" asp-items="ViewBag.ApprovalStatusId">
+                            <option value="">Select</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-12">
+                        <label asp-for="Comments" class="control-label"></label>
+                        <input asp-for="Comments"  class="form-control" />
+                        <span asp-validation-for="Comments" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <div class="form-group row">
+            <div class="col d-flex justify-content-between">
+                <a asp-action="Index" class="btn btn-default">
+                    <i class="fa fa-step-backward"></i> Back to List
+                </a>
+                <button type="submit" id="buttonSave" class="btn btn-primary fs-7 lh-20">
+                    <i class="fa fa-paper-plane"></i>
+                    Approve
+                </button>
+            </div>
+        </div>
+
+    </div>
+</form>

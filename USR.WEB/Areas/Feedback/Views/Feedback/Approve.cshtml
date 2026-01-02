@@ -1,0 +1,63 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
+@model USR.Business.Models.FeedbackUpdate
+
+@{
+    ViewData["Title"] = "Approve Feedback Update Details";
+}
+<div class="table-responsive">
+    <table class="table table-bordered  data-table-card-table table mb-0">
+        <thead class="table table-light table-bordered table-hover fs-7 lh-18 border-gray-300">
+        <tbody>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.CreatedById)</th>
+                <td>@Html.DisplayFor(model => model.CreatedBy.FullName)</td>
+
+                <th>@Html.DisplayNameFor(model => model.CreatedOn)</th>
+                <td>@Html.DisplayFor(model => model.CreatedOn)</td>
+            </tr>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.FilePath)</th>
+                <td>@Html.DisplayFor(model => model.FilePath)</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div class="form-group row">
+    @if (Model.Status?.Code == "Pending")
+    {
+        <div class="col-md-6 pull-right">
+            <div class="card panel-default">
+                <div class="card-body">
+                    <div class="card-heading">
+                        <h3 class="card-title  ">
+                            Approve Feedback Updates
+                        </h3>
+                    </div>
+                    <form asp-action="Approval">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="form-group required">
+                            <label asp-for="StatusId" class="control-label"></label>
+                            <select asp-for="StatusId" class="form-control form-select required" required asp-items="ViewBag.StatusId">
+                            </select>
+                            <span asp-validation-for="StatusId" class="text-danger"></span>
+                        </div>
+                        <div class="form-group required">
+                            <label asp-for="StatusChangeRemarks" class="control-label"></label>
+                            <textarea asp-for="StatusChangeRemarks" class="form-control required" required></textarea>
+                            <span asp-validation-for="StatusChangeRemarks" class="text-danger"></span>
+                        </div>
+                        <div class="form-group padding-top-30">
+                            <partial name="Common/_SaveFooter" />
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <partial name="Common/_BackToList" />
+    }
+</div>

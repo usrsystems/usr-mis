@@ -1,0 +1,316 @@
+﻿@model  USR.ViewModels.Registration.CreateHouseholdViewModel
+@inject IViewLocalizer Localizer
+
+@if (ViewBag.HouseHoldId != null)
+{
+
+    <partial name="_Menu" />
+}
+else
+{
+    <ul class="nav nav-tabs column-gap-6 row-gap-3 my-3 pb-4">
+        <li class="active">
+            <a href="#">
+                1. @Localizer["Applicant Data"]
+            </a>
+            <i class="fa fa-chevron-right"></i>
+        </li>
+        <li>
+            <a href="#">
+                2. @Localizer["Household Roster"]
+            </a>
+            <i class="fa fa-chevron-right"></i>
+        </li>
+        <li>
+            <a href="#">
+                3.  @Localizer["Household Member Data"]
+            </a>
+            <i class="fa fa-chevron-right"></i>
+        </li>
+        <li>
+            <a href="#">
+                4. @Localizer["Household Data"]
+            </a>
+            <i class="fa fa-chevron-right"></i>
+        </li>
+        <li>
+            <a href="#">
+                5. @Localizer["Complete Registration"]
+            </a>
+        </li>
+    </ul>
+
+
+
+}
+@section buttons{
+    <a class="btn btn-primary" asp-action="Incomplete"><i class="fa fa-list"></i> Incomplete Households</a>
+}
+<div class="row">
+
+    <form asp-action="@(Model.Id == null ? "Create" : "Edit")" enctype="multipart/form-data">
+        <div class="row">
+            <input type="hidden" asp-for="Id" value="@Model.Id" />
+            <input type="hidden" asp-for="Srn" />
+            <input type="hidden" asp-for="ApplicantId" />
+            <input asp-for="RegistrationPeriodId" type="hidden" />
+            <input asp-for="RegistrationCentreId" type="hidden" />
+            <div class="row row-cols-1 row-cols-md-3">
+                <div class="form-group col required">
+                    <label asp-for="IdentityTypeId" class="control-label"></label>
+                    <select asp-for="IdentityTypeId" class="form-control form-select" asp-items="ViewBag.IdentityTypeId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="IdentityTypeId" class="text-danger"></span>
+                </div>
+                <div class="form-group col required">
+                    <label asp-for="IdentityNumber" class="control-label"></label>
+                    <input asp-for="IdentityNumber" class="form-control required" />
+                    <span asp-validation-for="IdentityNumber" class="text-danger"></span>
+                </div>
+                @if (Model.Id == null)
+                {
+                    <div class="form-group col required">
+                        <label asp-for="IdentificationPhoto" class="control-label"></label>
+                        <input type="file" id="filecontrol" name="file" class="form-control required" accept="image/*,.pdf" />
+                        <span class="text-danger field-validation-error form-error">
+                            <span class="">*Invalid file type. Please upload PDF format.</span>
+                        </span>
+                        <span asp-validation-for="IdentificationPhoto" class="text-danger"></span>
+                    </div>
+                }
+                else
+                {
+                    <div class="form-group col">
+                        <label asp-for="IdentificationPhoto" class="control-label"></label>
+                        <input type="file" id="filecontrol" name="file" class="form-control" accept="image/*,.pdf" />
+                        <span class="text-danger field-validation-error form-error">
+                            <span class="">*Invalid file type. Please upload PDF format.</span>
+                        </span>
+                        <span asp-validation-for="IdentificationPhoto" class="text-danger"></span>
+                    </div>
+                }
+                <div class="form-group col required">
+                    <label asp-for="StateId" class="control-label"></label>
+                    <select asp-for="StateId" class="form-control form-select get-regions" asp-items="ViewBag.StateId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="StateId" class="text-danger"></span>
+                </div>
+                <div class="form-group col required">
+                    <label asp-for="RegionId" class="control-label"></label>
+                    <select asp-for="RegionId" class="form-control form-select get-districts" asp-items="ViewBag.RegionId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="RegionId" class="text-danger"></span>
+                </div>
+                <div class="form-group col required">
+                    <label asp-for="DistrictId" class="control-label"></label>
+                    <select asp-for="DistrictId" class="form-control form-select get-communities required" asp-items="ViewBag.DistrictId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="DistrictId" class="text-danger"></span>
+                </div>
+                <div class="form-group col required">
+                    <label asp-for="CommunityId" class="control-label"></label>
+                    <select asp-for="CommunityId" class="form-control form-select required" asp-items="ViewBag.CommunityId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="CommunityId" class="text-danger"></span>
+                </div>
+                <div class="form-group col required">
+                    <label asp-for="FirstName" class="control-label"></label>
+                    <input asp-for="FirstName" class="form-control required" />
+                    <span asp-validation-for="FirstName" class="text-danger"></span>
+                </div>
+                <div class="form-group col required">
+                    <label asp-for="MiddleName" class="control-label"></label>
+                    <input asp-for="MiddleName" class="form-control" />
+                    <span asp-validation-for="MiddleName" class="text-danger"></span>
+                </div>
+                <div class="form-group col required">
+                    <label asp-for="LastName" class="control-label"></label>
+                    <input asp-for="LastName" class="form-control required" />
+                    <span asp-validation-for="LastName" class="text-danger"></span>
+                </div>
+                <div class="form-group col required">
+                    <label asp-for="OtherNames" class="control-label"></label>
+                    <input asp-for="OtherNames" class="form-control required" />
+                    <span asp-validation-for="OtherNames" class="text-danger"></span>
+                </div>
+                <div class="form-group col required">
+                    <label asp-for="IsApplicantHHMemberId" class="control-label"></label>
+                    <select asp-for="IsApplicantHHMemberId" class="form-control form-select required" asp-items="ViewBag.IsApplicantHHMemberId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="IsApplicantHHMemberId" class="text-danger"></span>
+                </div>
+                <div class="form-group col ApplicantRelationship">
+                    <label asp-for="ApplicantRelationship" class="control-label"></label>
+                    <input asp-for="ApplicantRelationship" class="form-control" />
+                    <span asp-validation-for="ApplicantRelationship" class="text-danger"></span>
+                </div>
+                <div class="form-group col IsApplicantHeadId required">
+                    <label asp-for="IsApplicantHeadId" class="control-label"></label>
+                    <select asp-for="IsApplicantHeadId" class="form-control form-select required" asp-items="ViewBag.IsApplicantHeadId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="IsApplicantHeadId" class="text-danger"></span>
+                </div>
+                <div class="form-group col required">
+                    <label asp-for="PhoneNumber" class="control-label"></label>
+                    <input asp-for="PhoneNumber" class="form-control required" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+                <div class="form-group col required">
+                    <label asp-for="PhoneOwnershipId" class="control-label"></label>
+                    <select asp-for="PhoneOwnershipId" class="form-control form-select required" asp-items="ViewBag.PhoneOwnershipId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="PhoneOwnershipId" class="text-danger"></span>
+                </div>
+                <div class="form-group col required">
+                    <label asp-for="HasAlternatePhoneId" class="control-label"></label>
+                    <select asp-for="HasAlternatePhoneId" class="form-control form-select required" asp-items="ViewBag.HasAlternatePhoneId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="HasAlternatePhoneId" class="text-danger"></span>
+                </div>
+                <div class="form-group col alternative-phone">
+                    <label asp-for="OtherPhoneNumber" class="control-label"></label>
+                    <input asp-for="OtherPhoneNumber" class="form-control" />
+                    <span asp-validation-for="OtherPhoneNumber" class="text-danger"></span>
+                </div>
+                <div class="form-group col required alternative-phone">
+                    <label asp-for="AlternatePhoneOwnershipId" class="control-label"></label>
+                    <select asp-for="AlternatePhoneOwnershipId" class="form-control form-select required" asp-items="ViewBag.AlternatePhoneOwnershipId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="AlternatePhoneOwnershipId" class="text-danger"></span>
+                </div>
+                <div class="form-group col required">
+                    <label asp-for="Address" class="control-label"></label>
+                    <input asp-for="Address" class="form-control required" />
+                    <span asp-validation-for="Address" class="text-danger"></span>
+                </div>
+                <div class="form-group col required">
+                    <label asp-for="MembersCount" class="control-label"></label>
+                    <input asp-for="MembersCount" type="number" min="1" class="form-control required" />
+                    <span asp-validation-for="MembersCount" class="text-danger"></span>
+                </div>
+                <div class="form-group col required">
+                    <label asp-for="ResideInCommunityId" class="control-label"></label>
+                    <select asp-for="ResideInCommunityId" class="form-control form-select required" asp-items="ViewBag.ResideInCommunityId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="ResideInCommunityId" class="text-danger"></span>
+                </div>
+                <div class="form-group col required community-duration">
+                    <label asp-for="CommunityResidenceDurationId" class="control-label"></label>
+                    <select asp-for="CommunityResidenceDurationId" class="form-control form-select required" asp-items="ViewBag.CommunityResidenceDurationId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="CommunityResidenceDurationId" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group col-md-12">
+            <hr />
+            <partial name="Common/_NextButton" />
+        </div>
+    </form>
+</div>
+@section scripts{
+    <script type="text/javascript" src="~/js/bootstrap-multiselect.js"></script>
+    <link rel="stylesheet" href="~/css/bootstrap-multiselect.css" type="text/css" />
+
+    <script type="text/javascript">$(document).ready(function () {
+
+            $('form').on('submit', function (e) {
+
+                //if ($('#filecontrol').val().length == 0) {
+                //    $('.form-error').fadeIn();
+                //    failed = true;
+                //}
+
+                //var failed = false;
+                //if (($('#filecontrol').val().length !== 0
+                //    && $('#filecontrol').val().toLowerCase().indexOf(".pdf") < 0
+                //    && $('#filecontrol').val().toLowerCase().indexOf(".jpg") < 0
+                //    && $('#filecontrol').val().toLowerCase().indexOf(".jpeg") < 0
+                //    && $('#filecontrol').val().toLowerCase().indexOf(".png") < 0
+                //)) {
+                //    $('.form-error').fadeIn();
+                //    failed = true;
+                //} else {
+                //    $('.form-error').fadeOut();
+                //}
+
+                //if (failed === true) {
+                //    e.preventDefault();
+                //    $('.btn-success').removeProp('disabled').show();
+                //    $('.ajax-loader-next').hide();
+                //    return false;
+                //}
+
+            });
+
+            check();
+            checkPhone();
+            $('#IsApplicantHHMemberId').off('change').on('change', function () {
+                check();
+            });
+            $('#HasAlternatePhoneId').off('change').on('change', function () {
+                checkPhone();
+            });
+            $('#ResideInCommunityId').off('change').on('change', function () {
+                checkCommunity();
+            });
+
+        });
+        function check() {
+            var option = $('#IsApplicantHHMemberId').val();
+            if (option === '6') { // No
+                $('.ApplicantRelationship .form-control').addClass('required');
+                $('.ApplicantRelationship .form-control').prop('disabled', false);
+
+                $('.IsApplicantHeadId .form-control').removeClass('required');
+                $('.IsApplicantHeadId .form-control').prop('disabled', 'disabled');
+            }
+            else {
+
+                $('.ApplicantRelationship .form-control').removeClass('required');
+                $('.ApplicantRelationship .form-control').prop('disabled', 'disabled');
+
+                $('.IsApplicantHeadId .form-control').addClass('required');
+                $('.IsApplicantHeadId .form-control').prop('disabled', false);
+            }
+        };
+        function checkPhone() {
+
+            var option = $('#HasAlternatePhoneId').val();
+            if (option === '5') { // Yes
+                $('.alternative-phone,.alternative-phone .form-control').addClass('required');
+                $('.alternative-phone .form-control').prop("disabled", false);
+
+            }
+            else {
+                $('.alternative-phone,.alternative-phone .form-control').removeClass('required');
+                $('.alternative-phone .form-control').prop('disabled', 'disabled');
+            }
+        }
+        function checkCommunity() {
+
+            var option = $('#ResideInCommunityId').val();
+            //  alert(option);
+            if (option === '5') { // Yes
+                $('.community-duration,.community-duration .form-control').addClass('required');
+                $('.community-duration .form-control').prop("disabled", false);
+            }
+            else {
+                $('.community-duration,.community-duration .form-control').removeClass('required');
+                $('.community-duration .form-control').prop("disabled", "disabled");
+            }
+        }</script>
+}

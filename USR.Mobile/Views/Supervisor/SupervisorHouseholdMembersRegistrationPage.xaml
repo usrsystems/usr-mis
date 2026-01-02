@@ -1,0 +1,1072 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="USR.Mobile.Views.Supervisor.SupervisorHouseholdMembersRegistrationPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:resource="clr-namespace:USR.Mobile.Translations"
+    xmlns:sf="http://schemas.syncfusion.com/maui/toolkit"
+    xmlns:m="clr-namespace:USR.Mobile.Database"
+    Title="{x:Static resource:AppResources.HouseholdMemberRegistration}">
+    <ContentPage.Content>
+        <ScrollView>
+            <VerticalStackLayout Margin="8,0,0,8" Spacing="15">
+                <ActivityIndicator Margin="5" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" 
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                HeightRequest="30"  
+                Scale="2.0" />
+                <Label Style="{StaticResource SubtitleStyle}" Text="{x:Static resource:AppResources.Section2AHouseholdRoster}" />
+
+                <VerticalStackLayout Margin="0" Padding="0" IsVisible="{Binding IsOver12}">
+                    <Label
+                 Margin="5,0,0,5"
+                Style="{StaticResource BolHalfMediumStyle}"
+                Text="{x:Static resource:AppResources.SupMemberConsentNoteFingerPrint}" />
+
+                    <Label
+                Margin="10,0,0,10"
+                FlexLayout.AlignSelf="Stretch"
+                Style="{StaticResource BolHalfMediumStyle}"
+                Text="{Binding SelectedMemberFingerprintConsentNote.Description}"
+                TextColor="{StaticResource SomaliaBlue}" />
+
+                    <Label
+                Margin="5,0,0,5"
+                Style="{StaticResource BolHalfMediumStyle}"
+                Text="{x:Static resource:AppResources.SupConsentNoteFacial}" />
+
+                    <Label
+                 Margin="10,0,0,10"
+                 FlexLayout.AlignSelf="Stretch"
+                 Style="{StaticResource BolHalfMediumStyle}"
+                 Text="{Binding SelectedMemberFacialConsentNote.Description}"
+                 TextColor="{StaticResource SomaliaBlue}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Margin="0" Padding="0" IsVisible="{Binding IsMemberNotConsented}">
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.NotConsentingReasons}" />
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedMemberConsentReasons.Description}"
+                    TextColor="{StaticResource SomaliaBlue}" />
+                </VerticalStackLayout>
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.MemberTypeofIdenitification}" />
+
+                <Label
+                    x:Name="IdentityTypeId"
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedIdenityType.Description,Mode=TwoWay}"
+                    TextColor="{StaticResource SomaliaBlue}" />
+
+                <VerticalStackLayout IsVisible="{Binding IsNationalIdType}"   > 
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.MemberNationalIdNumber}" />
+                    <Label
+                    x:Name="IdenityNumber"
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding Member.IdentityNumber,Mode=TwoWay}"
+                    TextColor="{StaticResource SomaliaBlue}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout IsVisible="{Binding IsPassportNoType}"   >
+                    <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.MemberPassportNumber}" />
+                    <Label
+                    x:Name="MemberPassportNumber"
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding Member.IdentityNumber,Mode=TwoWay}"
+                    TextColor="{StaticResource SomaliaBlue}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout IsVisible="{Binding IsDrivingLicenseType}">
+                    <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.MemberDriversLicense}" />
+                    <Label
+                     x:Name="MemberDriversLicense"
+                     Margin="10,0,0,10"
+                     FlexLayout.AlignSelf="Stretch"
+                     Style="{StaticResource BolHalfMediumStyle}"
+                     Text="{Binding Member.IdentityNumber,Mode=TwoWay}"
+                     TextColor="{StaticResource SomaliaBlue}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout IsVisible="{Binding IsBirthCertificateType}">
+                    <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.MemberBirthCertificateNumber}" />
+                    <Label
+                      x:Name="MemberBirthCertificateNumber"
+                      Margin="10,0,0,10"
+                      FlexLayout.AlignSelf="Stretch"
+                      Style="{StaticResource BolHalfMediumStyle}"
+                      Text="{Binding Member.IdentityNumber,Mode=TwoWay}"
+                      TextColor="{StaticResource SomaliaBlue}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout IsVisible="{Binding IsNationalIdCertificateType}">
+                    <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.NationalIdCertificate}" />
+                    <Label
+                    x:Name="NationalIdCertificate"
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding Member.IdentityNumber,Mode=TwoWay}"
+                    TextColor="{StaticResource SomaliaBlue}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout IsVisible="{Binding ICCHasPhoto}" Margin="0" Padding="0">
+                    <Label
+                    Margin="10"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.SupMemberIdentityPhoto}" />
+                    <Image
+                    x:Name="PhotoICC"
+                    Margin="10"
+                    Aspect="AspectFill"
+                    HeightRequest="350"
+                    IsVisible="{Binding ICCHasPhoto}"
+                    Source="{Binding IdentificationImagePath,Mode=TwoWay}"/>
+                </VerticalStackLayout>
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.RostaFirstName}" />
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding Member.FirstName,Mode=TwoWay}"
+                    TextColor="{StaticResource SomaliaBlue}" />
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.RostaSecondName}" />
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding Member.MiddleName,Mode=TwoWay}"
+                    TextColor="{StaticResource SomaliaBlue}" />
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.RostaThirdName}" />
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding Member.LastName,Mode=TwoWay}"
+                    TextColor="{StaticResource SomaliaBlue}" />
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.RostaFourthName}" />
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding Member.OtherNames,Mode=TwoWay}"
+                    TextColor="{StaticResource SomaliaBlue}" />
+
+
+                <Label
+                 Margin="5,0,0,5"
+                 Style="{StaticResource BolHalfMediumStyle}"
+                 Text="{x:Static resource:AppResources.MemberPhoneNumber}" />
+                <Label
+                 Margin="10,0,0,10"
+                 FlexLayout.AlignSelf="Stretch"
+                 Style="{StaticResource BolHalfMediumStyle}"
+                 Text="{Binding Member.PhoneNumber,Mode=TwoWay}"
+                 TextColor="{StaticResource SomaliaBlue}" />
+
+                <Label
+                Margin="5,0,0,5"
+                Style="{StaticResource BolHalfMediumStyle}"
+                Text="{x:Static resource:AppResources.IsMotherResident}" />
+                <Label
+                Margin="10,0,0,10"
+                FlexLayout.AlignSelf="Stretch"
+                Style="{StaticResource BolHalfMediumStyle}"
+                Text="{Binding SelectedIsMotherResident.Description}"
+                TextColor="{StaticResource SomaliaBlue}" />
+
+                <VerticalStackLayout
+                     Margin="5,0,0,0"
+                     Padding="0"
+                     IsVisible="{Binding IsMotherNotResident}"
+                     Spacing="15">
+                    <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.MemberMotherFirstName}" />
+                    <Label
+                        Margin="0,0,0,0"
+                        FlexLayout.AlignSelf="Stretch"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{Binding Member.MotherFirstName,Mode=TwoWay}"
+                        TextColor="{StaticResource SomaliaBlue}" />
+                    <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.MemberMotherMiddleName}" />
+                    <Label
+                        Margin="0,0,0,0"
+                        FlexLayout.AlignSelf="Stretch"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{Binding Member.MotherMiddleName,Mode=TwoWay}"
+                        TextColor="{StaticResource SomaliaBlue}" />
+                    <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.MemberMotherLastName}" />
+                    <Label
+                        Margin="0,0,0,0"
+                        FlexLayout.AlignSelf="Stretch"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{Binding Member.MotherLastName,Mode=TwoWay}"
+                        TextColor="{StaticResource SomaliaBlue}" />
+
+                    <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.MemberMotherFourthName}" />
+                    <Label
+                        Margin="0,0,0,0"
+                        FlexLayout.AlignSelf="Stretch"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{Binding Member.MotherOtherNames,Mode=TwoWay}"
+                        TextColor="{StaticResource SomaliaBlue}" />
+                </VerticalStackLayout>
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.IsFatherResident}" />
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedIsFatherResident.Description}"
+                    TextColor="{StaticResource SomaliaBlue}" />
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.MemberGender}" />
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedGender.Description}"
+                    TextColor="{StaticResource SomaliaBlue}" />
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.ExactDateofBirth}" />
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedIsExactBirthDate.Description}"
+                    TextColor="{StaticResource SomaliaBlue}" />
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.DateofBirth}" />
+                <Label
+                    x:Name="DateOfBirth"
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Text="{Binding DateOfBirth,Mode=TwoWay}"
+                    TextColor="{StaticResource SomaliaBlue}" />
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.AgeInYears}" />
+
+                <Label
+                    x:Name="AgeInYears"
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Text="{Binding Member.AgeInYears,Mode=TwoWay}"
+                    TextColor="{StaticResource SomaliaBlue}" />
+
+
+                <VerticalStackLayout IsVisible="{Binding IsNotExactDateOfBirth}">
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.MonthofBirth}" />
+
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedMonthofBirth.Description}"
+                    TextColor="{StaticResource SomaliaBlue}" />
+
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.AgeinMonths}" />
+                    <Label
+                    x:Name="AgeinMonths"
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Text="{Binding Member.AgeInMonths,Mode=TwoWay}"
+                    TextColor="{StaticResource SomaliaBlue}" />
+                </VerticalStackLayout>
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.MemberRelationship}" />
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedRelationship.Description}"
+                    TextColor="{StaticResource SomaliaBlue}" />
+
+
+                <VerticalStackLayout
+                    Margin="8,0,0,8"
+                    Padding="0"
+                    IsVisible="{Binding HasOtherRelationship}"
+                    Spacing="15">
+                    <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.MemberOtherRelationship}" />
+                    <Label
+                        Margin="0,0,0,0"
+                        FlexLayout.AlignSelf="Stretch"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{Binding Member.RelationshipOther,Mode=TwoWay}"
+                        TextColor="{StaticResource SomaliaBlue}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout IsVisible="{Binding IsOver12}">
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.MaritalStatus}" />
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedMaritalStatus.Description}"
+                    TextColor="{StaticResource SomaliaBlue}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout
+                    Margin="8,0,0,8"
+                    Padding="0"
+                    IsVisible="{Binding IsPreganantWoman}"
+                    Spacing="15">
+                    <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.IsPregnantMother}" />
+
+                    <Label
+                        Margin="10,0,0,10"
+                        FlexLayout.AlignSelf="Stretch"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{Binding SelectedPregnant.Description}"
+                        TextColor="{StaticResource SomaliaBlue}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout  Spacing="10" IsVisible="{Binding Is10AndOver}">
+                    <Label Style="{StaticResource SubtitleStyle}" Text="{x:Static resource:AppResources.Education}" />
+
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.MemberCanRead}" />
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedMemberCanRead.Description}"
+                    TextColor="{StaticResource SomaliaBlue}" />
+
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.MemberCanWrite}" />
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedMemberWrite.Description}"
+                    TextColor="{StaticResource SomaliaBlue}" />
+
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.IsAttendingSchool}" />
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedIsAttendingSchool.Description}"
+                    TextColor="{StaticResource SomaliaBlue}" />
+
+                    <VerticalStackLayout
+                    Margin="0"
+                    Padding="0"
+                    IsVisible="{Binding IsAttendingSchool}">
+                        <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.CurrentSchoolLevel}" />
+
+                        <Label
+                        Margin="10,0,0,10"
+                        FlexLayout.AlignSelf="Stretch"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{Binding SelectedCurrentSchoolLevel.Description}"
+                        TextColor="{StaticResource SomaliaBlue}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout
+                    Margin="0"
+                    Padding="0"
+                    IsVisible="{Binding IsEverAttendedchool}">
+                        <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.HasAttendedSchool}" />
+                        <Label
+                        Margin="10,0,0,10"
+                        FlexLayout.AlignSelf="Stretch"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{Binding SelectedAttendedSchool.Description}"
+                        TextColor="{StaticResource SomaliaBlue}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout
+                    Margin="0"
+                    Padding="0"
+                    IsVisible="{Binding IsHighestEducationalLevel}">
+                        <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.HighSchoolLevelId}" />
+                        <Label
+                        Margin="10,0,0,10"
+                        FlexLayout.AlignSelf="Stretch"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{Binding SelectedHighestAttendedSchoolLevel.Description}"
+                        TextColor="{StaticResource SomaliaBlue}" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <Label Style="{StaticResource SubtitleStyle}" Text="{x:Static resource:AppResources.HealthNutritionDisability}" />
+
+                <VerticalStackLayout
+                    Spacing="10"
+                    IsVisible="{Binding IsNotOver5}">
+                    <Label Style="{StaticResource SubtitleStyle2}" Text="{x:Static resource:AppResources.ChildrenPregnantWomen}" />
+
+                    <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.ReceivedVaccine}" />
+                    <Label
+                        Margin="10,0,0,10"
+                        FlexLayout.AlignSelf="Stretch"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{Binding SelectedhasReceivedVaccine.Description}"
+                        TextColor="{StaticResource SomaliaBlue}" />
+                </VerticalStackLayout>
+
+                <Label 
+                 Text="{x:Static resource:AppResources.TypeOfDisability}"
+                 Style="{StaticResource BolHalfMediumStyle}"
+                 Margin="5,0,0,5"/>
+                <ListView
+                x:Name="disabilitiesTypes"
+                HeightRequest="300"
+                ItemsSource="{Binding LoadedTypesOfDisability}"
+                 HasUnevenRows="True">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <ViewCell>
+                                <Grid ColumnSpacing="4">
+                                    <Grid.ColumnDefinitions >
+                                        <ColumnDefinition Width="*"  />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <VerticalStackLayout Padding="5" Grid.Column="0">
+                                        <Label Margin="0,3,0,3"  
+                                         HeightRequest="100" 
+                                         HorizontalOptions="StartAndExpand" 
+                                         TextColor="Black"
+                                         LineBreakMode="WordWrap"
+                                         Text="{Binding Item.Description}" />
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout 
+                                       VerticalOptions="EndAndExpand" 
+                                        Padding="1" 
+                                        Grid.Column="1">
+                                        <sf:SfTextInputLayout
+                                            Hint="Tap Here"
+                                            HeightRequest="60">
+                                            <Switch Margin="6,4,0,6"  
+                                             OnColor="Orange" 
+                                             IsEnabled="False"
+                                             WidthRequest="100" 
+                                             HeightRequest="100" 
+                                             HorizontalOptions="FillAndExpand"  
+                                             IsToggled="{Binding IsSelected}" />
+                                        </sf:SfTextInputLayout>
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </ViewCell>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.HasChronicillness}" />
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedHasChronicillness.Description}"
+                    TextColor="{StaticResource SomaliaBlue}" />
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.HasHealthInsurance}" />
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedHasHealthInsurance.Description}"
+                    TextColor="{StaticResource SomaliaBlue}" />
+
+                <VerticalStackLayout  Spacing="10" IsVisible="{Binding Is10AndOver}">
+
+                    <Label Style="{StaticResource SubtitleStyle}" Text="{x:Static resource:AppResources.Employment}" />
+
+                    <Label
+                      Margin="5,0,0,5"
+                      Style="{StaticResource BolHalfMediumStyle}"
+                      Text="{x:Static resource:AppResources.HasWorkedForPaySupervisor}" />
+                    <Label
+                      Margin="10,0,0,10"
+                      FlexLayout.AlignSelf="Stretch"
+                      Style="{StaticResource BolHalfMediumStyle}"
+                      Text="{Binding SelectedWorkedInMonth.Description}"
+                      TextColor="{StaticResource SomaliaBlue}" />
+
+                    <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.HasWorkedInMonthSupervisor}" />
+                    <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedJobSearching.Description}"
+                    TextColor="{StaticResource SomaliaBlue}" />
+
+                    <VerticalStackLayout
+                    Margin="0"
+                    Padding="0"
+                    IsVisible="{Binding HasWorked30Days}">
+                        <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.MonthMainActivitySupervisor}" />
+                        <Label
+                        Margin="10,0,0,10"
+                        FlexLayout.AlignSelf="Stretch"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{Binding SelectedMonthActivity.Description}"
+                        TextColor="{StaticResource SomaliaBlue}" />
+                        <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.SectorIdSupervisor}" />
+                        <Label
+                        Margin="10,0,0,10"
+                        FlexLayout.AlignSelf="Stretch"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{Binding SelectedSector.Description}"
+                        TextColor="{StaticResource SomaliaBlue}" />
+                    </VerticalStackLayout>
+
+
+                    <VerticalStackLayout  IsVisible="{Binding IsAgricultureActivity}">
+                        <Label Text="{x:Static resource:AppResources.AgricultureactivitySupervisor}" Style="{StaticResource BolHalfMediumStyle}"/>
+                        <Label
+                     Margin="10,0,0,10"
+                     FlexLayout.AlignSelf="Stretch"
+                     Style="{StaticResource BolHalfMediumStyle}"
+                     Text="{Binding SelectedAgriculturalActivity.Description}"
+                     TextColor="{StaticResource SomaliaBlue}" />
+
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout IsVisible="{Binding IsAgricultureActivity}">
+                        <Label 
+                    Text="{x:Static resource:AppResources.WorkedinHouseholdActivitiesSupervisor}"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Margin="5,0,0,5"/>
+                        <Label
+                        Margin="10,0,0,10"
+                        FlexLayout.AlignSelf="Stretch"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{Binding SelectedOwnActivities.Description}"
+                        TextColor="{StaticResource SomaliaBlue}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout
+                    Margin="0"
+                    Padding="0"
+                    IsVisible="{Binding NotWorked30Days}">
+                        <Label
+                        Margin="5,0,0,5"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{x:Static resource:AppResources.IsJobSearchingSupervisor}" />
+
+                        <Label
+                        Margin="10,0,0,10"
+                        FlexLayout.AlignSelf="Stretch"
+                        Style="{StaticResource BolHalfMediumStyle}"
+                        Text="{Binding SelectedJobSearching.Description}"
+                        TextColor="{StaticResource SomaliaBlue}" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+                <VerticalStackLayout Margin="0" Padding="0"  IsVisible="{Binding IsOver12}">
+                    <VerticalStackLayout IsVisible="{Binding PassportHasPhoto}" Margin="5" Padding="0">
+                        <Label
+                      Margin="5,0,0,5"
+                      Style="{StaticResource BolHalfMediumStyle}"
+                      Text="{x:Static resource:AppResources.MemberPhoto}" />
+                        <Image
+                      Margin="15"
+                      Aspect="AspectFill"
+                      HeightRequest="350"
+                      IsVisible="{Binding PassportHasPhoto}"
+                      Source="{Binding PassportPhotoImagePath}"/>
+                        <Label
+                      Margin="15"
+                      FontSize="Small"
+                      HorizontalOptions="Center"
+                      Text="{x:Static resource:AppResources.TapButtonToTakePhoto}"
+                      VerticalOptions="End" />
+                    </VerticalStackLayout>
+                    <AbsoluteLayout HeightRequest="190" WidthRequest="500">
+                        <Label
+             Padding="0"
+             FontAttributes="Bold"
+             FontSize="18"
+             HorizontalTextAlignment="Center"
+             Text="{x:Static resource:AppResources.Righthand}"
+             TextColor="{AppThemeBinding Dark=Black, Light={StaticResource Gray}}"
+             WidthRequest="500" />
+
+                        <Border
+             AbsoluteLayout.LayoutBounds="20, 30, 80, 100"
+             HorizontalOptions="Center"
+             StrokeThickness="4">
+                            <Image
+                 HeightRequest="100"
+                 Source="{Binding RightThumbFingerImagePath}"
+                 WidthRequest="75" />
+                        </Border>
+
+                        <Border
+             AbsoluteLayout.LayoutBounds="120, 30, 80, 100"
+             HorizontalOptions="Center"
+             StrokeThickness="4">
+                            <Image
+                 HeightRequest="100"
+                 Source="{Binding RightIndexFingerImagePath}"
+                 WidthRequest="75" />
+                        </Border>
+                        <Border
+             AbsoluteLayout.LayoutBounds="220, 30, 80, 100"
+             HorizontalOptions="Center"
+             StrokeThickness="4">
+                            <Image
+                 HeightRequest="100"
+                 Source="{Binding RightMiddleFingerImagePath}"
+                 WidthRequest="75" />
+                        </Border>
+                        <Border
+             AbsoluteLayout.LayoutBounds="320, 30, 80, 100"
+             HorizontalOptions="Center"
+             StrokeThickness="4">
+                            <Image
+                 HeightRequest="100"
+                 Source="{Binding RightRingFingerImagePath}"
+                 WidthRequest="75" />
+                        </Border>
+                        <Border
+             AbsoluteLayout.LayoutBounds="420, 30, 80, 100"
+             HorizontalOptions="Center"
+             StrokeThickness="4">
+                            <Image
+                 HeightRequest="100"
+                 Source="{Binding RightPinkyFingerImagePath}"
+                 WidthRequest="75" />
+                        </Border>
+
+                    </AbsoluteLayout>
+
+                    <AbsoluteLayout
+         BackgroundColor="Transparent"
+         HeightRequest="500"
+         WidthRequest="500">
+
+                        <Image
+                 AbsoluteLayout.LayoutBounds="0, 0, 1, 1"
+                 AbsoluteLayout.LayoutFlags="All"
+                 Aspect="AspectFit"
+                 Source="right_hand.svg" />
+                        <Button
+                         AbsoluteLayout.LayoutBounds="60, 245, 45, 45"
+                         AbsoluteLayout.LayoutFlags="None"
+                         CornerRadius="20"
+                         FontSize="20"
+                         Text="1" >
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                                    <Style.Triggers>
+                                        <DataTrigger TargetType="Button" Binding="{Binding IsRemoveRightThumbEnabled }" Value="True">
+                                            <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+
+
+                        <Button
+             AbsoluteLayout.LayoutBounds="165, 75, 45, 45"
+             AbsoluteLayout.LayoutFlags="None"
+             BackgroundColor="{StaticResource Gray300}"
+             CornerRadius="20"
+             FontSize="20"
+             Text="2">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                                    <Style.Triggers>
+                                        <DataTrigger TargetType="Button" Binding="{Binding IsRemoveRightIndexEnabled }" Value="True">
+                                            <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+
+
+                        <Button
+             AbsoluteLayout.LayoutBounds="255,35, 45, 45"
+             AbsoluteLayout.LayoutFlags="None"
+             BackgroundColor="{StaticResource Gray300}"
+             CornerRadius="20"
+              FontSize="20"
+             Text="3">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                                    <Style.Triggers>
+                                        <DataTrigger TargetType="Button" Binding="{Binding IsRemoveRightMiddleEnabled }" Value="True">
+                                            <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+
+
+                        <Button
+             AbsoluteLayout.LayoutBounds="325,75, 45, 45"
+             AbsoluteLayout.LayoutFlags="None"
+             BackgroundColor="{StaticResource Gray300}"
+             CornerRadius="20"
+             FontSize="20"
+             Text="4">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                                    <Style.Triggers>
+                                        <DataTrigger TargetType="Button" Binding="{Binding IsRemoveRightRingEnabled }" Value="True">
+                                            <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+
+
+                        <Button
+             AbsoluteLayout.LayoutBounds="398, 160, 45, 45"
+             AbsoluteLayout.LayoutFlags="None"
+             BackgroundColor="{StaticResource Gray300}"
+             CornerRadius="20"
+             FontSize="20"
+             Text="5">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                                    <Style.Triggers>
+                                        <DataTrigger TargetType="Button" Binding="{Binding IsRemoveRightRingEnabled }" Value="True">
+                                            <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                    </AbsoluteLayout>
+
+                    <AbsoluteLayout HeightRequest="190" WidthRequest="500">
+                        <Label
+             Padding="0"
+             FontAttributes="Bold"
+             FontSize="18"
+             HorizontalTextAlignment="Center"
+             Text="{x:Static resource:AppResources.Lefthand}"
+             TextColor="{AppThemeBinding Dark=Black,  Light={StaticResource Gray}}"
+             WidthRequest="500" />
+                        <Border
+             AbsoluteLayout.LayoutBounds="20, 30, 80, 100"
+             HorizontalOptions="Center"
+             StrokeThickness="4">
+                            <Image
+                 HeightRequest="100"
+                 Source="{Binding LeftPinkyFingerImagePath}"
+                 WidthRequest="75" />
+                        </Border>
+                        <Border
+             AbsoluteLayout.LayoutBounds="120, 30, 80, 100"
+             HorizontalOptions="Center"
+             StrokeThickness="4">
+                            <Image
+                 HeightRequest="100"
+                 Source="{Binding LeftRingFingerImagePath}"
+                 WidthRequest="75" />
+                        </Border>
+                        <Border
+             AbsoluteLayout.LayoutBounds="220, 30, 80, 100"
+             HorizontalOptions="Center"
+             StrokeThickness="4">
+                            <Image
+                 HeightRequest="100"
+                 Source="{Binding LeftMiddleFingerImagePath}"
+                 WidthRequest="75" />
+                        </Border>
+                        <Border
+             AbsoluteLayout.LayoutBounds="320, 30, 60, 100"
+             HorizontalOptions="Center"
+             StrokeThickness="4">
+                            <Image
+                 HeightRequest="100"
+                 Source="{Binding LeftIndexFingerImagePath}"
+                 WidthRequest="75" />
+                        </Border>
+                        <Border
+             AbsoluteLayout.LayoutBounds="420, 30, 60, 100"
+             HorizontalOptions="Center"
+             StrokeThickness="4">
+                            <Image
+                 HeightRequest="100"
+                 Source="{Binding LeftThumbFingerImagePath}"
+                 WidthRequest="75" />
+                        </Border>
+                    </AbsoluteLayout>
+
+                    <AbsoluteLayout
+             BackgroundColor="Transparent"
+             HeightRequest="500"
+             WidthRequest="500">
+
+                        <Image
+             AbsoluteLayout.LayoutBounds="0, 0, 1, 1"
+             AbsoluteLayout.LayoutFlags="All"
+             Aspect="AspectFit"
+             Source="left_hand.svg" />
+                        <Button
+             AbsoluteLayout.LayoutBounds="395, 240, 45, 45"
+             AbsoluteLayout.LayoutFlags="None"
+             BackgroundColor="{StaticResource Gray300}"
+             CornerRadius="20"
+             FontSize="20"
+             Text="1">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                                    <Style.Triggers>
+                                        <DataTrigger TargetType="Button"  Binding="{Binding IsRemoveLeftThumbEnabled }" Value="True">
+                                            <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+
+                        <Button
+             AbsoluteLayout.LayoutBounds="295, 70, 45, 45"
+             AbsoluteLayout.LayoutFlags="None"
+             BackgroundColor="{StaticResource Gray300}"
+             CornerRadius="20"
+             FontSize="20"
+             Text="2">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                                    <Style.Triggers>
+                                        <DataTrigger TargetType="Button"  Binding="{Binding IsRemoveLeftIndexEnabled }" Value="True">
+                                            <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+
+
+                        <Button
+             AbsoluteLayout.LayoutBounds="202,30, 45, 45"
+             AbsoluteLayout.LayoutFlags="None"
+             BackgroundColor="{StaticResource Gray300}"
+             CornerRadius="20"
+             FontSize="20"
+             Text="3">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                                    <Style.Triggers>
+                                        <DataTrigger TargetType="Button"  Binding="{Binding IsRemoveLeftMiddleEnabled }" Value="True">
+                                            <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+
+                        <Button
+                     AbsoluteLayout.LayoutBounds="130,75, 45, 45"
+                     AbsoluteLayout.LayoutFlags="None"
+                     BackgroundColor="{StaticResource Gray300}"
+                     CornerRadius="20"
+                     FontSize="20"
+                     Text="4">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                                    <Style.Triggers>
+                                        <DataTrigger TargetType="Button"  Binding="{Binding IsRemoveLeftRingEnabled }" Value="True">
+                                            <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+
+                        <Button
+                         AbsoluteLayout.LayoutBounds="60, 160, 45, 45"
+                         AbsoluteLayout.LayoutFlags="None"
+                         BackgroundColor="{StaticResource Gray300}"
+                         CornerRadius="20"
+                         FontSize="20"
+                         Text="5">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Gray300}" />
+                                    <Style.Triggers>
+                                        <DataTrigger TargetType="Button"  Binding="{Binding IsRemoveLeftPinkyEnabled }" Value="True">
+                                            <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen }" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                    </AbsoluteLayout>
+                    <VerticalStackLayout Margin="10">
+                        <Label 
+                          Text="{x:Static resource:AppResources.MissingFingerPrints}"
+                          Margin="5,0,0,5"
+                          Style="{StaticResource BolHalfMediumStyle}"/>
+                        <ListView
+                         Margin="0,5,0,0"
+                         x:Name="MissingFingerintsReasons"
+                         HeightRequest="400"
+                         ItemsSource="{Binding LoadedMissingFingerReasons}">
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <ViewCell>
+                                        <VerticalStackLayout HeightRequest="50"  Margin="0,10">
+                                            <Grid ColumnSpacing="8" RowSpacing="10">
+                                                <Grid.ColumnDefinitions >
+                                                    <ColumnDefinition Width="*"   />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <VerticalStackLayout HeightRequest="60" Grid.Column="0">
+                                                    <Label Style="{StaticResource BolHalfMediumStyle}"
+                                                  Margin="0,3,0,3" 
+                                                  HorizontalOptions="Fill"
+                                                  LineBreakMode="WordWrap"
+                                                  TextColor="Black"
+                                                  Text="{Binding Item.Description}" />
+                                                </VerticalStackLayout>
+                                                <VerticalStackLayout VerticalOptions="End" Grid.Column="1">
+                                                    <sf:SfTextInputLayout  Hint="Tap Here"  InputViewPadding="8,5,0,5" HeightRequest="52">
+                                                        <Switch Margin="6,4,0,6"  
+                                                        OnColor="Orange" 
+                                                        WidthRequest="100" 
+                                                        HeightRequest="100" 
+                                                        IsEnabled="False"
+                                                        IsToggled="{Binding IsSelected}" />
+                                                    </sf:SfTextInputLayout>
+                                                </VerticalStackLayout>
+                                            </Grid>
+                                        </VerticalStackLayout>
+                                    </ViewCell>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

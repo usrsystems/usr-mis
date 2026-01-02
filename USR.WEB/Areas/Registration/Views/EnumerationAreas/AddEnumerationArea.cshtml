@@ -1,0 +1,221 @@
+﻿@model USR.ViewModels.Registration.AddRegistrationPlanEnumerationAreas
+@{
+    Layout = "_LayoutPopupBig";
+    ViewBag.Title = "Add Enumeration Area";
+    ViewBag.Subtitle = $"Registration Plan: {Model.RegistrationPlanDistrict.RegistrationPlanState.RegistrationPlan.Name}, District: {Model.RegistrationPlanDistrict.District.Name}";
+}
+
+
+    <div class="card">
+        <div class="card-body">
+            <form asp-route-id="@Model.RegistrationPlanDistrict.Id" method="post">
+                <div asp-validation-summary="All" class="text-danger"></div>
+                <div class="row row-cols-1 row-cols-md-3">
+                    <div class="col form-group">
+                        <label asp-for="ClusterCommunityIds" class="control-label"></label>
+                        <span class="text-red font-bold">*</span>
+                        <select asp-for="ClusterCommunityIds" multiple class="form-control form-select multiple" asp-items="ViewBag.ClusterCommunityIds"></select>
+                        <span asp-validation-for="ClusterCommunityIds" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col">
+                        <label asp-for="Name" class="control-label"></label>
+                        <span class="text-red font-bold">*</span>
+                        <input asp-for="Name" class="form-control" required />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col">
+                        <label asp-for="EstimatedPopulation" class="control-label"></label>
+                        <span class="text-red font-bold">*</span>
+                        <input asp-for="EstimatedPopulation" required class="form-control required" min="1" />
+                        <span asp-validation-for="EstimatedPopulation" class="text-danger"></span>
+                    </div>
+                    @* <div class="form-group col">
+                        <label asp-for="ProposedNoOfQATeams" class="control-label"></label>
+                        <span class="text-red font-bold">*</span>
+                        <input asp-for="ProposedNoOfQATeams" required class="form-control required" min="1" />
+                        <span asp-validation-for="ProposedNoOfQATeams" class="text-danger"></span>
+                    </div> *@
+                    <div class="form-group col required">
+                        <label asp-for="StartDate" class="control-label"></label>
+                        <span class="text-red font-bold">*</span>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fa-regular fa-calendar"></i>
+                            </span>
+                            <input type="text" asp-for="StartDate" autocomplete="off" class="form-control required no-typing date-future" />
+                        </div>
+                        <span asp-validation-for="StartDate" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col required">
+                        <label asp-for="EndDate" class="control-label"></label>
+                        <span class="text-red font-bold">*</span>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fa-regular fa-calendar"></i>
+                            </span>
+                            <input type="text" asp-for="EndDate" autocomplete="off" class="form-control required no-typing date-future" />
+                        </div>
+                        <span asp-validation-for="EndDate" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col">
+                        <label asp-for="ProposedNoOfDataCollectionTeams" class="control-label"></label>
+                        <span class="text-red font-bold">*</span>
+                        <input asp-for="ProposedNoOfDataCollectionTeams" required class="form-control required" min="1" />
+                        <span asp-validation-for="ProposedNoOfDataCollectionTeams" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group col required">
+                        <label asp-for="OutreachStartDate" class="control-label"></label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fa-regular fa-calendar"></i>
+                            </span>
+                            <input type="text" asp-for="OutreachStartDate" autocomplete="off" class="form-control required no-typing date-picker date-future" />
+                        </div>
+                        <span asp-validation-for="OutreachStartDate" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col required">
+                        <label asp-for="OutreachEndDate" class="control-label"></label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fa-regular fa-calendar"></i>
+                            </span>
+                            <input type="text" asp-for="OutreachEndDate" autocomplete="off" class="form-control required no-typing date-picker date-future" />
+                        </div>
+                        <span asp-validation-for="OutreachEndDate" class="text-danger"></span>
+                    </div>
+                    @* <div class="form-group col">
+                        <label asp-for="SecurityStatusId" class="control-label"></label>
+                        <select asp-for="SecurityStatusId" class="form-control form-select required" asp-items="ViewBag.SecurityStatusId">
+                            <option value="">None Selected</option>
+                        </select>
+                        <span asp-validation-for="SecurityStatusId" class="text-danger"></span>
+                    </div> *@
+                    
+
+                    <input type="number" id="MultipleCommunityEACount" value="@ViewBag.MultipleCommunityEACount" hidden disabled />
+                </div>
+                <div class="form-group">
+                    <label class="control-label">Plan Suggestions</label>
+                    <input type="text" id="Suggestions" value="Proposed teams (--) for (--) working days" class="form-control text-secondary fw-medium" readonly style="background-color: #f8f9fa; cursor: not-allowed;" />
+                </div>
+                <div class="d-flex justify-content-between align-items-center" style="width: 100%;">
+                    <a asp-action="Index" asp-route-id="@Model.RegistrationPlanDistrict.Id" class="btn btn-default btn-white">
+                        <i class="fa fa-step-backward"></i> Back to Enumeration Areas
+                    </a>
+                    <button type="submit" id="buttonSave" class="btn btn-primary fs-7 lh-20">
+                        <i class="fa fa-paper-plane"></i>
+                        Save
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+@section scripts {
+
+    <script type="text/javascript" src="~/js/bootstrap-multiselect.js"></script>
+    <link rel="stylesheet" href="~/css/bootstrap-multiselect.css" type="text/css" />
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $communityIdsSelect = $("#ClusterCommunityIds");
+            $EACount = $("#MultipleCommunityEACount");
+            $communityIdsSelect.on("change", function () {
+                const selectedIds = $communityIdsSelect.val() || []; // Array of selected IDs
+                if ($communityIdsSelect.val().length > 0) {
+                    if ($communityIdsSelect.val().length > 1) {
+                        const selectedOptions = [];
+                        $communityIdsSelect.find("option:selected").each((item, element) => { selectedOptions.push(element.text) });
+                        $("#Name").val(`Enumeration Area ${(Number($EACount.val()) + 1)} (${selectedOptions.join(", ")})`);
+                    }
+                    
+
+                    // Get total population for multiple selections
+                    getTotalPopulation(selectedIds, function(totalPopulation) {
+                        $("#EstimatedPopulation").val(Math.ceil(totalPopulation/6));
+                    });
+
+                } else {
+                    $("#Name").val("");
+                    $("#EstimatedPopulation").val(0);
+                }
+            });
+
+            function getCommunityPopulation(communityId, callback) {
+                $.ajax({
+                    url: "/data/GetCommunitiesHouseholds/" + communityId,
+                    dataType: "json",
+                    success: function (json) {
+                        callback(json.communitypopulation || 0);
+                    },
+                    error: function (xhr, status, error) {
+                        console.log("Error fetching community population:", error);
+                        callback(0);
+                    }
+                });
+            }
+
+            function getTotalPopulation(communityIds, callback) {
+                const populationRequests = communityIds.map(id => {
+                    return new Promise(resolve => {
+                        getCommunityPopulation(id, resolve);
+                    });
+                });
+
+                Promise.all(populationRequests)
+                    .then(populations => {
+                        const total = populations.reduce((sum, population) => sum + population, 0);
+                        callback(total);
+                    })
+                    .catch(error => {
+                        console.error("Error calculating total population:", error);
+                        callback(0);
+                    });
+            }
+
+            function getSomaliaWorkingDays(startDateString, endDateString) {
+              const startDate = new Date(startDateString);
+              const endDate = new Date(endDateString);
+              let workingDaysCount = 0;
+              startDate.setHours(0, 0, 0, 0);
+              endDate.setHours(0, 0, 0, 0);
+              let currentDate = new Date(startDate);
+              while (currentDate <= endDate) {
+                const dayOfWeek = currentDate.getDay(); // 0 for Sunday, 1 for Monday, ..., 6 for Saturday
+                if (dayOfWeek !== 5) { // Friday
+                  workingDaysCount++;
+                }
+                currentDate.setDate(currentDate.getDate() + 1);
+              }
+
+              return workingDaysCount;
+            }
+            $startDate = $("#StartDate");
+            $endDate = $("#EndDate");
+            $proposedNoOfTeams = $("#ProposedNoOfDataCollectionTeams");
+            $estimatedPopulation = $("#EstimatedPopulation");
+            $suggestions = $("#Suggestions");
+
+            function warnIfNotEnoughResources () {
+                const startDate = $startDate.val();
+                const endDate = $endDate.val();
+                const proposedNoOfTeams = Number($proposedNoOfTeams.val()) || 0;
+                const estimatedPopulation = Number($estimatedPopulation.val()) || 0;
+
+                if (startDate && endDate) {
+                    const workingDays = getSomaliaWorkingDays(startDate, endDate);
+                    const teamsNeeded = Math.ceil(estimatedPopulation / (8 * 8 * workingDays));
+                    $suggestions.val(`Proposed teams (${teamsNeeded}) for (${workingDays}) working days.`);    
+                } else {
+                    $suggestions.val("Proposed teams (--) for (--) working days.");
+                }
+            }
+            warnIfNotEnoughResources();
+            $startDate.on("change", warnIfNotEnoughResources);
+            $endDate.on("change", warnIfNotEnoughResources);
+            $proposedNoOfTeams.on("change", warnIfNotEnoughResources);
+            $estimatedPopulation.on("change", warnIfNotEnoughResources);
+        })
+    </script>
+}

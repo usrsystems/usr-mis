@@ -1,0 +1,66 @@
+﻿@model USR.ViewModels.Registration.RegDashboardViewModel
+<form asp-action="Index" class="form-paginated">
+    <div class="row row-cols-1 row-cols-md-4">
+        <div class="col-sm-3 col-md-3 form-group">
+            <label asp-for="TypeId" class="control-label"></label>
+            <select asp-for="TypeId" class="form-control form-select required" asp-items="ViewBag.TypeId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="TypeId" class="text-danger"></span>
+        </div>
+        <div class="col-sm-3 col-md-3 form-group">
+            <label asp-for="StateId" class="control-label"></label>
+            <select asp-for="StateId" class="form-control form-select get-regions" asp-items="ViewBag.StateId">
+                <option value="">All</option>
+            </select>
+        </div>
+        <div class="col form-group">
+            <label asp-for="RegionId" class="control-label"></label>
+            <select asp-for="RegionId" class="form-control form-select get-districts" asp-items="ViewBag.RegionId">
+                <option value="">All</option>
+            </select>
+        </div>
+        <div class="col form-group">
+            <label asp-for="DistrictId" class="control-label"></label>
+            <select asp-for="DistrictId" class="form-control form-select get-centres" asp-items="ViewBag.DistrictId">
+                <option value="">All</option>
+            </select>
+        </div>
+        <div class="col form-group">
+            <label asp-for="SupervisorId" class="control-label"></label>
+            <select asp-for="SupervisorId" class="form-control filter-list form-select" asp-items="ViewBag.SupervisorId">
+                <option value="">All</option>
+            </select>
+        </div>
+
+        <div class="col form-group">
+            <label asp-for="StartDate" class="control-label"></label>
+            <div class="input-group">
+                <span class="input-group-text">
+                    <i class="fa-regular fa-calendar"></i>
+                </span>
+                <input asp-for="StartDate" type="text" autocomplete="off" class="form-control dob-txt no-typing date-picker" />
+            </div>
+        </div>
+        <div class="col form-group">
+            <label asp-for="EndDate" class="control-label"></label>
+            <div class="input-group">
+                <span class="input-group-text">
+                    <i class="fa-regular fa-calendar"></i>
+                </span>
+                <input asp-for="EndDate" type="text" autocomplete="off" class="form-control dob-txt no-typing date-picker" />
+            </div>
+        </div>
+        <div class="col form-group">
+            <label asp-for="PageSize" class="control-label"></label>
+            <select asp-for="PageSize" class="form-control form-select" asp-items="ViewBag.PageSize">
+            </select>
+        </div>
+        <partial name="Common/_FilterButtons"/>
+    </div>
+
+
+    <input type="hidden" name="Page" id="pagination-page" value="1" />
+</form>
+
+

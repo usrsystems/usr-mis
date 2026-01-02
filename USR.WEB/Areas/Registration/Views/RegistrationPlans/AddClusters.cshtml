@@ -1,0 +1,145 @@
+﻿@model USR.ViewModels.Registration.AddPlanClustersVm
+@{
+    Layout = "_Layout";
+    ViewBag.Title = "Add Registration Plan Clusters";
+    ViewBag.Subtitle = $"Registration Plan: {Model.RegistrationPlan.Name}";
+}
+<div style="min-height:100vh;">
+    <div class="card">
+        <div class="card-body">
+            <form asp-route-id="@Model.RegistrationPlan.Id" method="post">
+                <div asp-validation-summary="All" class="text-danger"></div>
+                <div class="row row-cols-1 row-cols-md-4">
+                    <div class="form-group col required">
+                        <label asp-for="ClusterIds" class="control-label"></label>
+                        <span class="text-red font-bold">*</span>
+                        <select asp-for="ClusterIds" multiple class="form-control form-select multiple" id="options-select" asp-items="ViewBag.ClusterIds"></select>
+                        <span asp-validation-for="ClusterIds" class="text-danger"></span>
+                    </div>
+                </div>
+                <input type="hidden" id="RegistrationPlanId" value="@Model.RegistrationPlan.Id" />
+                <template id="optionTemplate">
+                    <div id="__id__" class="row row-cols-4 align-items-end">
+                        <div class="form-group col required">
+                            <label class="control-label">Cluster</label>
+                            <input type="number" name="Clusters[__index__].Id" value="__id__" autocomplete="off" class="form-control" hidden />
+                            <input type="text" id="state-label-__id__" disabled value="__name__" autocomplete="off" class="form-control disabled" />
+                        </div>
+                        <div class="form-group col required">
+                            <label class="control-label">Start Date</label>
+                            <span class="text-red font-bold">*</span>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fa-regular fa-calendar"></i>
+                                </span>
+                                <input type="date" name="Clusters[__index__].StartDate" value="__startDate__" autocomplete="off" class="form-control required no-typing date-future" required onchange="selectedOptions[__index__].startDate=this.value" />
+                            </div>
+                        </div>
+                        <div class="form-group col required">
+                            <label class="control-label">End Date</label>
+                            <span class="text-red font-bold">*</span>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fa-regular fa-calendar"></i>
+                                </span>
+                                <input type="date" name="Clusters[__index__].EndDate" value="__endDate__" autocomplete="off" class="form-control required no-typing date-future" required onchange="selectedOptions[__index__].endDate=this.value" />
+
+                            </div>
+                        </div>
+                        @* <div class="form-group">
+                            <label class="control-label">Plan Suggestion</label>
+                            <input type="text" name="Clusters[__index__].Households" value="__households__" autocomplete="off" class="form-control disabled" required onchange="selectedOptions[__index__].households=this.value" disabled />
+                         </div> *@
+                    </div>
+                </template>
+                <h6 class="mt-2 mb-0 text-primary">Cluster Timelines</h6>
+                <hr class="mt-0" />
+                <div class="d-flex flex-column gap-2 mb-2" id="options-inputs-container"></div>
+                <div class="d-flex justify-content-between align-items-center " style="width: 100%;">
+                    <a asp-action="Details" asp-route-id="@Model.RegistrationPlan.Id" class="btn btn-default btn-white">
+                        <i class="fa fa-step-backward"></i> Back to Clusters
+                    </a>
+                    <button type="submit" id="buttonSave" class="btn btn-primary fs-7 lh-20">
+                        <i class="fa fa-paper-plane"></i>
+                        Save
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script type="text/javascript">
+        let selectedOptions = []; // Array of { id, name }
+        $(document).ready(function () {
+            $selectElement = $("#options-select");
+            function syncOptionsInputsWithSelect() {
+                $selectElement.find("option").each(function () {
+                    if ($(this).is(":selected")) {
+                        // checked and not in the list add it
+                        if (selectedOptions.find(i => i.id === $(this).val()) === undefined) {
+                            selectedOptions.push({ id: $(this).val(), name: $(this).text() });
+                        }
+                    } else {
+                        // unchecked and in the list
+                        const itemIndex = selectedOptions.findIndex(i => i.id === $(this).val())
+                        if (itemIndex !== -1) {
+                            selectedOptions.splice(itemIndex, 1);
+                        }
+                    }
+                });
+                const $optionsContainer = $("#options-inputs-container");
+                // Rebuild option inputs
+                $optionsContainer.empty();
+                const template = document.getElementById("optionTemplate");
+                for (const [index, item] of selectedOptions.entries()) {
+
+                        $.ajax({
+                            url: "/Data/GetClusterHouseholds/" + item.id, // Adjust this endpoint
+                            dataType: "json",
+                            success: function (json) {
+
+                                let householdsMessage;
+
+                                if (json[0] && json[0].clusterhouseholdpolution > 0) {
+                                    const householdCount = Math.ceil(json[0].clusterhouseholdpolution);
+                                    const daysNeeded = Math.ceil(householdCount / 80);
+                                    const TeamsNeeded = Math.ceil(daysNeeded/35);
+
+                                    const householdsMessage = `Minimum number of teams (${TeamsNeeded}) needed for (${daysNeeded}) days.`;
+                                } else {
+                                    householdsMessage = "No households found";
+                                }
+                                // Find the specific element for this item and update households
+                               
+
+                                $optionsContainer.append(template.content.cloneNode(true).firstElementChild.outerHTML.replace(/__index__/g, index)
+                                    .replace(/__id__/g, item.id)
+                                    .replace(/__name__/g, item.name)
+                                    .replace(/__startDate__/g, item.startDate ?? "")
+                                    .replace(/__endDate__/g, item.endDate ?? "")
+                                    //.replace(/__households__/g, householdsMessage ?? "")
+                                );
+
+                            },
+                            error: function (xhr, ajaxOptions, thrownError) {
+                                console.error("Error loading households for cluster " + item.id + ": " + thrownError);
+                             
+                            }
+                        });
+
+                }
+ 
+                $('.date-future').flatpickr({
+                    format: 'YYYY/MM/DD',
+                    useCurrent: false,
+                    minDate: new Date().toISOString().split('T')[0]
+                })
+            }
+            syncOptionsInputsWithSelect();
+            $selectElement.on("change", syncOptionsInputsWithSelect);
+        });
+    </script>
+}

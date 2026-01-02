@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report ScriptLanguage="CSharp" ReportInfo.Created="07/30/2021 08:01:51" ReportInfo.Modified="07/30/2021 08:05:37" ReportInfo.CreatorVersion="2021.3.0.0">
+  <Styles Name="Gray">
+    <Style Name="Title" Font="Arial, 12pt, style=Bold"/>
+    <Style Name="Header" Fill.Color="Gainsboro" Font="Arial, 10pt, style=Bold"/>
+    <Style Name="Group" Font="Arial, 10pt, style=Bold"/>
+    <Style Name="Data" Font="Arial, 10pt"/>
+    <Style Name="Footer" Fill.Color="Gainsboro" Font="Arial, 10pt"/>
+    <Style Name="EvenRows" Fill.Color="WhiteSmoke" Font="Arial, 10pt"/>
+  </Styles>
+  <Dictionary>
+    <MsSqlDataConnection Name="Connection" ConnectionString="rijcmlqrTxymwatkjPXQR5CWtFr6JOZITNDS9EA0T8/TgV0nclaP2lkHLmWlmpzvH3rp3M+eUwcKHXLOJ6ZkIqmUhlYBUi2qKYgU/eEYPJjgtJuhchdpVyCjNJp+KCwzmeM2dOscW8xi2gsuySu2v+geWMeWc/uuQdtEMxmEdHzNVVYlOscnlVIfxVJIu3hAIUTCLL9JKfhFeZvVVPB1bAPkI7GkA==">
+      <TableDataSource Name="Household" DataType="System.Int32" Enabled="true" TableName="Household">
+        <Column Name="Id" DataType="System.Int32"/>
+        <Column Name="ProgrammeId" DataType="System.Byte"/>
+        <Column Name="RegGroupId" DataType="System.Int32"/>
+        <Column Name="RefId" DataType="System.String"/>
+        <Column Name="Village" DataType="System.String"/>
+        <Column Name="StatusId" DataType="System.Int32"/>
+        <Column Name="CreatedBy" DataType="System.Int32"/>
+        <Column Name="CreatedOn" DataType="System.DateTime"/>
+        <Column Name="ModifiedBy" DataType="System.Int32"/>
+        <Column Name="ModifiedOn" DataType="System.DateTime"/>
+        <Column Name="SourceId" DataType="System.Byte"/>
+        <Column Name="TokenId" DataType="System.Int32"/>
+      </TableDataSource>
+    </MsSqlDataConnection>
+  </Dictionary>
+  <ReportPage Name="Page1" Watermark.Font="Arial, 60pt">
+    <ReportTitleBand Name="ReportTitle1" Width="718.2" Height="37.8">
+      <TextObject Name="Text1" Width="718.2" Height="37.8" Dock="Fill" Text="Household" HorzAlign="Center" VertAlign="Center" Font="Arial, 12pt, style=Bold" Style="Title"/>
+    </ReportTitleBand>
+    <PageHeaderBand Name="PageHeader1" Top="41.8" Width="718.2" Height="28.35">
+      <TextObject Name="Text3" Width="66.15" Height="18.9" Fill.Color="Gainsboro" Text="Id" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text5" Left="66.15" Width="66.15" Height="18.9" Fill.Color="Gainsboro" Text="ProgrammeId" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text7" Left="132.3" Width="66.15" Height="18.9" Fill.Color="Gainsboro" Text="RegGroupId" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text9" Left="198.45" Width="66.15" Height="18.9" Fill.Color="Gainsboro" Text="RefId" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text11" Left="264.6" Width="56.7" Height="18.9" Fill.Color="Gainsboro" Text="Village" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text13" Left="321.3" Width="56.7" Height="18.9" Fill.Color="Gainsboro" Text="StatusId" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text15" Left="378" Width="56.7" Height="18.9" Fill.Color="Gainsboro" Text="CreatedBy" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text17" Left="434.7" Width="56.7" Height="18.9" Fill.Color="Gainsboro" Text="CreatedOn" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text19" Left="491.4" Width="56.7" Height="18.9" Fill.Color="Gainsboro" Text="ModifiedBy" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text21" Left="548.1" Width="56.7" Height="18.9" Fill.Color="Gainsboro" Text="ModifiedOn" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text23" Left="604.8" Width="56.7" Height="18.9" Fill.Color="Gainsboro" Text="SourceId" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text25" Left="661.5" Width="56.7" Height="18.9" Fill.Color="Gainsboro" Text="TokenId" Font="Arial, 10pt, style=Bold" Style="Header"/>
+    </PageHeaderBand>
+    <DataBand Name="Data1" Top="74.15" Width="718.2" Height="18.9" EvenStyle="EvenRows" DataSource="Household">
+      <TextObject Name="Text2" Width="66.15" Height="18.9" Text="[Household.Id]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text4" Left="66.15" Width="66.15" Height="18.9" Text="[Household.ProgrammeId]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text6" Left="132.3" Width="66.15" Height="18.9" Text="[Household.RegGroupId]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text8" Left="198.45" Width="66.15" Height="18.9" Text="[Household.RefId]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text10" Left="264.6" Width="56.7" Height="18.9" Text="[Household.Village]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text12" Left="321.3" Width="56.7" Height="18.9" Text="[Household.StatusId]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text14" Left="378" Width="56.7" Height="18.9" Text="[Household.CreatedBy]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text16" Left="434.7" Width="56.7" Height="18.9" Text="[Household.CreatedOn]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text18" Left="491.4" Width="56.7" Height="18.9" Text="[Household.ModifiedBy]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text20" Left="548.1" Width="56.7" Height="18.9" Text="[Household.ModifiedOn]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text22" Left="604.8" Width="56.7" Height="18.9" Text="[Household.SourceId]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text24" Left="661.5" Width="56.7" Height="18.9" Text="[Household.TokenId]" Font="Arial, 10pt" Style="Data"/>
+    </DataBand>
+    <PageFooterBand Name="PageFooter1" Top="97.05" Width="718.2" Height="18.9">
+      <TextObject Name="Text26" Width="718.2" Height="18.9" Dock="Fill" Fill.Color="Gainsboro" Text="[PageN]" HorzAlign="Right" Font="Arial, 10pt" Style="Footer"/>
+    </PageFooterBand>
+  </ReportPage>
+</Report>

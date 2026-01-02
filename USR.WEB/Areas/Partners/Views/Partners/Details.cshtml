@@ -1,0 +1,244 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model USR.Business.Models.Partner
+
+@inject IViewLocalizer Localizer
+@{
+    ViewData["Title"] = "Partner Details";
+
+    var userProfile = User.FindFirst("UserProfile").Value;
+    var canApprove = userProfile.Contains("PARTNERS:APPROVAL");
+}
+@section buttons {
+    <a asp-action="Print" asp-route-id="@Model.Id" asp-controller="Partners" class="btn  btn-success pull-right"> <i class="fa fa-print"></i>  Print </a>
+}
+<style>
+    .form-group.required .control-label:after {
+        content: " *";
+        color: red;
+    }
+</style>
+
+<div class="card">
+    <section class="card-body">
+        <table class="table table-bordered">
+            <tbody>
+                <tr>
+                    <th>
+                        <label asp-for="PartnerName" class="control-label"></label>
+                    </th>
+                    <td>
+                        @Html.DisplayFor(model => model.PartnerName)
+                    </td>
+                    <th>
+                        <label asp-for="PartnerTypeId" class="control-label"></label>
+                    </th>
+                    <td>
+                        @Html.DisplayFor(model => model.PartnerType.Description)
+                    </td>
+                </tr>
+                <tr>
+                    <th>
+                        <label asp-for="Address" class="control-label"></label>
+                    </th>
+                    <td>
+                        @Html.DisplayFor(model => model.Address)
+                    </td>
+                    <th>
+                        <label asp-for="Email" class="control-label">Official Email</label>
+                    </th>
+                    <td>
+                        @Html.DisplayFor(model => model.Email)
+                    </td>
+                </tr>
+                <tr>
+                    <th>
+                        <label asp-for="StateId" class="control-label"></label>
+                    </th>
+                    <td>
+                        @Html.DisplayFor(model => model.District.Region.State.Name)
+                    </td>
+                    <th>
+                        <label asp-for="RegionId" class="control-label"></label>
+                    </th>
+                    <td>
+                        @Html.DisplayFor(model => model.District.Region.Name)
+                    </td>
+                </tr>
+                <tr>
+                    <th>
+                        <label asp-for="DistrictId" class="control-label"></label>
+                    </th>
+                    <td>
+                        @Html.DisplayFor(model => model.District.Name)
+                    </td>
+                    <th>
+                        <label asp-for="Telephone" class="control-label"></label>
+                    </th>
+                    <td>
+                        @Html.DisplayFor(model => model.Telephone)
+                    </td>
+                </tr>
+                <tr>
+                    <th>
+                        <label asp-for="ContactPersonName" class="control-label"></label>
+                    </th>
+                    <td>
+                        @Html.DisplayFor(model => model.ContactPersonName)
+                    </td>
+                    <th>
+                        <label asp-for="ContactPersonName" class="control-label"></label>
+                    </th>
+                    <td>
+                        @Html.DisplayFor(model => model.ContactPersonName)
+                    </td>
+                </tr>
+                <tr>
+                    <th>
+                        <label asp-for="FocalPersonTelephone" class="control-label"></label>
+                    </th>
+                    <td>
+                        @Html.DisplayFor(model => model.FocalPersonTelephone)
+                    </td>
+                    <th>
+                        <label asp-for="FocalPersonEmail" class="control-label"></label>
+                    </th>
+                    <td>
+                        @Html.DisplayFor(model => model.FocalPersonEmail)
+                    </td>
+                </tr>
+                <tr>
+                    <th>
+                        <label asp-for="RegistrationReasonId" class="control-label"></label>
+                    </th>
+                    <td>
+                        @Html.DisplayFor(model => model.RegistrationReason.Description)
+                    </td>
+                    <th>
+                        <label asp-for="Remarks" class="control-label"></label>
+                    </th>
+                    <td>
+                        @Html.DisplayFor(model => model.Remarks)
+                    </td>
+                </tr>
+                <tr>
+                    <th>
+                        <label asp-for="StatusId" class="control-label">Approval Status</label>
+                    </th>
+                    <td>@Html.DisplayFor(model => model.Status.Description)</td>
+                    <th>
+                        <label asp-for="CreatedBy" class="control-label">Created By</label>
+                    </th>
+                    <td>@Html.DisplayFor(model => model.CreatedBy.DisplayName)</td>
+                </tr>
+                <tr>
+                    <th>
+                        <label asp-for="CreatedOn" class="control-label">Created On</label>
+                    </th>
+                    <td>@Html.DisplayFor(model => model.CreatedOn)</td>
+                    <th>
+                        <label asp-for="ModifiedBy" class="control-label">Modified By</label>
+                    </th>
+                    <td>@Html.DisplayFor(model => model.ModifiedBy.DisplayName)</td>
+                </tr>
+                <tr>
+                    <th>
+                        <label asp-for="ModifiedOn" class="control-label">Modified On</label>
+                    </th>
+                    <td>@Html.DisplayFor(model => model.ModifiedOn)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        @if (Model?.Status?.Code == "Rejected")
+        {
+            <div class="form-group col">
+                <label asp-for="StatusChangeRemarks" class="control-label"></label>
+                <textarea asp-for="StatusChangeRemarks" class="form-control" disabled="disabled"></textarea>
+            </div>
+        }
+
+        @if (Model?.Status?.Code == "Approved")
+        {
+            <div class="d-flex justify-content-between mb-2">
+                <h5>Service Provider Documents</h5>
+                <a asp-action="UploadDocument" asp-route-id="@Model.Id" class="btn btn-primary modal-link"><i class="fa fa-plus"></i>  Upload Document</a>
+            </div>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Document Type</th>
+                        <th>Created On</th>
+                        <th>Created By</th>
+                        <th>File Name</th>
+                        <th>Preview</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.PartnerDocuments)
+                    {
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => item.DocumentType.Description)</td>
+                            <td>@Html.DisplayFor(modelItem => item.CreatedOn)</td>
+                            <td>@Html.DisplayFor(modelItem => item.CreatedBy.FullName)</td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.FileName)
+                            </td>
+                            <td align="center">
+                                <a asp-action="PreviewDocument" asp-route-id="@item.Id" class="modal-link">
+                                    <i class="fa fa-eye"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </section>
+</div>
+
+@section scripts {
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#StatusId').val("");
+            $('#StatusId').on('change', function () {
+                var str = $("#StatusId option:selected").text();
+                if (str.indexOf("Approved") >= 0) {
+                    $('.documenttype').removeClass('hidden');
+                } else {
+                    $('.documenttype').addClass('hidden');
+                }
+
+                if (str.indexOf("Rejected") >= 0) {
+                    $('.other').removeClass('hidden');
+                    $('#StatusChangeRemarks').rules('add', { required: true });
+                } else {
+                    $('.other').addClass('hidden');
+                    $('#StatusChangeRemarks').rules('remove', 'required');
+                }
+            });
+
+            var documentOneName;
+            var documentTwoName;
+
+            $('#documentOne').change(function (e) {
+                documentOneName = e.target.files[0].name;
+
+                $('#documentTypeOneValidation').html("");
+                $('#documentTypeTwoValidation').html("");
+                if (documentOneName == documentTwoName) {
+                    $('#documentTypeOneValidation').html("Please select a different document.");
+                }
+            });
+
+            $('#documentTwo').change(function (e) {
+                documentTwoName = e.target.files[0].name;
+
+                $('#documentTypeOneValidation').html("");
+                $('#documentTypeTwoValidation').html("");
+                if (documentOneName == documentTwoName) {
+                    $('#documentTypeTwoValidation').html("Please select a different document.");
+                }
+            });
+        });
+    </script>
+}

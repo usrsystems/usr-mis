@@ -1,0 +1,168 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <UserSecretsId>aspnet-USR.WEB-51faeeec-6156-4799-8c98-f69d5b1777b7</UserSecretsId>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <AccelerateBuildsInVisualStudio>true</AccelerateBuildsInVisualStudio>
+    <SatelliteResourceLanguages>en-US,ar-SO</SatelliteResourceLanguages>
+	<FastUpToDateCheckEnabled>true</FastUpToDateCheckEnabled>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Areas\Admin\Views\TestData\**" />
+    <Compile Remove="Areas\Admin\Views\Towns\**" />
+    <Compile Remove="Areas\ThirdParty\Views\Enumerators\**" />
+    <Compile Remove="Areas\ThirdParty\Views\Households\**" />
+    <Compile Remove="Areas\ThirdParty\Views\ThirdPartyDevices\**" />
+    <Compile Remove="Areas\ThirdParty\Views\ThirdPartyUsers\**" />
+    <Compile Remove="wwwroot\Temp\**" />
+    <Content Remove="Areas\Admin\Views\TestData\**" />
+    <Content Remove="Areas\Admin\Views\Towns\**" />
+    <Content Remove="Areas\ThirdParty\Views\Enumerators\**" />
+    <Content Remove="Areas\ThirdParty\Views\Households\**" />
+    <Content Remove="Areas\ThirdParty\Views\ThirdPartyDevices\**" />
+    <Content Remove="Areas\ThirdParty\Views\ThirdPartyUsers\**" />
+    <Content Remove="wwwroot\Temp\**" />
+    <EmbeddedResource Remove="Areas\Admin\Views\TestData\**" />
+    <EmbeddedResource Remove="Areas\Admin\Views\Towns\**" />
+    <EmbeddedResource Remove="Areas\ThirdParty\Views\Enumerators\**" />
+    <EmbeddedResource Remove="Areas\ThirdParty\Views\Households\**" />
+    <EmbeddedResource Remove="Areas\ThirdParty\Views\ThirdPartyDevices\**" />
+    <EmbeddedResource Remove="Areas\ThirdParty\Views\ThirdPartyUsers\**" />
+    <EmbeddedResource Remove="wwwroot\Temp\**" />
+    <None Remove="Areas\Admin\Views\TestData\**" />
+    <None Remove="Areas\Admin\Views\Towns\**" />
+    <None Remove="Areas\ThirdParty\Views\Enumerators\**" />
+    <None Remove="Areas\ThirdParty\Views\Households\**" />
+    <None Remove="Areas\ThirdParty\Views\ThirdPartyDevices\**" />
+    <None Remove="Areas\ThirdParty\Views\ThirdPartyUsers\**" />
+    <None Remove="wwwroot\Temp\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Areas\Admin\Controllers\TestDataController.cs" />
+    <Compile Remove="Areas\ThirdParty\Controllers\EnumeratorDevicesController.cs" />
+    <Compile Remove="Areas\ThirdParty\Controllers\EnumeratorsController.cs" />
+    <Compile Remove="Areas\ThirdParty\Controllers\HouseholdsController.cs" />
+    <Compile Remove="Areas\ThirdParty\Controllers\ThirdPartyDevicesController.cs" />
+    <Compile Remove="Areas\ThirdParty\Controllers\ThirdPartyUsersController.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="BoldLicense.txt" />
+    <None Remove="DotNetZip" />
+    <None Remove="Views\Shared\_Layout.cshtml.css" />
+    <None Remove="wkhtmltox\64 bit\libwkhtmltox.dylib" />
+    <None Remove="wkhtmltox\64 bit\libwkhtmltox.dll" />
+    <None Remove="wkhtmltox\64 bit\libwkhtmltox.so" />
+    <None Remove="Areas\Reports\Views\Updates\" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="BoldLicense.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+	<PackageReference Include="Bogus" Version="35.6.4" />
+	<PackageReference Include="EPPlus" Version="8.1.1" />
+	<PackageReference Include="Hangfire" Version="1.8.21" />
+	<PackageReference Include="Microsoft.Build" Version="17.14.28" />
+	<PackageReference Include="Microsoft.Build.Tasks.Core" Version="17.14.28" />
+	<PackageReference Include="Microsoft.CodeAnalysis.Workspaces.Common" Version="4.14.0" />
+	<PackageReference Include="PDFsharp" Version="6.2.1" />
+	<PackageReference Include="QRCoder" Version="1.6.0" />
+	<PackageReference Include="SixLabors.ImageSharp" Version="3.1.12" />
+	<PackageReference Include="System.Net.Http" Version="4.3.4" />
+	<PackageReference Include="System.Security.Cryptography.X509Certificates" Version="4.3.2" />
+	<PackageReference Include="System.Text.Encoding.Extensions" Version="4.3.0" />
+	<PackageReference Include="System.IO.FileSystem" Version="4.3.0" />
+	<PackageReference Include="System.IO.FileSystem.Primitives" Version="4.3.0" />
+    <PackageReference Include="AutoMapper" Version="14.0.0" />
+    <PackageReference Include="BoldReports.AspNet.Core" Version="9.1.14" />
+    <PackageReference Include="BoldReports.Net.Core" Version="9.1.14" />
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
+    <PackageReference Include="CsvHelper" Version="33.1.0" />
+    <PackageReference Include="DinkToPdf" Version="1.0.8" />
+    <PackageReference Include="Elmah.Io.Extensions.Logging" Version="5.2.59" />
+    <PackageReference Include="ElmahCore" Version="2.1.2" />
+    <PackageReference Include="ExcelDataReader" Version="3.7.0" />
+    <PackageReference Include="ExcelDataReader.DataSet" Version="3.7.0" />
+    <PackageReference Include="MimeKit" Version="4.12.0" />
+    <PackageReference Include="MimeMapping" Version="3.1.0" />
+    <PackageReference Include="PuppeteerSharp" Version="20.1.3" />
+    <PackageReference Include="X.PagedList" Version="10.5.7" />
+    <PackageReference Include="X.Web.PagedList" Version="10.1.2" />
+	<PackageReference Update="System.IO.FileSystem.Primitives" Version="4.3.0" />
+    <PackageReference Include="System.Linq.Dynamic.Core" Version="1.6.5" />
+    <PackageReference Include="Microsoft.AspNetCore.DataProtection" Version="9.0.5" />
+    <PackageReference Include="Microsoft.AspNetCore.DataProtection.Abstractions" Version="9.0.5" />
+    <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="9.0.5" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="9.0.5" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="9.0.5" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="9.0.5" />
+    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="9.0.5" />
+    <PackageReference Include="Microsoft.Bcl.HashCode" Version="6.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.5" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Abstractions" Version="9.0.5" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="9.0.5" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.5" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.5">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="9.0.0" />
+    <PackageReference Include="System.Text.Encoding.CodePages" Version="9.0.5" />
+    <PackageReference Include="System.Threading.AccessControl" Version="9.0.5" />
+    <PackageReference Include="SixLaborsCaptcha.Core" Version="1.0.0" />
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Core" Version="9.0.0">
+      <TreatAsUsed>true</TreatAsUsed>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\USR.Business\USR.Business.csproj" />
+    <ProjectReference Include="..\USR.Essentials\USR.Essentials.csproj" />
+    <ProjectReference Include="..\USR.Services\USR.Services.csproj" />
+    <ProjectReference Include="..\USR.ViewModels\USR.ViewModels.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Remove="Areas\Admin\Views\SelfRegisteredPartners\Create.cshtml" />
+    <Content Remove="Areas\Registration\Views\CommunityValidation\Close.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Update="Areas\ThirdParty\Views\ThirdPartyProductivity\Index.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Areas\ThirdParty\Views\ThirdPartyProductivity\Region.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Areas\ThirdParty\Views\ThirdPartyProductivity\State.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Areas\ThirdParty\Views\ThirdPartyProductivity\_Form.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Views\Grievances\Complaints.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Views\Grievances\Tracker.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Views\Partners\Create.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Areas\Admin\Pages\" />
+    <Folder Include="Areas\Partners\Data\" />
+    <Folder Include="Areas\Partners\Models\" />
+    <Folder Include="Areas\Partners\Pages\" />
+    <Folder Include="Areas\Reports\Pages\" />
+    <Folder Include="Pages\" />
+  </ItemGroup>
+</Project>

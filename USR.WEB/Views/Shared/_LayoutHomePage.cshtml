@@ -1,0 +1,22 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto">
+<head>
+    <partial name="Molsa/_Head" />
+</head>
+<body>
+    <main class="page-wrapper">
+        <partial name="Molsa/_Header" />
+        <div class="page-wrapper-sections">
+            @RenderBody()
+            <partial name="Molsa/_Footer" />
+        </div>
+    </main>
+    <partial name="Molsa/_FooterScripts" />
+    @await RenderSectionAsync("scripts", required: false)
+    <script type="text/javascript">
+        $(window).on('load', function () {
+            $('.@ViewBag.Active').addClass('active');
+        })
+    </script>
+</body>
+</html>

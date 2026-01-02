@@ -1,0 +1,479 @@
+﻿@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model USR.ViewModels.Dashboards.DashboardsFilterViewModel
+@{
+    ViewData["Title"] = @Localizer["Dashboard"];
+    var userProfile = User.FindFirst("UserProfile").Value ?? "";
+    var canViewAtAGlance = userProfile.Contains("DASHBOARDS:AT A GLANCE");
+    var totalMembers = Model.DashboardStats?.MemberStatistics?.Total ?? 0;
+    var totalHouseholds = Model.DashboardStats?.HouseholdStatistics?.TotalHouseholds ?? 0;
+}
+
+<div class="data-tabs">
+    <partial name="Common/_DashboardsMenu" />
+    @if (canViewAtAGlance)
+    {
+        <div class="data-tabs-body">
+            <div class="data-tabs-content \tab-content" id="dashboardTabContent">
+                <div id="atAGlanceContent">
+                    <div class="data-cards-collection">
+                        <div class="row g-4 mb-5">
+                            @* Households *@
+                            <div class="col-sm-6 col-lg-3">
+                                <div class="card shadow-sm text-white h-100" style="background-color:#F6A21E">
+                                    <div class="card-body d-flex align-items-center justify-content-between">
+                                        <div>
+                                            <h6 class="fw-semibold lh-base">Total Households</h6>
+                                            <h4 class="fw-bold mb-0">@Html.DisplayFor(model => model.DashboardStats.HouseholdStatistics.TotalHouseholds)</h4>
+                                        </div>
+                                        <i class="fa-solid fa-house-user fs-2 opacity-75"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            @* Total Members *@
+                            <div class="col-sm-6 col-lg-3">
+                                <div class="card shadow-sm text-white h-100" style="background-color:#0074CA">
+                                    <div class="card-body d-flex align-items-center justify-content-between">
+                                        <div>
+                                            <h6 class="fw-semibold lh-base">Total Individual Population</h6>
+                                            <h4 class="fw-bold mb-0">@Html.DisplayFor(model => model.DashboardStats.MemberStatistics.Total)</h4>
+                                        </div>
+                                        <i class="fa-solid fa-users fs-2 opacity-75"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            @* Disabled Individuals *@
+                            <div class="col-sm-6 col-lg-3">
+                                <div class="card shadow-sm text-white h-100" style="background-color:#F8D210">
+                                    <div class="card-body d-flex align-items-center justify-content-between">
+                                        <div>
+                                            <h6 class="fw-semibold lh-base">Disabled Members</h6>
+                                            <h4 class="fw-bold mb-0">@Html.DisplayFor(model => model.DashboardStats.MemberStatistics.TotalDisabled)</h4>
+                                        </div>
+                                        <i class="fa-solid fa-wheelchair fs-2 opacity-75"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            @* Refugees *@
+                            <div class="col-sm-6 col-lg-3">
+                                <div class="card shadow-sm text-white h-100" style="background-color:#19B26B">
+                                    <div class="card-body d-flex align-items-center justify-content-between">
+                                        <div>
+                                            <h6 class="fw-semibold">Refugee Households</h6>
+                                            <h4 class="fw-bold mb-0">@Html.DisplayFor(model => model.DashboardStats.HouseholdStatistics.RefugeeHouseholds)</h4>
+                                        </div>
+                                        <i class="fa-solid fa-people-group fs-2 opacity-75"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            @* Maximum Household Size *@
+                            <div class="col-sm-6 col-lg-3">
+                                <div class="card shadow-sm text-white h-100" style="background-color:#FF4500">
+                                    <div class="card-body d-flex align-items-center justify-content-between">
+                                        <div>
+                                            <h6 class="fw-semibold">Max. Household Size</h6>
+                                            <h4 class="fw-bold mb-0">@Html.DisplayFor(model => model.DashboardStats.HouseholdStatistics.MaxHouseholdSize)</h4>
+                                        </div>
+                                        <i class="fa-solid fa-people-roof fs-2 opacity-75"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            @* Average Household Size *@
+                            <div class="col-sm-6 col-lg-3">
+                                <div class="card shadow-sm text-white h-100" style="background-color:#FF8300">
+                                    <div class="card-body d-flex align-items-center justify-content-between">
+                                        <div>
+                                            <h6 class="fw-semibold lg-base">Avg. Household Size</h6>
+                                            <h4 class="fw-bold mb-0">@Html.DisplayFor(model => model.DashboardStats.HouseholdStatistics.AvgHouseholdSize)</h4>
+                                        </div>
+                                        <i class="fa-solid fa-people-roof fs-2 opacity-75"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            @* Minimum Household Size *@
+                            <div class="col-sm-6 col-lg-3">
+                                <div class="card shadow-sm text-white h-100" style="background-color:#68bbe3">
+                                    <div class="card-body d-flex align-items-center justify-content-between">
+                                        <div>
+                                            <h6 class="fw-semibold lh-base">Min. Household Size</h6>
+                                            <h4 class="fw-bold mb-0">@Html.DisplayFor(model => model.DashboardStats.HouseholdStatistics.MinHouseholdSize)</h4>
+                                        </div>
+                                        <i class="fa-solid fa-people-roof fs-2 opacity-75"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            @* Duplicated Households *@
+                            <div class="col-sm-6 col-lg-3">
+                                <div class="card shadow-sm text-white h-100" style="background-color:#F67B50">
+                                    <div class="card-body d-flex align-items-center justify-content-between">
+                                        <div>
+                                            <h6 class="fw-semibold lh-base">Households With Duplicated Members</h6>
+                                            <h4 class="fw-bold mb-0">@Html.DisplayFor(model => model.DashboardStats.HouseholdStatistics.DuplicatedHouseholds)</h4>
+                                        </div>
+                                        <i class="fa-solid fa-clone fs-2 opacity-75"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            @* Chronically ill members *@
+                            <div class="col-sm-6 col-lg-3">
+                                <div class="card shadow-sm h-100 text-white" style="background-color:#FFA384">
+                                    <div class="card-body d-flex align-items-center justify-content-between">
+                                        <div>
+                                            <h6 class="fw-semibold lh-base">Chronically ill members</h6>
+                                            <h4 class="fw-bold mb-0">@Html.DisplayFor(model => model.DashboardStats.MemberStatistics.TotalChronicallyIll)</h4>
+                                        </div>
+                                        <i class="fa-solid fa-syringe fs-2 opacity-75"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            @* Child headed households *@
+                            <div class="col-sm-6 col-lg-3">
+                                <div class="card shadow-sm text-white h-100" style="background-color:#fad02c">
+                                    <div class="card-body d-flex align-items-center justify-content-between">
+                                        <div>
+                                            <h6 class="fw-semibold lh-base">Child Headed Households</h6>
+                                            <h4 class="fw-bold mb-0">@Html.DisplayFor(model => model.DashboardStats.HouseholdStatistics.ChildHeadedHouseholds)</h4>
+                                        </div>
+                                        <i class="fa-solid fa-child fs-2 opacity-75"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            @* Children under 5 per household *@
+                            <div class="col-sm-6 col-lg-3">
+                                <div class="card shadow-sm text-white h-100" style="background-color:#ff5c4d">
+                                    <div class="card-body d-flex align-items-center justify-content-between">
+                                        <div>
+                                            <h6 class="fw-semibold lh-base">Avg. Children Under 5 Per Household</h6>
+                                            <h4 class="fw-bold mb-0">@Html.DisplayFor(model => model.DashboardStats.HouseholdStatistics.ChildrenUnder5PerHousehold)</h4>
+                                        </div>
+                                        <i class="fa-solid fa-baby fs-2 opacity-75"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            @* Polygamous Households *@
+                            <div class="col-sm-6 col-lg-3">
+                                <div class="card shadow-sm text-white h-100" style="background-color:#29a0b1">
+                                    <div class="card-body d-flex align-items-center justify-content-between">
+                                        <div>
+                                            <h6 class="fw-semibold lh-base">Polygamous Households</h6>
+                                            <h4 class="fw-bold mb-0">@Html.DisplayFor(model => model.DashboardStats.HouseholdStatistics.PolygamousHouseholds)</h4>
+                                        </div>
+                                        <i class="fa-solid fa-people-arrows fs-2 opacity-75"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-5 gap-6 mx-1">
+                            <div class="data-card card h-100 col-lg">
+                                <div class="data-card-body pt-6">
+                                    <div class="chart m-6 mt-0" id="kpi-chart-bar"></div>
+                                </div>
+                            </div>
+                            <div class="data-card card h-100 col-lg">
+                                <div class="data-card-body pt-6">
+                                    <div class="chart m-6 mt-0" id="genderChart"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mb-5 gap-6 mx-1">
+                            <div class="data-card card h-100 col-lg">
+                                <div class="data-card-body pt-6">
+                                    <div class="chart m-6 mt-0" id="vulnerabilityChart"></div>
+                                </div>
+                            </div>
+                            <div class="data-card card h-100 col-lg">
+                                <div class="data-card-body pt-6">
+                                    <div class="chart m-6 mt-0" id="educationChart"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mb-5 gap-6 mx-1">
+                            <div class="data-card card h-100 col-lg">
+                                <div class="data-card-body pt-6">
+                                    <div class="chart m-6 mt-0" id="employmentChart"></div>
+                                </div>
+                            </div>
+                            <div class="data-card card h-100 col-lg">
+                                <div class="data-card-body pt-6">
+                                    <div class="chart m-6 mt-0" id="educationDistributionChart"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mb-5 gap-6 mx-1">
+                            <div class="data-card card h-100 col-lg">
+                                <div class="data-card-body pt-6">
+                                    <div class="chart m-6 mt-0" id="hhIncomeDistributionChart"></div>
+                                </div>
+                            </div>
+                            <div class="data-card card h-100 col-lg">
+                                <div class="data-card-body pt-6">
+                                    <div class="chart m-6 mt-0" id="economicSectorDistributionChart"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mb-5 gap-6 mx-1">
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <input type="hidden" value="@ViewBag.PieData" id="data" />
+        <input type="hidden" value="@ViewBag.BarData" id="bar-data" />
+        <input type="hidden" id="kpi-data" value="@ViewBag.KpiChartData" />
+    }
+    else
+    {
+        <div class="card d-flex justify-content-center align-items-center p-6 mx-auto my-20 col-10 text-bg-danger text-center">
+            <h5>You don't have access to this dashboard</h5>
+            <div>Looks like you don't have rights to access this dashboard. To get access, please contact your administrator.</div>
+        </div>
+    }
+</div>
+
+@section scripts
+{
+    <partial name="_HighCharts" />
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+                var max = parseInt(@totalHouseholds);
+                const kpiData = JSON.parse(document.getElementById('kpi-data').value);
+
+                Highcharts.chart('kpi-chart-bar', {
+                    chart: {
+                        type: 'column'
+                    },
+                    title: {
+                        text: 'Population Demographics'
+                    },
+                    xAxis: {
+                        type: 'category',
+                        title: {
+                            text: null
+                        }
+                    },
+                    yAxis: {
+                        min: 0,
+                        max: 100,
+                        title: {
+                            text: 'Percentage (%)'
+                        }
+                    },
+                    tooltip: {
+                        formatter: function() {
+                            // this.point.options contains the original array data
+                            return '<b>' + this.point.name + '</b><br/>' +
+                                   'Count: <b>' + this.point.count + '</b><br/>' +
+                                   'Percentage: <b>' + this.y.toFixed(2) + '%</b>';
+                        }
+                    },
+                    series: [{
+                        name: 'Population Metrics',
+                        data: kpiData.Data,
+                        dataLabels: {
+                            enabled: true,
+                            format: '{point.y:.2f}%',
+                            style: {
+                                fontSize: '13px'
+                            }
+                        }
+                    }],
+                    legend: { enabled: false },
+                    plotOptions: {
+                        column: {
+                            colorByPoint: true,
+                            dataLabels: {
+                                enabled: true,
+                                format: '{y:.1f}%'
+                            }
+                        }
+                    },
+                });
+
+        function buildGroupedPercentageBarChart({ containerId, title, series, percentage = true }) {
+            Highcharts.chart(containerId, {
+                chart: { type: 'column' },
+                title: { text: title },
+                xAxis: {
+                    type: 'category',
+                    title: { text: null }
+                },
+                yAxis: {
+                    min: 0,
+                    max: percentage ? 100 : undefined,
+                    title: { text: percentage ? 'Percentage (%)' : 'Values' },
+                    labels: { format: '{value}%' }
+                },
+                tooltip: {
+                    formatter: function () {
+                        return percentage ?
+                            `<b>${this.point.name}</b><br/>
+                                Count: ${this.point.count}<br/>
+                                Percentage: ${this.y.toFixed(1)}%`
+                            : `<b>${this.point.name}</b><br/>
+                                Count: ${this.point.count}<br/>`;
+                    }
+                },
+                plotOptions: {
+                    column: {
+                        colorByPoint: true,   // auto-assign colors
+                        dataLabels: {
+                            enabled: true,
+                            format: percentage ? '{y:.1f}%' : undefined
+                        }
+                    }
+                },
+                legend: { enabled: false },
+                series: [{
+                    name: "Indicators",
+                    data: series
+                }]
+            });
+        }
+
+                buildGroupedPercentageBarChart({
+                        containerId: "genderChart",
+                        title: "Gender Distribution",
+                        series: [
+                            {
+                                name: "Total Male",
+                                y: (@Model.DashboardStats?.MemberStatistics?.TotalMale * 100.0 / @totalMembers),
+                                count: @Model.DashboardStats?.MemberStatistics?.TotalMale
+                            },
+                            {
+                                name: "Total Female",
+                                y: (@Model.DashboardStats?.MemberStatistics?.TotalFemale * 100.0 / @totalMembers),
+                                count: @Model.DashboardStats?.MemberStatistics?.TotalFemale
+                            },
+                            {
+                                name: "Male-Headed Households",
+                                y: (@Model.DashboardStats?.HouseholdStatistics?.MaleHeadedHouseholds * 100.0 / @totalHouseholds),
+                                count: @Model.DashboardStats?.HouseholdStatistics?.MaleHeadedHouseholds
+                            },
+                            {
+                                name: "Female-Headed Households",
+                                y: (@Model.DashboardStats?.HouseholdStatistics?.FemaleHeadedHouseholds * 100.0 / @totalHouseholds),
+                                count: @Model.DashboardStats?.HouseholdStatistics?.FemaleHeadedHouseholds
+                            }
+                        ]
+                    });
+
+
+                    buildGroupedPercentageBarChart({
+                        containerId: "vulnerabilityChart",
+                        title: "Vulnerability Groups",
+                        series: [
+                            {
+                                name: "Disabled persons",
+                                y: (@Model.DashboardStats?.MemberStatistics?.TotalDisabled * 100.0 / @totalMembers),
+                                count: @Model.DashboardStats?.MemberStatistics?.TotalDisabled
+                            },
+                            {
+                                name: "Female Headed Households",
+                                y: (@Model.DashboardStats?.HouseholdStatistics?.FemaleHeadedHouseholds * 100.0 / @totalHouseholds),
+                                count: @Model.DashboardStats?.HouseholdStatistics?.FemaleHeadedHouseholds
+                            },
+                            {
+                                name: "Child Headed Households",
+                                y: (@Model.DashboardStats?.HouseholdStatistics?.ChildHeadedHouseholds * 100.0 / @totalHouseholds),
+                                count: @Model.DashboardStats?.HouseholdStatistics?.ChildHeadedHouseholds
+                            },
+                            {
+                                name: "Elderly",
+                                y: (@Model.DashboardStats?.MemberStatistics?.TotalElderly * 100.0 / @totalMembers),
+                                count: @Model.DashboardStats?.MemberStatistics?.TotalElderly
+                            }
+                        ]
+                    });
+
+                        buildGroupedPercentageBarChart({
+                                containerId: "educationChart",
+                                title: "Education",
+                                series: [
+                                    {
+                                        name: "Formal Education (Yes)",
+                                        y: (@Model.DashboardStats.MemberStatistics?.TotalReceivedFormalEducation * 100.0 / @totalMembers),
+                                        count: @Model.DashboardStats.MemberStatistics?.TotalReceivedFormalEducation
+                                    },
+                                    {
+                                        name: "Formal Education (No)",
+                                        y: ((@totalMembers - @Model.DashboardStats?.MemberStatistics?.TotalReceivedFormalEducation) * 100.0 / @totalMembers),
+                                        count: (@totalMembers - @Model.DashboardStats?.MemberStatistics?.TotalReceivedFormalEducation)
+                                    },
+                                    {
+                                        name: "Literate Male",
+                                        y: (@Model.DashboardStats.MemberStatistics?.TotalMaleLiterate * 100.0 / @totalMembers),
+                                        count: @Model.DashboardStats.MemberStatistics?.TotalMaleLiterate
+                                    },
+                                    {
+                                        name: "Literate Female",
+                                        y: (@Model.DashboardStats.MemberStatistics?.TotalFemaleLiterate * 100.0 / @totalMembers),
+                                        count: @Model.DashboardStats.MemberStatistics?.TotalFemaleLiterate
+                                    }
+                                ]
+                            });
+
+                        buildGroupedPercentageBarChart({
+                            containerId: "employmentChart",
+                            title: "Employment",
+                            series: [
+                                {
+                                    name: "Employed",
+                                    y: (@Model.DashboardStats?.MemberStatistics?.TotalEmployed * 100.0 / @totalMembers),
+                                    count: @Model.DashboardStats?.MemberStatistics?.TotalEmployed
+                                },
+                                {
+                                    name: "Not Employed",
+                                    y: ((@totalMembers - @Model.DashboardStats?.MemberStatistics?.TotalEmployed) * 100.0 / @totalMembers),
+                                    count: (@totalMembers - @Model.DashboardStats?.MemberStatistics?.TotalEmployed)
+                                },
+                                {
+                                    name: "Unemployed Adults (18-59)",
+                                    y: (@Model.DashboardStats?.MemberStatistics?.TotalUnemployedAdults * 100.0 / @totalMembers),
+                                    count: @Model.DashboardStats.MemberStatistics?.TotalUnemployedAdults
+                                }
+                            ]
+                        });
+
+                @{
+                    var educationSeries = Json.Serialize(Model.DashboardStats?.EducationDistribution?.Select(x => new {
+                        name = x.SchoolLevelName,
+                        y = x.MemberCount,
+                        count = x.MemberCount
+                    }).ToArray() ?? []);
+                    var hhIncome = Json.Serialize(Model.DashboardStats?.HouseholdIncomeDistribution?.Select(x => new {
+                        name = x.IncomeType,
+                        y = x.MemberCount,
+                        count = x.MemberCount
+                     }).ToArray() ?? []);
+                    var economicSector = Json.Serialize(Model.DashboardStats?.EconomicSectorDistribution?.Select(x => new {
+                        name = x.SectorName,
+                        y = x.MemberCount,
+                        count = x.MemberCount
+                    }).ToArray() ?? []);
+                }
+                    buildGroupedPercentageBarChart({
+                        containerId: 'educationDistributionChart',
+                        title: 'Education Distribution',
+                        series: @Html.Raw(educationSeries),
+                        percentage: false
+                    });
+                    buildGroupedPercentageBarChart({
+                        containerId: 'hhIncomeDistributionChart',
+                        title: 'Household Income Distribution',
+                        series: @Html.Raw(hhIncome),
+                        percentage: false
+                    });
+                    buildGroupedPercentageBarChart({
+                        containerId: 'economicSectorDistributionChart',
+                        title: 'Economic Sector Distribution',
+                        series: @Html.Raw(economicSector),
+                        percentage: false
+                    });
+
+        });
+    </script>
+}

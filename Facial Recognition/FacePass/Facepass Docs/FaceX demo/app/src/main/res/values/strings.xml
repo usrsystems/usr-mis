@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">FaceX</string>
+
+    <string name="face">face</string>
+    <string name="face2">face dual camera</string>
+    <string name="user_name">user name</string>
+    <string name="user_list">user list</string>
+    <string name="enroll">enroll</string>
+
+    <string name="identifying">identifying...</string>
+    <string name="success">success</string>
+    <string name="failed">failed</string>
+    <string name="loading">loading</string>
+    <string name="stranger">stranger</string>
+    <string name="no_user">no user</string>
+    <string name="hello">hello</string>
+
+    <string name="user_delete">delete user?</string>
+
+    <string name="take_photo">take photo</string>
+</resources>

@@ -1,0 +1,89 @@
+@model ReportGenerateViewModel<USR.ViewModels.Enumerators.EnumeratorDevicesViewModel>
+@{
+    Layout = "_LayoutExport";
+}
+<table class="table table-striped table-bordered table-responsive">
+    <thead class="table-light fs-7 lh-18 border-gray-300">
+        <tr>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                Assigned User
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.UserRoleId)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.EnumeratorDevice.Device.Name)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.EnumeratorDevice.Device.SerialNumber)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.EnumeratorDevice.Device.TypeId)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.EnumeratorDevice.IssuedOn)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.EnumeratorDevice.ToBeReturnedOn)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.EnumeratorDevice.ReturnedOn)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.EnumeratorDevice.CreatedOn)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.EnumeratorDevice.CreatedBy)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.EnumeratorDevice.StatusId)
+            </th>
+        </tr>
+    </thead>
+    <tbody class="fs-7 lh-20">
+        @foreach (var item in Model.Model.EnumeratorDevicesList)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Enumerator.FullName)
+                </td>
+                <td>
+                    @if (item.Enumerator.UserType.Code == "Supervisors")
+                    {
+                        <p>Supervisor</p>
+                    }
+                    else
+                    {
+                        <p>Enumerator</p>
+                    }
+                <td>
+                    @Html.DisplayFor(modelItem => item.Device.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Device.SerialNumber)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Device.Type.Description)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.IssuedOn)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ToBeReturnedOn)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ReturnedOn)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.CreatedOn)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.CreatedBy.DisplayName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Status.Description)
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

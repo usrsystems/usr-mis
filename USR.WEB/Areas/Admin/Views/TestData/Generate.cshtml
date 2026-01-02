@@ -1,0 +1,38 @@
+﻿@model USR.Business.EnumeratorTestData
+@{
+    ViewBag.Title = $"Generate Test Data";
+    Layout = "_LayoutPopup";
+}
+
+<form enctype="multipart/form-data" asp-action="Generate">
+    @Html.AntiForgeryToken()
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-md-12">
+                <label asp-for="EnumeratorId" class="control-label">Enumerator</label>
+                <select asp-for="EnumeratorId" class="form-control filter-list form-select-modal" asp-items="ViewBag.EnumeratorId">
+                    <option value="">Select</option>
+                </select>
+                <span asp-validation-for="EnumeratorId" class="text-danger"></span>
+            </div>
+            <div class="col-md-12">
+                <label asp-for="Day" class="control-label"></label>
+                <input asp-for="Day" class="form-control" />
+                <span asp-validation-for="Day" class="text-danger"></span>
+            </div>
+            <div class="col-md-12">
+                <label asp-for="Number" class="control-label">No. of households to generate</label>
+                <input asp-for="Number" type="number" min="0" value="85" class="form-control" />
+                <span asp-validation-for="Day" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary pull-right fs-7 lh-20"> Save</button>
+    </div>
+</form>
+<script type="text/javascript">
+    $(document).ready(function() {
+       // $('.filter-list-modal').select2();
+    });
+</script>

@@ -1,0 +1,110 @@
+﻿@model SystemTasksListViewModel
+
+@{
+    ViewData["Title"] = "System Code Details";
+
+}
+@section buttons {
+    <a class="btn btn-primary" asp-action="Create">Create New</a>
+}
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form asp-action="Index" class="form-paginated filter-form">
+            <div class="col-md-12">
+                <div class="panel panel-primary">
+                    <div class="panel-body">
+                        <div class="row row-cols-1 row-cols-md-4">
+                            <div class="form-group col">
+                                <label class="form-label text-gray-800 fs-7 fw-medium lh-20 mb-2"> Name </label>
+                                <input type="text" class="form-control" asp-for="Name" />
+                            </div>
+                            <div class="form-group col">
+                                <label class="form-label text-gray-800 fs-7 fw-medium lh-20 mb-2"> Code </label>
+                                <input type="text" class="form-control" asp-for="Code" />
+                            </div>
+                            <div class="form-group col">
+                                <label class="form-label text-gray-800 fs-7 fw-medium lh-20 mb-2"> Parent Code </label>
+                                <input type="text" class="form-control" asp-for="ParentCode" />
+                            </div>
+                            <div class="form-group col">
+                                <label asp-for="PageSize" class="form-label text-gray-800 fs-7 fw-medium lh-20 mb-2"></label>
+                                <select class="form-select form-control" asp-items="@ViewBag.PageSize" asp-for="PageSize">
+                                </select>
+                            </div>
+                        </div>
+                        <partial name="Common/_FilterButtons" />
+                    </div>
+                <input type="hidden" name="Page" id="pagination-page" value="1" />
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-3">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th>Id</th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.SystemCodeDetail.Code)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.SystemCodeDetail.Description)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.SystemCodeDetail.SystemCodeId)
+                        </th>
+                        <th>
+                            Parent Code
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.SystemCodeDetail.OrderNo)
+                        </th>
+
+                        <th>@Localizer["Edit"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.SystemCodeDetails)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Id)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Code)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Description)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.SystemCode.Description)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.SystemCode.Code)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.OrderNo)
+                            </td>
+                            <td>
+                                <a asp-action="Edit" class="fa fa-pencil" asp-route-id="@item.Id"></a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12">
+                    Page @(Model.SystemCodeDetails.PageCount < Model.SystemCodeDetails.PageNumber ? 0 : Model.SystemCodeDetails.PageNumber) of @Model.SystemCodeDetails.PageCount, Showing @(((Model.SystemCodeDetails.PageNumber - 1) * Model.SystemCodeDetails.PageSize) + @Model.SystemCodeDetails.Count) of @Model.SystemCodeDetails.TotalItemCount
+                    <div class="pull-right">
+                        @Html.PagedListPager(Model.SystemCodeDetails, page => Url.Action("Index", new { page = page }))
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

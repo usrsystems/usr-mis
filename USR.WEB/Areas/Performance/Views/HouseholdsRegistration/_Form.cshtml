@@ -1,0 +1,98 @@
+﻿@model USR.ViewModels.PerformanceTracking.RegPerformanceViewModel
+<form asp-action="Index" class="form-paginated" enctype="multipart/form-data">
+    <div class="row">
+        <div class="col d-flex flex-row gap-3 my-3 justify-content-end">
+            <button type="submit" class="btn btn-primary pull-right btn-excel">
+                <i class="fa fa-file-excel"></i>
+                Export Excel
+            </button>
+            <button type="submit" class="btn btn-primary pull-right btn-pdf margin-right-10">
+                <i class="fa fa-file-pdf"></i>
+                Export PDF
+            </button>
+        </div>
+    </div>
+    <div class="row row-cols-1 row-cols-md-4">
+        <div class="col-sm-3 col-md-3 form-group">
+            <label asp-for="TypeId" class="control-label"></label>
+            <select asp-for="TypeId" class="form-control form-select required" asp-items="ViewBag.TypeId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="TypeId" class="text-danger"></span>
+        </div>
+        <div class="col-sm-3 col-md-3 form-group">
+            <label asp-for="PartnerId" class="control-label"></label>
+            <select asp-for="PartnerId" class="form-control form-select get-registrationplans" asp-items="ViewBag.PartnerId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="PartnerId" class="text-danger"></span>
+        </div>
+        <div class="col form-group">
+            <label asp-for="RegistrationPlanId" class="control-label"></label>
+            <select asp-for="RegistrationPlanId" class="form-control form-select get-centres" asp-items="ViewBag.RegistrationPlanId">
+                <option value="">All</option>
+            </select>
+        </div>
+
+        <div class="col form-group">
+            <label asp-for="RegistrationCentreId" class="control-label"></label>
+            <select asp-for="RegistrationCentreId" class="form-control form-select" asp-items="ViewBag.RegistrationCentreId">
+                <option value="">All</option>
+            </select>
+        </div>
+       
+        <div class="col-sm-3 col-md-3 form-group">
+            <label asp-for="StateId" class="control-label"></label>
+            <select asp-for="StateId" class="form-control form-select get-regions" asp-items="ViewBag.StateId">
+                <option value="">All</option>
+            </select>
+        </div>
+        <div class="col form-group">
+            <label asp-for="RegionId" class="control-label"></label>
+            <select asp-for="RegionId" class="form-control form-select get-districts" asp-items="ViewBag.RegionId">
+                <option value="">All</option>
+            </select>
+        </div>
+        <div class="col form-group">
+            <label asp-for="DistrictId" class="control-label"></label>
+            <select asp-for="DistrictId" class="form-control form-select get-communities" asp-items="ViewBag.DistrictId">
+                <option value="">All</option>
+            </select>
+        </div>
+        <div class="col form-group">
+            <label asp-for="CommunityId" class="control-label"></label>
+            <select asp-for="CommunityId" class="form-control form-select get-centres" asp-items="ViewBag.CommunityId">
+                <option value="">All</option>
+            </select>
+        </div>
+
+        <div class="col form-group">
+            <label asp-for="StartDate" class="control-label"></label>
+            <div class="input-group">
+                <span class="input-group-text">
+                    <i class="fa-regular fa-calendar"></i>
+                </span>
+                <input asp-for="StartDate" type="text" autocomplete="off" class="form-control dob-txt no-typing date-picker" />
+            </div>
+        </div>
+        <div class="col form-group">
+            <label asp-for="EndDate" class="control-label"></label>
+            <div class="input-group">
+                <span class="input-group-text">
+                    <i class="fa-regular fa-calendar"></i>
+                </span>
+                <input asp-for="EndDate" type="text" autocomplete="off" class="form-control dob-txt no-typing date-picker" />
+            </div>
+        </div>
+        <div class="col form-group">
+            <label asp-for="PageSize" class="control-label"></label>
+            <select asp-for="PageSize" class="form-control form-select" asp-items="ViewBag.PageSize">
+            </select>
+        </div>
+        <partial name="Common/_FilterButtons" />
+    </div>
+    <input type="hidden" name="ExportOption" id="option" value="List" />
+    <input type="hidden" name="Page" id="pagination-page" value="1" />
+</form>
+
+

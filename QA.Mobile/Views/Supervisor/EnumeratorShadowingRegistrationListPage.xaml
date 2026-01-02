@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QA.Mobile.Views.Supervisor.EnumeratorShadowingRegistrationListPage"
+            xmlns:m="clr-namespace:QA.Mobile.Database"
+            xmlns:resource="clr-namespace:QA.Mobile.Translations"
+            xmlns:sf="http://schemas.syncfusion.com/maui/toolkit"
+            xmlns:vm="clr-namespace:QA.Mobile.ViewModels"
+            Title="{x:Static resource:AppResources.EnumeratorShadowing}">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Command="{Binding LoadNewShadowingCommand}" Text="{x:Static resource:AppResources.NewShadowing}" />
+    </ContentPage.ToolbarItems>
+    <ContentPage.Content>
+        <VerticalStackLayout>
+            <sf:SfTextInputLayout
+                    ContainerType="Outlined"
+                    Hint="{x:Static resource:AppResources.SearchShadowing}"
+                    OutlineCornerRadius="8">
+                <SearchBar
+                        x:Name="searchBar"
+                        Placeholder="{x:Static resource:AppResources.SearchShadowing}"
+                        SearchCommand="{Binding EnumeratorShadowingSearchCommand}"
+                        Text="{Binding FilterShadowingParameter, Mode=TwoWay}" />
+            </sf:SfTextInputLayout>
+            <Grid>
+                <CollectionView
+                        Margin="1,1,1,1"
+                        EmptyView="{x:Static resource:AppResources.NoShadowingFound}"
+                        ItemsSource="{Binding LoadAllEnumeratorShadowing, Mode=TwoWay}"
+                        RemainingItemsThreshold="20"
+                        SelectionMode="Single">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="m:EnumeratorShadowingCheckList">
+                            <SwipeView>
+                                <VerticalStackLayout>
+                                    <Border
+                                            Margin="5"
+                                            Padding="5"
+                                            BackgroundColor="#EEEEEE"
+                                            StrokeShape="RoundRectangle 10,10,10,10">
+                                        <VerticalStackLayout Margin="1,1,1,1">
+                                            <Grid
+                                                    Margin="2"
+                                                    Padding="2"
+                                                    ColumnSpacing="30"
+                                                    RowSpacing="10">
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="Auto" />
+                                                </Grid.RowDefinitions>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <!--  Row 0  -->
+                                                <VerticalStackLayout
+                                                        Grid.Row="0"
+                                                        Grid.Column="0"
+                                                        Spacing="2">
+                                                    <Label
+                                                            FontAttributes="Bold"
+                                                            FontSize="13"
+                                                            Text="{x:Static resource:AppResources.GridFirstName}" />
+                                                    <Label FontSize="14" Text="{Binding Enumerator.FirstName}" />
+                                                </VerticalStackLayout>
+
+                                                <VerticalStackLayout
+                                                        Grid.Row="0"
+                                                        Grid.Column="1"
+                                                        Spacing="2">
+                                                    <Label
+                                                            FontAttributes="Bold"
+                                                            FontSize="13"
+                                                             Text="{x:Static resource:AppResources.GridMiddleName}"/>
+                                                    <Label FontSize="14" Text="{Binding Enumerator.MiddleName}" />
+                                                </VerticalStackLayout>
+
+                                                <!--  Row 1  -->
+                                                <VerticalStackLayout
+                                                        Grid.Row="1"
+                                                        Grid.Column="0"
+                                                        Spacing="2">
+                                                    <Label
+                                                            FontAttributes="Bold"
+                                                            FontSize="13"
+                                                           Text="{x:Static resource:AppResources.GridLastName}"/>
+                                                    <Label FontSize="14" Text="{Binding Enumerator.LastName}" />
+                                                </VerticalStackLayout>
+                                                <VerticalStackLayout
+                                                        Grid.Row="1"
+                                                        Grid.Column="1"
+                                                        Spacing="2">
+                                                    <Label
+                                                            FontAttributes="Bold"
+                                                            FontSize="13"
+                                                           Text="{x:Static resource:AppResources.GridUserName}"/>
+                                                    <Label FontSize="14" Text="{Binding Enumerator.UserName}" />
+                                                </VerticalStackLayout>
+                                                <VerticalStackLayout
+                                                        Grid.Row="2"
+                                                        Grid.Column="0"
+                                                        Spacing="2">
+                                                    <Label
+                                                            FontAttributes="Bold"
+                                                            FontSize="13"
+                                                            Text="{x:Static resource:AppResources.ShadowingDate}"/>
+                                                    <Label FontSize="14" Text="{Binding ShadowingDate}" />
+                                                </VerticalStackLayout>
+                                            </Grid>
+                                        </VerticalStackLayout>
+                                    </Border>
+                                </VerticalStackLayout>
+                            </SwipeView>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
+        </VerticalStackLayout>
+    </ContentPage.Content>
+</ContentPage>

@@ -1,0 +1,942 @@
+﻿@model USR.ViewModels.Registration.RegistrationClustersDashboardViewModel
+@inject IViewLocalizer Localizer
+@{
+    ViewData["Title"] = "Registration Performance";
+    var userProfile = User.FindFirst("UserProfile").Value;
+    var pieDataJson = ViewBag.PieData ?? "[]";
+}
+<style>
+    .highcharts-color-0 {
+        fill: #008000 !important; /* Green */
+        stroke: #008000 !important;
+    }
+
+    .highcharts-color-1 {
+        fill: #FFBF00 !important; /* Amber */
+        stroke: #FFBF00 !important;
+    }
+
+    .highcharts-color-2 {
+        fill: #dc3545 !important; /* Red */
+        stroke: #dc3545 !important;
+    }
+
+</style>
+
+<div class="data-table-card card overflow-hidden">
+    <div id="cluster-name-display" style="position: absolute; top: 10px; right: 10px; font-weight: bold; font-size: 18px;">
+    </div>
+    <div class="col-md-12" id="chart-container">
+        <div class="row">
+            <div id="charts-container"></div>
+        </div>
+    </div>
+
+    <div class="col-md-12 d-none" id="statescharts">
+        <div class="row">
+            <div id="states-container"></div>
+        </div>
+    </div>
+    <div class="col-md-12 mt-4  d-none" id="clustersummary">
+        <h4>Cluster Performance Metrics</h4>
+        <table class="table table-bordered text-center" id="cluster-summary-table">
+            <thead class="table-light">
+                <tr>
+                    <th>Cluster Name</th>
+                    <th>Registered Households</th>
+                    <th>Households Pending Registration</th>
+                    <th>Average Household Size</th>
+                    <th>Average Households PerDay</th>
+                    <th>No of Forms Today</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td id="summary-cluster-name">-</td>
+                    <td id="summary-total-households">-</td>
+                    <td id="summary-total-pendingRegistration">-</td>
+                    <td id="summary-average-householdsizes"></td>
+                    <td id="summary-average-householdperday"></td>
+                    <td id="summary-daily-forms"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="col-md-12 d-none" id="districtscharts">
+        <div class="row">
+            <div id="district-container">
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12 mt-4  d-none" id="statessummary">
+        <h4>States Performance Metrics</h4>
+        <table class="table table-bordered text-center" id="states-summary-table">
+            <thead class="table-light">
+                <tr>
+                    <th>State Name</th>
+                    <th>Total Households</th>
+                    <th>Households Pending Registration</th>
+                    <th>Average Household Size</th>
+                    <th>Average Households PerDay</th>
+                    <th>No of Forms Today</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td id="states-summary-state-name">-</td>
+                    <td id="states-summary-total-households">-</td>
+                    <td id="states-summary-pendingRegistration">-</td>
+                    <td id="states-summary-average-householdsizes"></td>
+                    <td id="states-summary-average-householdperday"></td>
+                    <td id="states-summary-daily-forms"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="col-md-12 d-none" id="enumerationAreacharts">
+        <div class="row">
+            <div id="enumerationArea-container"></div>
+        </div>
+    </div>
+    <div class="col-md-12 mt-4  d-none" id="districtssummary">
+        <h4>Districts Performance Metrics</h4>
+        <table class="table table-bordered text-center" id="district-summary-table">
+            <thead class="table-light">
+                <tr>
+                    <th>District Name</th>
+                    <th>Total Households</th>
+                    <th>Households Pending Registration</th>
+                    <th>Average Household Size</th>
+                    <th>Average Households PerDay</th>
+                    <th>No of Forms Today</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td id="district-summary-district-name">-</td>
+                    <td id="district-summary-total-households">-</td>
+                    <td id="district-summary-pendingRegistration">-</td>
+                    <td id="district-summary-average-householdsizes"></td>
+                    <td id="district-summary-average-householdperday"></td>
+                    <td id="district-summary-daily-forms"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+
+
+    <div class="col-md-12 d-none" id="enumerationTeamcharts">
+        <div class="row">
+            <div id="enumerationTeam-container"></div>
+        </div>
+    </div>
+    <div class="col-md-12 mt-4  d-none" id="enumerationAreaSummary">
+        <h4>Enumeration Area Performance Metrics</h4>
+        <table class="table table-bordered text-center" id="enumerationArea-summary-table">
+            <thead class="table-light">
+                <tr>
+                    <th>Enumeration Area</th>
+                    <th>Total Households</th>
+                    <th>Households Pending Registration</th>
+                    <th>Average Household Size</th>
+                    <th>Average Households PerDay</th>
+                    <th>No of Forms Today</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td id="enumerationArea-summary-enumerationArea-name">-</td>
+                    <td id="enumerationArea-summary-total-households">-</td>
+                    <td id="enumerationArea-summary-pendingRegistration">-</td>
+                    <td id="enumerationArea-summary-average-householdsizes"></td>
+                    <td id="enumerationArea-summary-average-householdperday"></td>
+                    <td id="enumerationArea-summary-daily-forms"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+
+    <div class="col-md-12 d-none" id="enumerationTeamMemberscharts">
+        <div class="row">
+            <div id="enumerationTeamMembers-container"></div>
+        </div>
+    </div>
+    <div class="col-md-12 mt-4  d-none" id="enumerationTeamSummary">
+        <h4>Enumeration Team Performance Metrics</h4>
+        <table class="table table-bordered text-center" id="enumerationTeam-summary-table">
+            <thead class="table-light">
+                <tr>
+                    <th>Team Name</th>
+                    <th>Total Households</th>
+                    <th>Total Population</th>
+                    <th>Average Household Size</th>
+                    <th>Average Households PerDay</th>
+                    <th>No of Forms Today</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td id="enumerationTeam-summary-enumerationTeam-name">-</td>
+                    <td id="enumerationTeam-summary-total-households">-</td>
+                    <td id="enumerationTeam-summary-total-population">-</td>
+                    <td id="enumerationTeam-summary-average-householdsizes"></td>
+                    <td id="enumerationTeam-summary-average-perday"></td>
+                    <td id="enumerationTeam-summary-totalForms"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="col-md-12 mt-4  d-none" id="enumerationTeamMembersSummary">
+        <h4>Individual Performance Metrics</h4>
+        <table class="table table-bordered text-center" id="enumerationTeamMembers-summary-table">
+            <thead class="table-light">
+                <tr>
+                    <th>Team Member Name</th>
+                    <th>Total Households</th>
+                    <th>Average Household Size</th>
+                    <th>Average Households PerDay</th>
+                    <th>Average Time Per Form</th>
+                    <th>Average Time Per Form</th>
+                    <th>No of Forms Today</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td id="enumerationTeamMembers-summary-enumerationTeamMembers-name">-</td>
+                    <td id="enumerationTeamMembers-summary-total-households">-</td>
+                    <td id="enumerationTeamMembers-summary-average-householdsizes"></td>
+                    <td id="enumerationTeamMembers-summary-average-householdperday"></td>
+                    <td id="enumerationTeamMembers-summary-averagetime">-</td>
+                    <td id="enumerationTeamMembers-summary-totalForms"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section scripts
+{
+    <link rel="stylesheet" href="https://code.highcharts.com/css/highcharts.css">
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="https://code.highcharts.com/modules/exporting.js"></script>
+    <script src="https://code.highcharts.com/modules/export-data.js"></script>
+    <script src="https://code.highcharts.com/modules/accessibility.js"></script>
+    <script type="text/javascript">
+               var clusters = JSON.parse(@Html.Raw(JsonConvert.SerializeObject(pieDataJson)));
+               Highcharts.setOptions({ colors: [] });
+                 let allChartsHtml = `<div class="row">`;
+                 clusters.forEach((cluster, index) => {
+                     const chartId = `cluster-chart-${index}`;
+                     const donutColor = getProductivityColor(cluster.avgHouseholdsCoverage);
+                     allChartsHtml += `
+                         <div class="col chart-container" style="width: 300px;" id="${chartId}"></div>
+                     `;
+                     setTimeout(() => {
+                         Highcharts.chart(chartId, {
+                             chart: {
+                                 type: 'pie',
+                                 backgroundColor: '#ffffff'
+                             },
+                             title: {
+                                 text: formatTitleText(`${cluster.ClusterName}  Cluster`),
+                                 align: 'center',
+                                 verticalAlign: 'middle',
+                                 y: 10,
+                                 style: { fontSize: '18px', fontWeight: 'bold' ,color: donutColor }
+                             },
+                             tooltip: {
+                                 pointFormat: '<b>{point.y} households</b> ({point.percentage:.1f}%)'
+                             },
+                             exporting: { enabled: false },
+                             credits: { enabled: false },
+                             plotOptions: {
+                                 pie: {
+                                     innerSize: '60%',
+                                     allowPointSelect: true,
+                                     cursor: 'pointer',
+                                     borderWidth: 0,
+                                     colors: [donutColor],
+                                     dataLabels: {
+                                         enabled: true,
+                                         useHTML: true,
+                                         formatter: function () {
+                                             return `<span style="
+                                                 background-color:${this.point.color};
+                                                 color:#fff;
+                                                 padding:2px 6px;
+                                                 border-radius:4px;
+                                                 font-weight:bold;
+                                                 font-size:10px;">
+                                                 ${this.point.name}
+                                             </span>`;
+                                         }
+                                     },
+                                     point: {
+                                         events: {
+                                             click: function () {
+                                                 loadStatesByCluster(
+                                                     this.clusterId,
+                                                     this.totalHouseholds,
+                                                     this.pendingRegistration,
+                                                     this.averageHouseholdSize,
+                                                     this.averageHouseholdsPerDay,
+                                                     this.clusterName,
+                                                     this.totalTodayForms,
+                                                     this.avgHouseholdsCoverage
+                                                 );
+
+                                                 const clusterNameDisplay = document.getElementById("cluster-name-display");
+                                                 if (clusterNameDisplay)
+                                                 {
+                                                     clusterNameDisplay.innerHTML = `Selected Cluster: <strong>${cluster.ClusterName}</strong>`;
+                                                 }
+                                             }
+
+                                         }
+                                     }
+                                 }
+                             },
+                             series: [{
+                                 name: 'Households',
+                                 colorByPoint: false,
+                                 color: donutColor,
+                                 data: cluster.States.map((state, i) => ({
+                                     name: state.StateName,
+                                     y: state.TotalHouseholds,
+                                     color: donutColor,
+                                     clusterId: cluster.ClusterId || null,
+                                     totalHouseholds: state.TotalHouseholds,
+                                     pendingRegistration: state.PendingRegistration || 0,
+                                     averageHouseholdSize: state.AverageHouseholdSize || 0,
+                                     averageHouseholdsPerDay: state.AverageHouseholdsPerDay || 0,
+                                     totalTodayForms:state.TotalTodayForms|| 0,
+                                     clusterName: cluster.ClusterName,
+                                 }))
+                             }]
+                         });
+                     }, 100);
+                 });
+
+                 allChartsHtml += `</div>`;
+                 $("#charts-container").append(allChartsHtml);
+
+               function loadStatesByCluster(clusterid,totalHouseholds,pendingRegistration,averageHouseholdSize,averageHouseholdsPerDay,clustername,totalTodayForms,avgHouseholdsCoverage) {
+                  $.get('/data/GetClusterStates/' + clusterid, function (data) {
+                     let titleHtml = `
+                             <div class="row justify-content-center">
+                                 <div class="col-md-8 text-center">
+                                     <h3 class="mb-3" style="font-size: 1.2rem;">States in ${clustername}</h3>
+                                 </div>
+                             </div>`;
+
+                      $("#states-container").html(titleHtml);
+                      $("#district-container").html("");
+                      $("#enumerationArea-container").html("");
+                      $("#enumerator-container").html("");
+                      $("#enumerationTeam-container").html("");
+                      $("#enumerationTeamMembers-container").html("");
+                      document.getElementById("chart-container").classList.add("d-none");
+                      document.getElementById("enumerationAreacharts").classList.add("d-none");
+                      document.getElementById("districtssummary").classList.add("d-none");
+                      document.getElementById("enumerationTeamcharts").classList.add("d-none");
+                      document.getElementById("enumerationAreaSummary").classList.add("d-none");
+                      document.getElementById("enumerationTeamMemberscharts").classList.add("d-none");
+                      document.getElementById("enumerationTeamMembersSummary").classList.add("d-none");
+                      document.getElementById("statescharts").classList.remove("d-none");
+                      document.getElementById("clustersummary").classList.remove("d-none");
+                      document.getElementById("districtscharts").classList.add("d-none");
+                      document.getElementById("summary-cluster-name").textContent = clustername;
+                      document.getElementById("summary-total-households").textContent = totalHouseholds;
+                      document.getElementById("summary-total-pendingRegistration").textContent = pendingRegistration;
+                      document.getElementById("summary-average-householdsizes").textContent = averageHouseholdSize;
+                      document.getElementById("summary-average-householdperday").textContent = averageHouseholdsPerDay;
+                      document.getElementById("summary-daily-forms").textContent = totalTodayForms;
+
+                      let allChartsHtml = `<div class="row d-flex flex-wrap gap-4 justify-content-center">`;
+
+                      data.forEach((states, index) => {
+                         const chartId = `state-chart-${index}`;
+                         const donutColor = getProductivityColor(states.avgHouseholdsCoverage);
+                         const styleId = `style-${chartId}`;
+                          const graphcolors = ['#008000', '#FFBF00', '#b00000']; // green, amber, red
+
+
+                         //Create custom style tag per chart
+                         const customStyle = `
+                             <style id="${styleId}">
+                                 #${chartId} . {
+                                      fill: ${donutColor} !important;
+                                      stroke: ${donutColor} !important;
+                                 }
+                             </style>
+                         `;
+
+                         //Append custom style to head
+                        // $('head').append(customStyle);
+                          allChartsHtml += `
+                              <div class="col chart-container" style="width: 300px;" id="${chartId}"></div>`;
+                          setTimeout(() => {
+                              Highcharts.chart(chartId, {
+                                  chart: {
+                                      type: 'pie',
+                                      backgroundColor: '#ffffff'
+                                  },
+                                    title: {
+                                     text:formatTitleText(`${states.stateName}  State`),
+                                     align: 'center',
+                                     verticalAlign: 'middle',
+                                     y: 10,
+                                     style: { fontSize: '12px', fontWeight: 'bold' }
+                                 },
+                                  tooltip: {
+                                      pointFormat: '<b>{point.y} households</b> ({point.percentage:.1f}%)'
+                                  },
+                                  accessibility: {
+                                      point: {
+                                          valueSuffix: '%'
+                                      }
+                                  },
+                                   exporting: { enabled: false },
+                                   credits: { enabled: false },
+                                   plotOptions: {
+                                      pie: {
+                                          innerSize: '60%',
+                                          allowPointSelect: true,
+                                          cursor: 'pointer',
+                                          colorByPoint: false,
+                                          colors: [donutColor],
+                                          dataLabels: {
+                                              enabled: true,
+                                              format: '{point.name}: {point.y}'
+                                          },
+                                          point: {
+                                              events: {
+                                                  click: function ()
+                                                  {
+                                                    loadDistrictsByCluster(states.stateId, states.stateName,states.totalHouseholds,states.pendingRegistration,states.averageHouseholdSize,states.averageHouseholdsPerDay,states.totalTodayForms,states.avgHouseholdsCoverage);
+                                                  }
+                                              }
+                                          }
+                                      }
+                                  },
+                                  series: [{
+                                     name: 'Households',
+                                     colorByPoint: true,
+                                     data: states.districts.map((d, i) => {
+                                         return {
+                                             name: d.districtName,
+                                             y: d.totalHouseholds,
+                                             color: donutColor
+                                         };
+                                     })
+                                  }]
+                              });
+                          }, 100);
+                      });
+                      allChartsHtml += `</div>`;
+                      $("#states-container").append(allChartsHtml);
+                  });
+              }
+
+               function loadDistrictsByCluster(stateId, stateName,totalHouseholds,pendingRegistration,averageHouseholdSize,averageHouseholdsPerDay,totalTodayForms,avgHouseholdsCoverage) {
+                  $.get('/data/GetClusterDistricts/' + stateId, function (data) {
+
+                       let titleHtml = `
+                             <div class="row justify-content-center">
+                                 <div class="col-md-8 text-center">
+                                     <h3 class="mb-3" style="font-size: 1.2rem;">Districts in ${stateName}</h3>
+                                 </div>
+                             </div>`;
+
+                      $("#district-container").html(titleHtml);
+                      $("#enumerationArea-container").html("");
+                      $("#enumerator-container").html("");
+                      $("#enumerationTeam-container").html("");
+                      $("#enumerationTeamMembers-container").html("");
+                      document.getElementById("enumerationAreacharts").classList.add("d-none");
+                      document.getElementById("chart-container").classList.add("d-none");
+                      document.getElementById("enumerationTeamcharts").classList.add("d-none");
+                      document.getElementById("enumerationAreaSummary").classList.add("d-none");
+                      document.getElementById("enumerationTeamMemberscharts").classList.add("d-none");
+                      document.getElementById("enumerationTeamMembersSummary").classList.add("d-none");
+                      document.getElementById("districtssummary").classList.add("d-none");
+                      document.getElementById("statessummary").classList.remove("d-none");
+                      document.getElementById("districtscharts").classList.remove("d-none");
+                      document.getElementById("statescharts").classList.add("d-none");
+                      document.getElementById("clustersummary").classList.add("d-none");
+                      document.getElementById("states-summary-state-name").textContent = stateName;
+                      document.getElementById("states-summary-total-households").textContent = totalHouseholds;
+                      document.getElementById("states-summary-pendingRegistration").textContent = pendingRegistration;
+                      document.getElementById("states-summary-average-householdsizes").textContent = averageHouseholdSize;
+                      document.getElementById("states-summary-average-householdperday").textContent = averageHouseholdsPerDay;
+                      document.getElementById("states-summary-daily-forms").textContent = totalTodayForms;
+
+
+
+                      let allChartsHtml = `<div class="row d-flex flex-wrap gap-4 justify-content-center">`;
+
+                      data.forEach((district, index) => {
+                          const chartId = `district-chart-${index}`;
+                          const donutColor = getProductivityColor(district.avgHouseholdsCoverage);
+                          const styleId = `style-${chartId}`;
+                           const customStyle = `
+                             <style id="${styleId}">
+                                 #${chartId} .highcharts-color-0 {
+                                     fill: ${donutColor} !important;
+                                     stroke: ${donutColor} !important;
+                                 }
+                             </style>
+                          `;
+                          //Append custom style to head
+                          //$('head').append(customStyle);
+
+
+                          allChartsHtml += `
+                                   <div class="col chart-container" style="width: 500px;" id="${chartId}"></div>`;
+
+                          setTimeout(() => {
+                              Highcharts.chart(chartId, {
+                                  chart: {
+                                      type: 'pie'
+                                  },
+                                 title: {
+                                     text:formatTitleText(`${district.districtName}  District`),
+                                     align: 'center',
+                                     verticalAlign: 'middle',
+                                     y: 10,
+                                     style: { fontSize: '12px', fontWeight: 'bold' }
+                                 },
+                                  tooltip: {
+                                      pointFormat: '<b>{point.y} households</b> ({point.percentage:.1f}%)'
+                                  },
+                                  accessibility: {
+                                      point: {
+                                          valueSuffix: '%'
+                                      }
+                                  },
+                                 exporting: { enabled: false },
+                                 credits: { enabled: false },
+                                  plotOptions: {
+                                      pie: {
+                                          innerSize: '60%',
+                                          allowPointSelect: true,
+                                          cursor: 'pointer',
+                                          colorByPoint: false,
+                                          dataLabels: {
+                                              enabled: true,
+                                              format: '{point.name}: {point.y}'
+                                          },
+                                          point: {
+                                              events: {
+                                                  click: function ()
+                                                  {
+                                                   loadEnumerationAreas(district.districtId, district.districtName,district.totalHouseholds,district.pendingRegistration,district.averageHouseholdSize,district.averageHouseholdsPerDay,district.totalTodayForms,district.avgHouseholdsCoverage);
+                                                  }
+                                              }
+                                          }
+                                      }
+                                  },
+                                 series: [{
+                                     name: 'Households',
+                                     colorByPoint: true,
+                                     data: district.enumerationAreas.map((d, i) => ({
+                                     name: d.enumerationAreaName,
+                                     y: d.totalHouseholds,
+                                     color: donutColor
+                                   }))
+                                 }]
+                              });
+                          }, 100);
+                      });
+                      allChartsHtml += `</div>`;
+                      $("#district-container").append(allChartsHtml);
+                  });
+              }
+
+
+                function loadEnumerationAreas(districtId, districtName,totalHouseholds,pendingRegistration,averageHouseholdSize,averageHouseholdsPerDay,totalTodayForms,avgHouseholdsCoverage) {
+                     $.get('/data/GetClusterEnumerationAreas/' + districtId, function (data) {
+                               let titleHtml = `
+                             <div class="row justify-content-center">
+                                 <div class="col-md-8 text-center">
+                                     <h3 class="mb-3" style="font-size: 1.2rem;">Enumeration Areas in ${districtName}</h3>
+                                 </div>
+                             </div>`;
+
+                      $("#enumerationArea-container").html(titleHtml);
+                      $("#enumerator-container").html("");
+                      $("#enumerationTeam-container").html("");
+                      $("#enumerationTeamMembers-container").html("");
+                      document.getElementById("chart-container").classList.add("d-none");
+                      document.getElementById("enumerationTeamcharts").classList.add("d-none");
+                      document.getElementById("enumerationAreaSummary").classList.add("d-none");
+                      document.getElementById("enumerationTeamMemberscharts").classList.add("d-none");
+                      document.getElementById("enumerationTeamMembersSummary").classList.add("d-none");
+                      document.getElementById("districtscharts").classList.add("d-none");
+                      document.getElementById("statessummary").classList.add("d-none");
+                      document.getElementById("enumerationAreacharts").classList.remove("d-none");
+                      document.getElementById("districtssummary").classList.remove("d-none");
+                      document.getElementById("district-summary-district-name").textContent = districtName;
+                      document.getElementById("district-summary-total-households").textContent = totalHouseholds;
+                      document.getElementById("district-summary-pendingRegistration").textContent = pendingRegistration;
+                      document.getElementById("district-summary-average-householdsizes").textContent = averageHouseholdSize;
+                      document.getElementById("district-summary-average-householdperday").textContent = averageHouseholdsPerDay;
+                      document.getElementById("district-summary-daily-forms").textContent = totalTodayForms;
+                      let allChartsHtml = `<div class="row">`;
+
+                      data.forEach((enumerationareas, index) => {
+                          const chartId = `enumerationarea-chart-${index}`;
+                          const donutColor = getProductivityColor(enumerationareas.avgHouseholdsCoverage);
+                          const styleId = `style-${chartId}`;
+
+                         //Create custom style tag per chart
+                         const customStyle = `
+                             <style id="${styleId}">
+                                 #${chartId} .highcharts-color-0 {
+                                     fill: ${donutColor} !important;
+                                     stroke: ${donutColor} !important;
+                                 }
+                             </style>
+                          `;
+                          //Append custom style to head
+                          //$('head').append(customStyle);
+
+                          const randomColor = getRandomColor();
+                          allChartsHtml += `
+                                   <div class="col chart-container" style="width: 500px;" id="${chartId}"></div>`;
+
+                          setTimeout(() => {
+                              Highcharts.chart(chartId, {
+                                  chart: {
+                                      type: 'pie'
+                                  },
+                                  title: {
+                                       text:formatTitleText(`${enumerationareas.enumerationAreaName}  Community(ies)`),
+                                     align: 'center',
+                                     verticalAlign: 'middle',
+                                     y: 10,
+                                     style: { fontSize: '12px', fontWeight: 'bold' }
+                                  },
+                                  tooltip: {
+                                      pointFormat: '<b>{point.y} households</b> ({point.percentage:.1f}%)'
+                                  },
+                                  accessibility: {
+                                      point: {
+                                          valueSuffix: '%'
+                                      }
+                                  },
+                                   exporting: { enabled: false },
+                                   credits: { enabled: false },
+                                   plotOptions: {
+                                      pie: {
+                                          innerSize: '60%',
+                                          allowPointSelect: true,
+                                          cursor: 'pointer',
+                                          colorByPoint: false,
+                                          dataLabels: {
+                                              enabled: true,
+                                              format: '{point.name}: {point.y}'
+                                          },
+                                          point: {
+                                              events: {
+                                                  click: function ()
+                                                  {
+                                                    loadEnumerationTeams(enumerationareas.enumerationAreaId,enumerationareas.enumerationAreaName,enumerationareas.totalHouseholds,enumerationareas.pendingRegistration,enumerationareas.averageHouseholdSize,enumerationareas.averageHouseholdsPerDay,enumerationareas.totalTodayForms,enumerationareas.avgHouseholdsCoverage);
+                                                  }
+                                              }
+                                          }
+                                      }
+                                  },
+                                 series: [{
+                                     name: 'Households',
+                                     colorByPoint: true,
+                                     data: enumerationareas.teams.map((d, i) => ({
+                                     name: d.teamName,
+                                     y: d.totalHouseholds,
+                                      color: donutColor
+                                    }))
+                                  }]
+                              });
+                          }, 100);
+                      });
+
+                      allChartsHtml += `</div>`;
+                      $("#enumerationArea-container").append(allChartsHtml);
+                  });
+              }
+
+
+
+               function loadEnumerationTeams(enumerationAreaId, enumerationareaName, totalHouseholds, pendingRegistration, averageHouseholdSize, averageHouseholdsPerDay, totalTodayForms,avgHouseholdsCoverage)
+                {
+                 $.get('/data/GetClusterEnumerationTeams/' + enumerationAreaId, function (data) {
+
+                     let titleHtml = `
+                         <div class="row justify-content-center">
+                             <div class="col-md-8 text-center">
+                                 <h3 class="mb-3" style="font-size: 1.2rem;">
+                                     Enumeration Teams in ${enumerationareaName}
+                                 </h3>
+                             </div>
+                         </div>`;
+
+                     $("#enumerationTeam-container").html(titleHtml);
+                     $("#enumerator-container").html("");
+                     $("#enumerationTeamMembers-container").html("");
+
+                     document.getElementById("enumerationTeamcharts").classList.remove("d-none");
+                     document.getElementById("enumerationAreaSummary").classList.remove("d-none");
+                     document.getElementById("enumerationTeamMemberscharts").classList.add("d-none");
+                     document.getElementById("enumerationAreacharts").classList.add("d-none");
+                     document.getElementById("districtssummary").classList.add("d-none");
+                     document.getElementById("enumerationTeamMembersSummary").classList.add("d-none");
+
+                     document.getElementById("enumerationArea-summary-enumerationArea-name").textContent = enumerationareaName;
+                     document.getElementById("enumerationArea-summary-total-households").textContent = totalHouseholds;
+                     document.getElementById("enumerationArea-summary-pendingRegistration").textContent = pendingRegistration;
+                     document.getElementById("enumerationArea-summary-average-householdsizes").textContent = averageHouseholdSize;
+                     document.getElementById("enumerationArea-summary-average-householdperday").textContent = averageHouseholdsPerDay;
+                     document.getElementById("enumerationArea-summary-daily-forms").textContent = totalTodayForms;
+
+                   let allChartsHtml = `<div class="row">`;
+
+                     data.forEach((enumerationteams, index) => {
+                         const chartId = `enumerationTeams-chart-${index}`;
+                         const donutColor = getProductivityColor(enumerationteams.avgHouseholdsCoverage);
+
+                         allChartsHtml += `
+                          <div class="col-md-4 col-sm-6 col-12 d-flex justify-content-center mb-4">
+                                   <div class="chart-container" style="width: 500px; height: 500px;" id="${chartId}"></div>
+                          </div>`;
+
+
+                         setTimeout(() => {
+                             Highcharts.chart(chartId, {
+                                 chart: { type: 'pie' },
+                                 title: {
+                                     text: formatTitleText(`${enumerationteams.teamName} Team(s)`),
+                                     align: 'center',
+                                     verticalAlign: 'middle',
+                                     y: 10,
+                                     style: { fontSize: '12px', fontWeight: 'bold' }
+                                 },
+                                 tooltip: {
+                                     pointFormat: '<b>{point.y} households</b> ({point.percentage:.1f}%)'
+                                 },
+                                 accessibility: { point: { valueSuffix: '%' } },
+                                 exporting: { enabled: false },
+                                 credits: { enabled: false },
+                                  legend: { enabled: false },
+                                 plotOptions: {
+                                     pie: {
+                                         innerSize: '60%',
+                                         allowPointSelect: true,
+                                         cursor: 'pointer',
+                                         colorByPoint: false,
+                                         dataLabels: { enabled: true, format: '{point.name}: {point.y}' },
+                                         point: {
+                                             events: {
+                                                 click: function () {
+                                                     loadEnumerationTeamMembers(
+                                                         enumerationteams.teamId,
+                                                         enumerationteams.teamName,
+                                                         enumerationteams.totalHouseholds,
+                                                         enumerationteams.totalPopulation,
+                                                         enumerationteams.averageHouseholdSize,
+                                                         enumerationteams.averageHouseholdsPerDay,
+                                                         enumerationteams.totalTodayForms,
+                                                         enumerationteams.teamMembers,
+                                                         enumerationteams.avgHouseholdsCoverage
+                                                     );
+                                                 }
+                                             }
+                                         }
+                                     }
+                                 },
+                                 series: [{
+                                     name: 'Households',
+                                     colorByPoint: true,
+                                     data: enumerationteams.teamMembers.map(d => ({
+                                         name: d.enumeratorName,
+                                         y: d.totalHouseholds,
+                                         color: donutColor
+                                     }))
+                                 }]
+                             });
+                         }, 100);
+                     });
+
+                     allChartsHtml += `</div>`;
+                     $("#enumerationTeam-container").append(allChartsHtml);
+                 });
+             }
+
+            function loadEnumerationTeamMembers(teamId, teamName, totalHouseholds, totalPopulation, averageHouseholdSize, averageHouseholdsPerDay, totalTodayForms,avgHouseholdsCoverage) {
+                 $.get('/data/GetClusterEnumerationTeamMembers/' + teamId, function (data) {
+
+                     let titleHtml = `
+                         <div class="row">
+                             <div class="col-md-8 text-start">
+                                 <h3 class="mb-3" style="font-size: 1.2rem;">
+                                     Enumeration Teams Members in ${teamName}
+                                 </h3>
+                             </div>
+                         </div>
+                     `;
+                     $("#enumerationTeamMembers-container").html(titleHtml);
+                     $("#enumerator-container").html("");
+
+                     // Summary table
+                     const tableBody = document.querySelector("#enumerationTeamMembers-summary-table tbody");
+                     tableBody.innerHTML = ''; // Clear existing rows
+                     document.getElementById("enumerationTeamcharts").classList.add("d-none");
+                     document.getElementById("enumerationAreaSummary").classList.add("d-none");
+                     document.getElementById("enumerationTeamSummary").classList.remove("d-none");
+                     document.getElementById("enumerationTeamMemberscharts").classList.remove("d-none");
+                     document.getElementById("enumerationTeamMembersSummary").classList.remove("d-none");
+
+                     // Summary values
+                     document.getElementById("enumerationTeam-summary-enumerationTeam-name").textContent = teamName;
+                     document.getElementById("enumerationTeam-summary-total-households").textContent = totalHouseholds;
+                     document.getElementById("enumerationTeam-summary-total-population").textContent = totalPopulation;
+                     document.getElementById("enumerationTeam-summary-average-householdsizes").textContent = averageHouseholdSize;
+                     document.getElementById("enumerationTeam-summary-totalForms").textContent = totalTodayForms;
+                     document.getElementById("enumerationTeam-summary-average-perday").textContent = averageHouseholdsPerDay;
+                     // Grid content
+                     let membersHtml = `<div class="row">`;
+
+                     data.forEach((member, index) => {
+                         const circleColor = getProductivityColor(member.averageHouseholdsPerDay);
+
+                         // Data table row
+                         const row = document.createElement("tr");
+                         row.innerHTML = `
+                             <td>${member.enumeratorName}</td>
+                             <td>${member.totalHouseholds}</td>
+                             <td>${member.averageHouseholdSize}</td>
+                             <td>${member.averageHouseholdsPerDay}</td>
+                             <td>${member.avgRegistrationTimeMinutes}</td>
+                             <td>${member.totalTodayForms}</td>
+                         `;
+                         tableBody.appendChild(row);
+
+                         // Visual grid
+                         membersHtml += `
+                             <div class="row align-items-center border-bottom py-3">
+                                 <div class="col-6">
+                                     <div class="fw-bold">${member.enumeratorName}</div>
+                                     <small class="text-muted">Team ${teamName}</small>
+                                 </div>
+                                 <div class="col-3 text-center">
+                                     <div class="rounded-circle" style="width: 60px; height: 60px; background-color: ${circleColor}; display: inline-block;"></div>
+                                     <div><small>Households (${member.totalHouseholds})</small></div>
+                                 </div>
+                                 <div class="col-3 text-center">
+                                     <div class="rounded-circle" style="width: 60px; height: 60px; background-color: ${circleColor}; display: inline-block;"></div>
+                                     <div><small>Avg Household Size (${member.averageHouseholdSize})</small></div>
+                                 </div>
+                             </div>
+                         `;
+                     });
+
+                     membersHtml += `</div>`;
+                     $("#enumerationTeamMembers-container").append(membersHtml);
+                 });
+             }
+
+
+              function getRandomColor()
+              {
+                  const letters = '0123456789ABCDEF';
+                  let color = '#';
+                  for (let i = 0; i < 6; i++) {
+                      color += letters[Math.floor(Math.random() * 16)];
+                  }
+                  return color;
+              }
+
+
+           function getProductivityColor(avgProductivity)
+           {
+             if (avgProductivity <= 5 || avgProductivity > 15)
+             {
+                 return '#dc3545'; // Red
+             }
+             else if ((avgProductivity > 5 && avgProductivity <= 7) || (avgProductivity > 13 && avgProductivity <= 15))
+             {
+                 return '#ffc107'; // Amber
+             }
+             else if (avgProductivity >= 8 && avgProductivity <= 12)
+             {
+                 return '#28a745'; // Green
+             }
+             else
+             {
+              return '#dc3545';
+             }
+           }
+
+
+            function getRandomShade(baseColor) {
+                 const shadeFactor = 0.7 + Math.random() * 0.3; // 70%–100% brightness
+                 const rgb = parseInt(baseColor.slice(1), 16);
+                 let r = (rgb >> 16) & 0xff;
+                 let g = (rgb >> 8) & 0xff;
+                 let b = rgb & 0xff;
+
+                 r = Math.floor(r * shadeFactor);
+                 g = Math.floor(g * shadeFactor);
+                 b = Math.floor(b * shadeFactor);
+
+                 return `rgb(${r},${g},${b})`;
+             }
+
+             function getRandomizedGraphColors(count) {
+                 const baseColors = ['#008000', '#FFBF00', '#b00000']; // green, amber, red
+                 const colors = [];
+                 for (let i = 0; i < count; i++) {
+                     const base = baseColors[i % baseColors.length];
+                     colors.push(getRandomShade(base));
+                 }
+                 return colors;
+             }
+
+        function formatTitleText(name)
+        {
+             const maxCharsPerLine = 12;
+             const words = name.split(' ');
+             let lines = [], currentLine = '';
+
+             words.forEach(word => {
+                 if ((currentLine + ' ' + word).trim().length > maxCharsPerLine) {
+                     lines.push(currentLine.trim());
+                     currentLine = word;
+                 } else {
+                     currentLine += ' ' + word;
+                 }
+             });
+
+             if (currentLine) lines.push(currentLine.trim());
+
+             return lines.join('<br/>'); // wrap lines with HTML <br/>
+         }
+
+
+              $(document).ready(function ()
+             {
+                 const bootstrapTheme = document.documentElement.getAttribute('data-bs-theme');
+                 if (bootstrapTheme === "light")
+                     $(".chart-container").addClass("highcharts-light");
+                 else if (bootstrapTheme === "dark")
+                     $(".chart-container").addClass("highcharts-dark");
+              });
+
+    </script>
+}
+

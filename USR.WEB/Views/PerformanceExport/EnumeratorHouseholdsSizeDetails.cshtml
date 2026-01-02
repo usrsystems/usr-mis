@@ -1,0 +1,95 @@
+﻿@using USR.ViewModels.Reports
+
+@model ReportGenerateViewModel<EnumeratorStatisticViewViewModel>
+@{
+    ViewBag.Title = "Enumerators Households Size Details Report";
+    Layout = "_LayoutExport";
+}
+
+<table class="table table-striped table-bordered table-responsive">
+    <thead class="table-light fs-7 lh-18 border-gray-300">
+        <tr>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.EnumeratorHouseholdSizeDetails.EnumeratorName)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.EnumeratorHouseholdSizeDetails.Srn)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.EnumeratorHouseholdSizeDetails.ApplicantName)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.EnumeratorHouseholdSizeDetails.IdentityNumber)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.EnumeratorHouseholdSizeDetails.HouseholdSize)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.EnumeratorHouseholdSizeDetails.PhoneNumber)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.EnumeratorHouseholdSizeDetails.State)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.EnumeratorHouseholdSizeDetails.Region)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.EnumeratorHouseholdSizeDetails.District)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.EnumeratorHouseholdSizeDetails.Community)
+            </th>
+        </tr>
+    </thead>
+    <tbody class="fs-7 lh-20">
+        @if (Model.Model.EnumeratorHouseholdsSizeDetailsList != null)
+        {
+            @foreach (var item in Model.Model.EnumeratorHouseholdsSizeDetailsList)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(model => item.EnumeratorName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model => item.Srn)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model => item.ApplicantName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model => item.IdentityNumber)
+                    </td>
+                    <td>
+                        @if (item.HouseholdSize > 2)
+                        {
+                            <span class="badge rounded-pill text-bg-success">
+                                @Html.DisplayFor(model => item.HouseholdSize)
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge rounded-pill text-bg-danger">
+                                @Html.DisplayFor(model => item.HouseholdSize)
+                            </span>
+                        }
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model => item.PhoneNumber)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model => item.State)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model => item.Region)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model => item.District)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model => item.Community)
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

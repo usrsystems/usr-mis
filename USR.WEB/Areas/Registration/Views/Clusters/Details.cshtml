@@ -1,0 +1,124 @@
+﻿@model USR.ViewModels.Registration.ClusterViewVm
+
+@{
+    ViewData["Title"] = $"Cluster Details";
+    ViewData["Subtitle"] = $"Cluster: {Model.Cluster.ClusterName}";
+    Layout = "_Layout";
+    string StatusColorCode(string status)
+    {
+        if (status == "Active") return "bg-success";
+        else return "bg-danger";
+    }
+}
+
+@section Buttons {
+    <a asp-action="ClusterDistricts" class="btn btn-outline-dark" asp-route-id="@Model.Cluster.Id"><i class="fa fa-list"></i> Cluster Districts</a>
+    <a asp-action="ClusterCommunities" class="btn btn-outline-dark" asp-route-id="@Model.Cluster.Id"><i class="fa fa-list"></i> Cluster Communities</a>
+   @*  <a asp-action="Edit" class="btn btn-primary modal-link" asp-route-id="@Model.Cluster.Id"><i class="fa fa-edit"></i> Edit</a> *@
+}
+<table class="table table-bordered table-striped">
+    <tbody>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Cluster.ClusterName)
+            </th>
+            <td>
+                @Html.DisplayNameFor(model => model.Cluster.ClusterHhPopulation)
+            </td>
+            <th>
+                @Html.DisplayNameFor(model => model.Cluster.Status)
+            </th>
+        </tr>
+
+        <tr>
+            <th>
+                @Html.DisplayFor(model => model.Cluster.ClusterName)
+            </th>
+            <td>
+                @Html.DisplayFor(model => model.Cluster.ClusterHhPopulation)
+            </td>
+            <td>
+                <span class="badge rounded-pill @StatusColorCode(Model.Cluster.Status)">
+                    @Html.DisplayFor(model => model.Cluster.Status)
+                </span>
+            </td>
+  
+        </tr>
+
+       @*  <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Cluster.CreatedOn)
+            </th>
+            <td>
+                @Html.DisplayFor(model => model.Cluster.CreatedOn)
+            </td>
+            <th>
+                @Html.DisplayNameFor(model => model.Cluster.CreatedBy)
+            </th>
+            <td>
+                @Html.DisplayFor(model => model.Cluster.CreatedBy.DisplayName)
+            </td>
+        </tr>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Cluster.ModifiedOn)
+            </th>
+            <td>
+                @Html.DisplayFor(model => model.Cluster.ModifiedOn)
+            </td>
+            <th>
+                @Html.DisplayNameFor(model => model.Cluster.ModifiedBy)
+            </th>
+            <td>
+                @Html.DisplayFor(model => model.Cluster.ModifiedBy.DisplayName)
+            </td>
+        </tr> *@
+    </tbody>
+</table>
+<h5 class="mt-2 mb-2">Cluster States</h5>
+<div class="data-table-card card overflow-hidden mt-4">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table id="table-filter" class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.States.FirstOrDefault().Name)
+                        </th>
+                     @*    <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            Actions
+                        </th> *@
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.States)
+                    {
+                        <tr>
+                            <td>
+                                <a asp-action="ClusterDistricts" class="dropdown-item link" asp-route-id="@Model.Cluster.Id" asp-route-StateId="@item.StateId">
+                                    @Html.DisplayFor(modelItem => item.Name)
+                                </a> 
+                            </td>
+                           @*  <td class="text-center">
+                                <div class="dropdown min-h-0">
+                                    <button class="btn btn-text btn-text-warning fs-5" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-arrow-down-square"></i></button>
+                                    <div class="dropdown-menu shadow-sm border-gray-300 py-0 mt-2">
+                                        <ul class="list-group list-group-flush">
+                                            <li>
+                                                <a asp-action="ClusterDistricts" class="dropdown-item" asp-route-id="@Model.Cluster.Id" asp-route-StateId="@item.Id">
+                                                    <i class="fa fa-eye"></i> View Districts
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                            </td> *@
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<partial name="Common/_BackToList"></partial>

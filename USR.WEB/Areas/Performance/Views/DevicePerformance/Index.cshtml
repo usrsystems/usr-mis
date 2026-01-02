@@ -1,0 +1,293 @@
+﻿@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model USR.ViewModels.Dashboards.DeviceDashboardsFilterViewModel
+@{
+    ViewData["Title"] = "Device Performance";
+    var userProfile = User.FindFirst("UserProfile").Value;
+}
+
+<div class="data-tabs-body">
+    <div class="data-tabs-content">
+        <div id="atAGlanceContent">
+            <div class="data-cards-collection">
+                <div class="row g-4 mb-5">
+                    <!-- Total Devices -->
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="card shadow-sm bg-primary text-white h-100">
+                            <div class="card-body d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h6 class="fw-semibold">Total Devices</h6>
+                                    <h4 class="fw-bold mb-0">@Html.DisplayFor(model => model.Devices.TotalDevices)</h4>
+                                </div>
+                                <i class="fas fa-tablet-alt fs-2 opacity-75"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Active Devices -->
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="card shadow-sm bg-success text-white h-100">
+                            <div class="card-body d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h6 class="fw-semibold">Active Devices</h6>
+                                    <h4 class="fw-bold mb-0">@Html.DisplayFor(model => model.Devices.ActiveDevices)</h4>
+                                </div>
+                                <i class="fas fa-broadcast-tower fs-2 opacity-75"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Inactive Devices -->
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="card shadow-sm bg-secondary text-white h-100">
+                            <div class="card-body d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h6 class="fw-semibold">Inactive Devices</h6>
+                                    <h4 class="fw-bold mb-0">@Html.DisplayFor(model => model.Devices.InactiveDevices)</h4>
+                                </div>
+                                <i class="fas fa-power-off fs-2 opacity-75"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Total DCT Team -->
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="card shadow-sm bg-danger text-white h-100">
+                            <div class="card-body d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h6 class="fw-semibold">Total DCT Team</h6>
+                                    <h4 class="fw-bold mb-0">@Html.DisplayFor(model => model.DCTTeam.TotalDCTTeam)</h4>
+                                </div>
+                                <i class="fas fa-user-friends fs-2 opacity-75"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Active Enumerators -->
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="card shadow-sm bg-dark text-white h-100">
+                            <div class="card-body d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h6 class="fw-semibold">Active Enumerators</h6>
+                                    <h4 class="fw-bold mb-0">@Html.DisplayFor(model => model.DCTTeam.ActiveEnumerators)</h4>
+                                </div>
+                                <i class="fas fa-user-check fs-2 opacity-75"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Inactive Enumerators -->
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="card shadow-sm bg-info text-white h-100">
+                            <div class="card-body d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h6 class="fw-semibold">Inactive Enumerators</h6>
+                                    <h4 class="fw-bold mb-0">@Html.DisplayFor(model => model.DCTTeam.InactiveEnumerators)</h4>
+                                </div>
+                                <i class="fas fa-user-times fs-2 opacity-75"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Active Supervisors -->
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="card shadow-sm bg-success text-white h-100">
+                            <div class="card-body d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h6 class="fw-semibold">Active Supervisors</h6>
+                                    <h4 class="fw-bold mb-0">@Html.DisplayFor(model => model.DCTTeam.ActiveSupervisors)</h4>
+                                </div>
+                                <i class="fas fa-user-tie fs-2 opacity-75"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Inactive Supervisors -->
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="card shadow-sm bg-warning text-white h-100">
+                            <div class="card-body d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h6 class="fw-semibold">Inactive Supervisors</h6>
+                                    <h4 class="fw-bold mb-0">@Html.DisplayFor(model => model.DCTTeam.InactiveSupervisors)</h4>
+                                </div>
+                                <i class="fas fa-user-slash fs-2 opacity-75"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="data-table-card card overflow-hidden">
+                    <div class="row">
+                        <div class="form-group col-md-4">
+                            <div id="chart-container" class="mb-4 text-center">
+                                <div class="circle devices" onclick="loadDevices()">
+                                    <h4>Devices: @Html.DisplayFor(model => model.Devices.TotalDevices)</h4>
+                                    <p>100%</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <div id="chart-container" class="mb-4 text-center">
+                                <div class="circle devices" onclick="loadEnumerators()">
+                                    <h4>Enumerators: @Html.DisplayFor(model => model.DCTTeam.ActiveEnumerators)</h4>
+                                    <p>100%</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <div id="chart-container" class="mb-4 text-center">
+                                <div class="circle devices" onclick="loadSupervisors()">
+                                    <h4>Supervisors: @Html.DisplayFor(model => model.DCTTeam.ActiveSupervisors)</h4>
+                                    <p>100%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="details-container"></div>
+            </div>
+        </div>
+    </div>
+</div>
+@section scripts
+{
+    <partial name="_HighCharts" />
+    <script type="text/javascript">
+              function loadDevices() {
+            $.get('/data/GetPerformanceDevices', function (data) {
+                let html = `
+                    <h3 class="mb-3 text-center">Device Performance</h3>
+                    <div class="table-responsive">
+                        <table id="deviceTable" class="table table-bordered table-hover table-striped align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Device Name</th>
+                                    <th>Registered Households</th>
+                                    <th>Usage %</th>
+                                </tr>
+                            </thead>
+                            <tbody>`;
+
+                data.forEach(function (e) {
+                    html += `
+                        <tr>
+                            <td>${e.name}</td>
+                            <td>${e.total}</td>
+                            <td>
+                                <span class="badge bg-primary" data-bs-toggle="tooltip" data-bs-placement="top" title="Device utilization rate">
+                                    ${e.percent}%
+                                </span>
+                            </td>
+                        </tr>`;
+                });
+
+                html += `
+                            </tbody>
+                        </table>
+                    </div>`;
+
+                $("#details-container").html(html);
+
+                $('#deviceTable').DataTable({
+                    pageLength: 10,
+                    lengthMenu: [5, 10, 25, 50, 100],
+                    ordering: true,
+                    searching: true
+                });
+                var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                tooltipTriggerList.map(function (tooltipTriggerEl) {
+                    return new bootstrap.Tooltip(tooltipTriggerEl)
+                });
+            });
+        }
+
+        function loadEnumerators() {
+            $.get('/data/GetEnumeratorPerformance', function (data) {
+                let html = `
+                    <h3 class="mb-3 text-center">Enumerator Performance</h3>
+                    <div class="table-responsive">
+                        <table id="enumeratorsTable" class="table table-bordered table-hover table-striped align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Enumerator Name</th>
+                                    <th>Registered Households</th>
+                                    <th>Performance %</th>
+                                </tr>
+                            </thead>
+                            <tbody>`;
+
+                data.forEach(function (e) {
+                    html += `
+                        <tr>
+                            <td>${e.name}</td>
+                            <td>${e.total}</td>
+                            <td>
+                                <span class="badge bg-primary" data-bs-toggle="tooltip" data-bs-placement="top" title="Performance utilization rate">
+                                    ${e.percent}%
+                                </span>
+                            </td>
+                        </tr>`;
+                });
+
+                html += `
+                            </tbody>
+                        </table>
+                    </div>`;
+
+                $("#details-container").html(html);
+
+                $('#enumeratorsTable').DataTable({
+                    pageLength: 10,
+                    lengthMenu: [5, 10, 25, 50, 100],
+                    ordering: true,
+                    searching: true
+                });
+                var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                tooltipTriggerList.map(function (tooltipTriggerEl) {
+                    return new bootstrap.Tooltip(tooltipTriggerEl)
+                });
+            });
+        }
+
+
+
+        function loadSupervisors() {
+            $.get('/data/GetSupervisorPerformance', function (data) {
+                let html = `
+                    <h3 class="mb-3 text-center">Supervisors Performance</h3>
+                    <div class="table-responsive">
+                        <table id="supervisorsTable" class="table table-bordered table-hover table-striped align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Supervisor Name</th>
+                                    <th>Supervised Households</th>
+                                    <th>Performance %</th>
+                                </tr>
+                            </thead>
+                            <tbody>`;
+
+                data.forEach(function (e) {
+                    html += `
+                        <tr>
+                            <td>${e.name}</td>
+                            <td>${e.total}</td>
+                            <td>
+                                <span class="badge bg-primary" data-bs-toggle="tooltip" data-bs-placement="top" title="Performance utilization rate">
+                                    ${e.percent}%
+                                </span>
+                            </td>
+                        </tr>`;
+                });
+
+                html += `
+                            </tbody>
+                        </table>
+                    </div>`;
+
+                $("#details-container").html(html);
+
+                $('#supervisorsTable').DataTable({
+                    pageLength: 10,
+                    lengthMenu: [5, 10, 25, 50, 100],
+                    ordering: true,
+                    searching: true
+                });
+                var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                tooltipTriggerList.map(function (tooltipTriggerEl) {
+                    return new bootstrap.Tooltip(tooltipTriggerEl)
+                });
+            });
+        }
+    </script>
+}

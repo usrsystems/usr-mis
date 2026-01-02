@@ -1,0 +1,91 @@
+﻿@model USR.Business.Models.Enumerator
+
+@{
+    ViewBag.Title = "Enumerator Details";
+    var userProfile = User.FindFirst("UserProfile").Value;
+    var canApprove = userProfile.Contains("THIRD PARTY ENUMERATORS:APPROVAL");
+}
+
+<div class="card">
+    <table class="data-table-card-table table mb-0 card-body">
+        <tbody>
+        <tr>
+            <td>
+                <strong> @Html.DisplayNameFor(model => model.RoleId) </strong>
+            </td>
+            <td> @Html.DisplayFor(model => model.Role.Name) </td>
+        </tr>
+        <tr>
+            <td>
+                <strong> @Html.DisplayNameFor(model => model.AccessTypeId) </strong>
+            </td>
+            <td> @Html.DisplayFor(model => model.AccessType.Description) </td>
+        </tr>
+        <tr>
+            <td>
+                <strong> @Html.DisplayNameFor(model => model.FirstName) </strong>
+            </td>
+            <td> @Html.DisplayFor(model => model.FirstName) </td>
+        </tr>
+        <tr>
+            <td>
+                <strong> @Html.DisplayNameFor(model => model.MiddleName) </strong>
+            </td>
+            <td> @Html.DisplayFor(model => model.MiddleName) </td>
+        </tr>
+        <tr>
+            <td>
+                <strong> @Html.DisplayNameFor(model => model.LastName) </strong>
+            </td>
+            <td> @Html.DisplayFor(model => model.LastName) </td>
+        </tr>
+        <tr>
+            <td>
+                <strong> @Html.DisplayNameFor(model => model.IdNumber) </strong>
+            </td>
+            <td> @Html.DisplayFor(model => model.IdNumber) </td>
+        </tr>
+        <tr>
+            <td>
+                <strong> @Html.DisplayNameFor(model => model.PhoneNumber) </strong>
+            </td>
+            <td> @Html.DisplayFor(model => model.PhoneNumber) </td>
+        </tr>
+        <tr>
+            <td>
+                <strong> @Html.DisplayNameFor(model => model.RegistrationCentre.District.Region.StateId)</strong>
+            </td>
+            <td> @Html.DisplayFor(model => model.RegistrationCentre.District.Region.State.Name) </td>
+        </tr>
+        <tr>
+            <td>
+                <strong> @Html.DisplayNameFor(model => model.RegistrationCentre.District.RegionId)</strong>
+            </td>
+            <td> @Html.DisplayFor(model => model.RegistrationCentre.District.Region.Name) </td>
+        </tr>
+        <tr>
+            <td>
+                <strong> @Html.DisplayNameFor(model => model.RegistrationCentre.DistrictId)</strong>
+            </td>
+            <td> @Html.DisplayFor(model => model.RegistrationCentre.District.Name) </td>
+        </tr>
+        <tr>
+            <td>
+                <strong> @Html.DisplayNameFor(model => model.RegistrationCentreId)</strong>
+            </td>
+            <td> @Html.DisplayFor(model => model.RegistrationCentre.Name) </td>
+        </tr>
+        <tr>
+            <td>
+                <strong> @Html.DisplayNameFor(model => model.CreatedOn) </strong>
+            </td>
+            <td> @Html.DisplayFor(model => model.CreatedOn) </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<div class="col-md-2">
+    <div class="row">
+        <partial name="Common/_BackToList" />
+    </div>
+</div>

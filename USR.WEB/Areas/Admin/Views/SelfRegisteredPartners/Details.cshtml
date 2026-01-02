@@ -1,0 +1,251 @@
+﻿@model SelfRegistrationListModel
+
+@{
+    ViewBag.Title = "Self Registered partner details";
+    var userProfile = User.FindFirst("UserProfile").Value;
+    var canApprove = userProfile.Contains("PARTNERS:APPROVAL");
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="data-table-card card overflow-hidden">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover">
+                        <tbody>
+                            <tr>
+                                <th>@Html.DisplayNameFor(model => model.SelfRegisteredPartner.PartnerName)</th>
+                                <td>@Html.DisplayFor(model => model.SelfRegisteredPartner.PartnerName)</td>
+                                <th>@Html.DisplayNameFor(model => model.SelfRegisteredPartner.CreatedOn)</th>
+                                <td>@Html.DisplayFor(model => model.SelfRegisteredPartner.CreatedOn)</td>
+                            </tr>
+                            <tr>
+                                <th>@Html.DisplayNameFor(model => model.SelfRegisteredPartner.PartnerType)</th>
+                                <td>@Html.DisplayFor(model => model.SelfRegisteredPartner.PartnerType.Description)</td>
+                                <th>@Html.DisplayNameFor(model => model.SelfRegisteredPartner.RegistrationReason)</th>
+                                <td>@Html.DisplayFor(model => model.SelfRegisteredPartner.RegistrationReason.Description)</td>
+                            </tr>
+                            <tr>
+                                <th>@Html.DisplayNameFor(model => model.SelfRegisteredPartner.Address)</th>
+                                <td>@Html.DisplayFor(model => model.SelfRegisteredPartner.Address)</td>
+                                <th>@Html.DisplayNameFor(model => model.SelfRegisteredPartner.District.Region.StateId)</th>
+                                <td>@Html.DisplayFor(model => model.SelfRegisteredPartner.District.Region.State.Name)</td>
+                            </tr>
+                            <tr>
+                                <th>@Html.DisplayNameFor(model => model.SelfRegisteredPartner.District.RegionId)</th>
+                                <td>@Html.DisplayFor(model => model.SelfRegisteredPartner.District.Region.Name)</td>
+                                <th>@Html.DisplayNameFor(model => model.SelfRegisteredPartner.DistrictId)</th>
+                                <td>@Html.DisplayFor(model => model.SelfRegisteredPartner.District.Name)</td>
+                            </tr>
+                            <tr>
+                                <th>@Html.DisplayNameFor(model => model.SelfRegisteredPartner.Telephone)</th>
+                                <td>@Html.DisplayFor(model => model.SelfRegisteredPartner.Telephone)</td>
+                                <th>@Html.DisplayNameFor(model => model.SelfRegisteredPartner.Cellphone)</th>
+                                <td>@Html.DisplayFor(model => model.SelfRegisteredPartner.Cellphone)</td>
+                            </tr>
+                            <tr>
+                                <th>@Html.DisplayNameFor(model => model.SelfRegisteredPartner.Email)</th>
+                                <td>@Html.DisplayFor(model => model.SelfRegisteredPartner.Email)</td>
+                                <th>@Html.DisplayNameFor(model => model.SelfRegisteredPartner.FocalPersonName)</th>
+                                <td>@Html.DisplayFor(model => model.SelfRegisteredPartner.FocalPersonName)</td>
+                            </tr>
+                            <tr>
+                                <th>@Html.DisplayNameFor(model => model.SelfRegisteredPartner.FocalPersonDesignation)</th>
+                                <td>@Html.DisplayFor(model => model.SelfRegisteredPartner.FocalPersonDesignation)</td>
+                                <th>@Html.DisplayNameFor(model => model.SelfRegisteredPartner.FocalPersonTelephone)</th>
+                                <td>@Html.DisplayFor(model => model.SelfRegisteredPartner.FocalPersonTelephone)</td>
+                            </tr>
+                            <tr>
+                                <th>@Html.DisplayNameFor(model => model.SelfRegisteredPartner.FocalPersonEmail)</th>
+                                <td>@Html.DisplayFor(model => model.SelfRegisteredPartner.FocalPersonEmail)</td>
+                                <th>@Html.DisplayNameFor(model => model.SelfRegisteredPartner.Remarks)</th>
+                                <td>@Html.DisplayFor(model => model.SelfRegisteredPartner.Remarks)</td>
+                            </tr>
+                            <tr>
+                                <th>@Html.DisplayNameFor(model => model.SelfRegisteredPartner.Status)</th>
+                                <td>@Html.DisplayFor(model => model.SelfRegisteredPartner.Status.Description)</td>
+                                <th>@Html.DisplayNameFor(model => model.SelfRegisteredPartner.StatusChangedById)</th>
+                                <td>@Html.DisplayFor(model => model.SelfRegisteredPartner.StatusChangedById)</td>
+                            </tr>
+                            <tr>
+                                <th>@Html.DisplayNameFor(model => model.SelfRegisteredPartner.DateStatusChanged)</th>
+                                <td>@Html.DisplayFor(model => model.SelfRegisteredPartner.DateStatusChanged)</td>
+                            </tr>
+                            @if (Model?.SelfRegisteredPartner?.Status?.Code == "Rejected")
+                            {
+                                <tr>
+                                    <th>@Html.DisplayNameFor(model => model.SelfRegisteredPartner.StatusChangeRemarks)</th>
+                                    <td>@Html.DisplayFor(model => model.SelfRegisteredPartner.StatusChangeRemarks)</td>
+                                </tr>
+                            }
+                            <tr>
+                                <th>@Html.DisplayNameFor(model => model.SelfRegisteredPartner.DocumentType)</th>
+                                <td>@Html.DisplayFor(model => model.SelfRegisteredPartner.DocumentType.Description)</td>
+                            </tr>
+                            @if (Model?.SelfRegisteredPartner?.Status?.Code == "Approved")
+                            {
+                                <tr>
+                                    <th>@Html.DisplayNameFor(model => model.SelfRegisteredPartner.DataProtectionPolicy)</th>
+                                    <td>@Html.DisplayFor(model => model.SelfRegisteredPartner.DataProtectionPolicy)</td>
+
+                                    <th>@Html.DisplayNameFor(model => model.SelfRegisteredPartner.DataPrivacyDocument)</th>
+                                    <td>@Html.DisplayFor(model => model.SelfRegisteredPartner.DataPrivacyDocument)</td>
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayNameFor(model => model.SelfRegisteredPartner.MOUForm)</th>
+                                    <td>@Html.DisplayFor(model => model.SelfRegisteredPartner.MOUForm)</td>
+
+                                    <th>@Html.DisplayNameFor(model => model.SelfRegisteredPartner.RegistrationCertificateForm)</th>
+                                    <td>@Html.DisplayFor(model => model.SelfRegisteredPartner.RegistrationCertificateForm)</td>
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayNameFor(model => model.SelfRegisteredPartner.AuthorizedDataRequestForm)</th>
+                                    <td>@Html.DisplayFor(model => model.SelfRegisteredPartner.AuthorizedDataRequestForm)</td>
+
+                                    <th>@Html.DisplayNameFor(model => model.SelfRegisteredPartner.ApprovalNotes)</th>
+                                    <td>@Html.DisplayFor(model => model.SelfRegisteredPartner.ApprovalNotes)</td>
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayNameFor(model => model.SelfRegisteredPartner.ApprovedOn)</th>
+                                    <td>@Html.DisplayFor(model => model.SelfRegisteredPartner.ApprovedOn)</td>
+
+                                    <th>@Html.DisplayNameFor(model => model.SelfRegisteredPartner.ApprovedBy)</th>
+                                    <td>@Html.DisplayFor(model => model.SelfRegisteredPartner.ApprovedBy.FullName)</td>
+                                </tr>
+                            }
+
+                            <tr>
+                                <td colspan="2">
+                                    @if (Model.SelfRegisteredPartner.Document != null)
+                                    {
+                                        <div>
+                                            <strong>Other Document:</strong>@Model.SelfRegisteredPartner.Document
+                                        </div>
+                                        <div style="height: 380px">
+                                            <iframe id="pdf-js-viewer"
+                                                    src="~/lib/pdfjs/web/viewer.html?file=@Configuration["DirectorySettings:VirtualDirectory"]/@Model.SelfRegisteredPartner.Document"
+                                                    title="Document Preview"
+                                                    frameborder="0"
+                                                    style="overflow: hidden; height: 380px; width: 100%"
+                                                    height="380px"
+                                                    width="100%">
+                                            </iframe>
+                                        </div>
+                                    }
+                                </td>
+                                <td colspan="2">
+                                    @if (Model.SelfRegisteredPartner.AuthorizedDataRequestForm != null)
+                                    {
+                                        <div>
+                                            <strong>Authorized Data Request Form:</strong> @Model.SelfRegisteredPartner.AuthorizedDataRequestForm
+                                        </div>
+                                        <div style="height: 380px">
+                                            <iframe id="pdf-js-viewer"
+                                                    src="~/lib/pdfjs/web/viewer.html?file=@Configuration["DirectorySettings:VirtualDirectory"]/@Model.SelfRegisteredPartner.AuthorizedDataRequestForm"
+                                                    title="Authorized Data Request Form Preview"
+                                                    frameborder="0"
+                                                    style="overflow: hidden; height: 380px; width: 100%"
+                                                    height="380px"
+                                                    width="100%">
+                                            </iframe>
+                                        </div>
+                                    }
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+@if (Model.SelfRegisteredPartner.Status != null && Model.SelfRegisteredPartner.Status.Code == "Pending")
+{
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="">
+                <div class="card panel-default">
+                    <div class="card-body">
+                        <div class="card-heading">
+                            <h3 class="card-title">
+                                Approval
+                            </h3>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <form asp-action="Approval" enctype="multipart/form-data">
+                                    <input type="hidden" asp-for="Id" value="@Model.Id" />
+                                    <div class="hidden">
+                                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                                        <div class="row row-cols-1 row-cols-md-12">
+                                            <div class="form-group required col-md-6">
+                                                <label asp-for="StatusId" class="control-label">Approval status</label>
+                                                <select id="StatusId" asp-for="StatusId" class="form-control form-select required" asp-items="ViewBag.StatusId">
+                                                    <option value="">Select</option>
+                                                </select>
+                                                <span asp-validation-for="StatusId" class="text-danger"></span>
+                                            </div>
+
+                                            <div class="form-group hidden other  col-md-6">
+                                                <label asp-for="Notes" class="control-label">Approval Notes</label>
+                                                <textarea asp-for="Notes" class="form-control"></textarea>
+                                                <span asp-validation-for="Notes" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                        <partial name="Common/_SaveFooter" />
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+@section scripts {
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#StatusId').val("");
+            $('#StatusId').on('change', function () {
+                var str = $("#StatusId option:selected").text();
+                if (str.indexOf("Approved") >= 0) {
+                    $('.documenttype').removeClass('hidden');
+                } else {
+                    $('.documenttype').addClass('hidden');
+                }
+
+                if (str.indexOf("Rejected") >= 0) {
+                    $('.other').removeClass('hidden');
+                    $('#StatusChangeRemarks').rules('add', { required: true });
+                } else {
+                    $('.other').addClass('hidden');
+                    $('#StatusChangeRemarks').rules('remove', 'required');
+                }
+            });
+
+            var documentOneName;
+            var documentTwoName;
+
+            $('#documentOne').change(function (e) {
+                documentOneName = e.target.files[0].name;
+
+                $('#documentTypeOneValidation').html("");
+                $('#documentTypeTwoValidation').html("");
+                if (documentOneName == documentTwoName) {
+                    $('#documentTypeOneValidation').html("Please select a different document.");
+                }
+            });
+
+            $('#documentTwo').change(function (e) {
+                documentTwoName = e.target.files[0].name;
+                $('#documentTypeOneValidation').html("");
+                $('#documentTypeTwoValidation').html("");
+                if (documentOneName == documentTwoName) {
+                    $('#documentTypeTwoValidation').html("Please select a different document.");
+                }
+            });
+        });
+    </script>
+}

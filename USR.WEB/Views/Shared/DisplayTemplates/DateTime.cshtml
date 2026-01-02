@@ -1,0 +1,6 @@
+﻿@* @model DateTime
+@(
+    Model.TimeOfDay == TimeSpan.Zero
+        ? Model.ToString("yyyy-MM-dd")   // date only
+        : Model.ToString("yyyy-MM-dd HH:mm") // date + time
+) *@

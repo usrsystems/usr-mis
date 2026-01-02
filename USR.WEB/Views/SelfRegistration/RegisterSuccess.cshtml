@@ -1,0 +1,23 @@
+﻿@model string
+
+@{
+    ViewBag.Title = "Register as an Enumerator / Supervisor";
+    Layout = "_LayoutPublic";
+}
+
+<section class="page-feature-7">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+
+                <div class="page-feature-7__header text-center py-10">
+                    <h3 class="fs-1 lh-60 mb-6">Self registration Success</h3>
+                    <p class="lead text-gray-700">Thanks for submitting the filled form.</p>
+
+                    <div class="text-danger">@ViewBag.Error</div>
+                    <div class="text-success">@ViewBag.Success</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

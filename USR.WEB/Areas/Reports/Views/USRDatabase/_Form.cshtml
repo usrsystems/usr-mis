@@ -1,0 +1,201 @@
+﻿@model USR.ViewModels.Registration.HouseholdsListViewModel
+<div class="card">
+    <div class="card-body">
+        <div class="col-md-12">
+            <form asp-action="Index" class="form-paginated">
+                <div asp-validation-summary="All" class="text-danger"></div>
+                <div class="row row-cols-1 row-cols-md-4">
+                    <div class="form-group col">
+                        <label asp-for="ReportTypeId" class="control-label"></label>
+                        <select asp-for="ReportTypeId" class="form-control form-select" asp-items="ViewBag.ReportTypeId">
+                        </select>
+                    </div>
+                    <div class="form-group col">
+                        <label asp-for="ReportCategory" class="control-label"></label>
+                        <select asp-for="ReportCategory" class="form-control form-select" asp-items="ViewBag.ReportCategory">
+                        </select>
+                    </div>
+                    <div class="form-group col">
+                        <label asp-for="PartnerId" class="control-label"></label>
+                        <select asp-for="PartnerId" class="form-select get-registrationplans" asp-items="ViewBag.PartnerId">
+                            <option value="">All</option>
+                        </select>
+                        <span asp-validation-for="PartnerId" class="text-danger"></span>
+                    </div>
+                    <div class="col form-group">
+                        <label asp-for="RegistrationPlanId" class="control-label"></label>
+                        <select asp-for="RegistrationPlanId" class="form-control  filter-list  form-select get-centres" asp-items="ViewBag.RegistrationPlanId">
+                            <option value="">Select</option>
+                        </select>
+                        <span asp-validation-for="RegistrationPlanId" class="text-danger"></span>
+                    </div>
+
+                    <div class="col form-group">
+                        <label asp-for="SupervisorId" class="control-label"></label>
+                        <select asp-for="SupervisorId" class="form-control filter-list form-select get-enumerators" asp-items="ViewBag.SupervisorId">
+                            <option value="">Select</option>
+                        </select>
+                        <span asp-validation-for="SupervisorId" class="text-danger"></span>
+                    </div>
+                    <div class=""col form-group">
+                        <label asp-for="EnumeratorId" class="control-label"></label>
+                        <select asp-for="EnumeratorId" class="form-control filter-list form-select form-select" asp-items="ViewBag.EnumeratorId">
+                            <option value="">Select</option>
+                        </select>
+                        <span asp-validation-for="EnumeratorId" class="text-danger"></span>
+                    </div>
+                    <div class="col form-group">
+                        <label asp-for="StatusId" class="control-label"></label>
+                        <select asp-for="StatusId" class="form-control form-select" asp-items="ViewBag.StatusId">
+                            <option value="">All</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="accordion accordion-flush" id="filtersAccordion">
+                    <div class="accordion-item mb-4">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed py-2 ps-0 pe-4 d-flex flex-row justify-content-between" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
+                                <span class="fw-medium">Geolocation filters</span>
+                                <i class="fa fa-angle-down"></i>
+                            </button>
+                        </h2>
+                        <div id="flush-collapseOne" class="accordion-collapse collapse">
+                            <div class="accordion-body row row-cols-1 row-cols-md-4 px-0 pt-3">
+                                <div class="col form-group">
+                                    <label asp-for="StateIds" class="control-label"></label>
+                                    <select multiple asp-for="StateIds" class="form-control form-select multiple get-multipleregions" id="StateId" asp-items="ViewBag.StateId">
+                                    </select>
+                                </div>
+                                <div class="col form-group">
+                                    <label asp-for="DistrictIds" class="control-label"></label>
+                                    <select multiple asp-for="DistrictIds" class="form-control form-select multiple get-multiplecommunities" id="DistrictId" asp-items="ViewBag.DistrictId">
+                                    </select>
+                                </div>
+                                <div class="col form-group">
+                                    <label asp-for="ModelTypeId" class="control-label"></label>
+                                    <select asp-for="ModelTypeId" class="form-control form-select" asp-items="ViewBag.ModelTypes">
+                                        <option value="">All</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item mb-4">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed py-2 ps-0 pe-4 d-flex flex-row justify-content-between" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseOne">
+                                <span class="fw-medium">Other filters</span>
+                                <i class="fa fa-angle-down"></i>
+                            </button>
+                        </h2>
+                        <div id="flush-collapseTwo" class="accordion-collapse collapse">
+                            <div class="accordion-body row row-cols-1 row-cols-md-4 px-0 pt-3">
+                                <div class="col form-group">
+                                    <label class="control-label">Order By Welfare Score</label>
+                                    <select asp-for="OrderId" class="form-control form-select" asp-items="ViewBag.OrderOptions">
+                                    </select>
+                                </div>
+                                <div class="col form-group">
+                                    <label class="control-label">Percentile (Welfare Score Order (Desc/Asc)</label>
+                                    <input asp-for="Percentile" class="form-control">
+                                </div>
+                                <div class="col form-group">
+                                    <label class="control-label">Has Pregnant Women</label>
+                                    <select asp-for="PregnantId" class="form-control form-select" asp-items="ViewBag.PregnantId">
+                                        <option value="">All</option>
+                                    </select>
+                                </div>
+
+                                <div class="col form-group">
+                                    <label class="control-label">Has Lactating Women</label>
+                                    <select asp-for="LactatingId" class="form-control form-select" asp-items="ViewBag.LactatingId">
+                                        <option value="">All</option>
+                                    </select>
+                                </div>
+
+                                <div class="col form-group">
+                                    <label class="control-label">Has Both Pregnant/Lactating Women</label>
+                                    <select asp-for="PrengantLactatingId" class="form-control form-select" asp-items="ViewBag.PrengantLactatingId">
+                                        <option value="">All</option>
+                                    </select>
+                                </div>
+                                <div class="col form-group">
+                                    <label class="control-label">Gender</label>
+                                    <select asp-for="GenderId" class="form-control form-select" asp-items="ViewBag.GenderId">
+                                        <option value="">All</option>
+                                    </select>
+                                </div>
+                                <div class="col form-group">
+                                    <label class="control-label">Age in Years Condition</label>
+                                    <select asp-for="AgeInyearsExpressionId" class="form-control form-select" asp-items="ViewBag.AgeInyearsExpressionId">
+                                        <option value="">All</option>
+                                    </select>
+                                </div>
+                                <div class="col form-group form-group">
+                                    <label class="control-label">Age in Years (Based on Survey Date)</label>
+                                    <input asp-for="AgeInYears" class="form-control">
+                                </div>
+
+                                <div class="col form-group">
+                                    <label class="control-label">Current Age in Years Condition</label>
+                                    <select asp-for="CurrentAgeInyearsExpressionId" class="form-control form-select" asp-items="ViewBag.CurrentAgeInyearsExpressionId">
+                                        <option value="">All</option>
+                                    </select>
+                                </div>
+                                <div class="col form-group">
+                                    <label class="control-label">Current Age in Years</label>
+                                    <input asp-for="CurrentAgeYears" class="form-control">
+                                </div>
+
+                                <div class="col form-group">
+                                    <label class="control-label">End Age in Years</label>
+                                    <input asp-for="CurrentAgeYears" class="form-control">
+                                </div>
+
+                                <div class="col form-group">
+                                    <label class="control-label">Age in Months Condition</label>
+                                    <select asp-for="AgeInMonthssExpressionId" class="form-control form-select" asp-items="ViewBag.AgeInMonthsExpressionId">
+                                        <option value="">All</option>
+                                    </select>
+                                </div>
+
+                                <div class="col form-group">
+                                    <label class="control-label">Age in Months (Based on Survey Date)</label>
+                                    <input asp-for="AgeInMonths" class="form-control">
+                                </div>
+
+                                <div class="col form-group">
+                                    <label class="control-label">Current Age in Months Condition</label>
+                                    <select asp-for="CurrentAgeInMonthsExpressionId" class="form-control form-select" asp-items="ViewBag.CurrentAgeInMonthsExpressionId">
+                                        <option value="">All</option>
+                                    </select>
+                                </div>
+
+                                <div class="col form-group">
+                                    <label class="control-label">Current Age in Months</label>
+                                    <input asp-for="CurrentAgeMonths" class="form-control">
+                                </div>
+                                <div class="col form-group">
+                                    <label asp-for="DisplacementStatus" class="control-label"></label>
+                                    <select asp-for="DisplacementStatus" class="form-control form-select" asp-items="ViewBag.DisplacementStatus">
+                                        <option value="">None selected</option>
+                                    </select>
+                                </div>
+                                <div class="col form-group">
+                                    <label asp-for="HasPWDsId" class="control-label"></label>
+                                    <select asp-for="HasPWDsId" class="form-control form-select" asp-items="ViewBag.HasPWDsId">
+                                        <option value="">All</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col form-group form-group">
+                        <partial name="Common/_FilterButtons" />
+                    </div>
+                    <input type="hidden" name="Page" id="pagination-page" value="1" />
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

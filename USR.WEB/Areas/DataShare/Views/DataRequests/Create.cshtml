@@ -1,0 +1,1264 @@
+﻿@model USR.ViewModels.PartnerDataRequest.DataRequestViewModel
+@{
+    Layout = "_Layout";
+    var title = $"Data Request - {Model.Partner.PartnerName}";
+    ViewData["Title"] = @title;
+}
+
+
+<div class="card">
+    <div class="card-body">
+        <div class="col-md-12">
+            <form class="form-filter" asp-action="Create" method="post" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="col-md-12">
+                    <div class="row py-5 border-bottom border-gray-30">
+                        <h5>Data Format</h5>
+                        <section>
+                            <div class="col-md-12">
+                                <div class="form-group row required">
+                                    <div class="form-group col-md-4 required">
+                                        <label asp-for="DataTypeId" class="form-label fs-7 fw-semibold lh-20"></label>
+                                        <div class="select2-purple">
+                                            <select asp-for="DataTypeId" id="DataTypeId" name="DataTypeId" class="form-control form-select required" asp-items="ViewBag.DataTypeId" required>
+                                                <option value=" ">Select Data Type</option>
+                                            </select>
+                                            <span asp-validation-for="DataTypeId" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <label asp-for="DataFormatId" class="form-label fs-7 fw-semibold lh-20"></label>
+                                        <select asp-for="DataFormatId" id="DataFormatId" name="DataFormatId" class="form-control form-select required" asp-items="ViewBag.DataFormatId" required>
+                                            <option value="">Select Data Format</option>
+                                        </select>
+                                        <span asp-validation-for="DataFormatId" class="text-danger"></span>
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <label asp-for="DataUrgencyId" class="form-label fs-7 fw-semibold lh-20"></label>
+                                        <select asp-for="DataUrgencyId" id="DataUrgencyId" name="DataUrgencyId" class="form-control form-select required" asp-items="ViewBag.DataUrgencyId" required>
+                                            <option value="">Select Data Urgency</option>
+                                        </select>
+                                        <span asp-validation-for="DataUrgencyId" class="text-danger"></span>
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <label asp-for="ExludePreviousHouseholdsId" class="form-label fs-7 fw-semibold lh-20"></label>
+                                        <select asp-for="ExludePreviousHouseholdsId" id="ExludePreviousHouseholdsId" name="ExludePreviousHouseholdsId" class="form-control form-select required" asp-items="ViewBag.ExludePreviousHouseholdsId" required>
+                                            <option value="">Select Option </option>
+                                        </select>
+                                        <span asp-validation-for="ExludePreviousHouseholdsId" class="text-danger"></span>
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <label asp-for="WelfareScoreExpressionId" class="form-label fs-7 fw-semibold lh-20"></label>
+                                        <select asp-for="WelfareScoreExpressionId" id="WelfareScoreExpressionId" name="WelfareScoreExpressionId" class="form-control form-select" asp-items="ViewBag.WelfareScoreExpressionId">
+                                            <option value=" ">Select Score Experssion</option>
+                                        </select>
+                                        <span asp-validation-for="WelfareScoreExpressionId" class="text-danger"></span>
+                                    </div>
+                                    <div class="form-group col-md-4 hidden" id="WelfareScoresdiv">
+                                        <label asp-for="WelfareScore" class="form-label fs-7 fw-semibold lh-20"></label>
+                                        <input asp-for="WelfareScore" id="WelfareScore" name="WelfareScore" class="form-control" />
+                                        <span asp-validation-for="WelfareScore" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-sm-4 d-none" id="WelfareScore2div">
+                                        <label asp-for="WelfareScore2" class="form-label fs-7 fw-semibold lh-20"></label>
+                                        <input asp-for="WelfareScore2" id="WelfareScore2" name="WelfareScore2" class="form-control" />
+                                        <span asp-validation-for="WelfareScore2" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="row py-5 border-bottom border-gray-30">
+                        <div class="col-md-6 my-2" style="background-color: #4189DD">
+                            <h5 class="form-label fs-7 fw-semibold lh-20" style="color:white">Data Request Filters</h5>
+                        </div>
+                        <div class="col-md-6 my-2" style="background-color: #4189DD">
+                            <h5 class="form-label fs-7 fw-semibold lh-20" style="color:white">Data Request Columns Display</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="row">
+                        <!-- Geographical Information Section -->
+                        <div class="col-md-6">
+                            <div class="col-md-12">
+                                <h5 class="lbl-title">1. Survey Information</h5>
+                                <hr style="margin-top:0;" />
+                            </div>
+                            <section>
+                                <div class="form-group row row-cols-1 row-cols-md-2">
+                                    <div class="col form-group">
+                                        <label asp-for="StateId" class="control-label"></label>
+                                        <select asp-for="StateIds" multiple class="form-control form-select multiple get-multipleregions" asp-items="ViewBag.StateId">
+                                        </select>
+                                    </div>
+                                    <div class="col form-group">
+                                        <label asp-for="RegionId" class="control-label"></label>
+                                        <select asp-for="RegionIds" multiple class="form-control form-select multiple get-multipledistricts" asp-items="ViewBag.RegionId">
+                                        </select>
+                                    </div>
+                                    <div class="col form-group">
+                                        <label asp-for="DistrictId" class="control-label"></label>
+                                        <select asp-for="DistrictIds" multiple class="form-control form-select multiple get-multiplecommunities" asp-items="ViewBag.DistrictId">
+                                        </select>
+                                    </div>
+                                    <div class="col form-group">
+                                        <label asp-for="CommunityId" class="control-label"></label>
+                                        <select asp-for="CommunityIds" multiple class="form-control form-select multiple" asp-items="ViewBag.CommunityId">
+                                        </select>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                        <!-- Report Columns Section -->
+                        <div class="col-md-6">
+                            <div class="col-md-12">
+                                <div class="col-md-6">
+                                    <h5 class="lbl-title pull-left">Report Columns</h5>
+                                </div>
+                                <hr style="margin-top:0;" />
+                            </div>
+                            @{
+                                
+                            }
+                            <section>
+                                <div class="form-group row">
+                                    @foreach (var field in Model.CrfSections[0].CrfFields)
+                                    {
+                                        <div class="form-group col-md-6">
+                                            <div class="form-check">
+                                                <input name="SelectedColumns[]" type="checkbox" class="form-check-input" id="@field.FieldName" value="@field.FieldName" size="1">
+                                                <label class="form-check-label fs-7 fw-semibold lh-20" for="@field.FieldName">
+                                                    @field.Label
+                                                </label>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+
+                <br />
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-6 mb-3" style="border-right: 1px solid #ddd;">
+                            <div class="col-md-12">
+                                <h5 class="lbl-title">2. Household Roster (Members)</h5>
+                                <hr style="margin-top:0;" />
+                            </div>
+                            <section class="form-group row">
+                                <div class="form-group col-md-6">
+                                    <label asp-for="IdentityTypeId" class="form-label fs-7 fw-semibold lh-20">Type of ID</label>
+                                    <select asp-for="IdentityTypeId" class="form-control form-select" asp-items="ViewBag.IdentityTypeId">
+                                        <option value="0">All</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label asp-for="SexId" class="form-label fs-7 fw-semibold lh-20">Sex</label>
+                                    <select asp-for="SexId" class="form-control form-select" asp-items="ViewBag.SexId">
+                                        <option value="0">All</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label asp-for="ApplicantRelationshipId" class="form-label fs-7 fw-semibold lh-20"></label>
+                                    <select asp-for="ApplicantRelationshipId" class="form-control form-select" asp-items="ViewBag.ApplicantRelationshipId">
+                                        <option value="0">All</option>
+                                    </select>
+                                    <span asp-validation-for="ApplicantRelationshipId" class="text-danger"></span>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label asp-for="HasAlternatePhoneId" class="form-label fs-7 fw-semibold lh-20">Has Alternate Phone Number</label>
+                                    <select asp-for="HasAlternatePhoneId" class="form-control form-select" asp-items="ViewBag.HasAlternatePhoneId">
+                                        <option value="0">All</option>
+                                    </select>
+                                    <span asp-validation-for="HasAlternatePhoneId" class="text-danger"></span>
+                                </div>
+
+                                <div class="form-group col-md-6">
+                                    <label asp-for="WhoOwnsAlternatePhoneId" class="form-label fs-7 fw-semibold lh-20">Who Owns the Alternate Phone Number?</label>
+                                    <select asp-for="WhoOwnsAlternatePhoneId" class="form-control form-select" asp-items="ViewBag.WhoOwnsAlternatePhoneId">
+                                        <option value="0">All</option>
+                                    </select>
+                                    <span asp-validation-for="WhoOwnsAlternatePhoneId" class="text-danger"></span>
+                                </div>
+
+                                <div class="form-group col-md-6">
+                                    <label asp-for="ApplicantHouseholdHeadId" class="form-label fs-7 fw-semibold lh-20"></label>
+                                    <select asp-for="ApplicantHouseholdHeadId" class="form-control form-select" asp-items="ViewBag.ApplicantHouseholdHeadId">
+                                        <option value="0">All</option>
+                                    </select>
+                                    <span asp-validation-for="ApplicantHouseholdHeadId" class="text-danger"></span>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label asp-for="NoOfHouseholdMembers" class="form-label fs-7 fw-semibold lh-20">Number of Household Members</label>
+                                    <input asp-for="NoOfHouseholdMembers" id="NoOfHouseholdMembers" name="NoOfHouseholdMembers" class="form-control" />
+                                    <span asp-validation-for="NoOfHouseholdMembers" class="text-danger"></span>
+                                </div>
+
+                                <div class="form-group col-md-6">
+                                    <label asp-for="RelationshipId" class="form-label fs-7 fw-semibold lh-20">Relationship to HH Head</label>
+                                    <select asp-for="RelationshipId" class="form-control form-select" asp-items="ViewBag.RelationshipId">
+                                        <option value="0">All</option>
+                                    </select>
+                                    <span asp-validation-for="RelationshipId" class="text-danger"></span>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label asp-for="IsMotherResidentId" class="form-label fs-7 fw-semibold lh-20">Mother resides in HH</label>
+                                    <select asp-for="IsMotherResidentId" class="form-control " asp-items="ViewBag.IsMotherResidentId">
+                                        <option value="0">All</option>
+                                    </select>
+                                    <span asp-validation-for="IsMotherResidentId" class="text-danger"></span>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label asp-for="IsFatherResidentId" class="form-label fs-7 fw-semibold lh-20">Father resides in HH</label>
+                                    <select asp-for="IsFatherResidentId" class="form-control form-select" asp-items="ViewBag.IsFatherResidentId">
+                                        <option value="0">All</option>
+                                    </select>
+                                    <span asp-validation-for="IsFatherResidentId" class="text-danger"></span>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label asp-for="MaritalStatusId" class="form-label fs-7 fw-semibold lh-20">Marital Status</label>
+                                    <select asp-for="MaritalStatusId" class="form-control form-select" asp-items="ViewBag.MaritalStatusId">
+                                        <option value="0">All</option>
+                                    </select>
+                                    <span asp-validation-for="MaritalStatusId" class="text-danger"></span>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label asp-for="Age" class="form-label fs-7 fw-semibold lh-20"></label>
+                                    <input asp-for="Age" id="Age" name="Age" type="number" class="form-control" />
+                                    <span asp-validation-for="Age" class="text-danger"></span>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label asp-for="ResidesInCommunityId" class="form-label fs-7 fw-semibold lh-20"></label>
+                                    <select asp-for="ResidesInCommunityId" class="form-control form-select" asp-items="ViewBag.ResidesCommunityId">
+                                        <option value="0">All</option>
+                                    </select>
+                                    <span asp-validation-for="ResidesInCommunityId" class="text-danger"></span>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label asp-for="ResidesCommunityDurationId" class="form-label fs-7 fw-semibold lh-20"></label>
+                                    <select asp-for="ResidesCommunityDurationId" class="form-control form-select" asp-items="ViewBag.ResidesCommunityDurationId">
+                                        <option value="0">All</option>
+                                    </select>
+                                    <span asp-validation-for="ResidesCommunityDurationId" class="text-danger"></span>
+                                </div>
+
+                                <div class="form-group col-md-6">
+                                    <label asp-for="MemberConsentBiometricId" class="form-label fs-7 fw-semibold lh-20">Member gave consent to Biometric?</label>
+                                    <select asp-for="MemberConsentBiometricId" class="form-control form-select" asp-items="ViewBag.MemberConsentBiometricId">
+                                        <option value="0">All</option>
+                                    </select>
+                                    <span asp-validation-for="MemberConsentBiometricId" class="text-danger"></span>
+                                </div>
+
+                                <div class="form-group col-md-6">
+                                    <label asp-for="BiometricConsentReasonsId" class="form-label fs-7 fw-semibold lh-20">Member Biometric decline reasons?</label>
+                                    <select asp-for="BiometricConsentReasonsId" class="form-control form-select" asp-items="ViewBag.BiometricConsentReasonsId">
+                                        <option value="0">All</option>
+                                    </select>
+                                    <span asp-validation-for="BiometricConsentReasonsId" class="text-danger"></span>
+                                </div>
+
+                                <div class="form-group col-md-6">
+                                    <label asp-for="MemberNominatedasAlternateHHHeadId" class="form-label fs-7 fw-semibold lh-20">Member Nominated as Alternate Household Head</label>
+                                    <select asp-for="MemberNominatedasAlternateHHHeadId" class="form-control form-select" asp-items="ViewBag.MemberNominatedasAlternateHHHeadId">
+                                        <option value="0">All</option>
+                                    </select>
+                                    <span asp-validation-for="MemberNominatedasAlternateHHHeadId" class="text-danger"></span>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label asp-for="IsApplicantHouseholdMemberId" class="form-label fs-7 fw-semibold lh-20"></label>
+                                    <select asp-for="IsApplicantHouseholdMemberId" class="form-control form-select" asp-items="ViewBag.IsApplicantHouseholdMemberId">
+                                        <option value="0">All</option>
+                                    </select>
+                                    <span asp-validation-for="IsApplicantHouseholdMemberId" class="text-danger"></span>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label asp-for="AgeInMonths" class="form-label fs-7 fw-semibold lh-20">Member Age in Months</label>
+                                    <input asp-for="AgeInMonths" id="AgeInMonths" type="number" name="AgeInMonths" class="form-control" />
+                                    <span asp-validation-for="AgeInMonths" class="text-danger"></span>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label asp-for="AgeInYears" class="form-label fs-7 fw-semibold lh-20">Member Age in Years</label>
+                                    <input asp-for="AgeInYears" id="AgeInYears" type="number" name="AgeInYears" class="form-control" />
+                                    <span asp-validation-for="AgeInYears" class="text-danger"></span>
+                                </div>
+
+                            </section>
+                        </div>
+
+                        <!-- Report Columns Section -->
+                        <div class="col-md-6" id="diplaycolumns1">
+                            <div class="col-md-12 mb-3">
+                                <h5 class="lbl-title">Report Columns</h5>
+                                <hr style="margin-top:0;" />
+                            </div>
+                            <section>
+                                <div class="form-group row">
+                                    @foreach (var field in Model.CrfSections[1].CrfFields)
+                                    {
+                                        <div class="form-group col-md-6">
+                                            <div class="form-check">
+                                                <input name="SelectedColumns[]" type="checkbox" class="form-check-input" id="@field.FieldName" value="@field.FieldName" size="1">
+                                                <label class="form-check-label fs-7 fw-semibold lh-20" for="@field.FieldName">
+                                                    @field.Label
+                                                </label>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md -12">
+                    <div class="row">
+
+                        <!-- Household Education Section -->
+                        <div class="col-md-6 mb-3" style="border-right: 1px solid #ddd;">
+                            <div class="col-md-12">
+                                <div class="col-md-12 mb-3">
+                                    <h5 class="lbl-title">3. Education</h5>
+                                    <hr />
+                                </div>
+                                <section>
+                                    <div class="col-md-12 education">
+                                        <div class="form-group  row">
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="MemberCanReadId" class="form-label fs-7 fw-semibold lh-20">Can read any language</label>
+                                                <select asp-for="MemberCanReadId" class="form-control form-select " asp-items="ViewBag.MemberCanReadId">
+                                                    <option value="0">All</option>
+                                                </select>
+                                                <span asp-validation-for="MemberCanReadId" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="MemberCanWriteId" class="form-label fs-7 fw-semibold lh-20">Can write in any language</label>
+                                                <select asp-for="MemberCanWriteId" class="form-control form-select " asp-items="ViewBag.MemberCanWriteId">
+                                                    <option value="0">All</option>
+                                                </select>
+                                                <span asp-validation-for="MemberCanWriteId" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="IsAttendingSchoolId" class="form-label fs-7 fw-semibold lh-20">Member attending School?</label>
+                                                <select asp-for="IsAttendingSchoolId" id="IsAttendingSchoolId" name="IsAttendingSchoolId" class="form-control form-select" asp-items="ViewBag.IsAttendingSchoolId">
+                                                    <option value="0">All</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="CurrentSchoolLevelId" class="form-label fs-7 fw-semibold lh-20">Current School Level</label>
+                                                <select asp-for="CurrentSchoolLevelId" id="CurrentSchoolLevelId" name="CurrentSchoolLevelId" class="form-control form-select"
+                                                        asp-items="ViewBag.CurrentSchoolLevelId">
+                                                    <option value="0">All</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="HasEverAttendedSchoolId" class="form-label fs-7 fw-semibold lh-20"></label>
+                                                <select asp-for="HasEverAttendedSchoolId" id="HasEverAttendedSchoolId" name="HasEverAttendedSchoolId" class="form-control form-select"
+                                                        asp-items="ViewBag.HasEverAttendedSchoolId">
+                                                    <option value="0">All</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="HighestSchoollevelId" class="form-label fs-7 fw-semibold lh-20"></label>
+                                                <select asp-for="HighestSchoollevelId" id="HighestSchoollevelId" name="HighestSchoollevelId" class="form-control form-select"
+                                                        asp-items="ViewBag.HighestSchoollevelId">
+                                                    <option value="0">All</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+                        <div class="col-md-6" id="diplaycolumns2">
+                            <div class="col-md-12 mb-3">
+                                <h5 class="lbl-title">Report Columns</h5>
+                                <hr />
+                            </div>
+                            <section>
+                                <div class="form-group row">
+                                    @foreach (var field in Model.CrfSections[2].CrfFields)
+                                    {
+                                        <div class="form-group col-md-6">
+                                            <div class="form-check">
+                                                <input name="SelectedColumns[]" type="checkbox" class="form-check-input" id="@field.FieldName" value="@field.FieldName" size="1">
+                                                <label class="form-check-label fs-7 fw-semibold lh-20" for="@field.FieldName">
+                                                    @field.Label
+                                                </label>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md -12">
+                    <div class="row">
+                        <!-- Household Health Section -->
+                        <div class="col-md-6 mb-3" style="border-right: 1px solid #ddd;">
+                            <div class="col-md-12">
+                                <div class="col-md-12 mb-3">
+                                    <h5 class="lbl-title">4. Health, Nutrition and Disability</h5>
+                                    <hr />
+                                </div>
+                                <section>
+                                    <div class="form-group row">
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="IsPregnantId" class="form-label fs-7 fw-semibold lh-20">Has Pregnant woman?</label>
+                                            <select asp-for="IsPregnantId" id="IsPregnantId" name="IsPregnantId" class="form-control form-select" asp-items="ViewBag.IsPregnantId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="IsLactatingId" class="form-label fs-7 fw-semibold lh-20">Has a Lactating woman?</label>
+                                            <select asp-for="IsLactatingId" id="IsLactatingId" name="IsLactatingId" class="form-control form-select" asp-items="ViewBag.IsLactatingId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="HasDisabilityId" class="form-label fs-7 fw-semibold lh-20">Has Member with disability?</label>
+                                            <select asp-for="HasDisabilityId" id="HasDisabilityId" name="HasDisabilityId" class="form-control form-select" asp-items="ViewBag.HasDisabilityId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="DisabilityTypeId" class="form-label fs-7 fw-semibold lh-20">Member disability type?</label>
+                                            <select asp-for="DisabilityTypeId" id="DisabilityTypeId" name="DisabilityTypeId" class="form-control form-select" asp-items="ViewBag.HasDisabilityId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="HasChronicIllnessId" class="form-label fs-7 fw-semibold lh-20">Has a member with Chronic illness?</label>
+                                            <select asp-for="HasChronicIllnessId" id="HasChronicIllnessId" name="HasChronicIllnessId" class="form-control form-select" asp-items="ViewBag.HasChronicIllnessId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="HasReceivedVaccineId" class="form-label fs-7 fw-semibold lh-20">Has a Member (under 5) received vaccination?</label>
+                                            <select asp-for="HasReceivedVaccineId" id="HasReceivedVaccineId" name="HasReceivedVaccineId" class="form-control form-select" asp-items="ViewBag.HasReceivedVaccineId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="HasHealthInsuranceId" class="form-label fs-7 fw-semibold lh-20">Has a member with Insurance?</label>
+                                            <select asp-for="HasHealthInsuranceId" id="HasHealthInsuranceId" name="HasHealthInsuranceId" class="form-control form-select" asp-items="ViewBag.HasHealthInsuranceId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+                        <div class="col-md-6" id="diplaycolumns3">
+                            <section>
+                                <div class="col-md-12 mb-3">
+                                    <h5 class="lbl-title">Report Columns</h5>
+                                    <hr />
+                                </div>
+                                <div class="form-group row">
+                                    @foreach (var field in Model.CrfSections[3].CrfFields)
+                                    {
+                                        <div class="form-group col-md-6">
+                                            <div class="form-check">
+                                                <input name="SelectedColumns[]" type="checkbox" class="form-check-input" id="@field.FieldName" value="@field.FieldName" size="1">
+                                                <label class="form-check-label fs-7 fw-semibold lh-20" for="@field.FieldName">
+                                                    @field.Label
+                                                </label>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md -12">
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3" style="border-right: 1px solid #ddd;">
+                            <div class="col-md-12">
+                                <div class="col-md-12 mb-3">
+                                    <h5 class="lbl-title">5. Employment</h5>
+                                    <hr />
+                                </div>
+                                <section>
+                                    <div class="form-group row">
+                                        <div class="row">
+
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="HasWorkedInMonthId" class="form-label fs-7 fw-semibold lh-20">Has member worked for in last 7 days</label>
+                                                <select asp-for="HasWorkedInMonthId" class="form-control " asp-items="ViewBag.HasWorkedInMonthId">
+                                                    <option value="0">All</option>
+                                                </select>
+                                                <span asp-validation-for="HasWorkedInMonthId" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="MonthMainActivityId" class="form-label fs-7 fw-semibold lh-20">Member  main job in the last 7 days</label>
+                                                <select asp-for="MonthMainActivityId" class="form-control form-select " asp-items="ViewBag.MonthMainActivityId">
+                                                    <option value="0">All</option>
+                                                </select>
+                                                <span asp-validation-for="MonthMainActivityId" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="SectorId" class="form-label fs-7 fw-semibold lh-20">Sector that member work during last 7 days?</label>
+                                                <select asp-for="SectorId" class="form-control form-select " asp-items="ViewBag.SectorId">
+                                                    <option value="0" selected>All</option>
+                                                </select>
+                                                <span asp-validation-for="SectorId" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="AgriculturalActivityTypeId" class="form-label fs-7 fw-semibold lh-20">Member  agricultural activity in member’s main job   </label>
+                                                <select asp-for="AgriculturalActivityTypeId" class="form-control form-select " asp-items="ViewBag.AgriculturalActivityTypeId">
+                                                    <option value="0" selected>All</option>
+                                                </select>
+                                                <span asp-validation-for="AgriculturalActivityTypeId" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="WorkedInOwnHouseholdFarmingId" class="form-label fs-7 fw-semibold lh-20">Member worked in own or household farming, forestry, fishing, livestock</label>
+                                                <select asp-for="WorkedInOwnHouseholdFarmingId" class="form-control form-select " asp-items="ViewBag.WorkedInOwnHouseholdFarmingId">
+                                                    <option value="0" selected>All</option>
+                                                </select>
+                                                <span asp-validation-for="WorkedInOwnHouseholdFarmingId" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="IsJobSearchingId" class="form-label fs-7 fw-semibold lh-20">Has a Member willing to work/find job or business opportunity?</label>
+                                                <select asp-for="IsJobSearchingId" id="IsJobSearchingId" name="IsJobSearchingId" class="form-control form-select" asp-items="ViewBag.IsJobSearchingId">
+                                                    <option value="0">All</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+                        <div class="col-md-6" id="diplaycolumns4">
+                            <div class="col-md-12 mb-3">
+                                <h5 class="lbl-title">Report Columns</h5>
+                                <hr />
+                            </div>
+                            <section>
+                                <div class="form-group row">
+                                    @foreach (var field in Model.CrfSections[4].CrfFields)
+                                    {
+                                        <div class="form-group col-md-6">
+                                            <div class="form-check">
+                                                <input name="SelectedColumns[]" type="checkbox" class="form-check-input" id="@field.FieldName" value="@field.FieldName" size="1">
+                                                <label class="form-check-label fs-7 fw-semibold lh-20" for="@field.FieldName">
+                                                    @field.Label
+                                                </label>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md -12">
+                    <div class="row">
+                        <div class="col-md-6 mb-3" style="border-right: 1px solid #ddd;">
+                            <div class="col-md-12">
+                                <div class="col-md-12 mb-3">
+                                    <h5 class="lbl-title">6. Child Mortality</h5>
+                                    <hr />
+                                </div>
+                                <section>
+                                    <div class="form-group row">
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="LostChildrenUnder5YearsId" class="form-label fs-7 fw-semibold lh-20">Household Experience loss of child under 5 years</label>
+                                            <select asp-for="LostChildrenUnder5YearsId" class="form-control form-select" asp-items="ViewBag.LostChildrenUnder5YearsId">
+                                                <option value="0">All</option>
+                                            </select>
+                                            <span asp-validation-for="LostChildrenUnder5YearsId" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="NumberOfChildrenDied" class="form-label fs-7 fw-semibold lh-20">Number of  children under 5 years who died</label>
+                                            <input asp-for="NumberOfChildrenDied" type="number" id="NumberOfChildrenDied" name="NumberOfChildrenDied" class="form-control" />
+                                            <span asp-validation-for="NumberOfChildrenDied" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="WomanDiedDuringBirthId" class="form-label fs-7 fw-semibold lh-20">Household with Women who died over the last 2 years during delivery</label>
+                                            <select asp-for="WomanDiedDuringBirthId" class="form-control form-select" asp-items="ViewBag.WomanDiedDuringBirthId">
+                                                <option value="0">All</option>
+                                            </select>
+                                            <span asp-validation-for="WomanDiedDuringBirthId" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="NumberOfWomenDied" class="form-label fs-7 fw-semibold lh-20">Number of  women who died during delivery</label>
+                                            <input asp-for="NumberOfWomenDied" type="number" id="NumberOfWomenDied" name="NumberOfWomenDied" class="form-control" />
+                                            <span asp-validation-for="NumberOfWomenDied" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+                        <div class="col-md-6" id="diplaycolumns5">
+                            <div class="col-md-12 mb-3">
+                                <h5 class="lbl-title">Report Columns</h5>
+                                <hr />
+                            </div>
+                            <section>
+                                <div class="form-group row">
+                                    @foreach (var field in Model.CrfSections[5].CrfFields)
+                                    {
+                                        <div class="form-group col-md-6">
+                                            <div class="form-check">
+                                                <input name="SelectedColumns[]" type="checkbox" class="form-check-input" id="@field.FieldName" value="@field.FieldName" size="1">
+                                                <label class="form-check-label fs-7 fw-semibold lh-20" for="@field.FieldName">
+                                                    @field.Label
+                                                </label>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md -12">
+                    <div class="row">
+                        <div class="col-md-6 mb-3" style="border-right: 1px solid #ddd;">
+                            <div class="col-md-12">
+                                <div class="col-md-12 mb-3">
+                                    <h5 class="lbl-title">7. Displacement</h5>
+                                    <hr />
+                                </div>
+                                <section>
+                                    <div class="form-group row">
+
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="IsIdpHouseholdId" class="form-label fs-7 fw-semibold lh-20">Is Household an IDP household?</label>
+                                            <select asp-for="IsIdpHouseholdId" id="IsIdpHouseholdId" name="IsIdpHouseholdId" class="form-control form-select" asp-items="ViewBag.IsIdpHouseholdId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="IdpCampId" class="form-label fs-7 fw-semibold lh-20">Household IDP Camp</label>
+                                            <select asp-for="IdpCampId" id="IdpCampId" name="IdpCampId" class="form-control form-select" asp-items="ViewBag.IdpCampId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="YearsDisplacedId" class="form-label fs-7 fw-semibold lh-20">Years Household was Displaced?</label>
+                                            <select asp-for="YearsDisplacedId" id="YearsDisplacedId" name="YearsDisplacedId" class="form-control form-select" asp-items="ViewBag.YearsDisplacedId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="OriginStateId" class="form-label fs-7 fw-semibold lh-20">Household State Prior to re-location?</label>
+                                            <select asp-for="OriginStateId" id="OriginStateId" name="OriginStateId" class="form-control form-select" asp-items="ViewBag.OriginStateId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="OriginDistrictId" class="form-label fs-7 fw-semibold lh-20">Household District Prior to re-location?</label>
+                                            <select asp-for="OriginDistrictId" id="OriginDistrictId" name="OriginDistrictId" class="form-control form-select" asp-items="ViewBag.OriginDistrictId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="IsNonIdpLivingAroundCampId" class="form-label fs-7 fw-semibold lh-20">Household resides in a host community?</label>
+                                            <select asp-for="IsNonIdpLivingAroundCampId" id="IsNonIdpLivingAroundCampId" name="IsNonIdpLivingAroundCampId" class="form-control form-select" asp-items="ViewBag.IsNonIdpLivingAroundCampId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="IsHouseholdReturneeId" class="form-label fs-7 fw-semibold lh-20">Household is a Returnee?</label>
+                                            <select asp-for="IsHouseholdReturneeId" id="IsHouseholdReturneeId" name="IsHouseholdReturneeId" class="form-control form-select" asp-items="ViewBag.IsHouseholdReturneeId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="HouseholdReturneeFromId" class="form-label fs-7 fw-semibold lh-20">Household is a Returnee From?</label>
+                                            <select asp-for="HouseholdReturneeFromId" id="HouseholdReturneeFromId" name="HouseholdReturneeFromId" class="form-control form-select" asp-items="ViewBag.HouseholdReturneeFromId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="HouseholdReturneeDistrictId" class="form-label fs-7 fw-semibold lh-20">Household Returnee District?</label>
+                                            <select asp-for="HouseholdReturneeDistrictId" id="HouseholdReturneeDistrictId" name="HouseholdReturneeDistrictId" class="form-control form-select" asp-items="ViewBag.HouseholdReturneeDistrictId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="HouseholdReturneeCountryId" class="form-label fs-7 fw-semibold lh-20">Household Returnee Country?</label>
+                                            <select asp-for="HouseholdReturneeCountryId" id="HouseholdReturneeCountryId" name="HouseholdReturneeCountryId" class="form-control form-select" asp-items="ViewBag.HouseholdReturneeCountryId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="IsRefugeeId" class="form-label fs-7 fw-semibold lh-20">Household is a Refugee?</label>
+                                            <select asp-for="IsRefugeeId" id="IsRefugeeId" name="IsRefugeeId" class="form-control form-select" asp-items="ViewBag.IsRefugeeId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="RefugeeCountryId" class="form-label fs-7 fw-semibold lh-20">Household Refugee Country of Origin?</label>
+                                            <select asp-for="RefugeeCountryId" id="RefugeeCountryId" name="RefugeeCountryId" class="form-control form-select" asp-items="ViewBag.RefugeeCountryId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+                        <div class="col-md-6" id="diplaycolumns5">
+                            <div class="col-md-12 mb-3">
+                                <h5 class="lbl-title">Report Columns</h5>
+                                <hr />
+                            </div>
+                            <section>
+                                <div class="form-group row">
+                                    @foreach (var field in Model.CrfSections[6].CrfFields)
+                                    {
+                                        <div class="form-group col-md-6">
+                                            <div class="form-check">
+                                                <input name="SelectedColumns[]" type="checkbox" class="form-check-input" id="@field.FieldName" value="@field.FieldName" size="1">
+                                                <label class="form-check-label fs-7 fw-semibold lh-20" for="@field.FieldName">
+                                                    @field.Label
+                                                </label>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md -12">
+                    <div class="row">
+                        <div class="col-md-6 mb-3" style="border-right: 1px solid #ddd;">
+                            <div class="col-md-12">
+                                <div class="col-md-12 mb-3">
+                                    <h5 class="lbl-title">8. Housing</h5>
+                                    <hr />
+                                </div>
+                                <section>
+                                    <div class="form-group row">
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="LostChildrenUnder5YearsId" class="form-label fs-7 fw-semibold lh-20">Household Experience loss of child under 5 years</label>
+                                            <select asp-for="LostChildrenUnder5YearsId" class="form-control form-select" asp-items="ViewBag.LostChildrenUnder5YearsId">
+                                                <option value="0">All</option>
+                                            </select>
+                                            <span asp-validation-for="LostChildrenUnder5YearsId" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="NumberOfChildrenDied" class="form-label fs-7 fw-semibold lh-20">Number of  children under 5 years who died</label>
+                                            <input asp-for="NumberOfChildrenDied" type="number" id="NumberOfChildrenDied" name="NumberOfChildrenDied" class="form-control" />
+                                            <span asp-validation-for="NumberOfChildrenDied" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="WomanDiedDuringBirthId" class="form-label fs-7 fw-semibold lh-20">Household with Women who died over the last 2 years during delivery</label>
+                                            <select asp-for="WomanDiedDuringBirthId" class="form-control form-select" asp-items="ViewBag.WomanDiedDuringBirthId">
+                                                <option value="0">All</option>
+                                            </select>
+                                            <span asp-validation-for="WomanDiedDuringBirthId" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="NumberOfWomenDied" class="form-label fs-7 fw-semibold lh-20">Number of  women who died during delivery</label>
+                                            <input asp-for="NumberOfWomenDied" type="number" id="NumberOfWomenDied" name="NumberOfWomenDied" class="form-control" />
+                                            <span asp-validation-for="NumberOfWomenDied" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="HouseTypeId" class="form-label fs-7 fw-semibold lh-20">Household's Type of house</label>
+                                            <select asp-for="HouseTypeId" id="HouseTypeId" name="HouseTypeId" class="form-control form-select" asp-items="ViewBag.HouseTypeId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="HouseOwnershipId" class="form-label fs-7 fw-semibold lh-20">Household's house ownership</label>
+                                            <select asp-for="HouseOwnershipId" id="HouseOwnershipId" name="HouseOwnershipId" class="form-control form-select" asp-items="ViewBag.HouseOwnershipId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="WaterSourceId" class="form-label fs-7 fw-semibold lh-20">Main source of drinking water</label>
+                                            <select asp-for="WaterSourceId" id="WaterSourceId" name="WaterSourceId" class="form-control form-select" asp-items="ViewBag.WaterSourceId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="WaterSourceTimeId" class="form-label fs-7 fw-semibold lh-20">Time taken to walk to the source of drinking water during rainy season</label>
+                                            <select asp-for="WaterSourceTimeId" id="WaterSourceTimeId" name="WaterSourceTimeId" class="form-control form-select" asp-items="ViewBag.WaterSourceTimeId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="DrySeasonSameAsRainySeasonWaterSourceId" class="form-label fs-7 fw-semibold lh-20">Main source of drinking water is same during dyr season?</label>
+                                            <select asp-for="DrySeasonSameAsRainySeasonWaterSourceId" id="DrySeasonSameAsRainySeasonWaterSourceId" name="DrySeasonSameAsRainySeasonWaterSourceId" class="form-control form-select" asp-items="ViewBag.DrySeasonSameAsRainySeasonWaterSourceId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="DrySeasonWaterSourceId" class="form-label fs-7 fw-semibold lh-20">Main source of drinking water during Dry Season</label>
+                                            <select asp-for="DrySeasonWaterSourceId" id="DrySeasonWaterSourceId" name="DrySeasonWaterSourceId" class="form-control form-select" asp-items="ViewBag.DrySeasonWaterSourceId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="DrySeasonWaterSourceTimeId" class="form-label fs-7 fw-semibold lh-20">Time Taken to walk to the main source of drinking water during dry season</label>
+                                            <select asp-for="DrySeasonWaterSourceTimeId" id="DrySeasonWaterSourceTimeId" name="DrySeasonWaterSourceTimeId" class="form-control form-select" asp-items="ViewBag.DrySeasonWaterSourceTimeId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="ElectricitySourceId" class="form-label fs-7 fw-semibold lh-20">Main source of electricity</label>
+                                            <select asp-for="ElectricitySourceId" id="ElectricitySourceId" name="ElectricitySourceId" class="form-control form-select" asp-items="ViewBag.ElectricitySourceId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="LightingSourceId" class="form-label fs-7 fw-semibold lh-20">Main source of lighting</label>
+                                            <select asp-for="LightingSourceId" id="LightingSourceId" name="LightingSourceId" class="form-control form-select" asp-items="ViewBag.LightingSourceId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="EnergySourceId" class="form-label fs-7 fw-semibold lh-20">Main source of energy for cooking</label>
+                                            <select asp-for="EnergySourceId" id="EnergySourceId" name="EnergySourceId" class="form-control form-select" asp-items="ViewBag.EnergySourceId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group col-md-4">
+                                            <label asp-for="ToiletId" class="form-label fs-7 fw-semibold lh-20">Type of toilet</label>
+                                            <select asp-for="ToiletId" id="ToiletId" name="ToiletId" class="form-control form-select" asp-items="ViewBag.ToiletId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="IsToiletFacilitySharedOtherId" class="form-label fs-7 fw-semibold lh-20">Households sharing same toilet facility?</label>
+                                            <select asp-for="IsToiletFacilitySharedOtherId" id="IsToiletFacilitySharedOtherId" name="IsToiletFacilitySharedOtherId" class="form-control form-select" asp-items="ViewBag.ToiletFacilitySharedBy">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="NumberOfRooms" class="form-label fs-7 fw-semibold lh-20">Number of Rooms in the Household?</label>
+                                            <input asp-for="NumberOfRooms" id="NumberOfRooms" name="NumberOfRooms" class="form-control" />
+                                            <span asp-validation-for="NumberOfRooms" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="RoofMaterialId" class="form-label fs-7 fw-semibold lh-20">Household's Roof Type?</label>
+                                            <select asp-for="RoofMaterialId" id="RoofMaterialId" name="RoofMaterialId" class="form-control form-select" asp-items="ViewBag.RoofMaterialId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="FloorMaterialId" class="form-label fs-7 fw-semibold lh-20">Household's Floor Type?</label>
+                                            <select asp-for="FloorMaterialId" id="FloorMaterialId" name="FloorMaterialId" class="form-control form-select" asp-items="ViewBag.FloorMaterialId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="WallTypeId" class="form-label fs-7 fw-semibold lh-20">Household's Walls Type?</label>
+                                            <select asp-for="WallTypeId" id="WallTypeId" name="WallTypeId" class="form-control form-select" asp-items="ViewBag.WallTypeId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+                        <div class="col-md-6" id="diplaycolumns5">
+                            <div class="col-md-12 mb-3">
+                                <h5 class="lbl-title">Report Columns</h5>
+                                <hr />
+                            </div>
+                            <section>
+                                <div class="form-group row">
+                                    @foreach (var field in Model.CrfSections[7].CrfFields)
+                                    {
+                                        <div class="form-group col-md-6">
+                                            <div class="form-check">
+                                                <input name="SelectedColumns[]" type="checkbox" class="form-check-input" id="@field.FieldName" value="@field.FieldName" size="1">
+                                                <label class="form-check-label fs-7 fw-semibold lh-20" for="@field.FieldName">
+                                                    @field.Label
+                                                </label>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md -12">
+                    <div class="row">
+                        <div class="col-md-6 mb-3" style="border-right: 1px solid #ddd;">
+                            <div class="col-md-12">
+                                <div class="col-md-12 mb-3">
+                                    <h5 class="lbl-title">9. Household livelihood and Sources of Income</h5>
+                                    <hr />
+                                </div>
+                                <section>
+                                    <div class="form-group row">
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="SourceOfIncomeId" class="form-label fs-7 fw-semibold lh-20">Household's Sources of Income</label>
+                                            <select asp-for="SourceOfIncomeId" class="form-control form-select " asp-items="ViewBag.SourceOfIncomeId">
+                                                <option value="0">All</option>
+                                            </select>
+                                            <span asp-validation-for="SourceOfIncomeId" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="MainIncomeSourceId" class="form-label fs-7 fw-semibold lh-20">Household's Main Sources of Income</label>
+                                            <select asp-for="MainIncomeSourceId" class="form-control form-select " asp-items="ViewBag.MainIncomeSourceId">
+                                                <option value="0">All</option>
+                                            </select>
+                                            <span asp-validation-for="MainIncomeSourceId" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="ChangeLivingArrangementId" class="form-label fs-7 fw-semibold lh-20">Household moved to another location arrangement for livestock-related reasons for at least six months out of a year</label>
+                                            <select asp-for="ChangeLivingArrangementId" class="form-control form-select " asp-items="ViewBag.ChangeLivingArrangementId">
+                                                <option value="0">All</option>
+                                            </select>
+                                            <span asp-validation-for="ChangeLivingArrangementId" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="AnyMemberFishId" class="form-label fs-7 fw-semibold lh-20">Household or any member of household engage in fishing</label>
+                                            <select asp-for="AnyMemberFishId" class="form-control form-select " asp-items="ViewBag.AnyMemberFishId">
+                                                <option value="0">All</option>
+                                            </select>
+                                            <span asp-validation-for="AnyMemberFishId" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+                        <div class="col-md-6" id="diplaycolumns5">
+                            <div class="col-md-12 mb-3">
+                                <h5 class="lbl-title">Report Columns</h5>
+                                <hr />
+                            </div>
+                            <section>
+                                <div class="form-group row">
+                                    @foreach (var field in Model.CrfSections[8].CrfFields)
+                                    {
+                                        <div class="form-group col-md-6">
+                                            <div class="form-check">
+                                                <input name="SelectedColumns[]" type="checkbox" class="form-check-input" id="@field.FieldName" value="@field.FieldName" size="1">
+                                                <label class="form-check-label fs-7 fw-semibold lh-20" for="@field.FieldName">
+                                                    @field.Label
+                                                </label>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md -12">
+                    <div class="row">
+                        <div class="col-md-6 mb-3" style="border-right: 1px solid #ddd;">
+                            <div class="col-md-12">
+                                <div class="col-md-12 mb-3">
+                                    <h5 class="lbl-title">10. Household Assets</h5>
+                                    <hr />
+                                </div>
+                                <section>
+                                    <div class="form-group row">
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="HouseHoldRaiseLivestockId" class="form-label fs-7 fw-semibold lh-20"> Household currently own or raise any livestock or poultry</label>
+                                            <select asp-for="HouseHoldRaiseLivestockId" class="form-control form-select " asp-items="ViewBag.HouseHoldRaiseLivestockId">
+                                                <option value="0">All</option>
+                                            </select>
+                                            <span asp-validation-for="HouseHoldRaiseLivestockId" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="LivestockId" class="form-label fs-7 fw-semibold lh-20">Own any of the following type of Livestock</label>
+                                            <select asp-for="LivestockId" id="LivestockId" name="LivestockId" class="form-control form-select" asp-items="ViewBag.LivestockId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="HasLandAccessId" class="form-label fs-7 fw-semibold lh-20">Has access to any plot of land used for agriculture</label>
+                                            <select asp-for="HasLandAccessId" id="HasLandAccessId" name="HasLandAccessId" class="form-control form-select" asp-items="ViewBag.HasLandAccessId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="AgriculturalLandTotalPlotsArea" class="form-label fs-7 fw-semibold lh-20">Area of the agricultural land plot ownedHousehold?</label>
+                                            <input asp-for="AgriculturalLandTotalPlotsArea" type="number" id="AgriculturalLandTotalPlotsArea" name="AgriculturalLandTotalPlotsArea" class="form-control" />
+                                            <span asp-validation-for="AgriculturalLandTotalPlotsArea" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="AgriculturalLandUnitOfMeasureId" class="form-label fs-7 fw-semibold lh-20"> Agricultural Land Unit of Measure</label>
+                                            <select asp-for="AgriculturalLandUnitOfMeasureId" id="AgriculturalLandUnitOfMeasureId" name="AgriculturalLandUnitOfMeasureId" class="form-control form-select" asp-items="ViewBag.AgriculturalLandUnitOfMeasureId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="HasPatoralLandAccessId" class="form-label fs-7 fw-semibold lh-20">Has access to any pastoral  land?</label>
+                                            <select asp-for="HasPatoralLandAccessId" id="HasPatoralLandAccessId" name="HasPatoralLandAccessId" class="form-control form-select" asp-items="ViewBag.HasPatoralLandAccessId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="HasNonPatoralLandAccessId" class="form-label fs-7 fw-semibold lh-20">Has Non-Pastoral land?</label>
+                                            <select asp-for="HasNonPatoralLandAccessId" id="HasNonPatoralLandAccessId" name="HasNonPatoralLandAccessId" class="form-control form-select" asp-items="ViewBag.HasNonPatoralLandAccessId">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="DurableGoodId" class="form-label fs-7 fw-semibold lh-20">Household owns durable goods</label>
+                                            <select asp-for="DurableGoodId" class="form-control form-select " asp-items="ViewBag.OwnsDurable">
+                                                <option value="0">All</option>
+                                            </select>
+                                            <span asp-validation-for="DurableGoodId" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="TypeOfDurableGood" class="form-label fs-7 fw-semibold lh-20">Own any of the following type of Durable Goods</label>
+                                            <select asp-for="TypeOfDurableGood" id="TypeOfDurableGood" name="TypeOfDurableGood" class="form-control form-select" asp-items="ViewBag.Durable">
+                                                <option value="0">All</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+                        <div class="col-md-6" id="diplaycolumns5">
+                            <div class="col-md-12 mb-3">
+                                <h5 class="lbl-title">Report Columns</h5>
+                                <hr />
+                            </div>
+                            <section>
+                                <div class="form-group row">
+                                    @foreach (var field in Model.CrfSections[9].CrfFields)
+                                    {
+                                        <div class="form-group col-md-6">
+                                            <div class="form-check">
+                                                <input name="SelectedColumns[]" type="checkbox" class="form-check-input" id="@field.FieldName" value="@field.FieldName" size="1">
+                                                <label class="form-check-label fs-7 fw-semibold lh-20" for="@field.FieldName">
+                                                    @field.Label
+                                                </label>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-6 mb-3" style="border-right: 1px solid #ddd;">
+                            <div class="col-md-12">
+                                <div class="col-md-12 mb-3">
+                                    <h5 class="lbl-title">11. Access to Services</h5>
+                                    <hr />
+                                </div>
+                                <section>
+                                    <div class="form-group row">
+                                        <div class="row">
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="PrimarySchoolNearbyId" class="form-label fs-7 fw-semibold lh-20">Primary school (Qur'anic) located within a 30 minute walk?</label>
+                                                <select asp-for="PrimarySchoolNearbyId" id="PrimarySchoolNearbyId" name="PrimarySchoolNearbyId" class="form-control form-select" asp-items="ViewBag.PrimarySchool">
+                                                    <option value="0">All</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="PrimarySchoolWalkingTimeId" class="form-label fs-7 fw-semibold lh-20">Time it takes to walk to the nearest primary school (non-Qur’anic) from place of residence?</label>
+                                                <select asp-for="PrimarySchoolWalkingTimeId" class="form-control" asp-items="ViewBag.PrimarySchoolWalkingTimeId">
+                                                    <option value="0">All</option>
+                                                </select>
+                                                <span asp-validation-for="PrimarySchoolWalkingTimeId" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="HealthFacilityTravelTimeId" class="form-label fs-7 fw-semibold lh-20">How long does it takes to walk  to the nearest health facility?</label>
+                                                <select asp-for="HealthFacilityTravelTimeId" class="form-control " asp-items="ViewBag.HealthFacilityTravelTime">
+                                                    <option value="0">All</option>
+                                                </select>
+                                                <span asp-validation-for="HealthFacilityTravelTimeId" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="HealthFacilityDistance" class="form-label fs-7 fw-semibold lh-20">Distance (KM) to the nearest health facility from dwelling?</label>
+                                                <input asp-for="HealthFacilityDistance" id="HealthFacilityDistance" name="HealthFacilityDistance" class="form-control" />
+                                                <span asp-validation-for="HealthFacilityDistance" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label asp-for="ClinicFrequencyId" class="form-label fs-7 fw-semibold lh-20">Health Clinic Visits Frequency</label>
+                                                <select asp-for="ClinicFrequencyId" class="form-control " asp-items="ViewBag.ClinicFrequencyId">
+                                                    <option value="0">All</option>
+                                                </select>
+                                                <span asp-validation-for="ClinicFrequencyId" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+                        <div class="col-md-6" id="diplaycolumns6">
+                            <div class="col-md-12 mb-3">
+                                <h5 class="lbl-title">Report Columns</h5>
+                                <hr />
+                            </div>
+                            <section>
+                                <div class="form-group row">
+                                    @foreach (var field in Model.CrfSections[10].CrfFields)
+                                    {
+                                        <div class="form-group col-md-6">
+                                            <div class="form-check">
+                                                <input name="SelectedColumns[]" type="checkbox" class="form-check-input" id="@field.FieldName" value="@field.FieldName" size="1">
+                                                <label class="form-check-label fs-7 fw-semibold lh-20" for="@field.FieldName">
+                                                    @field.Label
+                                                </label>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+                <h5>Data Request Remarks</h5>
+                <hr style="margin-top:0;" />
+                <section>
+                    <div class="form-group row">
+                        <div class="col-sm-9 ">
+                            <div class="form-group required">
+                                <label asp-for="Remarks" class="form-label fs-7 fw-semibold lh-20"></label>
+                                <textarea asp-for="Remarks" id="Remarks" name="Remarks" class="form-control required" required></textarea>
+                                <span asp-validation-for="Remarks" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-sm-3 required">
+                            <label asp-for="TargetHouseholds" class="form-label fs-7 fw-semibold lh-20"></label>
+                            <input asp-for="TargetHouseholds" id="TargetHouseholds" name="TargetHouseholds" class="form-control required" />
+                            <span asp-validation-for="TargetHouseholds" class="text-danger"></span>
+                        </div>
+                    </div>
+                </section>
+                <div class="form-group col-md-12">
+                    <div class="form-group padding-top-30">
+                        <div class="d-flex justify-content-between align-items-center " style="width: 100%;">
+                            <a asp-action="Index" class="btn btn-default btn-white">
+                                <i class="fa fa-step-backward"></i> Back to List
+                            </a>
+                            <button type="submit" id="buttonSave" class="btn btn-primary fs-7 lh-20">
+                                <i class="fa fa-paper-plane"></i>
+                                Submit Request
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section scripts {
+    <script type="text/javascript" src="~/js/bootstrap-multiselect.js"></script>
+    <link rel="stylesheet" href="~/css/bootstrap-multiselect.css" type="text/css" />
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $(".multiple").multiselect({
+                templates: {
+                    button: '<button type="button" class="multiselect dropdown-toggle btn btn-primary" data-bs-toggle="dropdown" aria-expanded="false"><span class="multiselect-selected-text"></span></button>',
+                },
+            });
+        });
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+                $('#buttonPreview').on('click', function () {
+                    $.LoadingOverlay("show");
+                    const myTimeout = setTimeout(PreviewData, 1000);
+                });
+                function PreviewData() {
+                    let table = $('#tablePreview').DataTable();
+                    table.clear().draw();
+                    let records_found = 0;
+                    let total_records = 0;
+
+                    let formData = new FormData($("#formDataRequest")[0]);
+                    $.ajax({
+                        url: '/DataShare/DataRequests/Preview',
+                        type: 'POST',
+                        headers: { 'RequestVerificationToken': $('@Html.AntiForgeryToken()').val() },
+                        async: false,
+                        data: formData,
+                        dataType: 'JSON',
+                        contentType: false,
+                        cache: false,
+                        processData: false,
+                        success: function (data) {
+                               $.LoadingOverlay("hide");
+                            //var households = data.households;
+                            records_found = data.recordsTotal;
+                            total_records = data.recordsTotal;
+                            $('#recordsFound').val(total_records);
+
+                            var text = $('#info-span-static').val();
+                            var wololo = `${total_records} ${text}`;
+                            $('#info-span').text(wololo);
+                            $('.ajax-loader').fadeOut();
+                              $.LoadingOverlay("hide");
+                            if (records_found > 0) {
+                                $('#buttonSave').prop('disabled', false);
+                            }
+                        },
+                        error: function (data) {
+                              $.LoadingOverlay("hide");
+                        }
+                    });
+                }
+            });
+
+
+            $(document).on("change", "#WelfareScoreExpressionId",
+                function (e) {
+                    var working = "<span id ='spin' ><i class='fa fa-spinner fa-spin fa-3x fa-fw'></i></span>";
+                    var datatype = $('#WelfareScoreExpressionId').find(":selected").text();
+                    // Show the WelfareScoresdiv always
+                        $('#WelfareScoresdiv').removeClass('d-none');
+                    // Check the value of datatype
+                    if (datatype == "Between") {
+                                $('#WelfareScore2div').removeClass('d-none'); // Show WelfareScore2div
+                    } else {
+                            $('#WelfareScore2div').addClass('d-none'); // Hide WelfareScore2div
+                    }
+                });
+            $(document).on("change", "#CRFFormatTypeId",
+                function (e) {
+                    var working = "<span id ='spin' ><i class='fa fa-spinner fa-spin fa-3x fa-fw'></i></span>";
+                    var datatype = $('#CRFFormatTypeId').find(":selected").text();
+                    // Check the value of datatype
+                    if (datatype == "Full CRF Form Format")
+                    {
+                        $('#diplaycolumns').addClass('d-none');
+                        $('#diplaycolumns1').addClass('d-none');
+                        $('#diplaycolumns2').addClass('d-none');
+                        $('#diplaycolumns3').addClass('d-none');
+                        $('#diplaycolumns4').addClass('d-none');
+                        $('#diplaycolumns5').addClass('d-none');
+                        $('#diplaycolumns6').addClass('d-none');
+
+                    } else
+                    {
+                        $('#diplaycolumns').removeClass('d-none');
+                        $('#diplaycolumns1').removeClass('d-none');
+                        $('#diplaycolumns2').removeClass('d-none');
+                        $('#diplaycolumns3').removeClass('d-none');
+                        $('#diplaycolumns4').removeClass('d-none');
+                        $('#diplaycolumns5').removeClass('d-none');
+                        $('#diplaycolumns6').removeClass('d-none');
+                    }
+                });
+    </script>
+
+}

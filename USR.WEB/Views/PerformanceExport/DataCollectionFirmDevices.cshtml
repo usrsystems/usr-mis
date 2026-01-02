@@ -1,0 +1,84 @@
+@model ReportGenerateViewModel<USR.ViewModels.Enumerators.DataCollectionFirmDevicesViewModel>
+@{
+    Layout = "_LayoutExport";
+}
+<table class="table table-striped table-bordered table-responsive">
+    <thead class="table-light fs-7 lh-18 border-gray-300">
+        <tr>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                Firm Name
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.DataCollectionFirmDevice.Device.Name)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.DataCollectionFirmDevice.Device.SerialNumber)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.DataCollectionFirmDevice.Device.TypeId)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.DataCollectionFirmDevice.IssuedOn)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.DataCollectionFirmDevice.ToBeReturnedOn)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.DataCollectionFirmDevice.ReturnedOn)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.DataCollectionFirmDevice.CreatedOn)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.DataCollectionFirmDevice.CreatedBy)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.DataCollectionFirmDevice.StatusId)
+            </th>
+        </tr>
+    </thead>
+    <tbody class="fs-7 lh-20">
+        @foreach (var item in Model.Model.DataCollectionFirmDevicesList)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Partner.PartnerName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Device.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Device.SerialNumber)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Device.Type.Description)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.IssuedOn)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ToBeReturnedOn)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ReturnedOn)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.CreatedOn)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.CreatedBy.DisplayName)
+                </td>
+                <td>
+                    @if (item.Status.Code == "Returned")
+                    {
+                        <span class="badge rounded-pill text-bg-warning">@Html.DisplayFor(modelItem => item.Status.Description)</span>
+                    }
+                    else
+                    {
+                        <span class="badge rounded-pill text-bg-success">@Html.DisplayFor(modelItem => item.Status.Description)</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

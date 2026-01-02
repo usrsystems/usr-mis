@@ -1,0 +1,90 @@
+﻿
+@model  USR.ViewModels.CommunityValidation.CvDownloadViewModel
+@{
+    ViewData["Title"] = $"{Model.Community} Community Validation List Details";
+}
+
+<table id="table_filter" class="table table-striped table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.DetailView.Srn)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DetailView.ApplicantName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DetailView.Members)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DetailView.State)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DetailView.Region)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DetailView.District)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DetailView.Community)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DetailView.Status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DetailView.Reason)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DetailView.Remarks)
+            </th>
+            <th class="fit">@Localizer["Remove"]</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Details)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(model => item.Srn)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.ApplicantName)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Members)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.State)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Region)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.District)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Community)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Status)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Reason)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Remarks)
+                </td>
+
+                <td class="text-center">
+                    @if (Model.Status.Equals("Pending") && item.Status.Equals("Pending"))
+                    {
+                        <a asp-action="Remove" class="fa fa-times modal-link" asp-route-id="@item.Id"></a>
+                    }
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<hr />
+<partial name="Common/_BackToList" />

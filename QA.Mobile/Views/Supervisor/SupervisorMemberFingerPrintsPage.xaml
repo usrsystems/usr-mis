@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QA.Mobile.Views.Supervisor.SupervisorMemberFingerPrintsPage"
+             xmlns:viewModels="clr-namespace:QA.Mobile.ViewModels"
+             xmlns:m="clr-namespace:QA.Mobile.Database"
+             xmlns:converters="clr-namespace:QA.Mobile.Converters"
+             x:DataType="viewModels:FingerPrintHouseholdMemberCaptureViewModel"
+             xmlns:sf="http://schemas.syncfusion.com/maui/toolkit"
+             Title="Member FingerPrints">
+    <ContentPage.Resources>
+        <converters:NotNullOrEmptyToBoolConverter x:Key="NotNullOrEmptyToBoolConverter" />
+    </ContentPage.Resources>
+    <ScrollView>
+        <VerticalStackLayout Padding="10" Spacing="10">
+            <VerticalStackLayout>
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="10"
+                    HorizontalTextAlignment="Center"
+                    Text="Member Name:"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource Gray}}" />
+                <Label
+                    Padding="3"
+                    FontAttributes="Bold"
+                    FontSize="14"
+                    HorizontalTextAlignment="Center"
+                    Text="{Binding SelectedMember.MemberFullName}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource Blue300Accent}}" />
+            </VerticalStackLayout>
+
+
+            <AbsoluteLayout HeightRequest="190" WidthRequest="500">
+                <Label
+                    Padding="0"
+                    FontAttributes="Bold"
+                    FontSize="18"
+                    HorizontalTextAlignment="Center"
+                    Text="Right hand"
+                    TextColor="{AppThemeBinding Dark=Black,
+                                                Light={StaticResource Gray}}"
+                    WidthRequest="500" />
+
+                <Border
+                    AbsoluteLayout.LayoutBounds="20, 30, 80, 100"
+                    HorizontalOptions="Center"
+                    StrokeThickness="4">
+                    <Image
+                        HeightRequest="100"
+                        Source="{Binding RightThumbFingerImagePath}"
+                        WidthRequest="75" />
+                </Border>
+
+                <Border
+                    AbsoluteLayout.LayoutBounds="120, 30, 80, 100"
+                    HorizontalOptions="Center"
+                    StrokeThickness="4">
+                    <Image
+                        HeightRequest="100"
+                        Source="{Binding RightIndexFingerImagePath}"
+                        WidthRequest="75" />
+                </Border>
+                <Border
+                    AbsoluteLayout.LayoutBounds="220, 30, 80, 100"
+                    HorizontalOptions="Center"
+                    StrokeThickness="4">
+                    <Image
+                        HeightRequest="100"
+                        Source="{Binding RightMiddleFingerImagePath}"
+                        WidthRequest="75" />
+                </Border>
+                <Border
+                    AbsoluteLayout.LayoutBounds="320, 30, 80, 100"
+                    HorizontalOptions="Center"
+                    StrokeThickness="4">
+                    <Image
+                        HeightRequest="100"
+                        Source="{Binding RightRingFingerImagePath}"
+                        WidthRequest="75" />
+                </Border>
+                <Border
+                    AbsoluteLayout.LayoutBounds="420, 30, 80, 100"
+                    HorizontalOptions="Center"
+                    StrokeThickness="4">
+                    <Image
+                        HeightRequest="100"
+                        Source="{Binding RightPinkyFingerImagePath}"
+                        WidthRequest="75" />
+                </Border>
+
+            </AbsoluteLayout>
+
+            <AbsoluteLayout
+                BackgroundColor="Transparent"
+                HeightRequest="500"
+                WidthRequest="500">
+
+                <Image
+                    AbsoluteLayout.LayoutBounds="0, 0, 1, 1"
+                    AbsoluteLayout.LayoutFlags="All"
+                    Aspect="AspectFit"
+                    Source="right_hand.svg" />
+                <Button
+                    AbsoluteLayout.LayoutBounds="60, 245, 45, 45"
+                    AbsoluteLayout.LayoutFlags="None"
+                    Command="{Binding CaptureRightThumbCommand}"
+                    CornerRadius="20"
+                    FontSize="10"
+                    Text="RT" >
+                    <Button.Triggers>
+                        <DataTrigger
+                        TargetType="Button"
+                        Binding="{Binding RightThumbFingerImagePath, Converter={StaticResource NotNullOrEmptyToBoolConverter}}"
+                        Value="True">       
+                            <Setter Property="BackgroundColor" Value="Green" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                    <Button.BackgroundColor>
+                        <StaticResource Key="Gray300" />
+                    </Button.BackgroundColor>
+                </Button>
+
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="165, 75, 45, 45"
+                    AbsoluteLayout.LayoutFlags="None"
+                    BackgroundColor="{StaticResource Gray300}"
+                    Command="{Binding CaptureRightIndexCommand}"
+                    CornerRadius="20"
+                    FontSize="10"
+                    Text="RI" />
+
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="255,35, 45, 45"
+                    AbsoluteLayout.LayoutFlags="None"
+                    BackgroundColor="{StaticResource Gray300}"
+                    Command="{Binding CaptureRightMiddleCommand}"
+                    CornerRadius="20"
+                    FontSize="10"
+                    Text="RM" />
+
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="325,75, 45, 45"
+                    AbsoluteLayout.LayoutFlags="None"
+                    BackgroundColor="{StaticResource Gray300}"
+                    Command="{Binding CaptureRightRingCommand}"
+                    CornerRadius="20"
+                    FontSize="10"
+                    Text="RR" />
+
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="398, 160, 45, 45"
+                    AbsoluteLayout.LayoutFlags="None"
+                    BackgroundColor="{StaticResource Gray300}"
+                    Command="{Binding CaptureRightPinkyCommand}"
+                    CornerRadius="20"
+                    FontSize="10"
+                    Text="RP" />
+
+
+
+
+            </AbsoluteLayout>
+
+            <AbsoluteLayout HeightRequest="190" WidthRequest="500">
+                <Label
+                    Padding="0"
+                    FontAttributes="Bold"
+                    FontSize="18"
+                    HorizontalTextAlignment="Center"
+                    Text="Left hand"
+                    TextColor="{AppThemeBinding Dark=Black,
+                                                Light={StaticResource Gray}}"
+                    WidthRequest="500" />
+                <Border
+                    AbsoluteLayout.LayoutBounds="20, 30, 80, 100"
+                    HorizontalOptions="Center"
+                    StrokeThickness="4">
+                    <Image
+                        HeightRequest="100"
+                        Source="{Binding LeftPinkyFingerImagePath}"
+                        WidthRequest="75" />
+                </Border>
+                <Border
+                    AbsoluteLayout.LayoutBounds="120, 30, 80, 100"
+                    HorizontalOptions="Center"
+                    StrokeThickness="4">
+                    <Image
+                        HeightRequest="100"
+                        Source="{Binding LeftRingFingerImagePath}"
+                        WidthRequest="75" />
+                </Border>
+                <Border
+                    AbsoluteLayout.LayoutBounds="220, 30, 80, 100"
+                    HorizontalOptions="Center"
+                    StrokeThickness="4">
+                    <Image
+                        HeightRequest="100"
+                        Source="{Binding LeftMiddleFingerImagePath}"
+                        WidthRequest="75" />
+                </Border>
+                <Border
+                    AbsoluteLayout.LayoutBounds="320, 30, 60, 100"
+                    HorizontalOptions="Center"
+                    StrokeThickness="4">
+                    <Image
+                        HeightRequest="100"
+                        Source="{Binding LeftIndexFingerImagePath}"
+                        WidthRequest="75" />
+                </Border>
+                <Border
+                    AbsoluteLayout.LayoutBounds="420, 30, 60, 100"
+                    HorizontalOptions="Center"
+                    StrokeThickness="4">
+                    <Image
+                        HeightRequest="100"
+                        Source="{Binding LeftThumbFingerImagePath}"
+                        WidthRequest="75" />
+                </Border>
+            </AbsoluteLayout>
+
+            <AbsoluteLayout
+                BackgroundColor="Transparent"
+                HeightRequest="500"
+                WidthRequest="500">
+
+                <Image
+                    AbsoluteLayout.LayoutBounds="0, 0, 1, 1"
+                    AbsoluteLayout.LayoutFlags="All"
+                    Aspect="AspectFit"
+                    Source="left_hand.svg" />
+                <Button
+                    AbsoluteLayout.LayoutBounds="395, 240, 45, 45"
+                    AbsoluteLayout.LayoutFlags="None"
+                    BackgroundColor="{StaticResource Gray300}"
+                    Command="{Binding CaptureLeftThumbCommand}"
+                    CornerRadius="20"
+                    FontSize="10"
+                    Text="LT" />
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="295, 70, 45, 45"
+                    AbsoluteLayout.LayoutFlags="None"
+                    BackgroundColor="{StaticResource Gray300}"
+                    Command="{Binding CaptureLeftIndexCommand}"
+                    CornerRadius="20"
+                    FontSize="10"
+                    Text="LI" />
+
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="202,30, 45, 45"
+                    AbsoluteLayout.LayoutFlags="None"
+                    BackgroundColor="{StaticResource Gray300}"
+                    Command="{Binding CaptureLeftMiddleCommand}"
+                    CornerRadius="20"
+                    FontSize="10"
+                    Text="LM" />
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="130,75, 45, 45"
+                    AbsoluteLayout.LayoutFlags="None"
+                    BackgroundColor="{StaticResource Gray300}"
+                    Command="{Binding CaptureLeftRingCommand}"
+                    CornerRadius="20"
+                    FontSize="10"
+                    Text="LR" />
+
+                <Button
+                    AbsoluteLayout.LayoutBounds="60, 160, 45, 45"
+                    AbsoluteLayout.LayoutFlags="None"
+                    BackgroundColor="{StaticResource Gray300}"
+                    Command="{Binding CaptureLeftPinkyCommand}"
+                    CornerRadius="20"
+                    FontSize="10"
+                    Text="LP" />
+            </AbsoluteLayout>
+            <HorizontalStackLayout>
+                <Label
+                    Margin="0,0,0,10"
+                    FontAttributes="Bold"
+                    Text="Missing Member Finger Prints:" />
+            </HorizontalStackLayout>
+            <HorizontalStackLayout>
+                <CollectionView ItemsSource="{Binding MissingMemberFingerPrints, Mode=TwoWay}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="m:HouseholdMemberMissingFingerPrint">
+                            <Grid
+                                Padding="5"
+                                ColumnSpacing="10"
+                                WidthRequest="500">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width=".5*" />
+                                    <ColumnDefinition Width=".5*" />
+                                </Grid.ColumnDefinitions>
+                                <Label
+                                    Grid.Column="0"
+                                    Padding="10"
+                                    Style="{x:StaticResource BolHalfMedium}"
+                                    Text="{Binding FingerTypeCode, Mode=TwoWay}"
+                                    TextColor="Blue" />
+                                <sf:SfTextInputLayout 
+                                Hint="Reason" 
+                                Grid.Column="1"
+                                InputViewPadding="6,5,0,5">
+                                  <Entry
+                                    IsEnabled="False"
+                                    Text="{Binding SelectedFingerMissingReason.Description, Mode=TwoWay}" />
+                                </sf:SfTextInputLayout>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

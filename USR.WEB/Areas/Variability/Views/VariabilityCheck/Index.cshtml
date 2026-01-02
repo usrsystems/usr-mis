@@ -1,0 +1,185 @@
+﻿@using X.Web.PagedList;
+@model USR.ViewModels.VariabilityCheck.VariabilityCheckViewModel
+@{
+    ViewData["Title"] = "Variability Check";
+    var userProfile = User.FindFirst("UserProfile").Value;
+}
+
+
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form asp-action="Index" class="form-paginated filter-form row">
+            <div class="row row-cols-1 row-cols-md-4">
+                <div class="col form-group">
+                    <label asp-for="StateId" class="control-label"></label>
+                    <select asp-for="StateId" class="form-select get-regions filter-list" asp-items="ViewBag.StateId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="StateId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="RegionId" class="control-label"></label>
+                    <select asp-for="RegionId" class="form-select get-districts filter-list" asp-items="ViewBag.RegionId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="RegionId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="DistrictId" class="control-label"></label>
+                    <select asp-for="DistrictId" class="form-select get-centres filter-list" asp-items="ViewBag.DistrictId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="DistrictId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="PageSize" class="control-label"></label>
+                    <select asp-for="PageSize" class="form-control form-select" asp-items="ViewBag.PageSize">
+                    </select>
+                </div>
+            </div>
+            <partial name="Common/_FilterButtons" />
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <div class="table-responsive">
+                <table class="data-table-card-table table mb-0">
+                    <thead class="table-light fs-7 lh-18 border-gray-300">
+                        <tr>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.State)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.Region)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.DistrictId)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.PartnerName)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.Percentage)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.Variance)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.VarianceThreshhold)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.VariabilityStatus)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300 fit" scope="col">
+                                View
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="fs-7 lh-20">
+                        @foreach (var item in Model.VariabilityLocations)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(model => item.State)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(model => item.Region)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(model => item.District)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(model => item.PartnerName)
+                                </td>
+                                <td>
+                                    <span class="badge rounded-pill text-bg-success">  @Html.DisplayFor(model => item.Percentage)</span>
+                                </td>
+                                <td>
+                                    @if (item.LocationVariance > @Model.VarianceThreshhold)
+                                    {
+                                        <span class="badge rounded-pill text-bg-danger">  @Html.DisplayFor(model => item.LocationVariance) %</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge rounded-pill text-bg-success">  @Html.DisplayFor(model => item.LocationVariance) %</span>
+                                    }
+                                </td>
+                                <td>
+                                    @Model.VarianceThreshhold %
+                                </td>
+                                <td>
+                                    @if (item.VariabilityStatus == "Approved" || item.VariabilityStatus == "Generated")
+                                    {
+                                        <span class="badge rounded-pill text-bg-success">  @Html.DisplayFor(model => item.VariabilityStatus)</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge rounded-pill text-bg-warning">  @Html.DisplayFor(model => item.VariabilityStatus)</span>
+                                    }
+
+                                </td>
+                                <td class="text-center">
+                                    <div class="dropdown">
+                                        <button class="btn btn-text btn-text-warning fs-5" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-arrow-down-square"></i></button>
+                                        <div class="dropdown-menu shadow-sm border-gray-300 py-0 mt-2">
+                                            <ul class="list-group list-group-flush">
+                                                @if (item.VariabilityStatus == "Pending Variability")
+                                                {
+                                                    <li>
+                                                        <a asp-action="RunVariabilityCheck" class="dropdown-item modal-link" asp-route-id="@item.Id"><i class="fa fa-list"></i>Run Variability</a>
+                                                    </li>
+                                                }
+                                                else
+                                                {
+                                                    @if (item.VariabilityStatus == "Generated")
+                                                    {
+                                                        <li>
+                                                            <a class="dropdown-item  modal-link" asp-action="Approve" asp-route-id="@item.Id"><i class="fa fa-check"></i> Approve</a>
+                                                        </li>
+                                                    }
+                                                    @if (item.VariabilityStatus == "Approved")
+                                                    {
+                                                        <li>
+                                                            <a class="dropdown-item" asp-action="ActionVariability" asp-route-id="@item.VariabilityId"><i class="fa fa-check"></i> Action</a>
+                                                        </li>
+                                                    }
+                                                    <li>
+                                                        <a class="dropdown-item" asp-action="HouseholdsVariability" asp-route-id="@item.Id"><i class="fa fa-eye"></i> Details</a>
+                                                    </li>
+                                                    <li>
+                                                        <a class="dropdown-item" asp-action="HouseholdVariabilitySummary" asp-route-id="@item.VariabilityId"><i class="fa fa-eye"></i> Summary</a>
+                                                    </li>
+
+
+                                                }
+
+
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                        @if (!Model.VariabilityLocations.Any())
+                        {
+                            <tr>
+                                <td class="dataTables_empty" colspan="15">No data found.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="card-footer px-6 py-3 bg-white">
+    <div class="data-table-card-table-pagination">
+        <div class="row">
+            <div class="col-md-12">
+                Page @(Model.VariabilityLocations.PageCount < Model.VariabilityLocations.PageNumber ? 0 : Model.VariabilityLocations.PageNumber) of @Model.VariabilityLocations.PageCount, Showing @(((Model.VariabilityLocations.PageNumber - 1) * Model.VariabilityLocations.PageSize) + @Model.VariabilityLocations.Count) of @Model.VariabilityLocations.TotalItemCount
+                @Html.PagedListPager(Model.VariabilityLocations, page => Url.Action("Index", new { page = page }))
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,136 @@
+﻿@model USR.ViewModels.Enumerators.CreateThirdPartyDevicesViewModel
+@{
+    ViewData["Title"] = "Assign Device";
+}
+<style>
+    legend {
+        font-size: 11px;
+        padding-left: 10px
+    }
+</style>
+
+<div class="card">
+    <div class="card-body mb-3">
+        <form asp-action="Assign">
+            <legend class="fs-5 p-0 text-primary">Filter Partner</legend>
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="row row-cols-1 row-cols-md-4">
+                <div class="form-group col">
+                    <label asp-for="RoleId" class="control-label"></label>
+                    <select asp-for="RoleId" class="form-control form-select" asp-items="ViewBag.RoleId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="RoleId" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="PhoneNumber" class="control-label"></label>
+                    <input asp-for="PhoneNumber" class="form-control" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="Email" class="control-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="StateId" class="control-label"></label>
+                    <select asp-for="StateId" class="form-control form-select get-regions" asp-items="ViewBag.StateId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="StateId" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="RegionId" class="control-label"></label>
+                    <select asp-for="RegionId" class="form-control form-select get-districts" asp-items="ViewBag.RegionId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="RegionId" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="DistrictId" class="control-label"></label>
+                    <select asp-for="DistrictId" class="form-control form-select get-centres" asp-items="ViewBag.DistrictId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="DistrictId" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="RegistrationCentreId" class="control-label"></label>
+                    <select asp-for="RegistrationCentreId" class="form-control form-select" asp-items="ViewBag.RegistrationCentreId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="RegistrationCentreId" class="text-danger"></span>
+                </div>
+                <div class="form-group col d-flex flex-row align-items-end">
+                    <button type="submit" class="btn btn-primary pull-right fs-7 lh-20">
+                        <i class="glyphicon glyphicon-search"></i> Filter
+                    </button>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+        <hr>
+        <form asp-action="CreateSave">
+            <legend class="fs-5 p-0 text-primary">Assign device</legend>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="row row-cols-1 row-cols-4">
+                <div class="form-group col required">
+                    <label asp-for="PartnerId" class="control-label"></label>
+                    <select asp-for="PartnerId" class="form-control filter-list form-select" asp-items="ViewBag.PartnerId"></select>
+                    <span asp-validation-for="PartnerId" class="text-danger"></span>
+                </div>
+                <div class="form-group col required">
+                    <label asp-for="DataCollectionFirmDeviceId" class="control-label"></label>
+                    <select asp-for="DataCollectionFirmDeviceId" class="form-control filter-list form-select" asp-items="ViewBag.DeviceId"></select>
+                    <span asp-validation-for="DataCollectionFirmDeviceId" class="text-danger"></span>
+                </div>
+                <div class="form-group col required">
+                    <label asp-for="IssuedOn" class="control-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-regular fa-calendar"></i>
+                        </span>
+                        <input type="text" asp-for="IssuedOn" autocomplete="off" class="form-control required no-typing date-picker" />
+                    </div>
+                    <span asp-validation-for="IssuedOn" class="text-danger"></span>
+                </div>
+                <div class="form-group col required">
+                    <label asp-for="ToBeReturnedOn" class="control-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-regular fa-calendar"></i>
+                        </span>
+                        <input type="text" asp-for="ToBeReturnedOn" autocomplete="off" class="form-control required no-typing date-future" />
+                    </div>
+                    <span asp-validation-for="ToBeReturnedOn" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="ReturnedOn" class="control-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-regular fa-calendar"></i>
+                        </span>
+                        <input type="text" asp-for="ReturnedOn" autocomplete="off" class="form-control no-typing date-future" />
+                    </div>
+                    <span asp-validation-for="ReturnedOn" class="text-danger"></span>
+                </div>
+                <div class="form-group col required">
+                    <label asp-for="StatusId" class="control-label"></label>
+                    <select asp-for="StatusId" class="form-control form-select required" asp-items="ViewBag.StatusId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="StatusId" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="Remarks" class="control-label"></label>
+                    <input asp-for="Remarks" class="form-control" />
+                    <span asp-validation-for="Remarks" class="text-danger"></span>
+                </div>
+            </div>
+            <partial name="Common/_SaveFooter" />
+        </form>
+    </div>
+</div>
+
+
+

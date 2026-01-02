@@ -1,0 +1,74 @@
+﻿@model USR.Business.Models.Enumerator
+@{
+    ViewBag.Title = @Localizer["Permanently Blacklist Enumerator?"];
+
+    Layout = "_LayoutPopup";
+    var userProfile = User.FindFirst("UserProfile").Value;
+}
+<div class="modal-body">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                    <tbody>
+                        <tr>
+                            <th> @Html.DisplayNameFor(model => model.FirstName)</th>
+                            <td> @Html.DisplayFor(model => model.FirstName) </td>
+                        </tr>
+                        <tr>
+                            <th> @Html.DisplayNameFor(model => model.MiddleName)</th>
+                            <td> @Html.DisplayFor(model => model.MiddleName) </td>
+                        </tr>
+                        <tr>
+                            <th> @Html.DisplayNameFor(model => model.LastName)</th>
+                            <td> @Html.DisplayFor(model => model.LastName) </td>
+                        </tr>
+                        <tr>
+                            <th> @Html.DisplayNameFor(model => model.PhoneNumber)</th>
+                            <td> @Html.DisplayFor(model => model.PhoneNumber) </td>
+                        </tr>
+                        <tr>
+                            <th> @Html.DisplayNameFor(model => model.IdNumber)</th>
+                            <td> @Html.DisplayFor(model => model.IdNumber) </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="alert alert-danger" role="alert">
+    Please note this action cannot be undone and the User will not be able to access the Mobile App
+</div>
+<div class="modal-footer">
+    <form asp-action="BlackList">
+        <input type="hidden" name="Id" asp-for="Id" />
+        <div class="row">
+            <div class="col-md-12">
+                <div class="row">
+                    <div class="col-md-12 form-group required">
+                        <input type="hidden" asp-for="Id" />
+                        <label asp-for="BlackListReasons" class="control-label"></label>
+                        <textarea asp-for="BlackListReasons" value="" class="form-control required"></textarea>
+                        <span asp-validation-for="BlackListReasons" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-12">
+                        <partial name="Common/_SaveFooterModal" />
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+
+    <script type="text/javascript">
+        $(document).on("submit", "form", function (e) {
+
+                    $(this).find("button[type='submit']").each(function () {
+                        $(this).addClass("disabled");
+                    });
+                    $("#progress").removeClass("hidden");
+                });</script>
+
+</div>

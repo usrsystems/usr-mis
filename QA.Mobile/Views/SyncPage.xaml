@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+            xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QA.Mobile.Views.SyncPage"
+             Title="UPLOAD / DOWNLOAD HOUSEHOLD  DATA">
+    <ContentPage.Content>
+        <ScrollView>
+
+            <VerticalStackLayout Margin="10" >
+                <ActivityIndicator  Scale="2.0" HeightRequest="50" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+
+                <BoxView Color="Gray" HeightRequest="1" Margin="10" />
+                <VerticalStackLayout Margin="20">
+                    <Label FontAttributes="Bold"  
+                           Style="{StaticResource BolHalfMediumStyle}"
+                           Text="Download Registered Enumerators Household Data" />
+                    <Button  
+                                    Text="DOWNLOAD  ENUMERATORS HOUSEHOLDS REGISTRATION DATA"
+                                    HeightRequest="70"
+                                    Command="{Binding SyncDownloadRegistrationAwaitingReviewCommand}" 
+                                     Margin="5,10,5,5"
+                                    BackgroundColor="{StaticResource SomaliaOrange}">
+                    </Button>
+                </VerticalStackLayout>
+                <VerticalStackLayout
+                        Margin="20">
+                    <Label  FontAttributes="Bold"  Style="{StaticResource BolHalfMediumStyle}" Text="Upload Supervised Enumerators Households Data" />
+                    <Button  
+                                    Text="UPLOAD SUPERVISED HOUSEHOLDS REGISTRATION DATA"
+                                    HeightRequest="70"
+                                    Command="{Binding SyncUploadRegistrationCommand}"  
+                                    Margin="5,10,5,5"
+                                    BackgroundColor="{StaticResource SomaliaBlue}">
+                    </Button>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

@@ -1,0 +1,544 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="USR.Mobile.Views.HomePage"
+             xmlns:resource="clr-namespace:USR.Mobile.Translations"
+             xmlns:sf="http://schemas.syncfusion.com/maui/toolkit"
+             xmlns:local="clr-namespace:USR.Mobile.Database"
+             xmlns:controls="clr-namespace:USR.Mobile.Controls"
+             xmlns:helpers="clr-namespace:USR.Mobile.Helpers"
+             Title="{Binding [ApplicationTitle], Source={x:Static helpers:LocalizationResourceManager.Instance}}">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem x:Name="UpdateNotification"
+                     IconImageSource="activenotification.png"
+                     Command="{Binding SyncDownloadNewAppVersionCommand}"
+                     Order="Primary"
+                     Priority="0" />
+    </ContentPage.ToolbarItems>
+    <ContentPage.Content>
+        <ScrollView>
+            <VerticalStackLayout Margin="10,10,10,10" BackgroundColor="{AppThemeBinding Dark=White,Light={StaticResource White}}">
+                <VerticalStackLayout 
+                Spacing="5"
+                Margin="2"
+                Padding="5,0" 
+                VerticalOptions="Center">
+                    <Border Padding="30"
+                  HeightRequest="80"
+                  Stroke="{x:StaticResource SomaliaOrange}"
+                  StrokeThickness="0.5"
+                  StrokeShape="RoundRectangle 8 30"
+                  BackgroundColor="White">
+                        <Image WidthRequest="300"  HeightRequest="450" Source="molsalogo.png" />
+                    </Border>
+                </VerticalStackLayout>
+                <ActivityIndicator
+                 Scale="2.0"
+                 HeightRequest="30"
+                 IsRunning="{Binding IsBusy}"
+                 IsVisible="{Binding IsBusy}" />
+                <ScrollView>
+                    <VerticalStackLayout>
+                        <Grid BackgroundColor="{AppThemeBinding Dark=White, Light={StaticResource White}}"
+                            Padding="10"
+                            RowSpacing="8"
+                            ColumnSpacing="20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <!-- Profile Name -->
+                            <VerticalStackLayout Spacing="3" Grid.Row="0" Grid.Column="0">
+                                <Label FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Dark=Black, Light={StaticResource Gray}}"
+                               FontSize="18"
+                               Padding="3"
+                               Text="{x:Static resource:AppResources.ProfileName}" />
+
+                                <Label IsVisible="{Binding IsEnumerator}"
+                               FontAttributes="Bold"
+                               Padding="3"
+                               FontSize="18"
+                               Text="{x:Static resource:AppResources.EnumeratorProfile}"
+                               TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaDarkOrange}}" />
+
+                                <Label IsVisible="{Binding IsSupervisor}"
+                               FontAttributes="Bold"
+                               Padding="3"
+                               FontSize="18"
+                               Text="{x:Static resource:AppResources.SupervisorProfile}"
+                               TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaDarkOrange}}" />
+                            </VerticalStackLayout>
+
+
+                            <VerticalStackLayout Spacing="3" Grid.Row="0" Grid.Column="1">
+                                <Label FontAttributes="Bold"
+                                TextColor="{AppThemeBinding Dark=Black, Light={StaticResource Gray}}"
+                                FontSize="18"
+                                Padding="3"
+                                Text="{x:Static resource:AppResources.LoggedIn}" />
+
+                                <Label FontAttributes="Bold"
+                               Padding="3"
+                               FontSize="18"
+                               TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding DisplayName}" FontAttributes="Bold" TextColor="{StaticResource SomaliaDarkOrange}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </VerticalStackLayout>
+
+
+                            <VerticalStackLayout Spacing="3" Grid.Row="1" Grid.Column="0">
+                                <Label FontAttributes="Bold"
+                               FontSize="18"
+                               Padding="3"
+                               TextColor="{StaticResource Gray}"
+                               Text="{x:Static resource:AppResources.ApplicationVersionName}" />
+
+                                <Label FontAttributes="Bold"
+                                   Text="{Binding AppVersion}"
+                                   FontSize="18"
+                                   Padding="3"
+                                   TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaDarkOrange}}" />
+                            </VerticalStackLayout>
+
+                            <!-- Enumeration Area -->
+                            <VerticalStackLayout Spacing="3" Grid.Row="1" Grid.Column="1">
+                                <Label FontAttributes="Bold"
+                               FontSize="18"
+                               Padding="3"
+                               TextColor="{StaticResource Gray}"
+                               Text="{x:Static resource:AppResources.EnumerationArea}"  />
+
+                                <Label FontAttributes="Bold"
+                                    Padding="3"
+                                    FontSize="18"
+                                    TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding AssignedEnumerationArea}" FontAttributes="Bold" TextColor="{StaticResource SomaliaDarkOrange}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </VerticalStackLayout>
+
+                        </Grid>
+
+                        <VerticalStackLayout
+                            Grid.Row="2" 
+                            BackgroundColor="Transparent">
+                            <sf:SfCircularChart 
+                                x:Name="piechart" 
+                                WidthRequest="400"
+                                HeightRequest="400"
+                                BackgroundColor="Transparent">
+                                <sf:SfCircularChart.Title>
+                                    <Label  Text="{x:Static resource:AppResources.HouseholdAnalysis}"  Margin="0,0,6,10" HorizontalOptions="Fill" HorizontalTextAlignment="Center" VerticalOptions="Center" FontSize="18"/>
+                                </sf:SfCircularChart.Title>
+                                <sf:SfCircularChart.Legend  >
+                                    <sf:ChartLegend  Placement="Top"/>
+                                </sf:SfCircularChart.Legend>
+                                <sf:SfCircularChart.Series>
+                                    <sf:PieSeries 
+                                         ItemsSource="{Binding PieSeriesData,Mode=TwoWay}" 
+                                        ShowDataLabels="True"
+                                        StrokeWidth="10"
+                                        LegendIcon="SeriesType"
+                                        XBindingPath="Name"
+                                        YBindingPath="Value"
+                                        ExplodeAll="True" 
+                                        ExplodeIndex="3"
+                                        ExplodeRadius="0.6" >
+                                        <sf:PieSeries.DataLabelSettings>
+                                            <sf:CircularDataLabelSettings LabelPlacement="Outer" SmartLabelAlignment="Shift">
+                                                <sf:CircularDataLabelSettings.LabelStyle>
+                                                    <sf:ChartDataLabelStyle FontSize="12" FontAttributes="Bold" LabelFormat="#.##' Household(s)"/>
+                                                </sf:CircularDataLabelSettings.LabelStyle>
+                                            </sf:CircularDataLabelSettings>
+                                        </sf:PieSeries.DataLabelSettings>
+                                    </sf:PieSeries>
+                                </sf:SfCircularChart.Series>
+                            </sf:SfCircularChart>
+                        </VerticalStackLayout>
+
+
+                        <VerticalStackLayout  IsVisible="{Binding IsEnumerator}"  Margin="5">
+                            <Label Text="{x:Static resource:AppResources.DeviceHouseholdStatistics}" 
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           TextColor="{AppThemeBinding Dark=White, Light=Black}"
+                          Margin="0,5" />
+                            <Grid ColumnDefinitions="*,*" RowDefinitions="*,*,*" RowSpacing="5" ColumnSpacing="5" Margin="0,5,0,0">
+                                <!-- Card 1: Total Registrations -->
+                                <Border Grid.Row="0" Grid.Column="0"
+                                StrokeThickness="2"
+                                StrokeShape="RoundRectangle 20"
+                               BackgroundColor="{AppThemeBinding Dark=White,Light={StaticResource SomaliaDarkOrange}}"
+                                Padding="15">
+                                    <VerticalStackLayout Spacing="6">
+                                        <Label Text="📝"
+                                           FontSize="30"
+                                           HorizontalOptions="Start" />
+                                        <Label Text="{x:Static resource:AppResources.TotalHouseholds}"
+                                           FontAttributes="Bold"
+                                           FontSize="18"
+                                           TextColor="White" />
+                                        <Label Text="{Binding HouseholdRegistered}"
+                                       FontSize="24"
+                                       FontAttributes="Bold"
+                                       HorizontalTextAlignment="End"
+                                       TextColor="White" />
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <!-- Card 2: Incomplete Registrations -->
+                                <Border Grid.Row="0" Grid.Column="1"
+                                StrokeThickness="2"
+                                StrokeShape="RoundRectangle 20"
+                                BackgroundColor="{AppThemeBinding Dark=White,Light={StaticResource SomaliaOrange}}"
+                                Padding="15">
+                                    <VerticalStackLayout Spacing="6">
+                                        <Label Text="⏳"
+                                   FontSize="30"
+                                   HorizontalOptions="Start" />
+                                        <Label Text="{x:Static resource:AppResources.IncompleteRegistrations}"  
+                                   FontAttributes="Bold"
+                                   FontSize="18"
+                                   TextColor="White" />
+                                        <Label Text="{Binding HouseholdInProgress}"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   HorizontalTextAlignment="End"
+                                   TextColor="White" />
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <!-- Card 3: Complete Registrations -->
+                                <Border Grid.Row="1" Grid.Column="0"
+                                    StrokeThickness="2"
+                                    StrokeShape="RoundRectangle 20"
+                                   BackgroundColor="{AppThemeBinding Dark=White,Light={StaticResource SomaliaOrange}}"
+                                    Padding="15">
+                                    <VerticalStackLayout Spacing="6">
+                                        <Label Text="✅"
+                                   FontSize="30"
+                                   HorizontalOptions="Start" />
+                                        <Label Text="{x:Static resource:AppResources.CompleteRegistrations}"
+                                   FontAttributes="Bold"
+                                   FontSize="18"
+                                   TextColor="White" />
+                                        <Label Text="{Binding HouseholdPendingReviews}"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   HorizontalTextAlignment="End"
+                                   TextColor="White" />
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <!-- Card 4: Rejected -->
+                                <Border Grid.Row="1" Grid.Column="1"
+                                StrokeThickness="2"
+                                StrokeShape="RoundRectangle 20"
+                                BackgroundColor="{AppThemeBinding Dark=White,Light={StaticResource SomaliaDarkOrange}}"
+                                Padding="15">
+                                    <VerticalStackLayout Spacing="6">
+                                        <Label Text="❌"
+                                   FontSize="30"
+                                   HorizontalOptions="Start" />
+                                        <Label Text="{x:Static resource:AppResources.RejectedRegistrations}" 
+                                   FontAttributes="Bold"
+                                   FontSize="18"
+                                   TextColor="White" />
+                                        <Label Text="{Binding RejectedHouseholds}"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   HorizontalTextAlignment="End"
+                                   TextColor="White" />
+                                    </VerticalStackLayout>
+                                </Border>
+                                <!-- Card 5: Declined Registrations -->
+                                <Border Grid.Row="2" Grid.Column="0"
+                                StrokeThickness="2"
+                                StrokeShape="RoundRectangle 20"
+                                BackgroundColor="{AppThemeBinding Dark=White,Light={StaticResource SomaliaDarkOrange}}"
+                                Padding="15">
+                                    <VerticalStackLayout Spacing="6">
+                                        <Label Text="🚫👥"
+                                   FontSize="30"
+                                   HorizontalOptions="Start" />
+                                        <Label Text="{x:Static resource:AppResources.DeclinedRegistrations}"  
+                                   FontAttributes="Bold"
+                                   FontSize="18"
+                                   TextColor="White" />
+                                        <Label Text="{Binding TotalDeviceDeclinedRegistrations}"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   HorizontalTextAlignment="End"
+                                   TextColor="White" />
+                                    </VerticalStackLayout>
+                                </Border>
+                                <!-- Card 5: Declined Registrations -->
+                                <Border Grid.Row="2" Grid.Column="1"
+                                StrokeThickness="2"
+                                StrokeShape="RoundRectangle 20"
+                                BackgroundColor="{AppThemeBinding Dark=White,Light={StaticResource SomaliaOrange}}"
+                                Padding="15">
+                                    <VerticalStackLayout Spacing="6">
+                                        <Label Text="👥"
+                                    FontSize="30"
+                                    HorizontalOptions="Start" />
+                                        <Label Text="{x:Static resource:AppResources.TotalPopulation}" 
+                                    FontAttributes="Bold"
+                                    FontSize="18"
+                                    TextColor="White" />
+                                        <Label Text="{Binding TotalPopulation}"
+                                    FontSize="24"
+                                    FontAttributes="Bold"
+                                    HorizontalTextAlignment="End"
+                                    TextColor="White" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </Grid>
+                        </VerticalStackLayout>
+
+
+                        <VerticalStackLayout  IsVisible="{Binding IsSupervisor}"  Margin="5">
+                            <Label Text="{x:Static resource:AppResources.DeviceHouseholdStatistics}"  
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        HorizontalOptions="Center"
+                        TextColor="{AppThemeBinding Dark=White, Light=Black}"
+                        Margin="0,5" />
+                            <Grid ColumnDefinitions="*,*" RowDefinitions="*,*,*" RowSpacing="5" ColumnSpacing="5" Margin="0,5,0,0">
+                                <!-- Card 1: Total Registrations -->
+                                <Border Grid.Row="0" Grid.Column="0"
+                                 StrokeThickness="2"
+                                 StrokeShape="RoundRectangle 20"
+                               BackgroundColor="{AppThemeBinding Dark=White,Light={StaticResource SomaliaDarkOrange}}"
+                                 Padding="15">
+                                    <VerticalStackLayout Spacing="6">
+                                        <Label Text="📝"
+                                        FontSize="30"
+                                        HorizontalOptions="Start" />
+                                        <Label  Text="{x:Static resource:AppResources.TotalHouseholds}"
+                                        FontAttributes="Bold"
+                                        FontSize="18"
+                                        TextColor="White" />
+                                        <Label Text="{Binding HouseholdRegistered}"
+                                    FontSize="24"
+                                    FontAttributes="Bold"
+                                    HorizontalTextAlignment="End"
+                                    TextColor="White" />
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <!-- Card 2: Incomplete Registrations -->
+                                <Border Grid.Row="0" Grid.Column="1"
+                                 StrokeThickness="2"
+                                 StrokeShape="RoundRectangle 20"
+                                 BackgroundColor="{AppThemeBinding Dark=White,Light={StaticResource SomaliaOrange}}"
+                                 Padding="15">
+                                    <VerticalStackLayout Spacing="6">
+                                        <Label Text="⏳"
+                                    FontSize="30"
+                                    HorizontalOptions="Start" />
+                                        <Label Text="{x:Static resource:AppResources.IncompleteRegistrations}"
+                                    FontAttributes="Bold"
+                                    FontSize="18"
+                                    TextColor="White" />
+                                        <Label Text="{Binding HouseholdInProgress}"
+                                    FontSize="24"
+                                    FontAttributes="Bold"
+                                    HorizontalTextAlignment="End"
+                                    TextColor="White" />
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <!-- Card 3: Complete Registrations -->
+                                <Border Grid.Row="1" Grid.Column="0"
+                                 StrokeThickness="2"
+                                 StrokeShape="RoundRectangle 20"
+                                   BackgroundColor="{AppThemeBinding Dark=White,Light={StaticResource SomaliaOrange}}"
+                                 Padding="15">
+                                    <VerticalStackLayout Spacing="6">
+                                        <Label Text="✅"
+                                FontSize="30"
+                                HorizontalOptions="Start" />
+                                        <Label Text="{x:Static resource:AppResources.ApprovedRegistrations}" 
+                                FontAttributes="Bold"
+                                FontSize="18"
+                                TextColor="White" />
+                                        <Label Text="{Binding ApprovedHouseholds}"
+                                FontSize="24"
+                                FontAttributes="Bold"
+                                HorizontalTextAlignment="End"
+                                TextColor="White" />
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <!-- Card 4: Rejected -->
+                                <Border Grid.Row="1" Grid.Column="1"
+                                     StrokeThickness="2"
+                                     StrokeShape="RoundRectangle 20"
+                                    BackgroundColor="{AppThemeBinding Dark=White,Light={StaticResource SomaliaDarkOrange}}"
+                                     Padding="15">
+                                    <VerticalStackLayout Spacing="6">
+                                        <Label Text="❌"
+                                        FontSize="30"
+                                        HorizontalOptions="Start" />
+                                        <Label Text="{x:Static resource:AppResources.RejectedRegistrations}"  
+                                        FontAttributes="Bold"
+                                        FontSize="18"
+                                        TextColor="White" />
+                                        <Label Text="{Binding RejectedHouseholds}"
+                                        FontSize="24"
+                                        FontAttributes="Bold"
+                                        HorizontalTextAlignment="End"
+                                        TextColor="White" />
+                                    </VerticalStackLayout>
+                                </Border>
+                                <!--Card 5: Totals Declined Registrations -->
+                                <Border Grid.Row="2" Grid.Column="0"
+                                     StrokeThickness="2"
+                                     StrokeShape="RoundRectangle 20"
+                                     BackgroundColor="{AppThemeBinding Dark=White,Light={StaticResource SomaliaDarkOrange}}"
+                                    Padding="15">
+                                    <VerticalStackLayout Spacing="6">
+                                        <Label Text="🚫👥"
+                                        FontSize="30"
+                                        HorizontalOptions="Start" />
+                                        <Label Text="{x:Static resource:AppResources.DeclinedRegistrations}"  
+                                        FontAttributes="Bold"
+                                        FontSize="18"
+                                        TextColor="White" />
+                                        <Label Text="{Binding TotalDeviceDeclinedRegistrations}"
+                                        FontSize="24"
+                                        FontAttributes="Bold"
+                                        HorizontalTextAlignment="End"
+                                        TextColor="White" />
+                                    </VerticalStackLayout>
+                                </Border>
+                                <!-- Card 5: Totals Declined Registrations -->
+                                <Border Grid.Row="2" Grid.Column="1"
+                                 StrokeThickness="2"
+                                 StrokeShape="RoundRectangle 20"
+                                 BackgroundColor="{AppThemeBinding Dark=White,Light={StaticResource SomaliaOrange}}"
+                                 Padding="15">
+                                    <VerticalStackLayout Spacing="6">
+                                        <Label Text="👥"
+                                     FontSize="30"
+                                     HorizontalOptions="Start" />
+                                        <Label Text="{x:Static resource:AppResources.TotalPopulation}"
+                                     FontAttributes="Bold"
+                                     FontSize="18"
+                                     TextColor="White" />
+                                        <Label Text="{Binding TotalPopulation}"
+                                     FontSize="24"
+                                     FontAttributes="Bold"
+                                     HorizontalTextAlignment="End"
+                                     TextColor="White" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </Grid>
+                        </VerticalStackLayout>
+                        <Grid IsVisible="{Binding IsEnumerator}" Padding="10" RowSpacing="10" ColumnSpacing="20">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <!-- Title spanning both columns -->
+                            <Label Grid.ColumnSpan="2"
+                              Text="{x:Static resource:AppResources.HouseholdMetrics}"
+                               FontAttributes="Bold"
+                               FontSize="20"
+                               HorizontalOptions="Center"
+                               Margin="0,0,0,10" />
+                            <VerticalStackLayout Grid.Row="1" Grid.Column="0" Spacing="2">
+                                <Label Text="{x:Static resource:AppResources.TotalRegistrationMetric}"  FontSize="18"/>
+                                <Label Text="{Binding TotalHouseholds}" FontSize="18" TextColor="DarkBlue"/>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="2">
+                                <Label Text="{x:Static resource:AppResources.AverageSizemetric}" FontSize="18"  />
+                                <Label Text="{Binding AverageHouseholdSize, StringFormat='{0:F1}'}" FontSize="18" TextColor="DarkGreen"/>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Row="2" Grid.Column="0" Spacing="2">
+                                <Label Text="{x:Static resource:AppResources.TotalPopulationmetric}"  FontSize="18" />
+                                <Label Text="{Binding TotalPopulation}" FontSize="18" TextColor="DarkOrange"/>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Row="2" Grid.Column="1" Spacing="2">
+                                <Label Text="{x:Static resource:AppResources.DeclinedRegistrationsMetric}" FontSize="18" />
+                                <Label Text="{Binding TotalDeclinedRegistrations}" FontSize="18" TextColor="DarkOrange"/>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <Grid IsVisible="{Binding IsSupervisor}" Padding="10" RowSpacing="10" ColumnSpacing="20">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.ColumnSpan="2"
+                                 Text="{x:Static resource:AppResources.HouseholdMetrics}"
+                               FontAttributes="Bold"
+                               FontSize="20"
+                               HorizontalOptions="Center"
+                               Margin="0,0,0,10" />
+                            <VerticalStackLayout Grid.Row="1" Grid.Column="0" Spacing="2">
+                                <Label Text="{x:Static resource:AppResources.TotalRegistrationMetric}"  FontSize="18" />
+                                <Label Text="{Binding TotalHouseholds}" FontSize="18" TextColor="DarkBlue"/>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="2">
+                                <Label Text="{x:Static resource:AppResources.AverageSizemetric}"  FontSize="18"/>
+                                <Label Text="{Binding AverageHouseholdSize, StringFormat='{0:F1}'}" FontSize="18" TextColor="DarkGreen"/>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Row="2" Grid.Column="0" Spacing="2">
+                                <Label Text="{x:Static resource:AppResources.TotalPopulationmetric}" FontSize="18" />
+                                <Label Text="{Binding TotalPopulation}" FontSize="18" TextColor="Orange"/>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Row="2" Grid.Column="1" Spacing="2">
+                                <Label Text="{x:Static resource:AppResources.DeclinedRegistrationsMetric}" FontSize="18" />
+                                <Label Text="{Binding TotalDeclinedRegistrations}" FontSize="18" TextColor="Orange"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                        <VerticalStackLayout 
+                           Grid.Row="4"
+                           IsVisible="{Binding IsEnumerator}"
+                           x:Name="EnumeratorStatsContainer" 
+                           Spacing="2"
+                           HorizontalOptions="Fill"
+                           Padding="10">
+                        </VerticalStackLayout>
+                        <VerticalStackLayout  Margin="2,2,2,2"
+                            Grid.Row="4"  IsVisible="{Binding IsSupervisor}"
+                            x:Name="SupervisorStatsContainer" 
+                            Spacing="3"
+                            HorizontalOptions="Fill"
+                            Padding="10">
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </ScrollView>
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

@@ -1,0 +1,86 @@
+﻿<script src="https://code.highcharts.com/4.2.2/highcharts.js"></script>
+<script src="https://code.highcharts.com/4.2.2/highcharts-more.js"></script>
+<script src="https://cdn.webdatarocks.com/latest/webdatarocks.highcharts.js"></script>
+
+<script type="text/javascript">$(document).ready(function () {
+        check();
+        $('#ReportTypeId').on('change', function () {
+            check();
+        });
+    });
+    function check() {
+        if ($('#ReportTypeId').val() == '3') {
+            $('.data-type').show();
+        } else {
+            $('.data-type').hide();
+        }
+    }
+
+    var state = $("#StateId").val().join(", ");
+    var region = $("#RegionId").val().join(", ");
+    var district = $("#DistrictId").val().join(", ");
+
+    var str = $("#ReportTypeId option:selected").text();
+
+    str += $('#title').val();
+
+    if (state !== '')
+        str += ' : ' + state;
+    if (region !== '')
+        str += '/' + region;
+    if (district !== '')
+        str += '/' + district;
+
+    jsonData = JSON.parse($('#strData').val());
+
+    var pivot = new WebDataRocks({
+        container: "#wdr-component",
+        toolbar: true,
+        width: 850,
+        report: {
+            dataSource: {
+                dataSourceType: "json",
+                data: jsonData
+            },
+            slice: {
+                rows: [{
+                    uniqueName: "State"
+                }, {
+                    uniqueName: "Measures"
+                }],
+                measures: [{
+                    uniqueName: "Count"
+                }]
+            }
+        },
+
+        reportcomplete: function () {
+            pivot.off("reportcomplete");
+            createChart();
+        }
+    });
+
+
+
+    function createChart() {
+        var type = $('#ChartTypeId').val();
+        pivot.highcharts.getData(
+            {
+                type: type
+            },
+            createAndUpdateChart,
+            createAndUpdateChart
+        );
+    }
+    function createAndUpdateChart(data, rawData) {
+        if (data.yAxis == undefined) data.yAxis = {};
+        // apply the number formatting from the pivot table to the tooltip
+        data.tooltip = {
+            pointFormat: pivot.highcharts.getPointYFormat(rawData.meta.formats[0])
+        };
+        Highcharts.chart("highchartsContainer", data);
+    }
+
+    $('#ChartTypeId').on('change', function () {
+        createChart();
+    });</script>

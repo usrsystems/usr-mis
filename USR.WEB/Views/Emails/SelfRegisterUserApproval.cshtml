@@ -1,0 +1,92 @@
+﻿@model USR.ViewModels.Emails.SelfRegisterUserApprovalEmail
+
+@{
+
+}
+
+@if (Model.Approval == "Approved")
+{
+    <p>Dear @Model.FirstName,</p>
+    <p>
+        Thank you for registering an account with <strong>@Model.PortalName</strong> Your request has been  <strong>APPROVED</strong> by our administrators.
+    </p>
+
+    <h3>Account Details:</h3>
+    <ul>
+        <li>
+            Full Name: <strong>@Model.FullName</strong>
+        </li>
+        <li>
+            Phone number: <strong>@Model.PhoneNumber</strong>
+        </li>
+        <li>
+            Email: <strong>@Model.Email</strong>
+        </li>
+        <li>
+            Registration Date: <strong>@DateTime.Now.ToString("F")</strong>
+        </li>
+    </ul>
+    <p>
+        The following are your credentials
+
+        <br/>
+        Username: <strong> @Model.UserName </strong>
+
+        <br/>
+        PIN: <strong> @Model.Password </strong>
+
+        <br/>
+        Link: <strong>@Model.PortalLink</strong>
+    </p>
+
+    @if (!string.IsNullOrEmpty(Model.QrCodeContentId))
+    {
+        <img src="cid:@Model.QrCodeContentId" alt="QR Code" />
+    }
+    else
+    {
+        <p>QR Code could not be generated.</p>
+    }
+    <p>
+        The account was approved with notes
+        <br/>
+    </p>
+    <p><pre>@Model.Notes</pre></p>
+}
+
+@if (Model.Approval == "Rejected")
+{
+    <p>Dear @Model.FirstName,</p>
+    <p>
+        Thank you for registering an account with <strong>@Model.PortalName</strong> Your request has been <strong>REJECTED</strong> by our administrators.
+    </p>
+
+    <h3>Account Details:</h3>
+    <ul>
+        <li>
+            Full Name: <strong>@Model.FullName</strong>
+        </li>
+        <li>
+            Phone number: <strong>@Model.PhoneNumber</strong>
+        </li>
+        <li>
+            Email: <strong>@Model.Email</strong>
+        </li>
+        <li>
+            Registration Date: <strong>@DateTime.Now.ToString("F")</strong>
+        </li>
+    </ul>
+
+    @if (!string.IsNullOrEmpty(Model.QrCodeContentId))
+    {
+        <img src="cid:@Model.QrCodeContentId" alt="QR Code" />
+    }
+    else
+    {
+        <p>QR Code could not be generated.</p>
+    }
+
+    <p>The account was rejected with notes</p>
+
+    <p><pre>@Model.Notes</pre></p>
+}

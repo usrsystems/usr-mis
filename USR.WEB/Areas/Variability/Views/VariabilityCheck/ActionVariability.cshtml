@@ -1,0 +1,64 @@
+﻿@using X.Web.PagedList;
+@model USR.ViewModels.VariabilityCheck.VariabilityCheckViewModel
+@{
+    ViewData["Title"] = "Action Variability Details";
+    var userProfile = User.FindFirst("UserProfile").Value;
+}
+
+<div class="data-table-card card overflow-hidden">
+    <input type="hidden" asp-for="Id" />
+    <div class="card-header bg-white">
+        <div class="card-body p-3">
+            <table class="data-table-card-table table table-bordered table-hover">
+                <tbody>
+                    <tr>
+                        <th> @Html.DisplayNameFor(model => model.VariabilityCheckDistrictSummaryResult.State) </th>
+                        <td> @Html.DisplayFor(model => model.VariabilityCheckDistrictSummaryResult.State) </td>
+                        <th> @Html.DisplayNameFor(model => model.VariabilityCheckDistrictSummaryResult.Region) </th>
+                        <td> @Html.DisplayFor(model => model.VariabilityCheckDistrictSummaryResult.Region) </td>
+                    </tr>
+                    <tr>
+                        <th> @Html.DisplayNameFor(model => model.VariabilityCheckDistrictSummaryResult.District) </th>
+                        <td> @Html.DisplayFor(model => model.VariabilityCheckDistrictSummaryResult.District) </td>
+                        <th> @Html.DisplayNameFor(model => model.VariabilityCheckDistrictSummaryResult.TotalHouseholds) </th>
+                        <td> @Html.DisplayFor(model => model.VariabilityCheckDistrictSummaryResult.TotalHouseholds) </td>
+                    </tr>
+                    <tr>
+                        <th> @Html.DisplayNameFor(model => model.VariabilityCheckDistrictSummaryResult.HouseholdsWithMismatches) </th>
+                        <td> @Html.DisplayFor(model => model.VariabilityCheckDistrictSummaryResult.HouseholdsWithMismatches) </td>
+                        <th> @Html.DisplayNameFor(model => model.VariabilityCheckDistrictSummaryResult.HouseholdsWithoutMismatches) </th>
+                        <td> @Html.DisplayFor(model => model.VariabilityCheckDistrictSummaryResult.HouseholdsWithoutMismatches) </td>
+                    </tr>
+                    <tr>
+                        <th> @Html.DisplayNameFor(model => model.VariabilityCheckDistrictSummaryResult.MismatchPercentage) </th>
+                        <td> @Html.DisplayFor(model => model.VariabilityCheckDistrictSummaryResult.MismatchPercentage) </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="col-md-12">
+            <div class="row">
+                <div class="col-md-6">
+                    <label asp-for="ActionStatusId" class="control-label"></label>
+                    <select asp-for="ActionStatusId" class="form-control filter-list form-select" asp-items="ViewBag.ActionStatusId">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="ActionComments" class="control-label"></label>
+                    <input asp-for="ActionComments" class="form-control" />
+                    <span asp-validation-for="ActionComments" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="d-flex justify-content-between align-items-center" style="width: 100%;">
+        <a asp-action="Index" class="btn btn-default">
+            <i class="fa fa-step-backward"></i> Back to List
+        </a>
+        <button type="submit" id="buttonSave" class="btn btn-primary fs-7 lh-20">
+            <i class="fa fa-paper-plane"></i>
+            Action Variability
+        </button>
+    </div>
+</div>

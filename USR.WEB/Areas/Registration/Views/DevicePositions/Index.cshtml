@@ -1,0 +1,136 @@
+﻿@model USR.ViewModels.Enumerators.DevicePositionViewModel
+@{
+    ViewData["Title"] = "Enumerator/Supervisor Movement";
+}
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form asp-action="Index" class="form-paginated">
+            <div class="row row-cols-1 row-cols-md-4">
+                <div class="col-sm-3 col-md-3 form-group">
+                    <label asp-for="EnumeratorId" class="control-label"></label>
+                    <select asp-for="EnumeratorId" class="form-control form-select" asp-items="ViewBag.EnumeratorId" onchange="loadRoute()">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="EnumeratorId" class="text-danger"></span>
+                </div>
+                <div class="col-sm-3 col-md-3 form-group">
+                    <label asp-for="DeviceId" class="control-label"></label>
+                    <select asp-for="DeviceId" class="form-control form-select" asp-items="ViewBag.DeviceId" onchange="loadRoute()">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="DeviceId" class="text-danger"></span>
+                </div>
+                <partial name="Common/_FilterButtons" />
+            </div>
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+        <div id="map" style="height: 500px; margin-top: 20px;"></div>
+
+
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+        <style>
+            #map {
+                height: 500px;
+                width: 100%;
+            }
+        </style>
+        @section Scripts {
+            <script>
+                var map = L.map('map').setView([-1.255, 36.703], 15);
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '© OpenStreetMap contributors'
+                }).addTo(map);
+
+                var routeLayer;
+                 // Custom icons
+                var greenIcon = L.icon({
+                    iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-green.png',
+                    shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
+                    iconSize: [25, 41],
+                    iconAnchor: [12, 41],
+                    popupAnchor: [1, -34],
+                    shadowSize: [41, 41]
+                });
+
+                var redIcon = L.icon({
+                    iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png',
+                    shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
+                    iconSize: [25, 41],
+                    iconAnchor: [12, 41],
+                    popupAnchor: [1, -34],
+                    shadowSize: [41, 41]
+                });
+
+
+                function loadRoute() {
+                const enumId = document.querySelector('[name="EnumeratorId"]').value;
+                const deviceId = document.querySelector('[name="DeviceId"]').value;
+                let url = "";
+                const eId = enumId || "null";
+                const dId = deviceId || "null";
+                url = `/data/GetEnumeratorMovement/${eId}/${dId}`;
+
+                 fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    if (!data || data.length === 0) {
+                        alert("No movement data found.");
+                        return;
+                    }
+
+                    // Clear previous layers if needed
+                    if (window.routeLayer) {
+                        window.routeLayer.remove();
+                    }
+                    if (window.markerGroup) {
+                        window.markerGroup.clearLayers();
+                    }
+
+                    // Prepare coordinates and marker group
+                    const coordinates = data.map(p => [p.latitude, p.longitude]);
+                    window.markerGroup = L.layerGroup().addTo(map);
+
+                    let startMarker, endMarker;
+                    // Add markers
+                    data.forEach((point, index) => {
+                        if (index === 0) { // Start point
+                            startMarker = L.marker([point.latitude, point.longitude], { icon: greenIcon })
+                                .bindPopup(`<b style="color:green">Start</b><br>${new Date(point.surveyDate).toLocaleString()}`)
+                                .addTo(window.markerGroup)
+                                .openPopup(); // Always open
+                        }
+                        else if (index === data.length - 1) { // End point
+                            endMarker = L.marker([point.latitude, point.longitude], { icon: redIcon })
+                                .bindPopup(`<b style="color:red">End</b><br>${new Date(point.surveyDate).toLocaleString()}`)
+                                .addTo(window.markerGroup)
+                                .openPopup(); // Always open
+                        }
+                        else { // Intermediate points
+                            L.marker([point.latitude, point.longitude])
+                                .bindPopup(`Point ${index + 1}<br>Time: ${new Date(point.surveyDate).toLocaleString()}`)
+                                .addTo(window.markerGroup);
+                        }
+                    });
+
+                    // Draw polyline for the path
+                    window.routeLayer = L.polyline(coordinates, { color: "blue", weight: 4 }).addTo(map);
+
+                    // Fit map to the route
+                    map.fitBounds(window.routeLayer.getBounds());
+
+                     // Ensure both popups remain open
+                    if (startMarker) startMarker.openPopup();
+                    if (endMarker) endMarker.openPopup();
+
+
+                })
+                .catch(error => {
+                    console.error("Error loading movement data:", error);
+                });
+                }
+
+            </script>
+        }
+    </div>
+</div>

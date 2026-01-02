@@ -1,0 +1,24 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto">
+<partial name="_Header" />
+<body>
+    <main class="page-wrapper">
+        <section class="page-layout d-flex">
+            <partial name="_SideBar" />
+            <section class="page-content flex-grow-1 p-3 w-100">
+                <partial name="_TopNav" />
+                <div class="page-content-body">
+                    <div class="col d-flex flex-row gap-3 my-3 justify-content-end">
+                        @await RenderSectionAsync("buttons", false)
+                    </div>
+                    @RenderBody()
+                </div>
+            </section>
+        </section>
+    </main>
+    <partial name="_Scripts" />
+    <partial name="_Notification" />
+    <partial name="_RootURL" />
+    @await RenderSectionAsync("scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,37 @@
+﻿@model USR.Business.Models.SystemCodeDetail
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<div class="card">
+    <div class="card-body">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="row row-cols-1 row-cols-md-3">
+                <div class="form-group col">
+                    <label asp-for="SystemCodeId" class="control-label"></label>
+                    <select asp-for="SystemCodeId" class="form-control filter-list form-select" asp-items="ViewBag.SystemCodeId" required></select>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="Code" class="control-label"></label>
+                    <input asp-for="Code" class="form-control" required />
+                    <span asp-validation-for="Code" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="Description" class="control-label"></label>
+                    <input asp-for="Description" class="form-control" required />
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="OrderNo" class="control-label"></label>
+                    <input asp-for="OrderNo" value="@TempData["Order"]" class="form-control" autocomplete="off" />
+                    <span asp-validation-for="OrderNo" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group col">
+                <partial name="Common/_SaveFooter" />
+            </div>
+        </form>
+    </div>
+</div>

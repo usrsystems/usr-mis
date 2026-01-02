@@ -1,0 +1,32 @@
+﻿@page
+@model ConfirmEmailModel
+@{
+    @if (Model.StatusMessage.Contains("Thank you"))
+    {
+        ViewBag.Title = "Confirmed!";
+    }
+    else
+    {
+        ViewBag.Title = "Sorry!";
+    }
+}
+<div class="row">
+    <div class="col-md-12">
+           
+                @if (Model.StatusMessage.Contains("Thank you"))
+                {
+                    <div class="text-center">
+                        <p><strong>Your Email Address Has Been Confirmed!</strong></p>
+                        <p>&nbsp;</p>
+                        <a href="~/identity/account/login" class="btn btn-danger">Login <i class="fa fa-arrow-circle-right"></i></a>
+                    </div>
+                }
+                else
+                {
+                    <div>
+                        <p class="text-danger text-center">@Model.StatusMessage</p>
+                    </div>
+                }
+               
+    </div>
+</div>

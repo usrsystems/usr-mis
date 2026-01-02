@@ -1,0 +1,37 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net9.0-android</TargetFramework>
+
+		<!-- Required for Android Binding Projects -->
+		<OutputType>Library</OutputType>
+		<AndroidClassParser>class-parse</AndroidClassParser>
+		<GenerateBindingRedirects>true</GenerateBindingRedirects>
+
+		<!-- Optional but recommended -->
+		<Nullable>disable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<FileVersion>1.1.1</FileVersion>
+		<IsTrimmable>false</IsTrimmable>
+
+		<!-- Prevent resource designer errors -->
+		<AndroidUseManagedDesignTimeResourceGenerator>false</AndroidUseManagedDesignTimeResourceGenerator>
+		<UseMaui>false</UseMaui>
+		<!-- This should NOT be a MAUI project -->
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+	  <AndroidEnableMultiDex>True</AndroidEnableMultiDex>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+	  <AndroidEnableMultiDex>True</AndroidEnableMultiDex>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- Binding AAR libraries -->
+		<AndroidLibrary Include="Jars\lib20HFFingerSDK_v2.0.2_c5.aar" Bind="true" />
+		<AndroidLibrary Include="Jars\libCommon_v1.0.0_c1.aar" Bind="true" />
+	</ItemGroup>
+
+</Project>

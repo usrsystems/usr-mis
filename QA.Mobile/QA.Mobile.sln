@@ -1,0 +1,30 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35527.113
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QA.Mobile", "QA.Mobile.csproj", "{78915255-744D-4C08-AC7C-CEB7319816AF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HFSecuritySDK", "..\HFSecuritySDK\HFSecuritySDK.csproj", "{5EE67E5D-CF9C-780E-C7D2-E5FC9D5E783D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{78915255-744D-4C08-AC7C-CEB7319816AF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{78915255-744D-4C08-AC7C-CEB7319816AF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{78915255-744D-4C08-AC7C-CEB7319816AF}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{78915255-744D-4C08-AC7C-CEB7319816AF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{78915255-744D-4C08-AC7C-CEB7319816AF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{78915255-744D-4C08-AC7C-CEB7319816AF}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{5EE67E5D-CF9C-780E-C7D2-E5FC9D5E783D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5EE67E5D-CF9C-780E-C7D2-E5FC9D5E783D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5EE67E5D-CF9C-780E-C7D2-E5FC9D5E783D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5EE67E5D-CF9C-780E-C7D2-E5FC9D5E783D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

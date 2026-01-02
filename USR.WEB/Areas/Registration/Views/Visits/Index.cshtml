@@ -1,0 +1,158 @@
+﻿@model USR.ViewModels.Registration.VerificationVisitViewModel
+
+@{
+    ViewData["Title"] = @Localizer["Household Verification"];
+    var userProfile = User.FindFirst("UserProfile").Value;
+}
+@if (userProfile.Contains("HOUSEHOLD VERIFICATION:ENTRY"))
+{
+    @section buttons {
+    <a asp-action="Create" class="btn btn-primary"><i class="fa fa-plus"></i>Add New</a>
+    }
+}
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form asp-action="Index" class="form-paginated">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="row row-cols-1 row-cols-md-4">
+                <div class="form-group col">
+                    <label asp-for="StateId" class="control-label"></label>
+                    <select asp-for="StateId" class="form-control form-select get-regions" asp-items="ViewBag.StateId">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="RegionId" class="control-label"></label>
+                    <select asp-for="RegionId" class="form-control form-select get-districts" asp-items="ViewBag.RegionId">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="DistrictId" class="control-label"></label>
+                    <select asp-for="DistrictId" class="form-control form-select" asp-items="ViewBag.DistrictId">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="StatusId" class="control-label"></label>
+                    <select asp-for="StatusId" class="form-control form-select" asp-items="ViewBag.StatusId">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="PageSize" class="control-label"></label>
+                    <select asp-for="PageSize" class="form-control form-select" asp-items="ViewBag.PageSize">
+                    </select>
+                </div>
+                <partial name="Common/_FilterButtons" />
+            </div>
+
+
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+    </div>
+    <div class="card-body p-0">
+
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300">
+                            @Html.DisplayNameFor(model => model.Visit.VerificationTypeId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300">
+                            @Html.DisplayNameFor(model => model.Visit.RegistrationPeriodId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300">
+                            @Html.DisplayNameFor(model => model.Visit.State)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300">
+                            @Html.DisplayNameFor(model => model.Visit.Region)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300">
+                            @Html.DisplayNameFor(model => model.Visit.District)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300">
+                            @Html.DisplayNameFor(model => model.Visit.Notes)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300">
+                            @Html.DisplayNameFor(model => model.Visit.Households)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300">
+                            @Html.DisplayNameFor(model => model.Visit.Captured)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300">
+                            @Html.DisplayNameFor(model => model.Visit.CreatedOn)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300">
+                            @Html.DisplayNameFor(model => model.Visit.CreatedById)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300">
+                            @Html.DisplayNameFor(model => model.Visit.StatusId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300 fit">
+                            @Localizer["Open"]
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.Visits)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.VerificationType.Description)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.RegistrationPeriod.DisplayName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.State.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Region.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.District.Name)
+                            </td>
+
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Notes)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Households)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Captured)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CreatedOn)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CreatedBy.DisplayName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Status.Description)
+                            </td>
+                            <td>
+                                <a asp-action="Details" class="fa fa-eye" asp-route-id="@item.Id"></a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12">
+                    Page @(Model.Visits.PageCount < Model.Visits.PageNumber ? 0 : Model.Visits.PageNumber) of @Model.Visits.PageCount, Showing @(((Model.Visits.PageNumber - 1) * Model.Visits.PageSize) + @Model.Visits.Count) of @Model.Visits.TotalItemCount
+                    @Html.PagedListPager(Model.Visits, page => Url.Action("Index", new { page = page }))
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

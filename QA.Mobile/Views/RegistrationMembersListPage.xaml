@@ -1,0 +1,203 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="QA.Mobile.Views.RegistrationMembersListPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:resource="clr-namespace:QA.Mobile.Translations"
+    xmlns:sf="http://schemas.syncfusion.com/maui/toolkit"
+    Title="{x:Static resource:AppResources.HouseholdMembers}">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Command="{Binding GoBackHomeCommand}" Text="{x:Static resource:AppResources.GoHome}" />
+        <ToolbarItem Command="{Binding NewHouseholdMemberCommand}" Text="{x:Static resource:AppResources.AddNewMember}" />
+    </ContentPage.ToolbarItems>
+
+    <ContentPage.Content>
+        <ScrollView>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <VerticalStackLayout
+                    Grid.Row="0"
+                    VerticalOptions="Fill"
+                    BackgroundColor="LightGrey">
+                    <sf:SfTextInputLayout Hint="Search Household Member" InputViewPadding="6,5,0,5">
+                        <SearchBar
+                            Margin="5,0"
+                            BackgroundColor="White"
+                            FontSize="Medium"
+                            HeightRequest="50"
+                            Placeholder="Search Household Member"
+                            PlaceholderColor="Gray"
+                            SearchCommand="{Binding FilterCommand}"
+                            Text="{Binding FilterParameter, Mode=TwoWay}"
+                            TextColor="Black" />
+                    </sf:SfTextInputLayout>
+
+                    <Label
+                    Text="{x:Static resource:AppResources.TaptoEditMemberDetails}"
+                    TextColor="DarkRed"
+                    FontAttributes="Bold"
+                    FontSize="14"
+                    Padding="10,5,5,5" />
+                    <CollectionView
+                    Margin="5,0,0,5"
+                    ItemsSource="{Binding HouseholdMembers}"
+                    RemainingItemsThreshold="20"
+                    SelectedItem="{Binding SelectedMember,Mode=TwoWay}"
+                    SelectionMode="Single"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Fill">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <SwipeView>
+                                    <VerticalStackLayout>
+                                        <Border
+                                             Margin="1,0,5,1"
+                                             BackgroundColor="#EEEEEE"
+                                             StrokeShape="RoundRectangle 10,10,10,10">
+                                            <VerticalStackLayout Margin="1,1,1,1">
+                                                <HorizontalStackLayout Padding="5">
+                                                    <Label Text="{Binding SerialNumber}" FontAttributes="Bold" FontSize="16" HorizontalOptions="Start"/>
+                                                </HorizontalStackLayout>
+                                                <HorizontalStackLayout HorizontalOptions="End">
+                                                  <ImageButton
+                                                    AbsoluteLayout.LayoutBounds="1,1,AutoSize,AutoSize"
+                                                    AbsoluteLayout.LayoutFlags="PositionProportional"
+                                                    BackgroundColor="Transparent"
+                                                    CornerRadius="25"
+                                                    HorizontalOptions="End"
+                                                    MinimumHeightRequest="5"
+                                                    MinimumWidthRequest="5"
+                                                    Source="edit_icon.png"
+                                                    VerticalOptions="Start" />
+                                                </HorizontalStackLayout>
+                                                <Grid
+                                                     Margin="2"
+                                                     Padding="2"
+                                                     ColumnSpacing="30"
+                                                     RowSpacing="10">
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="Auto" />
+                                                        <RowDefinition Height="Auto" />
+                                                        <RowDefinition Height="Auto" />
+                                                        <RowDefinition Height="Auto" />
+                                                        <RowDefinition Height="Auto" />
+                                                        <RowDefinition Height="Auto" />
+                                                    </Grid.RowDefinitions>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <VerticalStackLayout
+                                                     Grid.Row="0"
+                                                     Grid.Column="0"
+                                                     Spacing="2">
+                                                     <Label
+                                                     FontAttributes="Bold"
+                                                     FontSize="13"
+                                                     Text="{x:Static resource:AppResources.GridFirstName}" />
+                                                        <Label FontSize="14" Text="{Binding FirstName}" />
+                                                    </VerticalStackLayout>
+
+                                                    <VerticalStackLayout
+                                                     Grid.Row="0"
+                                                     Grid.Column="1"
+                                                     Spacing="2">
+                                                        <Label
+                                                         FontAttributes="Bold"
+                                                         FontSize="13"
+                                                         Text="{x:Static resource:AppResources.GridMiddleName}" />
+                                                        <Label FontSize="14" Text="{Binding MiddleName}" />
+                                                    </VerticalStackLayout>
+                                                    
+                                                    <VerticalStackLayout
+                                                         Grid.Row="1"
+                                                         Grid.Column="0"
+                                                         Spacing="2">
+                                                        <Label
+                                                         FontAttributes="Bold"
+                                                         FontSize="13"
+                                                         Text="{x:Static resource:AppResources.GridLastName}" />
+                                                        <Label FontSize="14" Text="{Binding LastName}" />
+                                                    </VerticalStackLayout>
+
+                                                    <VerticalStackLayout
+                                                        Grid.Row="1"
+                                                        Grid.Column="1"
+                                                        Spacing="2">
+                                                        <Label
+                                                        FontAttributes="Bold"
+                                                        FontSize="13"
+                                                        Text="{x:Static resource:AppResources.GridFourthName}" />
+                                                        <Label FontSize="14" Text="{Binding OtherNames}" />
+                                                    </VerticalStackLayout>
+
+                                                    <VerticalStackLayout
+                                                     Grid.Row="2"
+                                                     Grid.Column="0"
+                                                     Spacing="2">
+                                                        <Label
+                                                     FontAttributes="Bold"
+                                                     FontSize="13"
+                                                     Text="{x:Static resource:AppResources.GridIDNumber}" />
+                                                        <Label FontSize="14" Text="{Binding IdentityNumber}" />
+                                                    </VerticalStackLayout>
+
+
+                                                    <VerticalStackLayout
+                                                         Grid.Row="2"
+                                                         Grid.Column="1"
+                                                         Spacing="2">
+                                                        <Label
+                                                         FontAttributes="Bold"
+                                                         FontSize="13"
+                                                         Text="{x:Static resource:AppResources.GridSex}" />
+                                                        <Label FontSize="14" Text="{Binding Sex.Description}" />
+                                                    </VerticalStackLayout>
+
+                                                </Grid>
+
+                                            </VerticalStackLayout>
+                                        </Border>
+                                    </VerticalStackLayout>
+                                </SwipeView>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+                <Grid
+                    Grid.Row="1"
+                    Margin="5,5,0,5"
+                    ColumnDefinitions="Auto,*">
+                    <Button
+                        Grid.Column="0"
+                        Margin="5,0,160,0"
+                        BackgroundColor="{StaticResource SomaliaOrange}"
+                        BorderWidth="0"
+                        Command="{Binding BackToHouseholdDetailsCommand}"
+                        CornerRadius="18"
+                        FontAttributes="Bold"
+                        HeightRequest="50"
+                        Text="{x:Static resource:AppResources.Previous}"
+                        TextColor="White"
+                        WidthRequest="150" />
+                    <Button
+                        Grid.Column="1"
+                        Margin="0,0,20,0"
+                        BackgroundColor="{StaticResource SomaliaBlue}"
+                        BorderColor="Silver"
+                        BorderWidth="0"
+                        Command="{Binding NextToHouseholdDisplacementCommand}"
+                        CornerRadius="18"
+                        FontAttributes="Bold"
+                        HeightRequest="50"
+                        Text="{x:Static resource:AppResources.Next}"
+                        TextColor="White"
+                        WidthRequest="150" />
+                </Grid>
+            </Grid>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

@@ -1,0 +1,33 @@
+﻿
+@model USR.ViewModels.Reports.DataRequestListViewModel
+@inject IViewLocalizer Localizer
+
+<form asp-action="Index" class="form-paginated">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="row row-cols-1 row-cols-md-4">
+        <div class="form-group col">
+            <label asp-for="ReportTypeId" class="control-label"></label>
+            <select asp-for="ReportTypeId" class="form-control form-select" asp-items="ViewBag.ReportTypeId"></select>
+        </div>
+        <div class="form-group col">
+            <label asp-for="PartnerId" class="control-label"></label>
+            <select asp-for="PartnerId" class="form-control filter-list form-select" asp-items="ViewBag.PartnerId">
+                <option value="">All</option>
+            </select>
+        </div>
+        <div class="form-group col">
+            <label asp-for="StatusId" class="control-label"></label>
+            <select asp-for="StatusId" class="form-control form-select" asp-items="ViewBag.StatusId">
+                <option value="">All</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label asp-for="PageSize" class="control-label"></label>
+            <select asp-for="PageSize" class="form-control form-select" asp-items="ViewBag.PageSize">
+            </select>
+        </div>
+        <partial name="Common/_FilterButtons" />
+    </div>
+    <input type="hidden" name="Page" id="pagination-page" value="1" />
+</form>
+

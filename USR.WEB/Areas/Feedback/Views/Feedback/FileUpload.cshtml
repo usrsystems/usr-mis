@@ -1,0 +1,24 @@
+﻿@inject IViewLocalizer Localizer
+
+<div class="col-md-12">
+    <div class="card">
+        <div class="card-heading">
+            <h3 class="card-title">
+                Upload Feedback Updates File
+            </h3>
+        </div>
+        <div class="card-body">
+            <form asp-action="FileUpload" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="form-group">
+                    <h4>Select the excel formatted file to submit for feedback updates</h4>
+                    <p style="color: orangered">The file must be an Excel file (.xlsx) @* with a maximum size of 400KB and maximum 10,000 rows *@ </p>
+                    <input id="file-upload" type="file" name="file" class="form-control required" required accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" />
+                </div>
+                <div class="form-group padding-top-30">
+                    <partial name="Common/_SaveFooter" />
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

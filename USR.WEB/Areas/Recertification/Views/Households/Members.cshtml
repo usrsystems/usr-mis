@@ -1,0 +1,126 @@
+﻿@model  USR.ViewModels.Registration.MemberListViewModel
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+@{ ViewData["Title"] = "Household Members"; }
+<style>
+    .consent {
+        position: relative;
+        top: -20px;
+        display: inline;
+        left: 21px;
+        padding-right: 15px;
+        float: left;
+    }
+</style>
+<partial name="_Menu" />
+<div class="table-responsive mt-3">
+    <table class="table table-striped table-bordered">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Member.SerialNumber)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Member.IdentityNumber)
+                </th>
+
+                <th>
+                    @Html.DisplayNameFor(model => model.Member.MemberFullName)
+                </th>
+
+                <th>
+                    @Html.DisplayNameFor(model => model.Member.SexId)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Member.RelationshipId)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Member.KnowsMonthOfBirthId)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Member.DateOfBirth)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Member.AgeInYears)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Member.AgeInMonths)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Member.KnowsMonthOfBirthId)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Member.MonthOfBirthId)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Member.MaritalStatusId)
+                </th>
+
+                @if (ViewBag.StatusId.Equals(173) || ViewBag.StatusId.Equals(118)) // Pending or rejected
+                {
+                    <th>@Localizer["Edit"]</th>
+                }
+                <th>@Localizer["View"]</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Members)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.SerialNumber)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.IdentityNumber)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.MemberFullName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Sex.Description)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Relationship.Description)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.KnowsDOB.Description)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.DateOfBirth)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.AgeInYears)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.AgeInMonths)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.KnowsMonthOfBirth.Description)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.MonthOfBirth.Description)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.MaritalStatus.Description)
+                    </td>
+
+                    @if (ViewBag.StatusId.Equals(173) || ViewBag.StatusId.Equals(118)) // Pending or rejected
+                    {
+                        <td class="fit">
+                            <a class="fa fa-pencil lnk-modal" asp-action="AddMember" asp-route-id="@item.Id" asp-route-householdId="@ViewBag.HouseHoldId"></a>
+                        </td>
+                    }
+                    <td class="fit">
+
+                        <a class="fa fa-eye lnk-modal" asp-action="MemberDetails" asp-route-id="@item.Id" asp-route-householdId="@ViewBag.HouseHoldId"></a>
+
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
+
+<a asp-action="Roster" asp-route-id="@ViewBag.HouseHoldId" class="btn btn-default pull-left"><i class="fa fa-step-backward"></i> Back to List</a>
+<a asp-action="HouseholdData" asp-route-id="@ViewBag.HouseHoldId" class="btn btn-success pull-right"> <i class="fa fa-step-forward"></i> Next </a>

@@ -1,0 +1,93 @@
+@using USR.ViewModels.Registration
+@model ReportGenerateViewModel<HouseholdsListViewModel>
+@{
+    Layout = "_LayoutExport";
+}
+<table class="table table-striped table-bordered table-responsive">
+    <thead class="table-light fs-7 lh-18 border-gray-300">
+        <tr>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.Household.Srn)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.Household.IdentityNumber)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.Household.IdentityTypeId)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.Household.ApplicantFullName)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.Household.PhoneNumber)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.WelfareScore)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.Household.District.Region.StateId)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.Household.District.RegionId)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.Household.DistrictId)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.Household.SurveyDate)
+            </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                @Html.DisplayNameFor(model => model.Model.Household.RecordAge)
+            </th>
+        </tr>
+    </thead>
+    <tbody class="fs-7 lh-20">
+        @foreach (var item in Model.Model.UsrHouseholdsList)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(model => item.Household.Srn)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Household.IdentityNumber)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Household.IdentityType.Description)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Household.ApplicantFullName)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Household.PhoneNumber)
+                </td>
+                <td>
+                    @if (item.WelfareScore.HasValue)
+                    {
+                        @Html.DisplayFor(model => item.WelfareScore)
+                    }
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Household.District.Region.State.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Household.District.Region.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Household.District.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Household.SurveyDate)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Household.RecordAge)
+                </td>
+            </tr>
+        }
+        @if (!Model.Model.UsrHouseholdsList.Any())
+        {
+            <tr>
+                <td class="dataTables_empty" colspan="15">No data found.</td>
+            </tr>
+        }
+    </tbody>
+</table>

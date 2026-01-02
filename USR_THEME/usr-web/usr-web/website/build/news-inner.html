@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto">
+
+<head>
+    <!-- Required Meta Tags -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Title -->
+    <title>USR</title>
+
+    <!-- Color Mode  -->
+    <script type="module" src="./assets/js/color-modes.js"></script>
+
+    <!-- Font Stylesheet Links Start  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+    <!-- Font Stylesheet Links End  -->
+
+    <!-- Vendors' Stylesheet Start -->
+    <link rel="stylesheet" href="./vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="./vendor/swiper/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="./vendor/selectize.js/dist/css/selectize.bootstrap5.css" />
+    <link rel="stylesheet" href="./vendor/intl-tel-input/build/css/intlTelInput.min.css" />
+    <link rel="stylesheet" href=./vendor/dropzone/dist/basic.css>
+    <link rel="stylesheet" href=./vendor/dropzone/dist/dropzone.css>
+    <!-- Vendors' Stylesheet End -->
+
+    <!-- USR's Bootstrap Theme Stylesheet -->
+    <link rel="stylesheet" href=./assets/css/core-styles.css>
+
+
+</head>
+
+<body>
+    <!-- Page Wrapper Start -->
+    <main class="page-wrapper">
+        <header class="page-header position-fixed end-0 top-0 bottom-0 position-xl-relative z-1">
+            <div class="container-xl h-100">
+                <div class="d-flex flex-wrap flex-column flex-xl-row align-items-xl-center justify-content-xl-between pt-6 pb-2">
+                    <div class="page-header__logo col-md-3 mb-2 mb-md-0 d-none d-xl-block">
+                        <a href="#" class="d-inline-flex">
+                            <img src="./assets/imgs/design-assets/usr-logo.svg" alt="USR">
+                        </a>
+                    </div>
+
+                    <ul class="page-header__nav nav flex-column flex-xl-row col-12 col-md-auto mb-2 justify-content-center mb-md-0 text-center text-xl-start">
+                        <li><a href="#" class="nav-link lh-24">Dashboards</a></li>
+                        <li><a href="#" class="nav-link lh-24">Updates</a></li>
+                        <li><a href="#" class="nav-link lh-24">Partners</a></li>
+                        <li><a href="#" class="nav-link lh-24">Complaints</a></li>
+
+                    </ul>
+
+                    <div class="page-header__cta d-grid d-xl-flex align-items-center justify-content-xl-end flex-xl-row col-xl-3 mt-6 mt-xl-0">
+                        <a href="#" class="btn btn-primary">Login</a>
+
+                        <div class="dropdown d-grid d-xl-block">
+                            <a class="btn btn-outline-gray-400 text-gray-800 dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                EN
+                            </a>
+
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">EN</a></li>
+                                <li><a class="dropdown-item" href="#">SOM</a></li>
+
+                            </ul>
+                        </div>
+
+                        <div class="dropdown d-grid d-xl-block">
+                            <button class="btn btn-outline-gray-400 text-gray-800 dropdown-toggle d-flex align-items-center justify-content-center" id="color-mode-theme" type="button" aria-expanded="false" data-bs-toggle="dropdown" data-bs-display="static" aria-label="Toggle theme (auto)">
+
+                                <span id="color-mode-theme-text">Toggle theme</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="color-mode-theme-text">
+                                <li>
+                                    <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light" aria-pressed="false">
+
+                                        Light
+
+                                    </button>
+                                </li>
+                                <li>
+                                    <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark" aria-pressed="false">
+
+                                        Dark
+
+                                    </button>
+                                </li>
+                                <li>
+                                    <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="auto" aria-pressed="true">
+
+                                        Auto
+
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <header class="page-header-mobile d-xl-none ">
+            <div class="container">
+                <div class="d-flex pt-6 pb-2 align-items-center">
+                    <div class="page-header-mobile__logo">
+                        <a href="#" class="d-inline-flex">
+                            <img src="./assets/imgs/design-assets/usr-logo.svg" alt="USR">
+                        </a>
+                    </div>
+
+                    <div class="page-header-mobile__nav-toggle ms-auto">
+                        <button class="side-menu-close bg-transparent fs-3 text-white" type="button">
+                            <i class="bi bi-x"></i>
+                        </button>
+                        <button class="side-menu-open bg-transparent fs-3 text-white" type="button">
+                            <i class="bi bi-justify"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="page-wrapper-sections">
+
+            <article class="page-feature-10">
+                <div class="page-feature-10__header text-center pt-24 pb-16">
+                    <h1 class="text-primary fs-6 lh-30 mb-3">Published 20 Jan 2024</h2>
+                        <h2 class="fs-1 lh-60 mb-6 h3">UX review presentations</h3>
+                            <p class="lead text-gray-700">How do you create compelling presentations that wow your colleagues and
+                                impress your managers? Find out with our in-depth guide on UX presentations.</p>
+
+                </div>
+
+                <div class="page-feature-10__body">
+                    <div class="container">
+                        <figure class="page-feature-10__body__main-img mb-24">
+                            <img src="./assets/imgs/content-images/hero-banner.jpg" alt="" class="img-fluid">
+                        </figure>
+
+                        <div class="page-feature-10__body__content mx-auto pb-24">
+                            <h3>Introduction</h3>
+                            <p>Mi tincidunt elit, id quisque ligula ac diam, amet. Vel etiam suspendisse morbi eleifend faucibus
+                                eget vestibulum felis.
+                                Dictum quis montes, sit sit. Tellus aliquam enim urna, etiam. Mauris posuere vulputate arcu amet,
+                                vitae nisi, tellus
+                                tincidunt. At feugiat sapien varius id. </p>
+                            <p>Eget quis mi enim, leo lacinia pharetra, semper. Eget in volutpat mollis at volutpat lectus velit,
+                                sed auctor. Porttitor
+                                fames arcu quis fusce augue enim. Quis at habitant diam at. Suscipit tristique risus, at donec. In
+                                turpis vel et quam
+                                imperdiet. Ipsum molestie aliquet sodales id est ac volutpat.</p>
+
+                            <img src="./assets/imgs/content-images/blog-img-sample-1.jpg" alt="">
+
+                            <figure class="blockquote-wrap">
+                                <blockquote class="blockquote">
+                                    <p>A well-known quote, contained in a blockquote element.</p>
+                                </blockquote>
+                                <figcaption class="blockquote-footer">
+                                    Someone famous in <cite title="Source Title">Source Title</cite>
+                                </figcaption>
+                            </figure>
+
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <section class="page-feature-4 position-relative overflow-hidden">
+                <div class="page-feature-4__concealer position-absolute top-0 start-0 h-100 bg-white z-2 "></div>
+                <div class="container position-relative z-1 border-top border-gray-300 py-16">
+                    <div class="page-feature-4__header d-flex flex-column flex-md-row align-items-md-center mb-16">
+                        <div class="page-feature-4__header__ls">
+
+                            <h3 class="fs-2-1 lh-44">Related Updates</h3>
+                        </div>
+                        <div class="page-feature-4__header_rs mt-8 mt-md-0 ms-md-auto">
+                            <a href="#" class="btn btn-primary">All Updates</a>
+                        </div>
+                    </div>
+
+                    <div class="page-feature-4__body">
+                        <div class="js-carousel-wrapper">
+                            <div class="js-carousel swiper">
+                                <div class="cards-collection swiper-wrapper">
+                                    <div class="swiper-slide">
+                                        <div class="col">
+                                            <div class="card border-0">
+                                                <figure class="card-img-top">
+                                                    <a href="#">
+                                                        <img src="./assets/imgs/content-images/blog-img-sample-1.jpg" alt="You must try 20 secret of Digital Tranformation" class="img-fluid rounded-4">
+                                                    </a>
+                                                </figure>
+
+                                                <div class="card-body pt-5 px-0 pb-0">
+                                                    <ul class="dot-inline-list text-primary mb-2">
+                                                        <li class="dot-inline-list-item">Olivia Rhye </li>
+                                                        <li class="dot-inline-list-item">20th Jan 2024 </li>
+                                                    </ul>
+
+                                                    <div class="d-flex justify-content-between mb-2">
+                                                        <h5 class="card-title fs-4 flex-grow-1 lh-32 mb-0">
+                                                            <a href="#" class="text-gray-900">
+                                                                You must try 20 secret of
+                                                                Digital
+                                                                Tranformation
+                                                            </a>
+
+                                                        </h5>
+                                                        <a href="#" class="icon-holder icon-holder-sm text-gray-900 flex-shrink-0 ms-4">
+                                                            <i class="bi bi-arrow-up-right"></i>
+                                                        </a>
+                                                    </div>
+
+                                                    <p class="card-text text-gray-700">How do you create compelling presentations
+                                                        that wow your
+                                                        colleagues and
+                                                        impress your managers?</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="swiper-slide">
+                                        <div class="col">
+                                            <div class="card border-0">
+                                                <figure class="card-img-top">
+                                                    <a href="#">
+                                                        <img src="./assets/imgs/content-images/blog-img-sample-2.jpg" alt="Define world best IT Solution Technology" class="img-fluid rounded-4">
+                                                    </a>
+
+                                                </figure>
+
+                                                <div class="card-body pt-5 px-0 pb-0">
+                                                    <ul class="dot-inline-list text-primary mb-2">
+                                                        <li class="dot-inline-list-item">Phoenix Baker</li>
+                                                        <li class="dot-inline-list-item">19 Jan 2024</li>
+                                                    </ul>
+
+                                                    <div class="d-flex justify-content-between mb-2">
+                                                        <h5 class="card-title fs-4 flex-grow-1 lh-32 mb-0">
+                                                            <a href="#" class="text-gray-900">
+                                                                Define world best IT
+                                                                Solution Technology
+                                                            </a>
+                                                        </h5>
+                                                        <a href="#" class="icon-holder icon-holder-sm text-gray-900 flex-shrink-0 ms-4">
+                                                            <i class="bi bi-arrow-up-right"></i>
+                                                        </a>
+                                                    </div>
+
+                                                    <p class="card-text text-gray-700">Linear helps streamline software projects,
+                                                        sprints, tasks, and bug tracking. Here’s how to get started.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="swiper-slide">
+                                        <div class="col">
+                                            <div class="card border-0">
+                                                <figure class="card-img-top">
+                                                    <a href="#">
+                                                        <img src="./assets/imgs/content-images/blog-img-sample-1.jpg" alt="You must try 20 secret of Digital Tranformation" class="img-fluid rounded-4">
+                                                    </a>
+                                                </figure>
+
+                                                <div class="card-body pt-5 px-0 pb-0">
+                                                    <ul class="dot-inline-list text-primary mb-2">
+                                                        <li class="dot-inline-list-item">Olivia Rhye </li>
+                                                        <li class="dot-inline-list-item">20th Jan 2024 </li>
+                                                    </ul>
+
+                                                    <div class="d-flex justify-content-between mb-2">
+                                                        <h5 class="card-title fs-4 flex-grow-1 lh-32 mb-0">
+                                                            <a href="#" class="text-gray-900">
+                                                                You must try 20 secret of
+                                                                Digital
+                                                                Tranformation
+                                                            </a>
+
+                                                        </h5>
+                                                        <a href="#" class="icon-holder icon-holder-sm text-gray-900 flex-shrink-0 ms-4">
+                                                            <i class="bi bi-arrow-up-right"></i>
+                                                        </a>
+                                                    </div>
+
+                                                    <p class="card-text text-gray-700">How do you create compelling presentations
+                                                        that wow your
+                                                        colleagues and
+                                                        impress your managers?</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="swiper-slide">
+                                        <div class="col">
+                                            <div class="card border-0">
+                                                <figure class="card-img-top">
+                                                    <a href="#">
+                                                        <img src="./assets/imgs/content-images/blog-img-sample-2.jpg" alt="Define world best IT Solution Technology" class="img-fluid rounded-4">
+                                                    </a>
+
+                                                </figure>
+
+                                                <div class="card-body pt-5 px-0 pb-0">
+                                                    <ul class="dot-inline-list text-primary mb-2">
+                                                        <li class="dot-inline-list-item">Phoenix Baker</li>
+                                                        <li class="dot-inline-list-item">19 Jan 2024</li>
+                                                    </ul>
+
+                                                    <div class="d-flex justify-content-between mb-2">
+                                                        <h5 class="card-title fs-4 flex-grow-1 lh-32 mb-0">
+                                                            <a href="#" class="text-gray-900">
+                                                                Define world best IT
+                                                                Solution Technology
+                                                            </a>
+                                                        </h5>
+                                                        <a href="#" class="icon-holder icon-holder-sm text-gray-900 flex-shrink-0 ms-4">
+                                                            <i class="bi bi-arrow-up-right"></i>
+                                                        </a>
+                                                    </div>
+
+                                                    <p class="card-text text-gray-700">Linear helps streamline software projects,
+                                                        sprints, tasks, and bug tracking. Here’s how to get started.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="swiper-slide">
+                                        <div class="col">
+                                            <div class="card border-0">
+                                                <figure class="card-img-top">
+                                                    <a href="#">
+                                                        <img src="./assets/imgs/content-images/blog-img-sample-1.jpg" alt="You must try 20 secret of Digital Tranformation" class="img-fluid rounded-4">
+                                                    </a>
+                                                </figure>
+
+                                                <div class="card-body pt-5 px-0 pb-0">
+                                                    <ul class="dot-inline-list text-primary mb-2">
+                                                        <li class="dot-inline-list-item">Olivia Rhye </li>
+                                                        <li class="dot-inline-list-item">20th Jan 2024 </li>
+                                                    </ul>
+
+                                                    <div class="d-flex justify-content-between mb-2">
+                                                        <h5 class="card-title fs-4 flex-grow-1 lh-32 mb-0">
+                                                            <a href="#" class="text-gray-900">
+                                                                You must try 20 secret of
+                                                                Digital
+                                                                Tranformation
+                                                            </a>
+
+                                                        </h5>
+                                                        <a href="#" class="icon-holder icon-holder-sm text-gray-900 flex-shrink-0 ms-4">
+                                                            <i class="bi bi-arrow-up-right"></i>
+                                                        </a>
+                                                    </div>
+
+                                                    <p class="card-text text-gray-700">How do you create compelling presentations
+                                                        that wow your
+                                                        colleagues and
+                                                        impress your managers?</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="swiper-slide">
+                                        <div class="col">
+                                            <div class="card border-0">
+                                                <figure class="card-img-top">
+                                                    <a href="#">
+                                                        <img src="./assets/imgs/content-images/blog-img-sample-2.jpg" alt="Define world best IT Solution Technology" class="img-fluid rounded-4">
+                                                    </a>
+
+                                                </figure>
+
+                                                <div class="card-body pt-5 px-0 pb-0">
+                                                    <ul class="dot-inline-list text-primary mb-2">
+                                                        <li class="dot-inline-list-item">Phoenix Baker</li>
+                                                        <li class="dot-inline-list-item">19 Jan 2024</li>
+                                                    </ul>
+
+                                                    <div class="d-flex justify-content-between mb-2">
+                                                        <h5 class="card-title fs-4 flex-grow-1 lh-32 mb-0">
+                                                            <a href="#" class="text-gray-900">
+                                                                Define world best IT
+                                                                Solution Technology
+                                                            </a>
+                                                        </h5>
+                                                        <a href="#" class="icon-holder icon-holder-sm text-gray-900 flex-shrink-0 ms-4">
+                                                            <i class="bi bi-arrow-up-right"></i>
+                                                        </a>
+                                                    </div>
+
+                                                    <p class="card-text text-gray-700">Linear helps streamline software projects,
+                                                        sprints, tasks, and bug tracking. Here’s how to get started.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex mt-8">
+                                <button class="carousel-button-prev icon-holder icon-holder-lg  rounded-circle border border-gray-400 text-gray-600 fs-2 bg-transparent" type="button">
+                                    <i class="bi bi-arrow-left-short"></i>
+                                </button>
+                                <button class="carousel-button-next icon-holder icon-holder-lg rounded-circle border border-gray-400 text-gray-600 fs-2  bg-transparent ms-4" type="button">
+                                    <i class="bi bi-arrow-right-short"></i>
+                                </button>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <footer class="page-footer">
+                <div class="container">
+                    <div class="d-flex flex-column flex-sm-row align-items-center justify-content-between py-12 border-top border-gray-300">
+                        <a href="#" class="d-inline-flex page-footer-logo">
+                            <img src="./assets/imgs/design-assets/usr-logo.svg" alt="USR">
+                        </a>
+
+                        <p class="text-gray-600 mt-12 mt-sm-0">&copy; 2024 MOLSA All Rights Reserved.</p>
+                    </div>
+                </div>
+
+            </footer>
+
+        </div>
+    </main>
+    <!-- Page Wrapper End -->
+
+    <!-- Vendors' JS Script Start -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="./vendor/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="./vendor/selectize.js/dist/js/selectize.min.js"></script>
+    <script src="./vendor/intl-tel-input/build/js/intlTelInput.min.js"></script>
+    <script src="./vendor/intl-tel-input/build/js/utils.js"></script>
+    <script src="./vendor/dropzone/dist/dropzone-min.js"></script>
+    <!-- Vendors' JS Script End -->
+
+    <!-- USR JS Script's Start -->
+    <script src="./assets/js/usr.js"></script>
+    <!-- USR JS Script's End -->
+
+</body>
+
+</html>

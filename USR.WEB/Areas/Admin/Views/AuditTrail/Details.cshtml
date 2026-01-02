@@ -1,0 +1,61 @@
+﻿@using Newtonsoft.Json
+
+@model USR.Business.Models.AuditTrail
+
+@{
+    ViewData["Title"] = "Audit Trail Details";
+}
+
+<table class="table table-bordered action-complaint-details">
+    <tr>
+        <td width="200">@Html.LabelFor(model => model.TableName)</td>
+        <td><span>@Model.TableName</span></td>
+    </tr>
+    <tr>
+        <td width="200">Username</td>
+        <td><span> @Html.DisplayFor(model => Model.User.UserName)</span></td>
+    </tr>
+    <tr>
+        <td width="200">@Html.LabelFor(model => model.UserId)</td>
+        <td><span>@Html.DisplayFor(model => Model.User.FullName)</span></td>
+    </tr>
+    <tr>
+        <td width="200">@Html.LabelFor(model => model.ChangeType)</td>
+        <td><span>@Model.ChangeType</span></td>
+    </tr>
+    <tr>
+        <td width="200">@Html.LabelFor(model => model.Description)</td>
+        <td>
+            <pre>@JsonConvert.SerializeObject(JsonConvert.DeserializeObject(Model.Description), Formatting.Indented)
+          </pre>
+        </td>
+    </tr>
+
+    <tr>
+        <td width="200">@Html.LabelFor(model => model.RecordId)</td>
+        <td><span>@Model.RecordId</span></td>
+    </tr>
+    @if (!string.IsNullOrEmpty(Model.NewValue))
+    {
+        <tr>
+            <td width="200">@Html.LabelFor(model => model.NewValue)</td>
+            <td>
+                <pre>@JsonConvert.SerializeObject(JsonConvert.DeserializeObject(Model.NewValue), Formatting.Indented)
+                  </pre>
+
+            </td>
+        </tr>
+    }
+    <tr>
+        <td width="200">@Html.LabelFor(model => model.RequestIpAddress)</td>
+        <td><span>@Model.RequestIpAddress</span></td>
+    </tr>
+    <tr>
+        <td width="200">@Html.LabelFor(model => model.Date)</td>
+        <td><span>@Model.Date</span></td>
+    </tr>
+</table>
+
+<a asp-action="Index" class="btn btn-danger">
+    <i class="glyphicon glyphicon-step-backward"></i> Back
+</a>

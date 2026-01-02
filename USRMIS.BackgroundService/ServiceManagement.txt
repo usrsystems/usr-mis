@@ -1,0 +1,39 @@
+
+
+/********************************/
+/* LOCAL TEST */
+/********************************/
+sc.exe create "CCTPMIS-ECITIZEN Background Service" binpath="E:\Sites\LIVE_ECITIZEN_SERVICE\USRMIS.BackgroundService.exe" 
+sc.exe config "CCTPMIS-ECITIZEN Background Service" start= delayed-auto
+sc.exe description "CCTPMIS-ECITIZEN Background Service" "This service shared beneficiaries,payments and case management information"
+sc.exe start "CCTPMIS-ECITIZEN Background Service"
+
+/********************************/
+/* PRODUCTION */
+/********************************/
+sc.exe create "CCTPMIS-ECITIZEN Background Service" binpath="F:\LIVE_CCTPMIS_ECITIZEN_SERVICE\USRMIS.BackgroundService.exe" 
+sc.exe config "CCTPMIS-ECITIZEN Background Service" start= delayed-auto
+sc.exe description "CCTPMIS-ECITIZEN Background Service" "This service queries the ESR Database and cheks validity of National IDs from ESR_IPRS_API hosted on local IIS and updates ESR with responses"
+sc.exe start "CCTPMIS-ECITIZEN Background Service"
+
+
+
+
+
+/********************************/
+/* OTHER COMMANDS */
+/********************************/
+sc.exe stop "CCTPMIS-ECITIZEN Background Service"
+
+sc.exe delete "CCTPMIS-ECITIZEN Background Service"
+
+sc.exe query "CCTPMIS-ECITIZEN Background Service"
+
+sc.exe qc "CCTPMIS-ECITIZEN Background Service"
+
+sc.exe failure "CCTPMIS-ECITIZEN Background Service" reset= 86400 actions= restart/60000/restart/60000/restart/60000
+
+sc.exe failureflag "CCTPMIS-ECITIZEN Background Service" 0
+
+sc.exe failureflag "CCTPMIS-ECITIZEN Background Service" 1
+

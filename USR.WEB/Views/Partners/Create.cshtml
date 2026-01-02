@@ -1,0 +1,357 @@
+﻿@model SelfRegisterPartnerViewModel
+
+@{
+    ViewData["Title"] = "Partner Registration";
+    Layout = "_LayoutPublic";
+}
+
+<div class="page-wrapper-sections">
+    <section class="page-feature-7">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 mx-auto">
+                    <div class="page-feature-7__header text-center py-8">
+                        <h3 class="fs-1 lh-60 mb-3">Register as a Partner</h3>
+                        <p class="lead text-gray-700">To get started, Please fill out this form.</p>
+                    </div>
+                    <div class="page-feature-7__body pb-24">
+                        <form asp-action="Create" method="post" id="ttm-quote-form" enctype="multipart/form-data" class="ttm-quote-form clearfix">
+                            <span class="text-danger">@ViewBag.Error</span>
+                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                            <div class="row row-cols-1 row-cols-md-3">
+                                <div class="col form-group required">
+                                    <label asp-for="PartnerName" class="control-label"></label>
+                                    <span class="text-red font-bold">*</span>
+                                    <input asp-for="PartnerName" class="form-control" required />
+                                    <span asp-validation-for="PartnerName" class="text-danger"></span>
+                                </div>
+                                <div class="col form-group required">
+                                    <label asp-for="PartnerTypeId" class="control-label"></label>
+                                    <span class="text-red font-bold">*</span>
+                                    <select asp-for="PartnerTypeId" class="form-select" asp-items="@ViewBag.PartnerTypeId" required>
+                                        <option>Select</option>
+                                    </select>
+                                    <span asp-validation-for="PartnerTypeId" class="text-danger"></span>
+                                </div>
+                                <div class="col form-group required">
+                                    <label asp-for="Email" class="control-label">Official Email</label>
+                                    <span class="text-red font-bold">*</span>
+                                    <input asp-for="Email" class="form-control" type="email" required />
+                                    <span asp-validation-for="Email" class="text-danger"></span>
+                                </div>
+                                <div class="col form-group required">
+                                    <label asp-for="Telephone" class="control-label"></label>
+                                    <span class="text-red font-bold">*</span>
+                                    <input asp-for="Telephone" type="number" maxlength="12" class="form-control" required max="999999999999" oninput="this.value = this.value.slice(0, 12)" />
+                                    <span asp-validation-for="Telephone" class="text-danger"></span>
+                                </div>
+                                <div class="col form-group required">
+                                    <label asp-for="Address" class="control-label"></label>
+                                    <span class="text-red font-bold">*</span>
+                                    <input asp-for="Address" class="form-control" required />
+                                    <span asp-validation-for="Address" class="text-danger"></span>
+                                </div>
+                                <div class="col form-group required">
+                                    <label asp-for="StateId" class="control-label"></label>
+                                    <span class="text-red font-bold">*</span>
+                                    <select id="StateId" class="form-control form-select  get-local-regions" asp-items="@ViewBag.StateId" required>
+                                        <option selected>Select</option>
+                                    </select>
+                                    <span asp-validation-for="StateId" class="text-danger"></span>
+                                </div>
+                                <div class="col form-group required">
+                                    <label asp-for="RegionId" class="control-label"></label>
+                                    <span class="text-red font-bold">*</span>
+                                    <select id="RegionId" class="form-select form-select  get-local-districts" asp-items="@ViewBag.RegionId" required>
+                                        <option selected>Select</option>
+                                    </select>
+                                    <span asp-validation-for="RegionId" class="text-danger"></span>
+                                </div>
+                                <div class="col form-group required">
+                                    <label asp-for="DistrictId" class="control-label">District</label>
+                                    <span class="text-red font-bold">*</span>
+                                    <select asp-for="DistrictId" id="DistrictId" name="DistrictId" asp-items="@ViewBag.DistrictId" class="form-select" required>
+                                        <option selected>Select</option>
+                                    </select>
+                                    <span asp-validation-for="DistrictId" class="text-danger"></span>
+                                </div>
+                                <div class="col form-group required">
+                                    <label asp-for="FocalPersonFirstName" class="control-label"></label>
+                                    <span class="text-red font-bold">*</span>
+                                    <input asp-for="FocalPersonFirstName" class="form-control" required />
+                                    <span asp-validation-for="FocalPersonFirstName" class="text-danger"></span>
+                                </div>
+                                <div class="col form-group required">
+                                    <label asp-for="FocalPersonSecondName" class="control-label"></label>
+                                    <span class="text-red font-bold">*</span>
+                                    <input asp-for="FocalPersonSecondName" class="form-control" required />
+                                    <span asp-validation-for="FocalPersonSecondName" class="text-danger"></span>
+                                </div>
+                                <div class="col form-group required">
+                                    <label asp-for="FocalPersonThirdName" class="control-label"></label>
+                                    <span class="text-red font-bold">*</span>
+                                    <input asp-for="FocalPersonThirdName" class="form-control" required />
+                                    <span asp-validation-for="FocalPersonThirdName" class="text-danger"></span>
+                                </div>
+                                <div class="col form-group required">
+                                    <label asp-for="FocalPersonFourthName" class="control-label"></label>
+                                    <span class="text-red font-bold">*</span>
+                                    <input asp-for="FocalPersonFourthName" class="form-control" required />
+                                    <span asp-validation-for="FocalPersonFourthName" class="text-danger"></span>
+                                </div>
+                                <div class="col form-group required">
+                                    <label asp-for="FocalPersonDesignation" class="control-label"></label>
+                                    <span class="text-red font-bold">*</span>
+                                    <input asp-for="FocalPersonDesignation" class="form-control required" required />
+                                    <span asp-validation-for="FocalPersonDesignation" class="text-danger"></span>
+                                </div>
+                                <div class="col form-group required">
+                                    <label asp-for="FocalPersonTelephone" class="control-label"></label>
+                                    <span class="text-red font-bold">*</span>
+                                    <input asp-for="FocalPersonTelephone" type="number" class="form-control" required max="999999999999" oninput="this.value = this.value.slice(0, 12)" />
+                                    <span asp-validation-for="FocalPersonTelephone" class="text-danger"></span>
+                                </div>
+                                <div class="col form-group required">
+                                    <label asp-for="FocalPersonEmail" class="control-label">Contact Person Email</label>
+                                    <span class="text-red font-bold">*</span>
+                                    <input asp-for="FocalPersonEmail" class="form-control" type="email" required />
+                                    <span asp-validation-for="FocalPersonEmail" class="text-danger"></span>
+                                </div>
+                                <div class="col form-group required">
+                                    <label asp-for="RegistrationReasonId" class="control-label"></label>
+                                    <span class="text-red font-bold">*</span>
+                                    <select asp-for="RegistrationReasonId" class="form-select" asp-items="@ViewBag.RegistrationReasonId" required>
+                                        <option>Select</option>
+                                    </select>
+                                    <span asp-validation-for="RegistrationReasonId" class="text-danger"></span>
+                                </div>
+                                @* TODO Move this to a separate UI *@
+                                @* <div class="col form-group required"> *@
+                                @*     <label asp-for="DataProtectionPolicy" class="control-label"></label> *@
+                                @*     <span class="text-red font-bold">*</span> *@
+                                @*     <input asp-for="DataProtectionPolicyFile" type="file" id="policy-upload" name="DataProtectionPolicy" class="form-control" accept="application/pdf" /> *@
+                                @*     <span asp-validation-for="DataProtectionPolicyFile" class="text-danger"></span> *@
+                                @* </div> *@
+                                @* <div class="col form-group required"> *@
+                                @*     <label asp-for="PrivacyDocument" class="control-label"></label> *@
+                                @*     <span class="text-red font-bold">*</span> *@
+                                @*     <input asp-for="PrivacyDocumentFile" type="file" id="policy-upload" name="PrivacyDocument" class="form-control" accept="application/pdf" /> *@
+                                @*     <span asp-validation-for="PrivacyDocumentFile" class="text-danger"></span> *@
+                                @* </div> *@
+                                @* <div class="col form-group required"> *@
+                                @*     <label asp-for="RegistrationCertificateForm" class="control-label"></label> *@
+                                @*     <span class="text-red font-bold">*</span> *@
+                                @*     <input asp-for="RegistrationCertificateFormFile" type="file" id="certificate-upload" name="RegistrationCertificate" class="form-control" accept="application/pdf" /> *@
+                                @*     <span asp-validation-for="RegistrationCertificateFormFile" class="text-danger"></span> *@
+                                @* </div> *@
+                                @* <div class="col form-group required"> *@
+                                @*     <label asp-for="DataSharingAgreement" class="control-label"></label> *@
+                                @*     <span class="text-red font-bold">*</span> *@
+                                @*     <input asp-for="DataSharingAgreementFile" type="file" id="agreement-upload" name="DataSharingAgreement" class="form-control" accept="application/pdf" /> *@
+                                @*     <span asp-validation-for="DataSharingAgreementFile" class="text-danger"></span> *@
+                                @* </div> *@
+                                @* <div class="col form-group required"> *@
+                                @*     <label asp-for="AuthorizedDataRequestForm" class="control-label"></label> *@
+                                @*     <span class="text-red font-bold">*</span> *@
+                                @*     <input asp-for="AuthorizedDataRequestFormFile" type="file" id="form-upload" name="AuthorizedDataRequestForm" class="form-control" accept="application/pdf" /> *@
+                                @*     <span asp-validation-for="AuthorizedDataRequestFormFile" class="text-danger"></span> *@
+                                @* </div> *@
+                                @* <div class="col form-group required"> *@
+                                @*     <label asp-for="MOUForm" class="control-label"></label> *@
+                                @*     <span class="text-red font-bold">*</span> *@
+                                @*     <input asp-for="MOUFormFile" type="file" id="mou-upload" name="MOUForm" class="form-control" accept="application/pdf" /> *@
+                                @*     <span asp-validation-for="MOUFormFile" class="text-danger"></span> *@
+                                @* </div> *@
+                                @* <div class="col form-group"> *@
+                                @*     <label asp-for="Document" class="control-label"></label> *@
+                                @*     <input asp-for="File" type="file" id="file-upload" name="file" class="form-control" accept="application/pdf" /> *@
+                                @*     <span asp-validation-for="File" class="text-danger"></span> *@
+                                @* </div> *@
+                                <div class="col-md-12 form-group required">
+                                    <label asp-for="Remarks" class="control-label"></label>
+                                    <span class="text-red font-bold">*</span>
+                                    <textarea asp-for="Remarks" class="form-control"></textarea>
+                                    <span asp-validation-for="Remarks" class="text-danger"></span>
+                                </div>
+
+                                <div class="form-group col required d-flex flex-row align-items-start gap-2">
+                                    <input id="accept_terms" name="accept_terms" type="checkbox" class="required mt-2" required>
+                                    <div for="accept_terms" class="control-label">
+                                        I have read and understood the
+                                        <a class="accept-terms-link" href="~/uploads/usr-data-sharing-and-privacy-protocols.pdf" target="_blank"> data sharing and privacy protocols</a>
+                                        and shall adhere to the terms and conditions <span class="text-red font-bold">*</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 form-group required pt-3">
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-primary pull-right fs-7 lh-20" style="width:auto">
+                                        Submit
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                        <div class="text-center mt-3">
+                            <a class="small" asp-area="Identity" asp-page="/Account/Login">Already have an account? Login!</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+
+@section scripts {
+    <script type="text/javascript">
+         $(document).ready(function () {
+             $('.menu li').removeClass('active');
+
+             $('.lnk-partners').addClass('active');
+
+             $('#button-submit').prop('disabled', true);
+             $('#accept_terms').change(function () {
+                 if (this.checked) {
+                     $('#button-submit').prop('disabled', false);
+                 } else {
+                     $('#button-submit').prop('disabled', true);
+                 }
+             });
+             $("#file-upload").change(function (event) {
+                 let file = event.target.files[0];
+                 let previewContainer = $("#pdfPreview");
+                 previewContainer.empty();
+                 if (file && file.type === "application/pdf") {
+                     let url = URL.createObjectURL(file);
+                     previewContainer.html(`<embed src="${url}" type="application/pdf" width="100%" height="200px" class="border rounded shadow">`);
+                 } else {
+                     previewContainer.html(`<p class="text-danger">Please upload a valid PDF file.</p>`);
+                 }
+             });
+           $("#policy-upload").change(function (event) {
+                 let file = event.target.files[0];
+                 let policypdfPreview = $("#policypdfPreview");
+                 policypdfPreview.empty();
+                 if (file && file.type === "application/pdf") {
+                     let url = URL.createObjectURL(file);
+                   policypdfPreview.html(`<embed src="${url}" type="application/pdf" width="100%" height="200px" class="border rounded shadow">`);
+                 } else {
+                   policypdfPreview.html(`<p class="text-danger">Please upload a valid PDF file.</p>`);
+                 }
+             });
+
+             $("#certificate-upload").change(function (event) {
+             let file = event.target.files[0];
+            let certificatepdfPreview = $("#certificatepdfPreview");
+             certificatepdfPreview.empty();
+             if (file && file.type === "application/pdf")
+             {
+                 let url = URL.createObjectURL(file);
+                certificatepdfPreview.html(`<embed src="${url}" type="application/pdf" width="100%" height="200px" class="border rounded shadow">`);
+             } else
+             {
+               certificatepdfPreview.html(`<p class="text-danger">Please upload a valid PDF file.</p>`);
+             }
+            });
+         $("#agreement-upload").change(function (event) {
+             let file = event.target.files[0];
+             let agreementpdfPreview = $("#agreementpdfPreview");
+             agreementpdfPreview.empty();
+             if (file && file.type === "application/pdf") {
+                 let url = URL.createObjectURL(file);
+                 agreementpdfPreview.html(`<embed src="${url}" type="application/pdf" width="100%" height="200px" class="border rounded shadow">`);
+             } else {
+                 agreementpdfPreview.html(`<p class="text-danger">Please upload a valid PDF file.</p>`);
+             }
+         });
+         $("#mou-upload").change(function (event) {
+             let file = event.target.files[0];
+             let moupdfPreview = $("#moupdfPreview");
+             moupdfPreview.empty();
+             if (file && file.type === "application/pdf") {
+                 let url = URL.createObjectURL(file);
+                 moupdfPreview.html(`<embed src="${url}" type="application/pdf" width="100%" height="200px" class="border rounded shadow">`);
+             } else {
+                 moupdfPreview.html(`<p class="text-danger">Please upload a valid PDF file.</p>`);
+             }
+         });
+        $("#form-upload").change(function (event) {
+         let file = event.target.files[0];
+         let formpdfPreview = $("#formpdfPreview");
+         formpdfPreview.empty();
+         if (file && file.type === "application/pdf") {
+             let url = URL.createObjectURL(file);
+             formpdfPreview.html(`<embed src="${url}" type="application/pdf" width="100%" height="200px" class="border rounded shadow">`);
+         } else {
+             formpdfPreview.html(`<p class="text-danger">Please upload a valid PDF file.</p>`);
+         }
+         });
+
+             $(document).on("change", ".get-local-regions", function (e) {
+            var working = "<span id ='spin' ><i class='fa fa-spinner fa-spin fa-3x fa-fw'></i></span>";
+            $("#RegionId").html("");
+            $("#RegionId").append("<option value=''> All </option>");
+            if ($(this).val() !== "") {
+                $(this).parent().append(working);
+                $.ajax({
+                    url: "/Data/GetRegions/" + $(this).val() + "/" + $('#UserAccessLevel').val(),
+                    dataType: "json",
+                    crossDomain: true,
+                    success: function (json) {
+                        var data = json;
+                        $(data).map(function () {
+                            $("#RegionId").append($('<option></option>').val(this.id).html(this.name));
+                        });
+                    },
+                    error: function (xhr, ajaxOptions, thrownError) {
+                    },
+                    complete: function () {
+                        $("#spin").remove();
+                    }
+                });
+            }
+        });
+
+
+        $(document).on("change", ".get-local-districts", function (e) {
+            const selected = $(this).val();
+            if (selected && selected.length > 0) {
+                var working = "<span id ='spin' ><i class='fa fa-spinner fa-spin fa-3x fa-fw'></i></span>";
+                $("#DistrictId").html("");
+                $("#DistrictId").append("<option value=''> All </option>");
+                $(this).parent().append(working);
+                $.ajax({
+                    url: "/Data/GetDistricts/" + $(this).val() + "/" + $('#UserAccessLevel').val(),
+                    dataType: "json",
+                    crossDomain: true,
+                    success: function (json) {
+                        var data = json;
+                        $(data).map(function () {
+                            $("#DistrictId").append($('<option></option>').val(this.id).html(this.name));
+                        });
+                    },
+                    error: function (xhr, ajaxOptions, thrownError) {
+                    },
+                    complete: function () {
+                        $("#spin").remove();
+                    }
+                });
+            }
+        });
+
+       });
+
+    </script>
+    <style>
+        footer.footer.widget-footer.clearfix {
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+
+        body {
+            padding-bottom: 0;
+        }
+    </style>
+
+}

@@ -1,0 +1,37 @@
+﻿@model  USR.ViewModels.Grievances.ConsentViewModel
+
+@{
+    ViewBag.Title = $"Register Household";
+    Layout = "~/Views/Shared/_LayoutPopupBig.cshtml";
+}
+
+
+<form asp-action="Create" method="get">
+    <div class="modal-body">
+        <div class="row">
+           <input name="id" value="true" type="hidden" />
+            <div class="col-md-12 consent">
+                <p> @Html.Raw(Model.Consent.Replace("\n", "<br>"))</p>
+
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <div class="next">
+            <button type="button" class="btn btn-default" data-bs-dismiss="modal">Close</button>
+            <button type="submit" class="btn btn-primary pull-right fs-7 lh-20">
+                <span class="btn-icon-el me-2">
+                    <i class="bi bi-save"></i>
+                </span>
+                Next
+            </button>
+        </div>
+
+    </div>
+</form>
+
+<style>
+    .modal-dialog.wider {
+        max-width: 60% !important;
+    }
+</style>

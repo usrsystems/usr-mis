@@ -1,0 +1,118 @@
+﻿@model USR.ViewModels.Registration.AddPlanDistrictsVm
+@{
+    Layout = "_Layout";
+    ViewBag.Title = "Add Registration Plan Districts";
+    ViewBag.Subtitle = $"Registration Plan: {Model.RegistrationPlanState.RegistrationPlan.Name}, State: {Model.RegistrationPlanState.State.Name}";
+}
+<div style="min-height:100vh;">
+    <div class="card">
+        <div class="card-body">
+            <form asp-route-id="@Model.RegistrationPlanState.Id" method="post">
+                <div asp-validation-summary="All" class="text-danger"></div>
+                <div class="row row-cols-1 row-cols-md-4">
+                    <div class="form-group col required">
+                        <label asp-for="RegionId" class="control-label"></label>
+                        <span class="text-red font-bold">*</span>
+                        <select asp-for="RegionId" class="form-control form-select get-addable-plan-districts" asp-items="ViewBag.RegionId">
+                            <option value="">None Selected</option>
+                        </select>
+                        <span asp-validation-for="RegionId" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col required">
+                        <label asp-for="DistrictIds" class="control-label"></label>
+                        <span class="text-red font-bold">*</span>
+                        <select asp-for="DistrictIds" multiple class="form-select multiple" asp-items="ViewBag.DistrictIds"></select>
+                        <span asp-validation-for="DistrictIds" class="text-danger"></span>
+                    </div>
+                </div>
+                <input type="hidden" id="RegistrationPlanStateId" value="@Model.RegistrationPlanState.Id" />
+                <template id="optionTemplate">
+                    <div id="__id__" class="row row-cols-3 align-items-end">
+                        <div class="form-group col required">
+                            <label class="control-label">District</label>
+                            <input type="number" name="Districts[__index__].Id" value="__id__" autocomplete="off" class="form-control" hidden />
+                            <input type="text" id="district-label-__id__" disabled value="__name__" autocomplete="off" class="form-control disabled" />
+                        </div>
+                        <div class="form-group col required">
+                            <label class="control-label">Start Date</label>
+                            <span class="text-red font-bold">*</span>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fa-regular fa-calendar"></i>
+                                </span>
+                                <input type="date" name="Districts[__index__].StartDate" value="__startDate__" autocomplete="off" class="form-control required no-typing date-future" required onchange="selectedOptions[__index__].startDate=this.value" />
+                            </div>
+                        </div>
+                        <div class="form-group col required">
+                            <label class="control-label">End Date</label>
+                            <span class="text-red font-bold">*</span>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fa-regular fa-calendar"></i>
+                                </span>
+                                <input type="date" name="Districts[__index__].EndDate" value="__endDate__" autocomplete="off" class="form-control required no-typing date-future" required onchange="selectedOptions[__index__].endDate=this.value" />
+                            </div>
+                        </div>
+                    </div>
+                </template>
+                <h6 class="mt-2 mb-0 text-primary">District Timelines</h6>
+                <hr class="mt-0" />
+                <div class="d-flex flex-column gap-2 mb-2" id="options-inputs-container"></div>
+                <div class="d-flex justify-content-between align-items-center " style="width: 100%;">
+                    <a asp-action="States" asp-route-id="@Model.RegistrationPlanState.RegistrationPlan.Id" class="btn btn-default btn-white">
+                        <i class="fa fa-step-backward"></i> Back to Plan States
+                    </a>
+                    <button type="submit" id="buttonSave" class="btn btn-primary fs-7 lh-20">
+                        <i class="fa fa-paper-plane"></i>
+                        Save
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script type="text/javascript">
+        let selectedOptions = []; // Array of { id, name }
+        $(document).ready(function () {
+            $selectElement = $("#DistrictIds");
+            function syncOptionsInputsWithSelect() {
+                $selectElement.find("option").each(function () {
+                    if ($(this).is(":selected")) {
+                        // checked and not in the list add it
+                        if (selectedOptions.find(i => i.id === $(this).val()) === undefined) {
+                            selectedOptions.push({ id: $(this).val(), name: $(this).text() });
+                        }
+                    } else {
+                        // unchecked and in the list
+                        const itemIndex = selectedOptions.findIndex(i => i.id === $(this).val())
+                        if (itemIndex !== -1) {
+                            selectedOptions.splice(itemIndex, 1);
+                        }
+                    }
+                });
+                const $optionsContainer = $("#options-inputs-container");
+                // Rebuild option inputs
+                $optionsContainer.empty();
+                const template = document.getElementById("optionTemplate");
+                for (const [index, item] of selectedOptions.entries()) {
+                    $optionsContainer.append(template.content.cloneNode(true).firstElementChild.outerHTML.replace(/__index__/g, index)
+                        .replace(/__id__/g, item.id)
+                        .replace(/__name__/g, item.name)
+                        .replace(/__startDate__/g, item.startDate ?? "")
+                        .replace(/__endDate__/g, item.endDate ?? "")
+                    );
+                }
+                $('.date-future').flatpickr({
+                    format: 'YYYY/MM/DD',
+                    useCurrent: false,
+                    minDate: new Date().toISOString().split('T')[0]
+                });
+            }
+            syncOptionsInputsWithSelect();
+            $selectElement.on("change", syncOptionsInputsWithSelect);
+        });
+    </script>
+}

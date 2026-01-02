@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QA.Mobile.Views.CompleteHouseholdUpdatesListPage"
+             xmlns:m="clr-namespace:QA.Mobile.Database"
+             Title="Complete Household Recertifications">
+    <ContentPage.Content>
+        <StackLayout>
+            <SearchBar x:Name="searchBar"
+         HorizontalOptions="FillAndExpand"
+        Placeholder="Search Household Here..."
+        Margin="10"
+        Text="{Binding FilterCompleteParameter, Mode=TwoWay}"
+        SearchCommand="{Binding SearchCommand}" >
+            </SearchBar>
+            <Grid Grid.Row="1" Margin="20">
+                <CollectionView
+                        ItemsSource="{Binding CompletedHouseholdRegistrations,Mode=TwoWay}"
+                        RemainingItemsThreshold="20"
+                        Margin="5,5,5,5"
+                        SelectedItem="{Binding SelectedRegistrationUpdates,Mode=TwoWay}"
+                        SelectionMode="Single"
+                        EmptyView="NO HOUSHEOLD RECERTIFCATIONS COMPLETED FOUND" >
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="m:Registration">
+                            <SwipeView>
+                                <SwipeView.LeftItems>
+                                    <SwipeItems SwipeBehaviorOnInvoked="Close">
+                                        <SwipeItem Text="Delete" BackgroundColor="Red"  />
+                                    </SwipeItems>
+                                </SwipeView.LeftItems>
+                                <StackLayout>
+                                    <Frame Padding="3" Margin="4"  BackgroundColor="#EEEEEE" HasShadow="True">
+                                        <StackLayout  Margin="10,15,10,10">
+                                            <Grid Margin="10" >
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="*"/>
+                                                    <RowDefinition Height="*"/>
+                                                    <RowDefinition Height="*"/>
+                                                    <RowDefinition Height="*"/>
+                                                </Grid.RowDefinitions>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Label Text="Full Name:" Grid.Column="0" Grid.Row="0" HorizontalOptions="StartAndExpand" FontSize="14"  />
+                                                <Label Text="{Binding ApplicantFullName}" Grid.Column="1" Grid.Row="0" HorizontalOptions="EndAndExpand" FontSize="14" />
+
+                                                <Label Text="Phone Number:" Grid.Column="0" Padding="3" Grid.Row="1" HorizontalOptions="StartAndExpand" FontSize="14"  />
+                                                <Label Text="{Binding PhoneNumber}" Padding="3" Grid.Column="1" Grid.Row="1" HorizontalOptions="EndAndExpand" FontSize="14"  />
+
+                                                <Label Text="Address:" Grid.Column="0" Padding="3" Grid.Row="2" HorizontalOptions="StartAndExpand" FontSize="14"  />
+                                                <Label Text="{Binding Address}" Padding="3" Grid.Column="1" Grid.Row="2" HorizontalOptions="EndAndExpand" FontSize="14"  />
+
+                                                <Label Text="ID Number:" Grid.Column="0" Padding="3" Grid.Row="3" HorizontalOptions="StartAndExpand" FontSize="14"  />
+                                                <Label Text="{Binding IdentityNumber}" Padding="3" Grid.Column="1" Grid.Row="3" HorizontalOptions="EndAndExpand" FontSize="14"  />
+                                            </Grid>
+                                        </StackLayout>
+                                    </Frame>
+                                </StackLayout>
+                            </SwipeView>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

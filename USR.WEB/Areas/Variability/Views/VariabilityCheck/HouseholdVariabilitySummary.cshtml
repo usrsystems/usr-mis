@@ -1,0 +1,103 @@
+﻿@using X.Web.PagedList;
+@model USR.ViewModels.VariabilityCheck.VariabilityCheckViewModel
+@{
+    ViewData["Title"] = "Households Variability Summary Details";
+    var userProfile = User.FindFirst("UserProfile").Value;
+}
+
+<div class="data-table-card card overflow-hidden">
+    <input type="hidden" asp-for="Id" />
+    <div class="card-header bg-white">
+        <div class="card-body p-3">
+            <table class="data-table-card-table table table-bordered table-hover">
+                <tbody>
+                    <tr>
+                        <th> Enumeration Area </th>
+                        <td> @Html.DisplayFor(model => model.SampleHeader.EnumerationArea.Name) </td>
+                        <th> Total Households </th>
+                        <td> @Html.DisplayFor(model => model.EnumerationAreaVariabilitySummaryView.HouseholdsTested) </td>
+                    </tr>
+                    <tr>
+                        <th> Households with Mismatches </th>
+                        <td> @Html.DisplayFor(model => model.EnumerationAreaVariabilitySummaryView.HouseholdsWithMismatches) </td>
+                        <th> Households without Mismatches </th>
+                        <td> @Html.DisplayFor(model => model.EnumerationAreaVariabilitySummaryView.HouseholdsWithoutMismatches) </td>
+                    </tr>
+                    <tr>
+                        <th> Mismatch Percentage </th>
+                        <td> @Html.DisplayFor(model => model.EnumerationAreaVariabilitySummaryView.MismatchPercentage) </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <div class="table-responsive">
+                <table class="data-table-card-table table mb-0">
+                    <thead class="table-light fs-7 lh-18 border-gray-300">
+                        <tr>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.VariableCode)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.VariableDescription)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.TotalHouseholds)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.HouseholdsWithMismatches)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.HouseholdsWithoutMismatches)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.MismatchPercentage)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                              Actions
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="fs-7 lh-20">
+                        @foreach (var item in Model.HouseholdVariabilityCheckSummary)
+                        {
+                            var mismatchPercent = item.HouseholdsTested == 0 ? 0 : (item.HouseholdsWithMismatches * 100.0 / item.HouseholdsTested);
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(model => item.Code)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(model => item.Name)
+                                </td>
+                                 <td style="background-color:gray; color:white">
+                                    @Html.DisplayFor(model => item.HouseholdsTested)
+                                </td>
+                                <td style="background-color:@((item.HouseholdsWithMismatches > 0) ? "red" : "green "); color:white">
+                                    @Html.DisplayFor(model => item.HouseholdsWithMismatches)
+                                </td>
+                                <td style="background-color:@((item.HouseholdsWithMismatches >= item.HouseholdsWithoutMismatches) ? "red" : "green "); color:white">
+                                    @Html.DisplayFor(model => item.HouseholdsWithoutMismatches)
+                                </td>
+                                <td style="background-color:@(mismatchPercent < 10 ? "green" : "red"); color:white">
+                                    @mismatchPercent.ToString("0.##")%
+                                </td>
+                                <td class="text-center">
+                                    <a asp-action="HouseholdsVariability" class="dropdown-item" asp-route-id="@item.SampleHeaderId" asp-route-VariableId="@item.VariableId"><i class="fa fa-eye"></i></a>
+                                </td>
+                            </tr>
+                        }
+                        @if (!Model.HouseholdVariabilityCheckSummary.Any())
+                        {
+                            <tr>
+                                <td class="dataTables_empty" colspan="15">No data found.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<a asp-area="ThirdParty" asp-controller="ThirdPartySamples" asp-action="EnumerationAreas" asp-route-DistrictId="@Model.SampleHeader.EnumerationArea.RegistrationPlanDistrict.DistrictId" class="btn btn-default"><i class="fa fa-arrow-circle-left"></i> Back to Enumeration Areas</a>

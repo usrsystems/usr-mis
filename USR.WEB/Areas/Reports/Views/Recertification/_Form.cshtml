@@ -1,0 +1,43 @@
+﻿
+@model USR.ViewModels.Registration.HouseholdsListViewModel
+@inject IViewLocalizer Localizer
+
+<form asp-action="Index" class="form-paginated">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="row row-cols-1 row-cols-md-4">
+        <div class="form-group col">
+            <label asp-for="ReportTypeId" class="control-label"></label>
+            <select asp-for="ReportTypeId" class="form-control form-select" asp-items="ViewBag.ReportTypeId"></select>
+        </div>
+        <div class="form-group col">
+            <label asp-for="StateIds" class="control-label"></label>
+            <select asp-for="StateIds" class="form-control form-select get-multipleregions" id="StateId" asp-items="ViewBag.StateId">
+            </select>
+        </div>
+        <div class="form-group col">
+            <label asp-for="RegionIds" class="control-label"></label>
+            <select asp-for="RegionIds" class="form-control form-select get-multipledistricts" id="RegionId" asp-items="ViewBag.RegionId">
+            </select>
+        </div>
+        <div class="form-group col">
+            <label asp-for="DistrictIds" class="control-label"></label>
+            <select asp-for="DistrictIds" class="form-control form-select get-multiplecommunities" id="DistrictId" asp-items="ViewBag.DistrictId">
+            </select>
+        </div>
+        <div class="form-group col">
+            <label asp-for="StatusId" class="control-label"></label>
+            <select asp-for="StatusId" class="form-control form-select" asp-items="ViewBag.StatusId">
+                <option value="">All</option>
+            </select>
+        </div>
+        @*<div class="col-md-2 form-group">
+            <label asp-for="PageSize" class="control-label"></label>
+            <select asp-for="PageSize" class="form-control form-select" asp-items="ViewBag.PageSize">
+            </select>
+        </div>*@
+        <partial name="Common/_FilterButtons"/>
+    </div>
+
+    <input type="hidden" name="Page" id="pagination-page" value="1" />
+</form>
+

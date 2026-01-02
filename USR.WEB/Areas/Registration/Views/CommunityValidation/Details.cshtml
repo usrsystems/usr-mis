@@ -1,0 +1,170 @@
+﻿
+@model  USR.ViewModels.Registration.SampleDetailsViewModel
+@{
+    ViewData["Title"] = "Random sample #"+Model.Id;
+}
+<form asp-action="Details" class="form-paginated">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="col-md-2">
+        <label asp-for="Name" class="control-label"></label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+    <div class="col-md-2">
+        <label asp-for="StateId" class="control-label"></label>
+        <select asp-for="StateId" class="form-control form-select get-regions" asp-items="ViewBag.StateId">
+            <option value="">Select</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <label asp-for="RegionId" class="control-label"></label>
+        <select asp-for="RegionId" class="form-control form-select get-districts" asp-items="ViewBag.RegionId">
+            <option value="">Select</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <label asp-for="DistrictId" class="control-label"></label>
+        <select asp-for="DistrictId" class="form-control form-select" asp-items="ViewBag.DistrictId">
+            <option value="">Select</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <label asp-for="RegistrationCentreId" class="control-label"></label>
+        <select asp-for="RegistrationCentreId" class="form-control form-select" asp-items="ViewBag.RegistrationCentreId">
+            <option value="">Select</option>
+        </select>
+    </div>
+    <div class="col-md-2 col-sm-3  form-group">
+         <partial name="Common/_FilterButtons"/>
+    </div>
+    <div class="col-md-2">
+        <label asp-for="SupervisorId" class="control-label"></label>
+        <select asp-for="SupervisorId" class="form-control filter-list form-select" asp-items="ViewBag.SupervisorId">
+            <option value="">Select</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <label asp-for="EnumeratorId" class="control-label"></label>
+        <select asp-for="EnumeratorId" class="form-control form-select" asp-items="ViewBag.EnumeratorId">
+            <option value="">Select</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <label asp-for="StatusId" class="control-label"></label>
+        <select asp-for="StatusId" class="form-control form-select" asp-items="ViewBag.StatusId">
+            <option value="">Select</option>
+        </select>
+    </div>
+    <div class="col-md-2 col-sm-3 form-group">
+        <label asp-for="PageSize" class="control-label"></label>
+        <select asp-for="PageSize" class="form-control form-select" asp-items="ViewBag.PageSize">
+        </select>
+    </div>
+
+    <input type="hidden" name="Page" id="pagination-page" value="1" />
+</form>
+
+<div class="table-responsive">
+   <table class="table table-striped table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Sample.Household.Srn)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Sample.Household.IdentityNumber)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Sample.Household.IdentityTypeId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Sample.Household.ApplicantFullName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Sample.Household.IsApplicantHeadId)
+            </th>
+
+            <th>
+                @Html.DisplayNameFor(model => model.Sample.Household.PhoneNumber)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Sample.Household.Address)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Sample.Household.District.Region.StateId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Sample.Household.District.RegionId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Sample.Household.DistrictId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Sample.Household.SurveyDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Sample.Household.StatusId)
+            </th>
+            <th class="fit">@Localizer["Open"]</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Samples)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(model => item.Household.Srn)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Household.IdentityNumber)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Household.IdentityType.Description)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Household.ApplicantFullName)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Household.IsApplicantHead.Description)
+                </td>
+
+                <td>
+                    @Html.DisplayFor(model => item.Household.PhoneNumber)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Household.Address)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Household.District.Region.State.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Household.District.Region.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Household.District.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Household.SurveyDate)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Status.Description)
+                </td>
+                <td class="text-center">
+                    @if (item.VerifiedHouseholdId != null)
+                    {
+                        <a asp-action="Household" class="fa fa-eye" asp-route-id="@item.Id"></a>
+                    }
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        Page @(Model.Samples.PageCount < Model.Samples.PageNumber ? 0 : Model.Samples.PageNumber) of @Model.Samples.PageCount, Showing @(((Model.Samples.PageNumber-1)* Model.Samples.PageSize) + @Model.Samples.Count) of @Model.Samples.TotalItemCount
+        @Html.PagedListPager(Model.Samples, page => Url.Action("Index", new { page = page }))
+    </div>
+</div>
+<hr/>
+<partial name="Common/_BackToList"/>

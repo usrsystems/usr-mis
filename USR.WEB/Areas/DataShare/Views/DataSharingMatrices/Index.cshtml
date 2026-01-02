@@ -1,0 +1,75 @@
+﻿@model IEnumerable<USR.Business.Models.DataSharingMatrix>
+
+@{
+    ViewData["Title"] = "Data Sharing Matrix";
+}
+
+@section buttons {
+
+    <partial name="Common/_AddButton" />
+}
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table id="table-filter" class="data-table-card-table table mb-3">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.PartnerTypeId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DataRequestTypeId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Details)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.CreatedOn)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.CreatedById)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300 fit" scope="col">@Localizer["Edit"]</th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td>
+                                @Html.DisplayFor(modelItem => item.PartnerType.Description)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.DataRequestType.Description)
+                            </td>
+                            <td>
+                                <ul>
+                                    @foreach (var i in item.Details)
+                                    {
+                                        <li>@i.DataRequestFormat.Description</li>
+                                    }
+                                </ul>
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CreatedOn)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CreatedBy.FullName)
+                            </td>
+                            <td>
+                                <a asp-action="Edit" class="fa fa-pencil" asp-route-id="@item.Id"></a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+        </div>
+    </div>
+</div>

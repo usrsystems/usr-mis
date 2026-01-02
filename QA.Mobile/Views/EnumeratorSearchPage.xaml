@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="QA.Mobile.Views.EnumeratorSearchPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:resource="clr-namespace:QA.Mobile.Translations"
+    xmlns:textInputLayout="http://schemas.syncfusion.com/maui/toolkit"
+    xmlns:viewModels="clr-namespace:QA.Mobile.ViewModels"
+    Title="Enumerator Search"
+    x:DataType="viewModels:EnumeratorSearchViewModel">
+    <ScrollView>
+        <VerticalStackLayout Padding="10" Spacing="10">
+            <VerticalStackLayout>
+                <textInputLayout:SfTextInputLayout Hint="Search enumerator" InputViewPadding="6,5,0,5">
+                    <SearchBar
+                        Margin="5,0"
+                        BackgroundColor="White"
+                        FontSize="Medium"
+                        HeightRequest="50"
+                        Placeholder="Search Enumerator"
+                        PlaceholderColor="Gray"
+                        SearchCommand="{Binding SearchEnumeratorCommand}"
+                        Text="{Binding EnumeratorNumber, Mode=TwoWay}"
+                        TextColor="Black" />
+                </textInputLayout:SfTextInputLayout>
+
+                <Button
+                    BackgroundColor="{StaticResource KenyaGreen}"
+                    BorderWidth="0"
+                    Command="{Binding SearchEnumeratorCommand}"
+                    CornerRadius="5"
+                    FontAttributes="Bold"
+                    HeightRequest="40"
+                    HorizontalOptions="End"
+                    Text="Search"
+                    TextColor="White"
+                    WidthRequest="150" />
+            </VerticalStackLayout>
+
+            <ActivityIndicator
+                HeightRequest="30"
+                IsRunning="{Binding IsBusy}"
+                IsVisible="{Binding IsBusy}"
+                Scale="2.0" />
+
+            <Border StrokeThickness="4">
+                <VerticalStackLayout
+                    Margin="10,10,10,0"
+                    Padding="3"
+                    IsVisible="{Binding HasEnumerator, Mode=TwoWay}">
+                    <HorizontalStackLayout Spacing="2">
+                        <Label Style="{StaticResource BolHalfMedium}"  FontSize="16" Text="{x:Static resource:AppResources.FullName}" />
+                        <Label
+                            FontSize="16"
+                            HorizontalOptions="End"
+                            Text="{Binding SelectedEnumerator.FullName,Mode=TwoWay}"
+                            TextColor="{StaticResource SomaliaBlue}" />
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Style="{StaticResource BolHalfMedium}"   FontSize="16" Text="{x:Static resource:AppResources.UserName}" />
+                        <Label
+                             FontSize="16"
+                            HorizontalOptions="End"
+                            Text="{Binding SelectedEnumerator.UserName}"
+                            TextColor="{StaticResource SomaliaBlue}" />
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Style="{StaticResource BolHalfMedium}"  FontSize="16" Text="{x:Static resource:AppResources.FullName}" />
+                        <Label
+                             FontSize="16"
+                            HorizontalOptions="End"
+                            Text="{Binding SelectedEnumerator.FullName}"
+                            TextColor="{StaticResource SomaliaBlue}" />
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Style="{StaticResource BolHalfMedium}"  FontSize="16" Text="{x:Static resource:AppResources.IdNumber}" />
+                        <Label
+                             FontSize="16"
+                            HorizontalOptions="End"
+                            Text="{Binding SelectedEnumerator.IdNumber}"
+                            TextColor="{StaticResource SomaliaBlue}" />
+                    </HorizontalStackLayout>
+
+
+
+                    <HorizontalStackLayout Margin="20" Spacing="10">
+                        <Button
+                            BackgroundColor="{StaticResource KenyaGreen}"
+                            BorderWidth="0"
+                            Command="{Binding LoadEnumeratorCommand}"
+                            CornerRadius="5"
+                            FontAttributes="Bold"
+                            HeightRequest="30"
+                            HorizontalOptions="End"
+                            Text="Enrol"
+                            TextColor="White"
+                            WidthRequest="120" />
+                    </HorizontalStackLayout>
+
+
+                </VerticalStackLayout>
+
+
+
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+
+
+</ContentPage>

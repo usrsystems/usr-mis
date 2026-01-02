@@ -1,0 +1,4075 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="About" xml:space="preserve">
+    <value>Ku saabsan USR</value>
+  </data>
+  <data name="RespondentMemberName" xml:space="preserve">
+    <value>(1.2) Magaca Xubinta Jawaabaha</value>
+  </data>
+  <data name="FingerprintConsent" xml:space="preserve">
+    <value>Qayb ka mid ah sahanka, waxaan rabaa inaan ka qaado farahaaga iyo sawirkaaga. Wasaaradda Shaqada iyo Arrimaha Bulshada ee Dowladda Federaalka Soomaaliya waxay xogtan u isticmaali doontaa aqoonsiga mustaqbalka. Waxaa la wadaagi karaa hay’adaha taageerada bani’aadantinimo bixiya. Waxaad diidi kartaa, balse waxa laga yaabaa inay xaddido helitaankaaga taageerada NGO-yada mustaqbalka. Ma sii wadi karaa?</value>
+  </data>
+  <data name="TrackingNo" xml:space="preserve">
+    <value>Lambarka Raadka </value>
+  </data>
+  <data name="AccessAnyOtherLand" xml:space="preserve">
+    <value>(32.0) Adiga ama xubnaha qoyskaaga ma haysataan ama ma isticmaashaan dhul kale (aan ahayn dhul daaqsimeed ama beerasho) ?*</value>
+  </data>
+  <data name="SupAccessAnyOtherLand" xml:space="preserve">
+    <value>(37.0) Adiga ama xubnaha qoyskaaga ma haysataan ama ma isticmaashaan dhul kale (aan ahayn dhul daaqsimeed ama beerasho) ?*</value>
+  </data>
+  <data name="AccessToPastoralLand" xml:space="preserve">
+    <value>(31.0) Adiga ama xubnaha qoyskaaga ma haysataan ama ma isticmaashaan dhul daaqsimeed?*</value>
+  </data>
+  <data name="SupAccessToPastoralLand" xml:space="preserve">
+    <value>(36.0) Adiga ama xubnaha qoyskaaga ma haysataan ama ma isticmaashaan dhul daaqsimeed?*</value>
+  </data>
+  <data name="AccesstoServices" xml:space="preserve">
+    <value>Qaybta 9aad. Helitaanka Adeegyada</value>
+  </data>
+  <data name="ActualAgeInYears" xml:space="preserve">
+    <value>(12.2) Da’da sanad ahaan</value>
+  </data>
+  <data name="ActualAgeInYearsHead" xml:space="preserve">
+    <value>(15.2) Da’da sanad ahaan</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>(5.0) Cinwaanka qoyska &amp; Tilmaamaha (Meelaha muhiimka ah, wadooyinka, masaajidda, dhismayaasha, iwm)</value>
+  </data>
+  <data name="SupAddress" xml:space="preserve">
+    <value>(4.0) Household Address &amp; Directions (Landmarks, streets, Mosques, Building etc.) *</value>
+  </data>
+  <data name="AddressHomePage" xml:space="preserve">
+    <value>(11.0) Cinwaanka qoyska &amp; Tilmaamaha (Meelaha muhiimka ah, wadooyinka, masaajidda, dhismayaasha, iwm)</value>
+  </data>
+  <data name="AddressName" xml:space="preserve">
+    <value>Cinwaanka</value>
+  </data>
+  <data name="AddressPlaceholder" xml:space="preserve">
+    <value>Geli cinwaanka</value>
+  </data>
+  <data name="AgeinMonths" xml:space="preserve">
+    <value>(12.4) Da'da bil ahaan *</value>
+  </data>
+  <data name="AgeinMonthsHead" xml:space="preserve">
+    <value>(15.3) Da'da bil ahaan*</value>
+  </data>
+  <data name="AgeInYears" xml:space="preserve">
+    <value>(13.3) Da’da sanad ahaan *</value>
+  </data>
+  <data name="AgeInYearsHead" xml:space="preserve">
+    <value>(15.3) Da’da sanad ahaan*</value>
+  </data>
+  <data name="Agricultureactivity" xml:space="preserve">
+    <value>(22.3)  Fadhlan sheeg nooca Hawlaha Beeraha
+[Doorodhammaankuwakuhaboon) ?</value>
+  </data>
+  <data name="AgricultureactivitySupervisor" xml:space="preserve">
+    <value>(22.4)  Fadhlan sheeg nooca Hawlaha Beeraha
+[Doorodhammaankuwakuhaboon) ?</value>
+  </data>
+  <data name="AgricultureactivityHead" xml:space="preserve">
+    <value>(25.3)  Fadhlan sheeg nooca Hawlaha Beeraha
+[Doorodhammaankuwakuhaboon) ?</value>
+  </data>
+  <data name="AllMembers" xml:space="preserve">
+    <value>(Loogu talagalay dhammaan xubnaha)</value>
+  </data>
+  <data name="AlternatePhoneNumber" xml:space="preserve">
+    <value>(9.0)  Do you have an alternative Phone Number? * (Different from the main phone number)</value>
+  </data>
+  <data name="AlternatePhoneNumberRespondent" xml:space="preserve">
+    <value>(8.0)  Do you have an alternative Phone Number? * (Different from the main phone number)</value>
+  </data>
+  <data name="SupAlternatePhoneNumber" xml:space="preserve">
+    <value>(8.0) Ma jiraa lambarka telefoonka kale ee laga heli karo qoyska?</value>
+  </data>
+  <data name="AlternatePhoneNumberOwnership" xml:space="preserve">
+    <value>(9.2) If yes, what is the other Phone number?  *</value>
+  </data>
+  <data name="AlternatePhoneNumberOwnershipRespondent" xml:space="preserve">
+    <value>(8.2) If yes, what is the other Phone number?  *</value>
+  </data>
+  <data name="AlternatePhoneNumberOwnershipHead" xml:space="preserve">
+    <value>(8.1) Haddii Haa, waa maxay lambarka kale?*</value>
+  </data>
+  <data name="SupAlternatePhoneNumberOwnership" xml:space="preserve">
+    <value>(8.1) Haddii Haa, waa maxay lambarka kale? *</value>
+  </data>
+  <data name="AP6Help" xml:space="preserve">
+    <value>Haddii ay tahay aqoonsi qaran, baasaboorka, laysanka wadista ama shahaadada dhalashada – ku qor magacyada sida ay sax ugu qoran yihiin dukumentiga</value>
+  </data>
+  <data name="ApplicantConsentNote" xml:space="preserve">
+    <value>(1.0) Did the Member consent to provide Biometric Data?*</value>
+  </data>
+  <data name="ApplicantData" xml:space="preserve">
+    <value>Qaybta 8aad: Xogta ka jawaabaha</value>
+  </data>
+  <data name="ApplicantfullName" xml:space="preserve">
+    <value>(1.6) Magaca Koowaad ee Madaxa Qoyska*</value>
+  </data>
+  <data name="ApplicantfullNamePlaceholder" xml:space="preserve">
+    <value>Geli magaca codsadaha oo buuxa</value>
+  </data>
+  <data name="ApplicantIdentityNumber" xml:space="preserve">
+    <value>Lambarka Aqoonsiga Gaarka ah wuxuu ka yar yahay tirada xarfo ee looga baahan yahay.</value>
+  </data>
+  <data name="ApplicantMotherFirstName" xml:space="preserve">
+    <value>(1.20) Magaca Koowaad ee Hooyada *</value>
+  </data>
+  <data name="ApplicantMotherFourthName" xml:space="preserve">
+    <value>(1.23) Magaca Afraad ee Hooyada *</value>
+  </data>
+  <data name="ApplicantMotherLastName" xml:space="preserve">
+    <value>(1.22)  Magaca Saddexaad ee Hooyada *</value>
+  </data>
+  <data name="ApplicantMotherMiddleName" xml:space="preserve">
+    <value>(1.21) Magaca Labaad ee Hooyada *</value>
+  </data>
+  <data name="ApplicantRelationship" xml:space="preserve">
+    <value>(6.1)  What is relationship of the Applicant to the Household? *</value>
+  </data>
+  <data name="SupApplicantRelationship" xml:space="preserve">
+    <value>(10.1)  What is relationship of the Respondent to the Household? *</value>
+  </data>
+  <data name="SurveySection" xml:space="preserve">
+    <value>Qaybta 1. Survey Information</value>
+  </data>
+  <data name="Applicant Data" xml:space="preserve">
+    <value>Section 8. Applicant Data</value>
+  </data>
+  <data name="ApplicantSummaryDetails" xml:space="preserve">
+    <value>Qaybta 1aad. Dulmar guud oo ku saabsan Codsadaha</value>
+  </data>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>Nidaamka Diiwaangelinta Bulshada Mideysan (USR-MIS)</value>
+  </data>
+  <data name="ApplicationVersionName" xml:space="preserve">
+    <value>Nooca codsiga</value>
+  </data>
+  <data name="ApprovalNotes" xml:space="preserve">
+    <value>Faallooyinka Ansixinta</value>
+  </data>
+  <data name="ApprovedHouseholdRegistrations" xml:space="preserve">
+    <value>Diiwaangelinta Qoysaska ee la Ansixiyay</value>
+  </data>
+  <data name="ApprovedHouseholdsRegistrations" xml:space="preserve">
+    <value>Diiwaangelinta Qoysaska ee la Ansixiyay</value>
+  </data>
+  <data name="ApprovedRegistrationUpdates" xml:space="preserve">
+    <value>Cusboonaysiinta Diiwaangelinta ee la Ansixiyay</value>
+  </data>
+  <data name="ApprovedVerificationVisits" xml:space="preserve">
+    <value>Booqashooyinka Hubinta ee la Ansixiyay</value>
+  </data>
+  <data name="ApproveHousehold" xml:space="preserve">
+    <value>Ansixi Qoyska</value>
+  </data>
+  <data name="ApproveHouseholdRegistration" xml:space="preserve">
+    <value>Diiwaangelinta Qoysaska ee la Ansixiyay</value>
+  </data>
+  <data name="ApproveDeclinedHouseholdRegistration" xml:space="preserve">
+    <value>Approved Declined Registration</value>
+  </data>
+  <data name="Assetid" xml:space="preserve">
+    <value>Lambarka Hantida</value>
+  </data>
+  <data name="AssginedDevices" xml:space="preserve">
+    <value>Qalabka loo qoondeeyay</value>
+  </data>
+  <data name="AssignedDistricts" xml:space="preserve">
+    <value>Degmooyinka loo qoondeeyay</value>
+  </data>
+  <data name="AssignedHouseholdVerificationVisits" xml:space="preserve">
+    <value>Assigned Verification Visits</value>
+  </data>
+  <data name="AssignedRegions" xml:space="preserve">
+    <value>Assigned Regions</value>
+  </data>
+  <data name="AssignedRegistrationCentres" xml:space="preserve">
+    <value>Assigned Registration Centre</value>
+  </data>
+  <data name="AssignedState" xml:space="preserve">
+    <value>Dowlad-goboleedyada loo qoondeeyay</value>
+  </data>
+  <data name="AssignedSupervisor" xml:space="preserve">
+    <value>Kormeeraha loo qoondeeyay</value>
+  </data>
+  <data name="Authenticating" xml:space="preserve">
+    <value>Waxaa socda xaqiijin</value>
+  </data>
+  <data name="BirthCertificateNumber" xml:space="preserve">
+    <value>(1.1) Nambarka Shahaadada Dhalashada *</value>
+  </data>
+  <data name="RespondentBirthCertificateNumber" xml:space="preserve">
+    <value>(1.1) Nambarka Shahaadada Dhalashada *</value>
+  </data>
+  <data name="MemberBirthCertificateNumber" xml:space="preserve">
+    <value>(2.4) Nambarka Shahaadada Dhalashada *</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Jooji</value>
+  </data>
+  <data name="CanMemberRead" xml:space="preserve">
+    <value>Can Member Read?</value>
+  </data>
+  <data name="CannotbeReversed" xml:space="preserve">
+    <value>Xogta iyo faahfaahinta la xidhiidha waa la tirtiri doonaa. Ficilkan LAGUMA SOO CELIN karo.</value>
+  </data>
+  <data name="ChangeLivingArrangment" xml:space="preserve">
+    <value>(2.8) Are there any times during the year, when ALL members of your household move to another living arrangement at the same time?</value>
+  </data>
+  <data name="CheckDataTry" xml:space="preserve">
+    <value>Fadlan hubi xogta oo isku day mar kale!!</value>
+  </data>
+  <data name="CheckYourUserNamePassword" xml:space="preserve">
+    <value>Laguma gali karo. Fadlan hubi magacaaga iyo erayga sirta ah.</value>
+  </data>
+  <data name="ChildrenPregnantWomen" xml:space="preserve">
+    <value>(Loogu talagalay carruurta ka yar 5 sano iyo haweenka uurka leh/naas nuujinaya)</value>
+  </data>
+  <data name="ClinicFrequencyId" xml:space="preserve">
+    <value>(41.0) Haddii aysan jirin xarun caafimaad oo idiin jirta qiyaastii ilaa 5 Kilomitar, qiyaasti imuddo intee
+ah ayay inta badan tuuladiina kusoo gaaran rugaha caafimaadka/bixiyayaasha adeegyada caafimaadka wareega?*</value>
+  </data>
+  <data name="SupClinicFrequencyId" xml:space="preserve">
+    <value>(47.0) Haddii aysan jirin xarun caafimaad oo idiin jirta qiyaastii ilaa 5 Kilomitar, qiyaasti imuddo intee
+ah ayay inta badan tuuladiina kusoo gaaran rugaha caafimaadka/bixiyayaasha adeegyada caafimaadka wareega?*</value>
+  </data>
+  <data name="Community" xml:space="preserve">
+    <value>(4.0) Goobta qoyska ku nool yahay–tuulada/bulshada</value>
+  </data>
+  <data name="CommunityHomePage" xml:space="preserve">
+    <value>(10.0) Goobta qoyska ku nool yahay–tuulada/bulshada</value>
+  </data>
+  <data name="SupCommunityHomePage" xml:space="preserve">
+    <value>(3.0) Goobta qoyska ku nool yahay–tuulada/bulshada</value>
+  </data>
+  <data name="CommunityValidations" xml:space="preserve">
+    <value>Xaqiijinta Bulshada</value>
+  </data>
+  <data name="CompleteDownloadVerificatiomVisits" xml:space="preserve">
+    <value>La soo dejiyey xogta booqashooyinka hubinta ... ...</value>
+  </data>
+  <data name="CompleteForm" xml:space="preserve">
+    <value>Buuxi Foomka</value>
+  </data>
+  <data name="CompletePendingUpload" xml:space="preserve">
+    <value>Dhammaystir</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>Xaqiiji</value>
+  </data>
+  <data name="ConfirmDetails" xml:space="preserve">
+    <value>Xaqiiji faahfaahinta</value>
+  </data>
+  <data name="ConfirmEnumeratorData" xml:space="preserve">
+    <value>Xaqiiji in xogta uu soo gudbiyay tiriyaha ay sax tahay</value>
+  </data>
+  <data name="ConfirmHouseholdDetails" xml:space="preserve">
+    <value>Fadlan xaqiiji faahfaahinta qoyska</value>
+  </data>
+  <data name="ConfirmIMEINumber" xml:space="preserve">
+    <value>Xaqiiji lambarka taxanaha ee qalabka</value>
+  </data>
+  <data name="ConnectionEstabblished" xml:space="preserve">
+    <value>Xidhiidhka si guul leh ayaa loo sameeyay</value>
+  </data>
+  <data name="ContactSupervisor" xml:space="preserve">
+    <value>Kindly Contact your Supervisor to Send you a new PIN to Access the Unified Single Registry MIS \n" +
+                         You may be required to answer several questions to prove authenticity and ownership of the Account. </value>
+  </data>
+  <data name="CookingEnergySource" xml:space="preserve">
+    <value>(23.0) Halkee ayay reerka guriga ka helaan tamarta dabka ay
+cunada ku karsadaan? [Hal jawaab waa in la doortaa]*</value>
+  </data>
+  <data name="SupCookingEnergySource" xml:space="preserve">
+    <value>(24.0) Halkee ayay reerka guriga ka helaan tamarta dabka ay
+cunada ku karsadaan? [Hal jawaab waa in la doortaa]*</value>
+  </data>
+  <data name="CurrentSchoolLevel" xml:space="preserve">
+    <value>(17.1)  Haddii aad hada waxbarasho maadi ah {madaxa qoyska/ adiga xubin qoyska kamid ah] kujirtid heerkee mareysaa ?*</value>
+  </data>
+  <data name="CurrentSchoolLevelHead" xml:space="preserve">
+    <value>(20.1)  Haddii aad hada waxbarasho maadi ah {madaxa qoyska/ adiga xubin qoyska kamid ah] kujirtid heerkee mareysaa?*</value>
+  </data>
+  <data name="DataAlreadyExists" xml:space="preserve">
+    <value>Uh Oh, waxay u muuqataa inaad hore u soo dejisay xog. Fadlan buuxi oo gudbi xogtaas ka hor intaadan mar kale soo dejin.</value>
+  </data>
+  <data name="DataAlreadyOnDevice" xml:space="preserve">
+    <value>Uh Oh, It looks like you already have Household Data on your device. Kindly Upload all the records before downloading.</value>
+  </data>
+  <data name="DataProcessed" xml:space="preserve">
+    <value>Xogta si guul leh ayaa loo farsameeyay</value>
+  </data>
+  <data name="DataProcessingFailed" xml:space="preserve">
+    <value>Farsamaynta xogta way fashilantay</value>
+  </data>
+  <data name="DataProcessingFailedDescription" xml:space="preserve">
+    <value>Uh Oh, faahfaahinta qoyska ee lambarka SRN la bixiyay lagama helin. Fadlan isku day mar kale</value>
+  </data>
+  <data name="DataSharingInformation" xml:space="preserve">
+    <value>Farsamee xogta la wadaagay (Fadlan ogow in ficilkan LAGU SOO CELIN karin marka la dhammeeyo))</value>
+  </data>
+  <data name="DataUpdates" xml:space="preserve">
+    <value>Xogta la cusboonaysiiyay</value>
+  </data>
+  <data name="DateofBirth" xml:space="preserve">
+    <value>(12.1) Taariikhda dhalashada*</value>
+  </data>
+  <data name="DateofBirthHead" xml:space="preserve">
+    <value>(15.1)  Taariikhda dhalashada*</value>
+  </data>
+  <data name="DateofBirthHelp" xml:space="preserve">
+    <value>Qaabka Taariikhda Dhalashada (DD/MM/YYYY)</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Tirtir</value>
+  </data>
+  <data name="DeleteAllHouseholdData" xml:space="preserve">
+    <value>Tirtir dhammaan xogta qoysaska</value>
+  </data>
+  <data name="DeleteAllHouseholdSamples" xml:space="preserve">
+    <value>Tirtir dhammaan xogta qoysaska</value>
+  </data>
+  <data name="DeleteAllHouseholds" xml:space="preserve">
+    <value>Tirtir dhammaan xogta qoysaska ee ku jirta telefoonkaaga</value>
+  </data>
+  <data name="DeleteAllVerificationData" xml:space="preserve">
+    <value>Tirtir dhammaan xogta booqashooyinka xaqiijinta</value>
+  </data>
+  <data name="DeleteAllVerificationVisits" xml:space="preserve">
+    <value>Tirtir dhammaan xogta booqashooyinka xaqiijinta ee ku jirta aaladdaada</value>
+  </data>
+  <data name="DeleteApplicantDetails" xml:space="preserve">
+    <value>Waan ka xunnahay, faahfaahinta codsadaha qoyska lama tirtiri karo. Fadlan cusboonaysii faahfaahinta codsadaha, laakiin haddii aad runtii u baahan tahay inaad tirtirto, markaa tirtir faahfaahinta qoyska.</value>
+  </data>
+  <data name="DeleteHousehold" xml:space="preserve">
+    <value>Tirtir Qoys</value>
+  </data>
+  <data name="DeleteMember" xml:space="preserve">
+    <value>Tirtir Xubin</value>
+  </data>
+  <data name="DeniedPermissions" xml:space="preserve">
+    <value>Oggolaanshaha helitaanka faahfaahinta aaladda waa la diiday</value>
+  </data>
+  <data name="DetectingCoordinates" xml:space="preserve">
+    <value>Sugaya in la ogaado isku-duwidaha juqraafiyeed...</value>
+  </data>
+  <data name="DeviceAddress" xml:space="preserve">
+    <value>Cinwaanka Aaladda</value>
+  </data>
+  <data name="DeviceConnectionError" xml:space="preserve">
+    <value>Inta lagu jiro isku xirka aaladda</value>
+  </data>
+  <data name="DeviceIMEI" xml:space="preserve">
+    <value>IMEI-ga Aaladda</value>
+  </data>
+  <data name="DeviceName" xml:space="preserve">
+    <value>Aaladda loo qoondeeyey</value>
+  </data>
+  <data name="DeviceState" xml:space="preserve">
+    <value>Xaaladda Aaladda</value>
+  </data>
+  <data name="Displacement" xml:space="preserve">
+    <value>Qeybta 6a. Barakac</value>
+  </data>
+  <data name="DistrictId" xml:space="preserve">
+    <value>(3.0) Goobta qoyska ku nool yahay- Gobolka</value>
+  </data>
+  <data name="DistrictIdPlaceholder" xml:space="preserve">
+    <value>Dooro Aqoonsiga Degmada</value>
+  </data>
+  <data name="DistrictName" xml:space="preserve">
+    <value>(3.0) Goobta qoyska ku nool yahay- Gobolka</value>
+  </data>
+  <data name="DownloadAllHouseholdData" xml:space="preserve">
+    <value>Soo dejiso xogta qoysaska la diiwaangeliyey ee ka timid server-ka</value>
+  </data>
+  <data name="DownloadAllVerificationVisits" xml:space="preserve">
+    <value>Soo dejiso booqashooyinka xaqiijinta qoysaska</value>
+  </data>
+  <data name="DownloadDataFromtheServer" xml:space="preserve">
+    <value>Soo dejiso xogta server-ka</value>
+  </data>
+  <data name="DownloadedCleanList" xml:space="preserve">
+    <value>Liiska nadiifka ah ee la soo dejiyey</value>
+  </data>
+  <data name="DownloadingHouseholdRegistration" xml:space="preserve">
+    <value>Waxaa la soo dejinayaa xogta diiwaangelinta qoysaska</value>
+  </data>
+  <data name="DownloadingVerificationVisitsData" xml:space="preserve">
+    <value>Waxaa la soo dejinayaa xogta booqashooyinka xaqiijinta</value>
+  </data>
+  <data name="DownloadRegistrationComplete" xml:space="preserve">
+    <value>Soo dejinta xogta diiwaangelinta waa la dhammeeyey ......</value>
+  </data>
+  <data name="DownloadRegistrationDatafromServer" xml:space="preserve">
+    <value>Soo dejiso xogta diiwaangelinta server-ka</value>
+  </data>
+  <data name="DownloadSettings" xml:space="preserve">
+    <value>Soo dejiso dejinta ugu dambeysay ee server-ka</value>
+  </data>
+  <data name="DownloadVerificationVisitsData" xml:space="preserve">
+    <value>Soo dejiso xogta booqashooyinka xaqiijinta server-ka</value>
+  </data>
+  <data name="DriversLicense" xml:space="preserve">
+    <value>(1.1) Nambarka Liisanka Darawalnimada *</value>
+  </data>
+  <data name="NationalIdCertificate" xml:space="preserve">
+    <value>(1.1) Nambarka Shahaadada Diiwaangelinta NIRA *</value>
+  </data>
+  <data name="NationalIdCertificateRespondent" xml:space="preserve">
+    <value>(1.1) Nambarka Shahaadada Diiwaangelinta NIRA *</value>
+  </data>
+  <data name="RespondentDriversLicense" xml:space="preserve">
+    <value>(1.1) Nambarka Liisanka Darawalnimada *</value>
+  </data>
+  <data name="MemberDriversLicense" xml:space="preserve">
+    <value>(2.3) Nambarka Liisanka Darawalnimada *</value>
+  </data>
+  <data name="MainSeasonSourceofDrinkingWaterDistance" xml:space="preserve">
+    <value>(HH22)How long does it take to walk (one way) to the main source of drinking water from this dwelling during rainy season?</value>
+  </data>
+  <data name="Durablegoods" xml:space="preserve">
+    <value>(36.0)  Xubin ka mid ah qoyskaaga ma leeyahay mid ka mid ah waxyaabaha soo socda hadda, keligiis, ama wadajir la leh qof kale? (Waxaa la dooran karaa dhowr ikhtiyaar) *</value>
+  </data>
+  <data name="SupDurablegoods" xml:space="preserve">
+    <value>(41.0)  Xubin ka mid ah qoyskaaga ma leeyahay mid ka mid ah waxyaabaha soo socda hadda, keligiis, ama wadajir la leh qof kale? (Waxaa la dooran karaa dhowr ikhtiyaar) *</value>
+  </data>
+  <data name="SupFixedAssetPhoto" xml:space="preserve">
+    <value>(41.1)  Sawirka Hantida Qoyska*</value>
+  </data>
+  <data name="EditDetails" xml:space="preserve">
+    <value>Wax ka beddel qoyska</value>
+  </data>
+  <data name="EducationSection" xml:space="preserve">
+    <value>Qeybta 3. Waxbarashada</value>
+  </data>
+  <data name="ElectricitySourceId" xml:space="preserve">
+    <value>(21.0) Isha korontada - haddii ay jirto - miyuu qoysku isticmaala inta badan?*</value>
+  </data>
+  <data name="SupElectricitySourceId" xml:space="preserve">
+    <value>(22.0) Isha korontada - haddii ay jirto - miyuu qoysku isticmaala inta badan?*</value>
+  </data>
+  <data name="EmailAddress" xml:space="preserve">
+    <value>Cinwaanka Emailka:</value>
+  </data>
+  <data name="Employment" xml:space="preserve">
+    <value>Qeybta 5. Shaqada</value>
+  </data>
+  <data name="EmptyData" xml:space="preserve">
+    <value>Xogta tiriyaha waa madhan tahay</value>
+  </data>
+  <data name="EmptyDataDescription" xml:space="preserve">
+    <value>Hooy, xogta qoyska ee loo qoondeeyey tiriyaha lama helin. Fadlan hubi in xogta la wadaagay uu kugu qoondeeyey kormeeraha.</value>
+  </data>
+  <data name="EmptyFile" xml:space="preserve">
+    <value>Uh Oh, The Shared household records could not be found. The File shared is empty.Kindly Try Again</value>
+  </data>
+  <data name="EndofList" xml:space="preserve">
+    <value>Waxaad gaartay dhamaadka liiska</value>
+  </data>
+  <data name="EnergySourceId" xml:space="preserve">
+    <value>2.8 What is the main source of energy for cooking used in this household?*</value>
+  </data>
+  <data name="EnumeratorBluetoothDescription" xml:space="preserve">
+    <value>Waxaa dhacay khalad isku xirka cinwaanka Bluetooth ee aaladda tiriyaha ee la diiwaangeliyey. Fadlan hubi in cinwaanka Bluetooth ee tiriyaha uu la mid yahay cinwaankaaga tiriyaha, kadibna isku day mar kale.</value>
+  </data>
+  <data name="EnumeratorDevice" xml:space="preserve">
+    <value>Aaladda tiriyaha waa la waayey</value>
+  </data>
+  <data name="EnumeratorDeviceDescription" xml:space="preserve">
+    <value>Faahfaahinta aaladda tiriyaha lama helin. Fadlan isku duwi dhammaan faahfaahinta/aaladaha tiriyeyaasha ka hor intaadan xogta wadaagin.</value>
+  </data>
+  <data name="EnumeratorFirstName" xml:space="preserve">
+    <value>Magaca Koowaad</value>
+  </data>
+  <data name="EnumeratorLastName" xml:space="preserve">
+    <value>Magaca Dambe</value>
+  </data>
+  <data name="EnumeratorLocations" xml:space="preserve">
+    <value>Goobaha tiriyaha</value>
+  </data>
+  <data name="EnumeratorMiddleName" xml:space="preserve">
+    <value>Magaca Labaad ee Qofka</value>
+  </data>
+  <data name="EnumeratorPairedDevices" xml:space="preserve">
+    <value>Ma lihid aalado tiriyeyaal ah oo la isku xidhay si xogta qoysaska loo wadaago. Fadlan la isku xidho aaladaha tiriyeyaasha si xogta loo wadaago. Kaliya aaladaha la isku xidho ayaa loo oggol yahay inay helaan xogta qoysaska.</value>
+  </data>
+  <data name="EnumeratorProfile" xml:space="preserve">
+    <value>Tiriye</value>
+  </data>
+  <data name="EnumeratorSupervisorNumber" xml:space="preserve">
+    <value>Lambarka Aqoonsiga Tiriye/Kormeeraha waa madhan yahay!</value>
+  </data>
+  <data name="EnumeratorUUD" xml:space="preserve">
+    <value>Aqoonsiyada Caalamiga ah ee gaar ahaanta ah (UUD)</value>
+  </data>
+  <data name="EnumeratorUUDescription" xml:space="preserve">
+    <value>Waxaa jiray arrin ku saabsan isku xidhka cinwaanka Bluetooth-ka ee qalabka diiwaangashan ee tiriyaha. Fadlan hubi in Bluetooth-ka tiriyuhu shidan yahay oo isku day mar kale.</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Khalad!!</value>
+  </data>
+  <data name="ErrorConnectingPairedDevice" xml:space="preserve">
+    <value>Waxaa jiray arrin isku xidhka qalabka lammaanaha ah. Fadlan hubi inaad qalabka lammaanaysid oo isku day mar kale.</value>
+  </data>
+  <data name="ErrorOccured" xml:space="preserve">
+    <value>Khalad dhacay</value>
+  </data>
+  <data name="ErrorOccuredPairedDevices" xml:space="preserve">
+    <value>Khalad ayaa dhacay</value>
+  </data>
+  <data name="ErrorOccuredPairedDevicesDescription" xml:space="preserve">
+    <value>Hooy, khalad ayaa dhacay markii la soo saaraysay qalabka lammaanaha ah. Fadlan isku day mar kale.</value>
+  </data>
+  <data name="ErrorProcessingData" xml:space="preserve">
+    <value>Hooy, qalad ayaa dhacay intii lagu guda jiray habka xog farsamaynta. Fadlan isku day mar kale.</value>
+  </data>
+  <data name="ErrorProcessingRecords" xml:space="preserve">
+    <value>Xog farsamaynta waa la waayay</value>
+  </data>
+  <data name="ErrorSendingExportingData" xml:space="preserve">
+    <value>Waxaa jiray arrin dhoofinta/diridda xogta ee qaabka faylka loo baahan yahay. Kaliya xogta la soo saaray ayaa la wadaagi doonaa inta u dhaxaysa qalabka. Fadlan isku day mar kale.</value>
+  </data>
+  <data name="ErrorSigningin" xml:space="preserve">
+    <value>Khalad saxiixa gelitaanka</value>
+  </data>
+  <data name="EstablishingConnection" xml:space="preserve">
+    <value>Waxaa la dhisayaa isku xidh ammaan ah oo lala yeelanayo server-ka weyn ... ...</value>
+  </data>
+  <data name="ExactDateofBirth" xml:space="preserve">
+    <value>(12.0) Ma taqaan taariikhda dhalashada saxda ah ee madax-guriga / adiga / xubinkan guriga?</value>
+  </data>
+  <data name="ExactHeadDateofBirth" xml:space="preserve">
+    <value>(15.0) Ma taqaan taariikhda dhalashada saxda ah ee madax-guriga / adiga / xubinkan guriga? *</value>
+  </data>
+  <data name="ExperiencedLossOfChild" xml:space="preserve">
+    <value>(10.0) Labadii sano ee la soo dhaafay, qoysku ma la kulmay geerida ilmo ka yar 5 sano jir, oo ay ku jiraan carruur dhintay markii ay dhasheen??</value>
+  </data>
+  <data name="SupExperiencedLossOfChild" xml:space="preserve">
+    <value>(11.0) Labadii sano ee la soo dhaafay, qoysku ma la kulmay geerida ilmo ka yar 5 sano jir, oo ay ku jiraan carruur dhintay markii ay dhasheen?</value>
+  </data>
+  <data name="ExtractingData" xml:space="preserve">
+    <value>Khalad soo saarista xogta</value>
+  </data>
+  <data name="ExtractingDataDescription" xml:space="preserve">
+    <value>Waxaa la dhisayaa isku xidh ammaan ah oo lala yeelanayo server-ka weyn ... ...</value>
+  </data>
+  <data name="FailedExportingData" xml:space="preserve">
+    <value>Dhoofinta xogta waa la waayay</value>
+  </data>
+  <data name="FirstName" xml:space="preserve">
+    <value>(6.0) Magaca Koowaad ee Qofka*</value>
+  </data>
+  <data name="FirstNameHomePage" xml:space="preserve">
+    <value>(1.0) Household  Head's  First Name *</value>
+  </data>
+  <data name="SupFirstNameHomePage" xml:space="preserve">
+    <value>(6.0) Household  Head's  First Name *</value>
+  </data>
+  <data name="RespondentFirstName" xml:space="preserve">
+    <value>(2.0) Magaca Koowaad ee Jawaabaha*</value>
+  </data>
+  <data name="FlagForVerifications" xml:space="preserve">
+    <value>Flag for Verifications</value>
+  </data>
+  <data name="FolderMissing" xml:space="preserve">
+    <value>Sorry,Folder not Found</value>
+  </data>
+  <data name="FolderMissingDescription" xml:space="preserve">
+    <value>Uh Oh, An error occured during searching the Bluetooth folder</value>
+  </data>
+  <data name="FullName" xml:space="preserve">
+    <value>Magaca Koowaad ee Madaxa Qoyska</value>
+  </data>
+  <data name="Gender" xml:space="preserve">
+    <value>Jinsi</value>
+  </data>
+  <data name="GeneralUserProfile" xml:space="preserve">
+    <value>Xogta guud ee isticmaalaha</value>
+  </data>
+  <data name="HasAttendedSchool" xml:space="preserve">
+    <value>(17.2) Haddii aadan hadda waxbarasho dhigan, waligaa waxbarsho ma
+soodhigatay?*</value>
+  </data>
+  <data name="HasAttendedSchoolHead" xml:space="preserve">
+    <value>(20.1) Haddii aadan hadda waxbarasho dhigan, waligaa waxbarsho ma
+soodhigatay?*</value>
+  </data>
+  <data name="HasAttendingSchool" xml:space="preserve">
+    <value>Iskuulka ayuu dhigtaa</value>
+  </data>
+  <data name="HasChronicillness" xml:space="preserve">
+    <value>(20.0) [Madaxa qoyska, adiga, xubin qoyskan] ma qabtaa jirro dabadheeraad ah? Cudurada daba dheeraada waxa si balaadhan loogu qeexaa inay yihiin xaalado jira 1 sano ama ka badan oo u baahan daryeel caafimaad oo joogto ah ama xaddidaya dhaqdhaqaaqyada nolol maalmeedka ama labadaba. Waxaa ka mid ah dhiig karka, wadne xanuunka iyo istaroogga, macaanka, kansarka, lafaha, neefta, HIV/AIDS, suuxdin, waallida iwm? * </value>
+  </data>
+  <data name="HasChronicillnessHead" xml:space="preserve">
+    <value>(23.0) [Madaxa qoyska, adiga, xubin qoyskan] ma qabtaa jirro dabadheeraad ah? Cudurada daba dheeraada waxa si balaadhan loogu qeexaa inay yihiin xaalado jira 1 sano ama ka badan oo u baahan daryeel caafimaad oo joogto ah ama xaddidaya dhaqdhaqaaqyada nolol maalmeedka ama labadaba. Waxaa ka mid ah dhiig karka, wadne xanuunka iyo istaroogga, macaanka, kansarka, lafaha, neefta, HIV/AIDS, suuxdin, waallida iwm* </value>
+  </data>
+  <data name="HasDisability" xml:space="preserve">
+    <value>(19.0) Miyuu qabaa [Madaxa qoyska, adiga, xubin qoyskan] dhib weyn oo ku haya saamayn... [Dooro dhammaan kuwa khuseeya)</value>
+  </data>
+  <data name="HasDisabilityHead" xml:space="preserve">
+    <value>(22.0) Miyuu qabaa [Madaxa qoyska, adiga, xubin qoyskan] dhib weyn oo ku haya saamayn... [Dooro dhammaan kuwa khuseeya)</value>
+  </data>
+  <data name="HasHealthInsurance" xml:space="preserve">
+    <value>(21.0) Ma [madaxa qoyska, adiga, xubin qoyskan] ayaa ku jiro caymis caafimaad? *</value>
+  </data>
+  <data name="HasHealthInsuranceHead" xml:space="preserve">
+    <value>(24.0) Ma [madaxa qoyska, adiga, xubin qoyskan] ayaa ku jiro caymis caafimaad?*</value>
+  </data>
+  <data name="HasLandAccess" xml:space="preserve">
+    <value>(30.0) Adiga ama xubnaha qoyskaaga ma haysataan ama ma isticmaashaan dhul beerasho?*</value>
+  </data>
+  <data name="SupHasLandAccess" xml:space="preserve">
+    <value>(35.0) Adiga ama xubnaha qoyskaaga ma haysataan ama ma isticmaashaan dhul beerasho?*</value>
+  </data>
+  <data name="HasLandAccessHelp" xml:space="preserve">
+    <value>Helitaanka waxaa lagu qeexayaa inaad isticmaasho, leedahay, ama leedahay xuquuqda isticmaalkooda dhul kasta oo beerasho, kaligaa ama wadajir la leh qof kale.</value>
+  </data>
+  <data name="HasNonAgriculturalLand" xml:space="preserve">
+    <value>Kale</value>
+  </data>
+  <data name="HasRealEstate" xml:space="preserve">
+    <value>(33.0) Qoyskaagu ma leeyahay hanti kale oo dhismo ah (tusaale, guri kale, garaash, dukaan) ?*</value>
+  </data>
+  <data name="SupHasRealEstate" xml:space="preserve">
+    <value>(38.0) Qoyskaagu ma leeyahay hanti kale oo dhismo ah (tusaale, guri kale, garaash, dukaan) ?*</value>
+  </data>
+  <data name="HasToiletFacility" xml:space="preserve">
+    <value>(24.0) Waa noocee musqusha aad haysato? [Hal jawaabwaa in la doortaa]?*</value>
+  </data>
+  <data name="SupHasToiletFacility" xml:space="preserve">
+    <value>(25.0) Waa noocee musqusha aad haysato? [Hal jawaabwaa in la doortaa]?*</value>
+  </data>
+  <data name="HasWorkedInMonth" xml:space="preserve">
+    <value>(22.1) 7dii maalmood ee la soo dhaafay, [madaxa guriga, adiga, xubintan qoyska] wax shaqo ah ma u qabatay qof kale oo mushahar ah hal saac ama ka badan?*</value>
+  </data>
+  <data name="HasWorkedInMonthSupervisor" xml:space="preserve">
+    <value>(22.1) 7dii maalmood ee la soo dhaafay, [madaxa guriga, adiga, xubintan qoyska] wax shaqo ah ma u qabatay qof kale oo mushahar ah hal saac ama ka badan?*</value>
+  </data>
+  <data name="HasWorkedInMonthHead" xml:space="preserve">
+    <value>(25.0)   7dii maalmood ee la soo dhaafay, [madaxa guriga, adiga, xubintan qoyska] wax shaqo ah ma u qabatay qof kale oo mushahar ah hal saac ama ka badan?*</value>
+  </data>
+  <data name="HasWorkedForPay" xml:space="preserve">
+    <value>(22.0)   7dii maalmood ee la soo dhaafay, [madaxa guriga, adiga, xubintan qoyska] wax shaqo ah ma u qabatay qof kale oo mushahar ah hal saac ama ka badan?*</value>
+  </data>
+  <data name="HasWorkedForPaySupervisor" xml:space="preserve">
+    <value>(22.0)   7dii maalmood ee la soo dhaafay, [madaxa guriga, adiga, xubintan qoyska] wax shaqo ah ma u qabatay qof kale oo mushahar ah hal saac ama ka badan?*</value>
+  </data>
+  <data name="HasWorkedInYear" xml:space="preserve">
+    <value>(4.4) Has member worked for in last 12 months?*</value>
+  </data>
+  <data name="HeadMonthsAwayOther" xml:space="preserve">
+    <value>kale</value>
+  </data>
+  <data name="HeadofHouseholdConfirmation" xml:space="preserve">
+    <value>Waxaa loo baahan yahay xaqiijinta madaxa qoyska.</value>
+  </data>
+  <data name="HeadofHouseholdConfirmCorrectData" xml:space="preserve">
+    <value>Waxaa loo baahan yahay xaqiijinta madaxa qoyska.</value>
+  </data>
+  <data name="HeadofHouseholdConsent" xml:space="preserve">
+    <value>Waxaa loo baahan yahay ogolaanshaha madaxa qoyska ee la wadaagista xogta.</value>
+  </data>
+  <data name="HeadofHouseholdDataAproval" xml:space="preserve">
+    <value>Madaxa qoyska ayaa ogolaanaya in xogtiisa lala wadaago barnaamijyada ilaalinta bulshada ee dowladda iyo hay’adaha kale ee gaarka loo leeyahay.</value>
+  </data>
+  <data name="HeadofHouseholdSection" xml:space="preserve">
+    <value>(Qaybtan waxaa ka jawaabaya Madaxa Qoyska)</value>
+  </data>
+  <data name="HealthFacilityDistance" xml:space="preserve">
+    <value>(40.0) Waa maxay fogaanta/cabbirka ay kuu jirto xarunta caafimaad ee kuugu dhaw gurigaaga km ahaan?*</value>
+  </data>
+  <data name="SupHealthFacilityDistance" xml:space="preserve">
+    <value>(46.0) Waa maxay fogaanta/cabbirka ay kuu jirto xarunta caafimaad ee kuugu dhaw gurigaaga km ahaan?*</value>
+  </data>
+  <data name="HealthFacilityNearById" xml:space="preserve">
+    <value>(5.5) Is there a health facility located within 5 km from your house?*</value>
+  </data>
+  <data name="HealthFacilityTravelTimeId" xml:space="preserve">
+    <value>(39.0) Muddo intee la’eg ayay kugu qaadan kartaa inaad ku gaarto xarunta caafimaad ee kuugu dhaw?</value>
+  </data>
+  <data name="SupHealthFacilityTravelTimeId" xml:space="preserve">
+    <value>(45.0) Muddo intee la’eg ayay kugu qaadan kartaa inaad ku gaarto xarunta caafimaad ee kuugu dhaw?</value>
+  </data>
+  <data name="HealthNutritionDisability" xml:space="preserve">
+    <value>Qaybta 4. Caafimaadka, Naafonimada iyo Geerida</value>
+  </data>
+  <data name="HighSchoolLevelId" xml:space="preserve">
+    <value>(17.3)  Hadii adiga ama xubin katirsan qoyska hore waxbarasho usoo maray, heerka ugu saraysa uu gaaray waa maxay?*</value>
+  </data>
+  <data name="HighSchoolLevelIdHead" xml:space="preserve">
+    <value>(20.3)  Hadii adiga ama xubin katirsan qoyska hore waxbarasho usoo maray, heerka ugu saraysa uu gaaray waa maxay?*</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Guri</value>
+  </data>
+  <data name="HouseholdAdded" xml:space="preserve">
+    <value>Faahfaahinta Qoyska si guul leh ayaa lagu daray.</value>
+  </data>
+  <data name="HouseholdAssets" xml:space="preserve">
+    <value>Qaybta 8. Hantida Qoyska</value>
+  </data>
+  <data name="HouseholdAssetsHomePage" xml:space="preserve">
+    <value>HANTIDA QOYSKA </value>
+  </data>
+  <data name="HouseholdConfirmed" xml:space="preserve">
+    <value>Faahfaahinta Qoyska si guul leh ayaa la xaqiijiyay.</value>
+  </data>
+  <data name="HouseholdDeleted" xml:space="preserve">
+    <value>Faahfaahinta Qoyska si guul leh ayaa la tirtiray.</value>
+  </data>
+  <data name="HouseHoldDetails" xml:space="preserve">
+    <value>Faahfaahinta Diiwaangelinta Qoyska</value>
+  </data>
+  <data name="HouseholdDetailsUpdated" xml:space="preserve">
+    <value>Faahfaahinta Qoyska si guul leh ayaa la cusboonaysiiyay</value>
+  </data>
+  <data name="HouseholdEngagedFishing" xml:space="preserve">
+    <value>(30.0) Qoyska ama xubin ka mid ah qoyska ma ku hawlan tahay kalluumaysiga?</value>
+  </data>
+  <data name="SupHouseholdEngagedFishing" xml:space="preserve">
+    <value>(34.0) Qoyska ama xubin ka mid ah qoyska ma ku hawlan tahay kalluumaysiga?</value>
+  </data>
+  <data name="HouseholdHeadAge" xml:space="preserve">
+    <value>Madaxa qoyska ma noqon karo qof ka yar 10 jir.</value>
+  </data>
+  <data name="HouseholdheadAlert" xml:space="preserve">
+    <value>The household does not seem to have a household head. One of the household members must be set as the household head under Relationship Type</value>
+  </data>
+  <data name="HouseholdheadYearsAlert" xml:space="preserve">
+    <value>Madaxa qoyska waa inuu ka weyn yahay 15 jir.</value>
+  </data>
+  <data name="HouseholdheadAgeAlert" xml:space="preserve">
+    <value>Qoyska ma u muuqdo inuu leeyahay madax qoys. Mid ka mid ah xubnaha qoyska waa in loo dejiyo Madaxa Qoyska hoosta Xiriirka.</value>
+  </data>
+  <data name="HouseholdHeadConsent" xml:space="preserve">
+    <value>Waxaan halkan ku caddeynayaa in macluumaadka aan ku bixiyay foomkan diiwaangelinta uu yahay mid sax ah, dhab ah, oo dhammeystiran sida aqoontayda ugu badan. Waxaan xaqiijinayaa inaan haysto ogolaanshaha dhammaan xubnaha qoyska, sidaa darteedna waxaan xaq buuxa u leeyahay:</value>
+  </data>
+  <data name="HouseholdHeadGrandParentsAge" xml:space="preserve">
+    <value>Awoowaha ama ayeeyada madaxa qoyska ma noqon karaan ka yar 12 jir.</value>
+  </data>
+  <data name="HouseholdHeadParentsAge" xml:space="preserve">
+    <value>Aabaha ama hooyada madaxa qoyska ma noqon karaan ka yar 12 jir.</value>
+  </data>
+  <data name="HouseholdId" xml:space="preserve">
+    <value>1.0  Aqoonsiga Qoyska</value>
+  </data>
+  <data name="HouseholdMarkedComplete" xml:space="preserve">
+    <value>Qoyska waxaa lagu calaamadin doonaa inuu dhammeystiran yahay oo diyaar u yahay in lala wadaago kormeeraha.</value>
+  </data>
+  <data name="HouseholdMemberAdedd" xml:space="preserve">
+    <value>Faahfaahinta xubnaha qoyska si guul leh ayaa lagu daray.</value>
+  </data>
+  <data name="HouseholdMemberDetails" xml:space="preserve">
+    <value>Qaybta 2b. Xogta xubnaha qoyska</value>
+  </data>
+  <data name="HouseholdMemberFingerprints" xml:space="preserve">
+    <value>Qaybta 6. Faraha Xubnaha Qoyska</value>
+  </data>
+  <data name="HouseholdMemberRegistration" xml:space="preserve">
+    <value>Diiwaangelinta Xubnaha Qoyska</value>
+  </data>
+  <data name="HouseholdMembers" xml:space="preserve">
+    <value>Xubnaha Qoyska</value>
+  </data>
+  <data name="HouseholdMembersHomePage" xml:space="preserve">
+    <value>XUBNAHA QOYSKA</value>
+  </data>
+  <data name="HouseholdMembersDelete" xml:space="preserve">
+    <value>Faahfaahinta Qoyska oo dhan, oo ay ku jiraan xubnaha la keydiyay iyo faahfaahinta la xiriirta ayaa la tirtiri doonaa. Ficilkan LAGUMA celin karo.</value>
+  </data>
+  <data name="HouseholdMonthsAway" xml:space="preserve">
+    <value>Kale</value>
+  </data>
+  <data name="HouseholdNotAddedd" xml:space="preserve">
+    <value>Faahfaahinta Qoyska lama kaydin. Fadlan isku day mar kale.</value>
+  </data>
+  <data name="HouseholdOwnLivestock" xml:space="preserve">
+    <value>(34.0) Xubin ka mid ah qoyskaaga ma leedahay ama ma xanaanaysaa xoolo ama digaag hadda ?*</value>
+  </data>
+  <data name="SupHouseholdOwnLivestock" xml:space="preserve">
+    <value>(39.0) Xubin ka mid ah qoyskaaga ma leedahay ama ma xanaanaysaa xoolo ama digaag hadda ?*</value>
+  </data>
+  <data name="Householdregistration" xml:space="preserve">
+    <value>Diiwaangelinta Qoyska</value>
+  </data>
+  <data name="HouseholdRegistrationConsent" xml:space="preserve">
+    <value>Xaqiijinta Ogolaanshaha Diiwaangelinta Qoyska</value>
+  </data>
+  <data name="HouseholdRegistrationPendingSync" xml:space="preserve">
+    <value>Diiwaangelinta Qoysaska Sugaya Iswaafajinta</value>
+  </data>
+  <data name="HouseholdRegistrationsNotInitiated" xml:space="preserve">
+    <value>Diiwaangelinta Qoysaska lama bilaabin in la soo diro</value>
+  </data>
+  <data name="HouseholdRegistrationsNotInitiatedAlert" xml:space="preserve">
+    <value>Lama helin xog diiwaangelin qoys oo la oggolaaday oo diyaar u ah in la soo raro. Fadlan hubi dhammaan diiwaannada inay xaqiijiyeen Madaxa Qoyska lana oggolaaday kormeeraha.</value>
+  </data>
+  <data name="HouseholdRegistrationUpdates" xml:space="preserve">
+    <value>Cusbooneysiinta Diiwaangelinta Qoyska</value>
+  </data>
+  <data name="HouseholdRostaRegistration" xml:space="preserve">
+    <value>Diiwaangelinta Rosta Qoyska</value>
+  </data>
+  <data name="Section2AHouseholdRoster" xml:space="preserve">
+    <value>Qaybta 2a. Liiska Qoyska (Household Roster)</value>
+  </data>
+  <data name="HouseholdSocialReferenceNumber" xml:space="preserve">
+    <value>Gali Lambarka Tixraaca Bulshada ee Qoyska ..........................................</value>
+  </data>
+  <data name="HouseholdsSharingToilet" xml:space="preserve">
+    <value>(24.3) Meeqa qoys kale ayaa musqushaada kula isticmaasha ?*</value>
+  </data>
+  <data name="SupHouseholdsSharingToilet" xml:space="preserve">
+    <value>(25.3) Meeqa qoys kale ayaa musqushaada kula isticmaasha ?*</value>
+  </data>
+  <data name="HouseholdVerificationsVisits" xml:space="preserve">
+    <value>Booqashooyinka Xaqiijinta Qoyska</value>
+  </data>
+  <data name="HouseOwnershipId" xml:space="preserve">
+    <value>(17.0) Ma qoyskaa milkiya, kiraysataa, ama ma jiraa qaab kale oo aad u
+nooshahay? [Hal jawaabwaa in la doortaa] ?*</value>
+  </data>
+  <data name="SupHouseOwnershipId" xml:space="preserve">
+    <value>(18.0)  Ma qoyskaa milkiya, kiraysataa, ama ma jiraa qaab kale oo aad u
+nooshahay? [Hal jawaabwaa in la doortaa] ?*</value>
+  </data>
+  <data name="Housetypeid" xml:space="preserve">
+    <value>(16.0)  Gurinooce ah ayuu qoysaaga ku noolyahay?Hal jawaab waa in la doortaa.  Waa inay noqotaa hoyga koowaad ee qoyska - halkaasoo xubnaha qoysku ay inta badan ku nool yihiin inta badan.?*</value>
+  </data>
+  <data name="SupHousetypeid" xml:space="preserve">
+    <value>(17.0) In what type of house does the household live (Should be the primary dwelling of the household – where most of the household members live most of the time.)?*</value>
+  </data>
+  <data name="Housing" xml:space="preserve">
+    <value>Qaybta 6b. Hoyga</value>
+  </data>
+  <data name="HousingHomePage" xml:space="preserve">
+    <value>HOYGA</value>
+  </data>
+  <data name="IdenitityNumber" xml:space="preserve">
+    <value>(AP2) Lambarka Aqoonsiga Gaarka ah*</value>
+  </data>
+  <data name="IdenitityNumberPlaceholder" xml:space="preserve">
+    <value>Kale</value>
+  </data>
+  <data name="IdentityType" xml:space="preserve">
+    <value>(1.4)  Unique ID Type *</value>
+  </data>
+  <data name="IdentityTypeRespondent" xml:space="preserve">
+    <value>(1.0)  Unique ID Type *</value>
+  </data>
+  <data name="SupIdentityTypePage" xml:space="preserve">
+    <value>(2.0) Household Head Unique ID Type *</value>
+  </data>
+  <data name="c" xml:space="preserve">
+    <value>(2.0)  Household Head Unique ID Type *</value>
+  </data>
+  <data name="IdentityTypePlaceHolder" xml:space="preserve">
+    <value>Dooro nooca aqoonsiga</value>
+  </data>
+  <data name="IdNumber" xml:space="preserve">
+    <value>Kaarka Aqoonsiga Qaranka / Aqoonsi Kale</value>
+  </data>
+  <data name="IdpCampId" xml:space="preserve">
+    <value>(15.6) Dooro Xerada Barakacayaasha</value>
+  </data>
+  <data name="SupIdpCampId" xml:space="preserve">
+    <value>(15.5) Dooro Xerada Barakacayaasha</value>
+  </data>
+  <data name="IDPYears" xml:space="preserve">
+    <value>(15.1) Immisa sano ka hor ayaa qoyskaaga la barakiciyey? </value>
+  </data>
+  <data name="SupIDPYears" xml:space="preserve">
+    <value>(15.1) Immisa sano ka hor ayaa qoyskaaga la barakiciyey? </value>
+  </data>
+  <data name="IMEIDescription" xml:space="preserve">
+    <value>Lambarka taxanaha ah waa aqoonsiga qalabka smartphone, tablet ama qalab kale. Waxaad ka hubin kartaa lambarka taxanaha qalabkaaga habaynta nidaamka ama adigoo garaacaya #06#</value>
+  </data>
+  <data name="IncomepletedMemberDetails" xml:space="preserve">
+    <value>Faahfaahinta Xubnaha Qoyska ma dhammaystirna. Fadlan dhammeystir dhammaan faahfaahinta xubnaha ka hor intaadan sii wadin.</value>
+  </data>
+  <data name="IncompleteData" xml:space="preserve">
+    <value>Hooy, xogta qoysaska la wadaagay laguma guulaysan in si guul leh loo waafajiyo. Qoysaska la wadaagay waxay ka maqan yihiin xog muhiim ah / aan dhammaystirnayn. Fadlan isku day mar kale.</value>
+  </data>
+  <data name="IncompleteMemberDetails" xml:space="preserve">
+    <value>Waan ka xunnahay, Faahfaahinta Codsadaha Qoyska lama dhammaystirin. Fadlan hubi inaad dhamaystirto faahfaahinta codsadaha ka hor intaadan sii wadin.</value>
+  </data>
+  <data name="InProgress" xml:space="preserve">
+    <value>Weli socota</value>
+  </data>
+  <data name="IsApplicantHead" xml:space="preserve">
+    <value>(1.1) Ma madaxa qoyska ayaa ka jawaabaya?</value>
+  </data>
+  <data name="SupIsApplicantHead" xml:space="preserve">
+    <value>(11.0) Ma madaxa qoyska ayaa ka jawaabaya?</value>
+  </data>
+  <data name="IsApplicantHeadHomePage" xml:space="preserve">
+    <value>(5.0) Ma madaxa qoyska ayaa ka jawaabaya?</value>
+  </data>
+  <data name="IsApplicantHeadPlaceholder" xml:space="preserve">
+    <value>Dooro</value>
+  </data>
+  <data name="IsApplicantHouseholdMember" xml:space="preserve">
+    <value>(1.0)  Ma ka jawaabuhu waa xubin qoyska ka tirsan?*</value>
+  </data>
+  <data name="IsAttendingSchool" xml:space="preserve">
+    <value>(17.0)  Madaxa qoyska, adiga, xubin qoyskan hadda ma dhiganaysaa waxbarasho?*</value>
+  </data>
+  <data name="IsAttendingSchoolHead" xml:space="preserve">
+    <value>(20.0)  Madaxa qoyska, adiga, xubin qoyskan hadda ma dhiganaysaa waxbarasho?*</value>
+  </data>
+  <data name="IsFatherResident" xml:space="preserve">
+    <value>(10.0) Aabo ma deganyahay guriga?*</value>
+  </data>
+  <data name="IsFatherHeadResident" xml:space="preserve">
+    <value>(13.0) Aabo ma deganyahay guriga?*</value>
+  </data>
+  <data name="IsHouseholdReturnee" xml:space="preserve">
+    <value>(15.8) 3-dii sano ee la soo dhaafay, qoyskaagu ma ku soo noqday beeshii asalka ahayd ka dib markii lagu qasbay in ay ku noolaadaan meel kale in ka badan hal sano?*</value>
+  </data>
+  <data name="SupIsHouseholdReturnee" xml:space="preserve">
+    <value>(16.1) 3-dii sano ee la soo dhaafay, qoyskaagu ma ku soo noqday beeshii asalka ahayd ka dib markii lagu qasbay in ay ku noolaadaan meel kale in ka badan hal sano?*</value>
+  </data>
+  <data name="IsHouseholdReturneeHelp" xml:space="preserve">
+    <value>Qoyska waxaa loo tixgeliyaa “soo laabtay” haddii dhowaan (3-dii sano ee ugu dambeeyay) uu ugu soo laabtay bulshada uu asal ahaan ka tirsanaa kadib barakac qasab ah oo muddo ka badan hal sano ah.</value>
+  </data>
+  <data name="IsIdphousehold" xml:space="preserve">
+    <value>(15.0) Miyaa Qoyskaagu yahay qoys barakacayaal ah-IDP*</value>
+  </data>
+  <data name="SupIsIdphousehold" xml:space="preserve">
+    <value>(15.0) Does your household describe itself as an IDP household? *</value>
+  </data>
+  <data name="IsIdphouseholdHelp" xml:space="preserve">
+    <value>Qoyska barakacayaasha gudaha waa qoys lagu qasbay inuu ka tago goobtiisii degaan ee caadiga ahayd sababo la xiriira colaad, rabshado, xadgudubyo xuquuqda aadanaha, musiibo dabiici ah ama bini’aadan (tusaale, abaarta, macluusha, ama ka saarista guryaha).</value>
+  </data>
+  <data name="IsJobSearching" xml:space="preserve">
+    <value>(22.5) Qoyska / Adiga / Xubintan Qoyska katirsan, ma si firfircoon ayuu/ay u raadiyey shaqo ama fursad ganacsi 7-dii maalmood ee la soo dhaafay?*</value>
+  </data>
+  <data name="IsJobSearchingSupervisor" xml:space="preserve">
+    <value>(22.6) Qoyska / Adiga / Xubintan Qoyska katirsan, ma si firfircoon ayuu/ay u raadiyey shaqo ama fursad ganacsi 7-dii maalmood ee la soo dhaafay?*</value>
+  </data>
+  <data name="AvaillableInTwoWeeks" xml:space="preserve">
+    <value>(22.6) [Qoyska / Adiga / Xubintan Qoyska] ma diyaar buu/ay u yahay inuu shaqo bilaabo 2-da toddobaad ee soo socda?*</value>
+  </data>
+  <data name="HeadAvaillableInTwoWeeks" xml:space="preserve">
+    <value>(25.6) [Qoyska / Adiga / Xubintan Qoyska] ma diyaar buu/ay u yahay inuu shaqo bilaabo 2-da toddobaad ee soo socda?*</value>
+  </data>
+  <data name="IsJobSearchingHead" xml:space="preserve">
+    <value>(25.5) Qoyska / Adiga / Xubintan Qoyska katirsan, ma si firfircoon ayuu/ay u raadiyey shaqo ama fursad ganacsi 7-dii maalmood ee la soo dhaafay?*</value>
+  </data>
+  <data name="IsLivingInIDPCamp" xml:space="preserve">
+    <value>(15.5) Miyuu Qoyskaagu kunoolyahay gudaha xero barakacayaal?*</value>
+  </data>
+  <data name="SupIsLivingInIDPCamp" xml:space="preserve">
+    <value>(15.4) Miyuu Qoyskaagu kunoolyahay gudaha xero barakacayaal?*</value>
+  </data>
+  <data name="IsMotherResident" xml:space="preserve">
+    <value>(9.0) Hooyo ma degantahay guriga? *</value>
+  </data>
+  <data name="IsHeadMotherResident" xml:space="preserve">
+    <value>(12.0)  Hooyo ma degantahay guriga?*</value>
+  </data>
+  <data name="IsNomadHousehold" xml:space="preserve">
+    <value>(2.4) Qoyskiinnu ma yahay reer guuraa?</value>
+  </data>
+  <data name="IsNonIDHousehold" xml:space="preserve">
+    <value>Kale</value>
+  </data>
+  <data name="IsNonIdpLivingAroundCamp" xml:space="preserve">
+    <value>(15.7) Qoyskaaga waxuu kudhexnoolyahay bulshada martida loo
+yahay (tusaale ahaan qoyska maahan barakacayaal balse wuxuu kunoolyahay meel ay ku badanyihiin barakacayaasha)?
+Qoyskaaga waxuu kudhexnoolyahay bulshada martida loo
+yahay (tusaale ahaan qoyska maahan barakacayaal balse wuxuu kunoolyahay meel ay ku badan
+yihiinbarakacayaasha)?  </value>
+  </data>
+  <data name="SupIsNonIdpLivingAroundCamp" xml:space="preserve">
+    <value>(16.0) Qoyskaaga waxuu kudhexnoolyahay bulshada martida loo
+yahay (tusaale ahaan qoyska maahan barakacayaal balse wuxuu kunoolyahay meel ay ku badanyihiin barakacayaasha)?
+Qoyskaaga waxuu kudhexnoolyahay bulshada martida loo
+yahay (tusaale ahaan qoyska maahan barakacayaal balse wuxuu kunoolyahay meel ay ku badan
+yihiinbarakacayaasha)?  </value>
+  </data>
+  <data name="IsPregnantLactating" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="IsPregnantMother" xml:space="preserve">
+    <value>(14.0)  Haweenaydu uur ma leedahay?*</value>
+  </data>
+  <data name="IsPregnantMotherHead" xml:space="preserve">
+    <value>(17.0)  Haweenaydu uur ma leedahay?*</value>
+  </data>
+  <data name="IsRefugeeId" xml:space="preserve">
+    <value>(15.13) Qoyskaagu ma yahay qoys aan Soomaali ahayn oo dalkaagii hore uga tagay colaad, rabshado, xadgudubyo ka dhan ah xuquuqul insaanka, masiibo dabiici ah ama dad-samee ah (tusaale, abaaro ama raritaan) oo ku nool Soomaaliya sababtoo ah ma awoodid inaad ku laabato dalkaagi caadiga ah. Qaxootigu ma noqon karaan barokacayaal ama soo noqday</value>
+  </data>
+  <data name="SupIsRefugeeId" xml:space="preserve">
+    <value>(16.7) Qoyskaagu ma yahay qoys aan Soomaali ahayn oo dalkaagii hore uga tagay colaad, rabshado, xadgudubyo ka dhan ah xuquuqul insaanka, masiibo dabiici ah ama dad-samee ah (tusaale, abaaro ama raritaan) oo ku nool Soomaaliya sababtoo ah ma awoodid inaad ku laabato dalkaagi caadiga ah. Qaxootigu ma noqon karaan barokacayaal ama soo noqday</value>
+  </data>
+  <data name="IsRefugeeIdHelp" xml:space="preserve">
+    <value>A refugee household is a non-Somali household who left its country of usual residence due to conflict, violence, human rights violations, natural or man-made disaster (e.g., drought, famine, or evictions) and who now lives in Somalia and is unable to return to its country of usual residence.</value>
+  </data>
+  <data name="IssueExpoeringDataDescription" xml:space="preserve">
+    <value>Waxaa jiray arrin dhoofinta xogta ee qaabka faylka loo baahan yahay. Kaliya xogta la dhoofiyay ayaa la wadaagi doonaa inta u dhaxaysa qalabka. Fadlan isku day mar kale.</value>
+  </data>
+  <data name="KindlyTryAgain" xml:space="preserve">
+    <value>Fadlan isku day mar kale.</value>
+  </data>
+  <data name="LandOwnershipId" xml:space="preserve">
+    <value>(HH45) What is the tenure status of this land (or largest plot)?*</value>
+  </data>
+  <data name="LandUnitofMeasure" xml:space="preserve">
+    <value>(30.3) Waa cutubkee lagu soo sheegay cabbirka dhulka? (door hal keliya)? *</value>
+  </data>
+  <data name="SupLandUnitofMeasure" xml:space="preserve">
+    <value>(35.3) Waa cutubkee lagu soo sheegay cabbirka dhulka? (door hal keliya) ? *</value>
+  </data>
+  <data name="LastDataSync" xml:space="preserve">
+    <value>Xogtii ugu dambeysay ayaa la wadaagay …</value>
+  </data>
+  <data name="LastDataDownload" xml:space="preserve">
+    <value>Xogtii ugu dambeysay ayaa la soo dejiyay …</value>
+  </data>
+  <data name="LastName" xml:space="preserve">
+    <value>(8.0) Magaca Saddexaad ee Qofka *</value>
+  </data>
+  <data name="SupLastName" xml:space="preserve">
+    <value>(8.0) Magaca Saddexaad ee Qofka *</value>
+  </data>
+  <data name="LastNameHomePage" xml:space="preserve">
+    <value>(3.0) Magaca Saddexaad ee Qofka *</value>
+  </data>
+  <data name="RespondentLastName" xml:space="preserve">
+    <value>(4.0) Magaca Saddexaad ee Qofka *</value>
+  </data>
+  <data name="Learnmore" xml:space="preserve">
+    <value>Wax dheeri ah ka baro</value>
+  </data>
+  <data name="LightingSource" xml:space="preserve">
+    <value>(22.0) Halkee ayay reerka guriga ka helaan tamarta dabka?
+[Hal jawaabwaa in la doortaa]*</value>
+  </data>
+  <data name="SupLightingSource" xml:space="preserve">
+    <value>(23.0) Halkee ayay reerka guriga ka helaan tamarta dabka?
+[Hal jawaabwaa in la doortaa]*</value>
+  </data>
+  <data name="LightingSourceOther" xml:space="preserve">
+    <value>(22.1) Ku kale ee nal ay qoyska ka iticmaalan sheeg *</value>
+  </data>
+  <data name="SupLightingSourceOther" xml:space="preserve">
+    <value>(23.1) Ku kale ee nal ay qoyska ka iticmaalan sheeg *</value>
+  </data>
+  <data name="List" xml:space="preserve">
+    <value>Liis</value>
+  </data>
+  <data name="LivingArrangment" xml:space="preserve">
+    <value>(29.0)  Qoyska ma u guuraa meel kale sababo la xiriira xoolaha ugu yaraan lix bilood sannadkii (tusaale, raadsiga daaq, ilo biyo ama suuq-geynta xoolaha)?</value>
+  </data>
+  <data name="SupLivingArrangment" xml:space="preserve">
+    <value>(33.0)  Qoyska ma u guuraa meel kale sababo la xiriira xoolaha ugu yaraan lix bilood sannadkii (tusaale, raadsiga daaq, ilo biyo ama suuq-geynta xoolaha)?</value>
+  </data>
+  <data name="LocationPermission" xml:space="preserve">
+    <value>Oggolaanshaha goobta ayaa loo baahan yahay</value>
+  </data>
+  <data name="LocationPermissionDescription" xml:space="preserve">
+    <value>Barnaamijku wuxuu u baahan yahay oggolaanshaha goobta. Fadlan shid Location.</value>
+  </data>
+  <data name="LoggedIn" xml:space="preserve">
+    <value>Waxaad ku soo gashay magaca …</value>
+  </data>
+  <data name="LoginButtonName" xml:space="preserve">
+    <value>Soo gal</value>
+  </data>
+  <data name="LoginIdName" xml:space="preserve">
+    <value>Gali magaca isticmaalaha</value>
+  </data>
+  <data name="LoginPinName" xml:space="preserve">
+    <value>Geli Koodhka PIN-ka</value>
+  </data>
+  <data name="LoginTitle" xml:space="preserve">
+    <value>Soo gal USR-MIS</value>
+  </data>
+  <data name="LoginUserNamePlaceholder" xml:space="preserve">
+    <value>Magaca isticmaalaha</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Ka bax (Logout)</value>
+  </data>
+  <data name="LogoutInstructions" xml:space="preserve">
+    <value>Si aad mar kale u soo gasho, waxaa lagaa rabaa inaad bixiso Aqoonsiga Tiriyaha/Kormeeraha iyo PIN. Ka hor intaadan ka bixin, waa inaad soo gelisaa dhammaan xogta lagu qabtay barnaamijka.</value>
+  </data>
+  <data name="LogoutNow" xml:space="preserve">
+    <value>Ka bax hadda!</value>
+  </data>
+  <data name="LogoutofUSR" xml:space="preserve">
+    <value>Ka bax USR</value>
+  </data>
+  <data name="MainApplicantConsentNote" xml:space="preserve">
+    <value>(1.0) Madaxa qoyska / adiga / xubin qoyska ka tirsan ma ogol yahay in laga qaado faraha?*</value>
+  </data>
+  <data name="HouseholdMemberConsentNoteFingerPrint" xml:space="preserve">
+    <value>(25.0) Madaxa qoyska, adiga, xubin qoyskan] ma ogolahay in faraha laga qaado?*</value>
+  </data>
+  <data name="SupMemberConsentNoteFingerPrint" xml:space="preserve">
+    <value>(1.0) Does [the Household Head, you, this Household Member] consent to the capture of fingerprints?*</value>
+  </data>
+  <data name="HeadConsentNoteFingerPrints" xml:space="preserve">
+    <value>(31.0) Does [the Household Head, you, this Household Member] consent to the capture of fingerprints?*</value>
+  </data>
+  <data name="HeadConsentNoteFacial" xml:space="preserve">
+    <value>(30.0) Madaxa Qoyska, adiga, Xubintan Qoyska] ma ogolaatay in la qabto sawir gacmeed?*</value>
+  </data>
+  <data name="SupConsentNoteFacial" xml:space="preserve">
+    <value>(1.1) Does [the Household Head, you, this Household Member] consent to the capture of a biometric photograph?*</value>
+  </data>
+  <data name="HouseholdMemberConsentNoteFacial" xml:space="preserve">
+    <value>(24.0) Madaxa Qoyska, adiga, Xubintan Qoyska] ma ogolaatay in la qabto sawir gacmeed?*</value>
+  </data>
+  <data name="MainApplicantConsentReasons" xml:space="preserve">
+    <value>(1.2) Sababta aadan u ogolaan bixinta xogta biometric?*</value>
+  </data>
+  <data name="MemberConsentReasons" xml:space="preserve">
+    <value>(26.0) Sababaha aan loo oggolaan in la bixiyo xog-gacmeedka?*</value>
+  </data>
+  <data name="HeadConsentReasons" xml:space="preserve">
+    <value>(32.0) Reasons for not consenting to provide biometric data?*</value>
+  </data>
+  <data name="SupMainApplicantConsentReasons" xml:space="preserve">
+    <value>(1.1) Sababta aadan u ogolaan bixinta xogta biometric?*</value>
+  </data>
+  <data name="HeadConsentReasonsOther" xml:space="preserve">
+    <value>(32.1) Haddii kale, sharax?*</value>
+  </data>
+  <data name="SupMainApplicantConsentReasonsOther" xml:space="preserve">
+    <value>(1.2) Haddii kale, sharax?*</value>
+  </data>
+  <data name="MainIncomeSource" xml:space="preserve">
+    <value>(28.0) Waa maxay ilaha ugu weyn ee dakhliga qoyska ka soo gala walxaha lagu xushay HH38 (door hal keliya) ?</value>
+  </data>
+  <data name="MainDayToDayPhoneNumber" xml:space="preserve">
+    <value>(27.3) Waa kee nambarka taleefanka ee inta badan loo isticmaalo iibsiyada/wareejimahaas?</value>
+  </data>
+  <data name="MainDayToDayPhoneNumberSupervisor" xml:space="preserve">
+    <value>(30.3) Waa kee nambarka taleefanka ee inta badan loo isticmaalo iibsiyada/wareejimahaas?</value>
+  </data>
+  <data name="DayToDayPhoneNumberPurchases" xml:space="preserve">
+    <value>(27.2) Ma jiraa xubin ka mid ah qoyskaaga oo isticmaala lacagta mobilka (Mobile Money) si uu ugu bixiyo iibsiyada maalinlaha ah?</value>
+  </data>
+  <data name="DayToDayPhoneNumberPurchasesSupervisor" xml:space="preserve">
+    <value>(30.3) Ma jiraa xubin ka mid ah qoyskaaga oo isticmaala lacagta mobilka (Mobile Money) si uu ugu bixiyo iibsiyada maalinlaha ah?</value>
+  </data>
+  <data name="HumaniterianAidPhoneNumber" xml:space="preserve">
+    <value>(27.1) Waa kee nambarka taleefanka ee loo adeegsaday in lagu helo lacagaha dhijitaalka ah?</value>
+  </data>
+  <data name="HumaniterianAid" xml:space="preserve">
+    <value>(27.0) Ma qoyskaaga ayaa ku helay gargaar bini’aadanimo ama lacagta kaalmooyinka bulshada (public safety net/social assistance) iyada oo loo marayo lacagaha mobilka lagu diro?</value>
+  </data>
+  <data name="HumaniterianAidSupervisor" xml:space="preserve">
+    <value>(30.2) Ma qoyskaaga ayaa ku helay gargaar bini’aadanimo ama lacagta kaalmooyinka bulshada (public safety net/social assistance) iyada oo loo marayo lacagaha mobilka lagu diro?</value>
+  </data>
+  <data name="SupMainIncomeSource" xml:space="preserve">
+    <value>(32.0) Waa maxay ilaha ugu weyn ee dakhliga qoyska ka soo gala walxaha lagu xushay HH38 (door hal keliya) ?</value>
+  </data>
+  <data name="MaritalStatus" xml:space="preserve">
+    <value>(13.0) Xaaladdaguurka *</value>
+  </data>
+  <data name="MaritalStatusHead" xml:space="preserve">
+    <value>(16.0) Xaaladdaguurka *</value>
+  </data>
+  <data name="MaritalStatusId" xml:space="preserve">
+    <value>Xaaladdaguurka</value>
+  </data>
+  <data name="MarkedAwaitingReview" xml:space="preserve">
+    <value>Qoyska waxaa lagu calaamadeeyay “Sugaya Dib-u-eegis.” Tani waxay u baahan doontaa ogolaanshaha Kormeeraha mar kale.</value>
+  </data>
+  <data name="MarkedReadyToSync" xml:space="preserve">
+    <value>Qoyska waxaa lagu calaamadin doonaa “Dhameystiran” oo diyaar u ah Isku-dubbarid (Sync).</value>
+  </data>
+  <data name="MasterRecords" xml:space="preserve">
+    <value>Waan ka xunnahay, xogtii Master-ka ee USR APP lama soo dejin.</value>
+  </data>
+  <data name="MemberCanRead" xml:space="preserve">
+    <value>(15.0)  Madaxa qoysku / adiga / xubinta qoyska wax ma ku akhriyi kartaa luqad kasta?*</value>
+  </data>
+  <data name="MemberCanReadHead" xml:space="preserve">
+    <value>(18.0)  Madaxa qoysku / adiga / xubinta qoyska wax ma ku akhriyi kartaa luqad kasta?*</value>
+  </data>
+  <data name="MemberCanWrite" xml:space="preserve">
+    <value>(16.0) Madaxa qoysku / adiga / xubinta qoyska wax ma ku qori kartaa luqad kasta?*</value>
+  </data>
+  <data name="MemberCanWriteHead" xml:space="preserve">
+    <value>(19.0) Madaxa qoysku / adiga / xubinta qoyska wax ma ku qori kartaa luqad kasta?*</value>
+  </data>
+  <data name="MemberDetailsDeleted" xml:space="preserve">
+    <value>Faahfaahinta xubnaha si guul leh ayaa la tirtiray.</value>
+  </data>
+  <data name="MemberFirstName" xml:space="preserve">
+    <value>Magaca Koowaad ee Xubinta</value>
+  </data>
+  <data name="MemberFullName" xml:space="preserve">
+    <value>HM(1b) Magaca Buuxa ee Xubinta</value>
+  </data>
+  <data name="MemberGender" xml:space="preserve">
+    <value>(11.0) Jinsiga xubinka*</value>
+  </data>
+  <data name="MemberHeadGender" xml:space="preserve">
+    <value>(14.0) Jinsiga xubinka*</value>
+  </data>
+  <data name="MemberIdentityNumber" xml:space="preserve">
+    <value>(HM07) Unique ID Number</value>
+  </data>
+  <data name="MemberLastName1" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="MemberMotherFirstName" xml:space="preserve">
+    <value>(9.1) Magaca Koowaad ee Hooyada *</value>
+  </data>
+  <data name="MemberHeadMotherFirstName" xml:space="preserve">
+    <value>(12.1) Magaca Koowaad ee Hooyada *</value>
+  </data>
+  <data name="MemberMotherFourthName" xml:space="preserve">
+    <value>(9.4) Magaca Afraad ee Hooyada *</value>
+  </data>
+  <data name="MemberHeadMotherFourthName" xml:space="preserve">
+    <value>(12.4) Magaca Afraad ee Hooyada *</value>
+  </data>
+  <data name="MemberMotherLastName" xml:space="preserve">
+    <value>(9.3) Magaca Saddexaad ee Hooyada *</value>
+  </data>
+  <data name="MemberHeadMotherLastName" xml:space="preserve">
+    <value>(12.3) Magaca Saddexaad ee Hooyada *</value>
+  </data>
+  <data name="MemberMotherMiddleName" xml:space="preserve">
+    <value>(9.2) Magaca Labaad ee Hooyada *</value>
+  </data>
+  <data name="MemberHeadMotherMiddleName" xml:space="preserve">
+    <value>(12.2) Magaca Labaad ee Hooyada*</value>
+  </data>
+  <data name="MemberNominatedAsAlternateHead" xml:space="preserve">
+    <value>(8.0) Xubin kani miyaa loo magacaabay inuu noqdo madaxa kale oo qoyska ka tirsan?*</value>
+  </data>
+  <data name="DeclinedRespondentName" xml:space="preserve">
+    <value>(9.0) Ma xubintan ayaa loo magacaabay madax qoyska beddelkiisa?*</value>
+  </data>
+  <data name="RoasterMemberNominatedAsAlternateHead" xml:space="preserve">
+    <value>(6.0) Xubin kani miyaa loo magacaabay inuu noqdo madaxa kale oo qoyska ka tirsan?*</value>
+  </data>
+  <data name="MemberOtherRelationship" xml:space="preserve">
+    <value>(8.1) Xiriir kale, faahfaahi</value>
+  </data>
+  <data name="RoasterMemberOtherRelationship" xml:space="preserve">
+    <value>(5.1) Xiriir kale, faahfaahi</value>
+  </data>
+  <data name="MemberRegistration" xml:space="preserve">
+    <value>Diiwaangelinta Xubnaha Qoyska</value>
+  </data>
+  <data name="MemberRelationship" xml:space="preserve">
+    <value>(8.0)  Member Relationship to the head of the household*</value>
+  </data>
+  <data name="RosterMemberRelationship" xml:space="preserve">
+    <value>(5.0)  Xiriirka Xubinta </value>
+  </data>
+  <data name="MembersCountAlert" xml:space="preserve">
+    <value>{membersCount} xubnaha qoyska ee la buuxiyay ma la mid aha {Household.NumberOfHouseholdMembers} xubnaha lagu sheegay Diiwaangelinta Qoyska.</value>
+  </data>
+  <data name="MemberSerialNumber" xml:space="preserve">
+    <value>(HM01) Nambarka taxanaha xubinta</value>
+  </data>
+  <data name="MemberTypeofIdenitification" xml:space="preserve">
+    <value>(2.0) Nooca Aqoonsiga Gaarka ah ee [Madaxda Qoyska, adiga, ama Xubinkan Qoyska]</value>
+  </data>
+  <data name="MiddleName" xml:space="preserve">
+    <value>(7.0) Magaca Labaad ee Qofka *</value>
+  </data>
+  <data name="SupMiddleName" xml:space="preserve">
+    <value>(7.0) Household Head's Second Name *</value>
+  </data>
+  <data name="MiddleNameHomePage" xml:space="preserve">
+    <value>(2.0) Magaca Labaad ee Qofka *</value>
+  </data>
+  <data name="RespondentMiddleName" xml:space="preserve">
+    <value>(3.0) Magaca Dhexe ee Jawaabaha*</value>
+  </data>
+  <data name="MissingBluetoothFolder" xml:space="preserve">
+    <value>Missing Bluetooth In Bound Folder</value>
+  </data>
+  <data name="MissingBluetoothFolderDescription" xml:space="preserve">
+    <value>Uh Oh, The Bluetooth In Bound Folder with the shared Household Data coult not be found. Kindly Try again later</value>
+  </data>
+  <data name="MissingDevice" xml:space="preserve">
+    <value>The Device Details could not be found. Kindly Ensure that you have been assigned to a Registered Device</value>
+  </data>
+  <data name="MissingEnumeratorDevice" xml:space="preserve">
+    <value>Missing Enumerator Device Details</value>
+  </data>
+  <data name="MissingEnumeratorDeviceDescription" xml:space="preserve">
+    <value>Faahfaahinta aaladda tiriyaha lama helin. Fadlan isku duwi dhammaan faahfaahinta/aaladaha tiriyeyaasha ka hor intaadan xogta wadaagin.</value>
+  </data>
+  <data name="MissingFile" xml:space="preserve">
+    <value>Missing File With Household Data</value>
+  </data>
+  <data name="MissingFileDescription" xml:space="preserve">
+    <value>Uh Oh, It looks like you don't have the required file format with Data.Kindly ensure that you have received the Data shared by the Enumerator. Kindly Try again Later</value>
+  </data>
+  <data name="MissingRegistrationCentre" xml:space="preserve">
+    <value>Sorry, The assigned registration point could not be found on the list of active registration points.Kindly try again or contact your supervisor</value>
+  </data>
+  <data name="MissingRegistrationPeriod" xml:space="preserve">
+    <value>The Registration Centre Assigned does not have an active registration Period. Kindly ensure that the Registration Centre Assigned has an active registration period and try again.</value>
+  </data>
+  <data name="MissingSupervisor" xml:space="preserve">
+    <value>Kumaadan loo qoondeyn Kormeeraha. Fadlan hubi in laguu qoondeeyay Kormeeraha.</value>
+  </data>
+  <data name="MissingSupervisorDetails" xml:space="preserve">
+    <value>Faahfaahinta Kormeeraha waa maqantahay</value>
+  </data>
+  <data name="MissingSupervisorDetailsDescription" xml:space="preserve">
+    <value>Kumaadan loo qoondeyn Kormeeraha. Fadlan hubi in laguu qoondeeyay Kormeeraha.</value>
+  </data>
+  <data name="MobileNumber" xml:space="preserve">
+    <value>Nambarka telefoonka gacanta...</value>
+  </data>
+  <data name="MobilePhoneEmptyDescription" xml:space="preserve">
+    <value>Gali "0000000000" haddii aadan haysan</value>
+  </data>
+  <data name="MobilePhoneNo" xml:space="preserve">
+    <value>Nambarka Telefoonka Gacanta:</value>
+  </data>
+  <data name="MoLSA" xml:space="preserve">
+    <value>Wasaaradda Shaqada iyo Arrimaha Bulshada (MoLSA)</value>
+  </data>
+  <data name="MonthMainActivity" xml:space="preserve">
+    <value>(22.1)  Shaqadan ugu muhiimsan, kee ka mid ah noocyada soo socda ee shaqo ee uu qabtay [Madaxa qoyska, adiga, xubin qoyskan]? (Dooro hal kaliya)</value>
+  </data>
+  <data name="MonthMainActivitySupervisor" xml:space="preserve">
+    <value>(22.2)  Shaqadan ugu muhiimsan, kee ka mid ah noocyada soo socda ee shaqo ee uu qabtay [Madaxa qoyska, adiga, xubin qoyskan]? (Dooro hal kaliya)</value>
+  </data>
+  <data name="MonthMainActivityHead" xml:space="preserve">
+    <value>(25.1)  Shaqadan ugu muhiimsan, kee ka mid ah noocyada soo socda ee shaqo ee uu qabtay [Madaxa qoyska, adiga, xubin qoyskan]? (Dooro hal kaliya)</value>
+  </data>
+  <data name="MonthofBirth" xml:space="preserve">
+    <value>(12.3) Bisha dhalashada *</value>
+  </data>
+  <data name="MonthofBirthHead" xml:space="preserve">
+    <value>(15.4) Bisha dhalashada *</value>
+  </data>
+  <data name="MonthsRequired" xml:space="preserve">
+    <value>Tirada bilaha loo baahan yahay kama badnaan karto 12 bilood sanadkii.</value>
+  </data>
+  <data name="MonthsWorked" xml:space="preserve">
+    <value>(4.6) KUWA SHAQEEYAY 12-KII BILOOD EE LA SOO DHAAFAY: Immisa bilood ayaad shaqeysay?*</value>
+  </data>
+  <data name="MotherFirstName" xml:space="preserve">
+    <value>(1.9)  Magaca Koowaad ee Hooyada*</value>
+  </data>
+  <data name="MotherFourthName" xml:space="preserve">
+    <value>(1.12) Magaca Afraad ee Hooyada *</value>
+  </data>
+  <data name="MotherLastName" xml:space="preserve">
+    <value>(1.11)  Magaca Saddexaad ee Hooyada *</value>
+  </data>
+  <data name="MotherMiddleName" xml:space="preserve">
+    <value>(1.10) Magaca Labaad ee Hooyada *</value>
+  </data>
+  <data name="MotherSerialNumber" xml:space="preserve">
+    <value>(10.1) Haddii hooyadu degan tahay qoyska, ka dooro magaceeda liiska xubnaha</value>
+  </data>
+  <data name="MustApproveRecords" xml:space="preserve">
+    <value>Please confirm that the household data captured by the Enumerator is correct</value>
+  </data>
+  <data name="MustRejectRecords" xml:space="preserve">
+    <value>Kormeeruhu waa inuu diidaa faahfaahinta qoyska ee la qabtay.</value>
+  </data>
+  <data name="MyProfile" xml:space="preserve">
+    <value>Xogtayda (My Profile)</value>
+  </data>
+  <data name="MyRegistration" xml:space="preserve">
+    <value>My Registration</value>
+  </data>
+  <data name="MyRegistrations" xml:space="preserve">
+    <value>Diiwaangelintayda</value>
+  </data>
+  <data name="MyTeamMembers" xml:space="preserve">
+    <value>Xubnaha Kooxdayda</value>
+  </data>
+  <data name="NameofDevice" xml:space="preserve">
+    <value>Magaca Qalabka</value>
+  </data>
+  <data name="NationalIdNumber" xml:space="preserve">
+    <value>(1.5) Nambarka qoonsi Qarameedka  *</value>
+  </data>
+  <data name="NationalIdNumberRespondent" xml:space="preserve">
+    <value>(1.1) Nambarka qoonsi Qarameedka  *</value>
+  </data>
+  <data name="MemberNationalIdNumber" xml:space="preserve">
+    <value>(2.1) Nambarka qoonsi Qarameedka *</value>
+  </data>
+  <data name="New" xml:space="preserve">
+    <value>+ Diiwaangelin Cusub</value>
+  </data>
+  <data name="NewMember" xml:space="preserve">
+    <value>+ Xubin cusub</value>
+  </data>
+  <data name="NewPin" xml:space="preserve">
+    <value>Gali PIN cusub</value>
+  </data>
+  <data name="NoApprovedRegistrationUploaded" xml:space="preserve">
+    <value>Xog diiwaangelin qoys oo la oggolaaday looma dirin server-ka.</value>
+  </data>
+  <data name="NoAvaillableData" xml:space="preserve">
+    <value>Ma jiro Xog diyaar u ah Dib-u-eegista Kormeeraha.</value>
+  </data>
+  <data name="NoAvaillableDataDescription" xml:space="preserve">
+    <value>Ma jiraan diiwaanno qoys oo diyaar u ah Dib-u-eegista Kormeeraha. Fadlan hubi inaad hore u Diiwaangelisay qoysaska ka hor intaadan la wadaagin Kormeeraha.</value>
+  </data>
+  <data name="NoDatatoShare" xml:space="preserve">
+    <value>Ma jiraan Diiwaanno Qoys oo la wadaago.</value>
+  </data>
+  <data name="NoDataUploaded" xml:space="preserve">
+    <value>Xog lama soo dirin!</value>
+  </data>
+  <data name="NonAgricultureLandUnitofMeasure" xml:space="preserve">
+    <value>(4.7)  Waa cutubkee lagu soo sheegay cabbirka dhulka? (door hal keliya)*</value>
+  </data>
+  <data name="NotConsentingReasons" xml:space="preserve">
+    <value>(1.1) Reasons for not consenting to provide biometric data ?*</value>
+  </data>
+  <data name="Notes" xml:space="preserve">
+    <value>Xusuus-qor*</value>
+  </data>
+  <data name="NoVerificationVisitsDataUploaded" xml:space="preserve">
+    <value>Xogta Booqashooyinka Xaqiijinta lama soo dirin!</value>
+  </data>
+  <data name="NoVerificationVisitsDataUploadedAlert" xml:space="preserve">
+    <value>Xogta Booqashooyinka Xaqiijinta Qoyska lama soo dirin server-ka.</value>
+  </data>
+  <data name="NumberofChildrenDied" xml:space="preserve">
+    <value>(10.1) Hadday haa tahay, imisa carruur ah oo da'doodu ka yar tahay 5 jir ayaa dhintay labadii sano ee la soo dhaafay, oo ay ku jiraan carruur dhintay markii ay dhasheen?</value>
+  </data>
+  <data name="SupNumberofChildrenDied" xml:space="preserve">
+    <value>(11.1) Hadday haa tahay, imisa carruur ah oo da'doodu ka yar tahay 5 jir ayaa dhintay labadii sano ee la soo dhaafay, oo ay ku jiraan carruur dhintay markii ay dhasheen?</value>
+  </data>
+  <data name="NumberofHouseholdMembers" xml:space="preserve">
+    <value>(9.0) Imisa xubnood ayaa ku jira qoyska?*</value>
+  </data>
+  <data name="SupNumberofHouseholdMembers" xml:space="preserve">
+    <value>(10.0) Imisa xubnood ayaa ku jira qoyska?*</value>
+  </data>
+  <data name="NumberofHouseholdMembersHomePage" xml:space="preserve">
+    <value>(12.0) Imisa xubnood ayaa ku jira qoyska?*</value>
+  </data>
+  <data name="NumberofHouseholdMembersHelp" xml:space="preserve">
+    <value>Household members must have been part of the household for 6 months or more out of the year (Integer Datatype) Max number 25</value>
+  </data>
+  <data name="NumberofRooms" xml:space="preserve">
+    <value>(25.0) Gurigaaga meeqa qol ayuu ka koobanyahay ?*</value>
+  </data>
+  <data name="SupNumberofRooms" xml:space="preserve">
+    <value>(29.0) Gurigaaga meeqa qol ayuu ka koobanyahay ?*</value>
+  </data>
+  <data name="NumberofWomenWhoDied" xml:space="preserve">
+    <value>(11.1 Hadday haa tahay, imisa dumar ah ayaa ku dhintay xilliga dhalmada?</value>
+  </data>
+  <data name="SupNumberofWomenWhoDied" xml:space="preserve">
+    <value>(12.1 Hadday haa tahay, imisa dumar ah ayaa ku dhintay xilliga dhalmada?</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>Waxaad hadda tahay Offline</value>
+  </data>
+  <data name="OfflineHeader" xml:space="preserve">
+    <value>Ka Baxsan Khadka</value>
+  </data>
+  <data name="OfflineText" xml:space="preserve">
+    <value>Waxay u muuqataa inaad offline tahay. \n Fadlan hubi isku xirkaaga internet-ka oo isku day mar kale.</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="OldPin" xml:space="preserve">
+    <value>Gali PIN hore</value>
+  </data>
+  <data name="OneHouseholdHeadAlert" xml:space="preserve">
+    <value>Hal madax qoys oo kaliya ayaa loo oggol yahay qoys kasta. Hubi inaad hal xubin qoys oo kaliya u calaamadiso Madaxa Qoyska.</value>
+  </data>
+  <data name="OperationDeclined" xml:space="preserve">
+    <value>Hawlgalka waa la diiday!</value>
+  </data>
+  <data name="OperationSuccessful" xml:space="preserve">
+    <value>Hawlgalka waa lagu guuleystay!</value>
+  </data>
+  <data name="OperationSuccessfull" xml:space="preserve">
+    <value>Hawlgalka waa lagu guuleystay!</value>
+  </data>
+  <data name="OrderHouseholdMembers" xml:space="preserve">
+    <value>Fadlan buuxi faahfaahinta xubnaha qoyska laga bilaabo xubinta ugu weyn ee deggan qoyska.</value>
+  </data>
+  <data name="OriginDistrictId" xml:space="preserve">
+    <value>(15.4) Haddii ay haatahay, degmadee ayaad kunoolayd ka
+hor intaaanad sooguurin?</value>
+  </data>
+  <data name="SupOriginDistrictId" xml:space="preserve">
+    <value>(15.3) Haddii ay haatahay, degmadee ayaad kunoolayd ka
+hor intaaanad sooguurin?</value>
+  </data>
+  <data name="SupOriginStateId" xml:space="preserve">
+    <value>(15.2)  Haddii ay haatahay, gobolkee ayaad kunoolayd ka
+hor intaaanad soo guurin?</value>
+  </data>
+  <data name="OtherCOnsentReasons" xml:space="preserve">
+    <value>(1.2) Haddii kale, faahfaahi*</value>
+  </data>
+  <data name="OtherFloor" xml:space="preserve">
+    <value>(27.1) Nooca kale SAGXADDA gudaha qolalka, sheeg *</value>
+  </data>
+  <data name="SupOtherFloor" xml:space="preserve">
+    <value>(27.1) Nooca kale SAGXADDA gudaha qolalka, sheeg *</value>
+  </data>
+  <data name="OtherIdentityType" xml:space="preserve">
+    <value>(HM07e) Nooca Aqoonsi ee kale</value>
+  </data>
+  <data name="OtherIncomeSource" xml:space="preserve">
+    <value>(26.1) Dakhliga kale ee soo gala qoyska</value>
+  </data>
+  <data name="SupOtherIncomeSource" xml:space="preserve">
+    <value>(30.1) Dakhliga kale ee soo gala qoyska</value>
+  </data>
+  <data name="OtherMainSourceOfCookingEnergy" xml:space="preserve">
+    <value>(23.1) Tamarta kale ee cunada lagu karsado rerkaga sheeg *</value>
+  </data>
+  <data name="SupOtherMainSourceOfCookingEnergy" xml:space="preserve">
+    <value>(24.1) Tamarta kale ee cunada lagu karsado rerkaga sheeg *</value>
+  </data>
+  <data name="OtherMainSourceOfElectricity" xml:space="preserve">
+    <value>(21.1) Ku kale ee nal ay reerka iticmaalan sheeg *</value>
+  </data>
+  <data name="SupOtherMainSourceOfElectricity" xml:space="preserve">
+    <value>(22.1) Ku kale ee nal ay reerka iticmaalan sheeg *</value>
+  </data>
+  <data name="OtherMainSourceOfWater" xml:space="preserve">
+    <value>(18.1) Kuwa kale ee biyaha la cabo laga helo sheeg?*</value>
+  </data>
+  <data name="SupOtherMainSourceOfWater" xml:space="preserve">
+    <value>(19.1) Kuwa kale ee biyaha la cabo laga helo sheeg?*</value>
+  </data>
+  <data name="OtherNames" xml:space="preserve">
+    <value>(9.0) Magaca Afraad ee Qofka*</value>
+  </data>
+  <data name="SupOtherNames" xml:space="preserve">
+    <value>(9.0) Magaca Afraad ee Qofka*</value>
+  </data>
+  <data name="RespondentsOtherNames" xml:space="preserve">
+    <value>(5.0) Magaca Afraad ee Hooyada *</value>
+  </data>
+  <data name="RespondentsOtherNamesHomePage" xml:space="preserve">
+    <value>(10.0) Magaca Afraad ee Hooyada *</value>
+  </data>
+  <data name="OtherNamesHomePage" xml:space="preserve">
+    <value>(4.0) Magaca Afraad ee Hooyada *</value>
+  </data>
+  <data name="OtherPhoneNumber" xml:space="preserve">
+    <value>(9.1) Yaa iska leh nambarka kale ee telefoonka?</value>
+  </data>
+  <data name="OtherPhoneNumberRespondent" xml:space="preserve">
+    <value>(8.1) Yaa iska leh nambarka kale ee telefoonka?</value>
+  </data>
+  <data name="OtherPhoneNumberHousehold" xml:space="preserve">
+    <value>(8.2) Yaa leh lambarka kale?*  </value>
+  </data>
+  <data name="SupOtherPhoneNumber" xml:space="preserve">
+    <value>(14.1) Yaa iska leh nambarka kale ee telefoonka?</value>
+  </data>
+  <data name="HouseholdAlternatePhoneNumber" xml:space="preserve">
+    <value>(8.0) Ma jiraa lambarka telefoonka kale ee laga heli karo qoyska? </value>
+  </data>
+  <data name="OtherRefugeeCountry" xml:space="preserve">
+    <value>(15.15) Waddanka kale oo asalkaaga ah</value>
+  </data>
+  <data name="SupOtherRefugeeCountry" xml:space="preserve">
+    <value>(16.9) Waddanka kale oo asalkaaga ah</value>
+  </data>
+  <data name="OtherRelationship" xml:space="preserve">
+    <value>(6.1)  Describe other Relationship of the applicant to the Household  *</value>
+  </data>
+  <data name="SupOtherRelationship" xml:space="preserve">
+    <value>(10.2)  Describe other Relationship of the applicant to the Household  *</value>
+  </data>
+  <data name="OtherReturneeCountry" xml:space="preserve">
+    <value>(15.12) Sheeg wadan kale ee uu qoyska ka soo laabanayo</value>
+  </data>
+  <data name="SupOtherReturneeCountry" xml:space="preserve">
+    <value>(16.6) Sheeg wadan kale ee uu qoyska ka soo laabanayo</value>
+  </data>
+  <data name="OtherRoof" xml:space="preserve">
+    <value>(26.1) Nooca kale ee saqafka, sheeg *</value>
+  </data>
+  <data name="SupOtherRoof" xml:space="preserve">
+    <value>(26.1) Nooca kale ee saqafka, sheeg *</value>
+  </data>
+  <data name="OtherTenureStatus" xml:space="preserve">
+    <value>Kale, faahfaahi*</value>
+  </data>
+  <data name="OtherToiletFacility" xml:space="preserve">
+    <value>(24.1) Nooc kale oo musqusha sheeg ?*</value>
+  </data>
+  <data name="SupOtherToiletFacility" xml:space="preserve">
+    <value>(25.1) Nooc kale oo musqusha sheeg ?*</value>
+  </data>
+  <data name="OtherTypeOfHouse" xml:space="preserve">
+    <value>(16.1) Guri nooc kale, sheeg *</value>
+  </data>
+  <data name="SupOtherTypeOfHouse" xml:space="preserve">
+    <value>(17.1) Guri nooc kale, sheeg *</value>
+  </data>
+  <data name="OtherTypeOfSector" xml:space="preserve">
+    <value>(22.2.1) Fadlan faahfaahi adeegyada kale ee la bixiyo*</value>
+  </data>
+  <data name="OtherTypeStatusOfLand" xml:space="preserve">
+    <value>(HH46) Other tenure status for land</value>
+  </data>
+  <data name="OtherUniqueType" xml:space="preserve">
+    <value>(AP1a) Other Unique ID Type </value>
+  </data>
+  <data name="SupOtherWalls" xml:space="preserve">
+    <value>(28.1) Nooc kale oo derbi ah *</value>
+  </data>
+  <data name="OtherWalls" xml:space="preserve">
+    <value>(28.1) Nooc kale oo derbi ah *</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>Page</value>
+  </data>
+  <data name="PairedDevicedescription" xml:space="preserve">
+    <value>Paired Device Information</value>
+  </data>
+  <data name="PairedDevices" xml:space="preserve">
+    <value>Paired Devices</value>
+  </data>
+  <data name="PairedInformation" xml:space="preserve">
+    <value>Paired Device Information</value>
+  </data>
+  <data name="Parentsvalidations" xml:space="preserve">
+    <value>Waan ka xunnahay, ma haysan kartid wax ka badan laba waalid (Aabbe ama Hooyo). Fadlan hubi xiriirka xubnaha.</value>
+  </data>
+  <data name="PassportNumber" xml:space="preserve">
+    <value>(1.1)  Baasaboor namabr *</value>
+  </data>
+  <data name="RespondentPassportNumber" xml:space="preserve">
+    <value>(1.1)  Baasaboor namabr  *</value>
+  </data>
+  <data name="MemberPassportNumber" xml:space="preserve">
+    <value>(2.2) Baasaboor namabr *</value>
+  </data>
+  <data name="PasswordRecoveryInstructions" xml:space="preserve">
+    <value>Tilmaamaha Soo Celinta Erayga Sirta (Password Recovery)</value>
+  </data>
+  <data name="PendingReviewList" xml:space="preserve">
+    <value>Liiska Dib-u-eegista Sugaya</value>
+  </data>
+  <data name="PendingReviews" xml:space="preserve">
+    <value>Dib-u-eegisyo Sugaya</value>
+  </data>
+  <data name="PendingVerificationVisits" xml:space="preserve">
+    <value>Booqashooyinka Xaqiijinta Qoysaska</value>
+  </data>
+  <data name="PhoneNumberOwnership" xml:space="preserve">
+    <value>(8.0) Yaa iska leh nambarka ugu weyn ee telefoonka?*</value>
+  </data>
+  <data name="PhoneNumberOwnershipRespondent" xml:space="preserve">
+    <value>(7.0) Yaa iska leh nambarka ugu weyn ee telefoonka?*</value>
+  </data>
+  <data name="HouseholdPhoneNumberOwnership" xml:space="preserve">
+    <value>(7.1) Yaa leh lambarka telefoonka ugu weyn/muhiimsa? *</value>
+  </data>
+  <data name="SupPhoneNumberOwnership" xml:space="preserve">
+    <value>(7.2) Yaa iska leh nambarka ugu weyn ee telefoonka?*</value>
+  </data>
+  <data name="SupPhoneNumberAlternateOwnership" xml:space="preserve">
+    <value>(8.2) Yaa leh lambarka kale?</value>
+  </data>
+  <data name="PleaseConfirm" xml:space="preserve">
+    <value>Fadlan Xaqiiji!</value>
+  </data>
+  <data name="PleaseTryAgain" xml:space="preserve">
+    <value>Fadlan isku day mar kale!!</value>
+  </data>
+  <data name="PrimarySchoolNearbyId" xml:space="preserve">
+    <value>(37.0) Immisa waqti ayay qaadataa in loo socdo meesha aad degan tahay ilaa iskuulka maadiga ah ee ugu dhow (aan Qur’aanka ahayn)? [dooro hal keliya] ?*</value>
+  </data>
+  <data name="SupPrimarySchoolNearbyId" xml:space="preserve">
+    <value>(43.0) Immisa waqti ayay qaadataa in loo socdo meesha aad degan tahay ilaa iskuulka maadiga ah ee ugu dhow (aan Qur’aanka ahayn)? [dooro hal keliya] ?*</value>
+  </data>
+  <data name="Proceed" xml:space="preserve">
+    <value>Sii wad</value>
+  </data>
+  <data name="ProcessedShareData" xml:space="preserve">
+    <value>Ka shaqee Xogta La Wadaagay</value>
+  </data>
+  <data name="ProfileName" xml:space="preserve">
+    <value>Xogta Isticmaalaha (User Profile)</value>
+  </data>
+  <data name="QuaranicPrimarySchool" xml:space="preserve">
+    <value>(38.0) Ma jiraa iskuul  Qur’aan ah oo lagu gaari karo socod 30 daqiiqo gudahood?*</value>
+  </data>
+  <data name="SupQuaranicPrimarySchool" xml:space="preserve">
+    <value>(44.0) Ma jiraa iskuul  Qur’aan ah oo lagu gaari karo socod 30 daqiiqo gudahood?*</value>
+  </data>
+  <data name="ReassignAssignEnumerator" xml:space="preserve">
+    <value>Qoondee Tiriye</value>
+  </data>
+  <data name="ReassignedVerificationVisits" xml:space="preserve">
+    <value>Booqashooyinka Xaqiijinta ee loo qoondeeyay</value>
+  </data>
+  <data name="ReassignEnumerator" xml:space="preserve">
+    <value>Dib-u-qoondee Qoyska mid ka mid ah Tiriyeyaasha soo socda (Dooro Tiriyaha la doonayo)</value>
+  </data>
+  <data name="ReassignmentEnumerators" xml:space="preserve">
+    <value>Dib-u-qoondeyn Tiriyeyaasha</value>
+  </data>
+  <data name="ReceiveData" xml:space="preserve">
+    <value>Xog Qaado</value>
+  </data>
+  <data name="ReceivedVaccine" xml:space="preserve">
+    <value>(18.0) Madaxa qoyska, adiga, xubin qoyskan] waligaa ma heshay tallaal?*</value>
+  </data>
+  <data name="ReceivedVaccineHead" xml:space="preserve">
+    <value>(21.0) Madaxa qoyska, adiga, xubin qoyskan] waligaa ma heshay tallaal?*</value>
+  </data>
+  <data name="RecoverPinName" xml:space="preserve">
+    <value>Soo celi PIN</value>
+  </data>
+  <data name="RefugeeCountryId" xml:space="preserve">
+    <value>(15.14) Hadday haa tahay, waa maxay dalka uu qoysku ka soo jeedo?</value>
+  </data>
+  <data name="SupRefugeeCountryId" xml:space="preserve">
+    <value>(16.8) IHadday haa tahay, waa maxay dalka uu qoysku ka soo jeedo?</value>
+  </data>
+  <data name="RegionName" xml:space="preserve">
+    <value>(1.5) Goobta guriga - Gobolka</value>
+  </data>
+  <data name="RegisteredHouseholds" xml:space="preserve">
+    <value>Qoysaska la Diiwaangeliyay</value>
+  </data>
+  <data name="RegistrationApprovals" xml:space="preserve">
+    <value>Diidmo Diiwaangelin</value>
+  </data>
+  <data name="RegistrationCentre" xml:space="preserve">
+    <value>(1.12) Registration Centre</value>
+  </data>
+  <data name="RegistrationCentrePlaceholder" xml:space="preserve">
+    <value>Select Registration Centre</value>
+  </data>
+  <data name="RegistrationPendingReviews" xml:space="preserve">
+    <value>Diiwaangelin Sugaysa Dib-u-eegis</value>
+  </data>
+  <data name="RegistrationPeriod" xml:space="preserve">
+    <value>(1.3) Registration Period</value>
+  </data>
+  <data name="RegistrationPeriodHolder" xml:space="preserve">
+    <value>Select Registration Period</value>
+  </data>
+  <data name="RegistrationsComplete" xml:space="preserve">
+    <value>Diiwaangelin Qoys oo Dhameystiran</value>
+  </data>
+  <data name="RegistrationsOngoing" xml:space="preserve">
+    <value>Diiwaangelin Qoys oo Socota</value>
+  </data>
+  <data name="RegistrationsPendingReviews" xml:space="preserve">
+    <value>Diiwaangelin Sugaysa Dib-u-eegis</value>
+  </data>
+  <data name="RegistrationUpdates" xml:space="preserve">
+    <value>Cusboonaysiinta Diiwaangelinta Qoyska</value>
+  </data>
+  <data name="RegistrationVerificationVisits" xml:space="preserve">
+    <value>Qoysaska Booqashada Xaqiijinta</value>
+  </data>
+  <data name="RegPendingQA" xml:space="preserve">
+    <value>Kale</value>
+  </data>
+  <data name="RegPendingReviews" xml:space="preserve">
+    <value>Diiwaangelin Sugaysa Dib-u-eegis</value>
+  </data>
+  <data name="RejectComments" xml:space="preserve">
+    <value>Faallooyinka Ansixinta ayaa loo baahan yahay</value>
+  </data>
+  <data name="RejectedHousehold" xml:space="preserve">
+    <value>Kale</value>
+  </data>
+  <data name="RejectedHouseholds" xml:space="preserve">
+    <value>La diiday</value>
+  </data>
+  <data name="RejectedHouseholRegistrations" xml:space="preserve">
+    <value>Diiwaangelin Qoys oo la diiday</value>
+  </data>
+  <data name="RejectedRegistration" xml:space="preserve">
+    <value>Diiwaangelin Qoys oo la diiday</value>
+  </data>
+  <data name="RejectedRegistrationUpdates" xml:space="preserve">
+    <value>Cusboonaysiin la diiday</value>
+  </data>
+  <data name="RejectedVerificationVisits" xml:space="preserve">
+    <value>Booqashooyin Xaqiijin oo la diiday</value>
+  </data>
+  <data name="RejectHousehold" xml:space="preserve">
+    <value>Diid Qoys</value>
+  </data>
+  <data name="RejectHouseholdRegistration" xml:space="preserve">
+    <value>Diid Diiwaangelinta Qoyska</value>
+  </data>
+  <data name="ResetPassword" xml:space="preserve">
+    <value>Dib-u-deji PIN</value>
+  </data>
+  <data name="ResidentialPeriod" xml:space="preserve">
+    <value>(6.1) Haddii Haa, intee ayuu qoyskaagu dhex degan yahay bulshadaas?</value>
+  </data>
+  <data name="IsNomadicHousehold" xml:space="preserve">
+    <value>(6.2) Haddii Maya,qoyskaagu ma guur-guura / ma xoolo-dhaqataa?</value>
+  </data>
+  <data name="SupIsNomadicHousehold" xml:space="preserve">
+    <value>(6.2) Haddii Maya,qoyskaagu ma guur-guura / ma xoolo-dhaqataa?</value>
+  </data>
+  <data name="IsNomadicHouseholdLocatedTogether" xml:space="preserve">
+    <value>(6.3) Haddii Haa, ma dhammaan dadka waaweyn ee qoyska ku jira ayaa halkaan jooga? Ku jawaab “Maya” haddii qaar ka mid ah xubnaha waaweyn ee qoyska iyo carruurta ay hadda ku sugan yihiin Bulshada/Degaanka uu qoyska sida caadiga ah degan yahay.</value>
+  </data>
+  <data name="SupIsNomadicHouseholdLocatedTogether" xml:space="preserve">
+    <value>(6.3) Haddii Haa, ma dhammaan dadka waaweyn ee qoyska ku jira ayaa halkaan jooga? Ku jawaab “Maya” haddii qaar ka mid ah xubnaha waaweyn ee qoyska iyo carruurta ay hadda ku sugan yihiin Bulshada/Degaanka uu qoyska sida caadiga ah degan yahay.</value>
+  </data>
+  <data name="SupResidentialPeriod" xml:space="preserve">
+    <value>(6.1) Haddii Haa, intee ayuu qoyskaagu dhex degan yahay bulshadaas?</value>
+  </data>
+  <data name="ResidentialPeriodHelp" xml:space="preserve">
+    <value>Applicable to community selected in 12.1</value>
+  </data>
+  <data name="ResidesinCommunity" xml:space="preserve">
+    <value>(6.0) Qoyskaagu badanaa madaganyahay/gudaha bulshadaas? </value>
+  </data>
+  <data name="SupResidesinCommunity" xml:space="preserve">
+    <value>(5.0) Qoyskaagu badanaa madaganyahay/gudaha bulshadaas? </value>
+  </data>
+  <data name="ReturneeCountryId" xml:space="preserve">
+    <value>(15.8.5) Dalkee ka soo laabatay/noqotay? (hal kaliya dooro)</value>
+  </data>
+  <data name="SupReturneeCountryId" xml:space="preserve">
+    <value>(16.5) Dalkee ka soo laabatay/noqotay? (hal kaliya dooro)</value>
+  </data>
+  <data name="ReturneeDistrictId" xml:space="preserve">
+    <value>(15.8.4) Degmadee ka soo noqotay?</value>
+  </data>
+  <data name="SupReturneeDistrictId" xml:space="preserve">
+    <value>(16.4) Degmadee ka soo noqotay?</value>
+  </data>
+  <data name="ReturneeFromId" xml:space="preserve">
+    <value>(15.8.1) Hadday haa tahay, reerkaagu ma ka soo noqday gudaha Soomaaliya mise meel ka baxsan Soomaaliya?</value>
+  </data>
+  <data name="SupReturneeFromId" xml:space="preserve">
+    <value>(16.2) Hadday haa tahay, reerkaagu ma ka soo noqday gudaha Soomaaliya mise meel ka baxsan Soomaaliya?</value>
+  </data>
+  <data name="ReturneeRegion" xml:space="preserve">
+    <value>(15.8.3) Gobolkee ka soo laabatay?</value>
+  </data>
+  <data name="ReturneeStateId" xml:space="preserve">
+    <value>(15.8.2) Maamul Goboleedkee ka soo laabatay?</value>
+  </data>
+  <data name="SupReturneeStateId" xml:space="preserve">
+    <value>(16.3) Maamul Goboleedkee ka soo laabatay?</value>
+  </data>
+  <data name="ReviewedHuseholdRegistrationUpdates" xml:space="preserve">
+    <value>Cusboonaysiin Diiwaangelin oo Dib loo Eegay</value>
+  </data>
+  <data name="ReviewedRegistration" xml:space="preserve">
+    <value>Diiwaangelin Qoys oo Dib loo Eegay</value>
+  </data>
+  <data name="ReviewedVerificationVisits" xml:space="preserve">
+    <value>Reviewed Verification Visits</value>
+  </data>
+  <data name="ReviewHouseholdRegistration" xml:space="preserve">
+    <value>Dib-u-eegis Diiwaangelinta Qoyska</value>
+  </data>
+  <data name="RolesMismatch" xml:space="preserve">
+    <value>Waan ka xunnahay, waxaad ku leedahay oo keliya doorka Tiriyaha ama Kormeeraha si aad u gasho barnaamijka USR. Fadlan la xiriir Kormeerahaaga si laguu siiyo Doorku saxda ah.</value>
+  </data>
+  <data name="RostaFirstName" xml:space="preserve">
+    <value>(3.0) Magaca Koowaad ee Xubinta</value>
+  </data>
+  <data name="TreeFirstName" xml:space="preserve">
+    <value>(1.0) Magaca Koowaad ee Qofka</value>
+  </data>
+  <data name="TreeMiddleName" xml:space="preserve">
+    <value>(2.0) Magaca Labaad ee Qofka</value>
+  </data>
+  <data name="TreeLastName" xml:space="preserve">
+    <value>(3.0) Magaca Saddexaad ee Qofka</value>
+  </data>
+  <data name="TreeFourthName" xml:space="preserve">
+    <value>(4.0) Magaca Afraad ee Qofka</value>
+  </data>
+  <data name="RostaFourthName" xml:space="preserve">
+    <value>(6.0) Magaca Afraad ee Xubinta</value>
+  </data>
+  <data name="RostaSecondName" xml:space="preserve">
+    <value>(4.0) Magaca Labaad ee Xubinta</value>
+  </data>
+  <data name="RostaThirdName" xml:space="preserve">
+    <value>(5.0) Magaca Saddexaad ee Xubinta</value>
+  </data>
+  <data name="SameDrySeasonSourceofDrinkingWater" xml:space="preserve">
+    <value>(20.1) Halkee ayay reerka gurigaaga ka helaan biyaha la cabo xilliga jiilaalka?</value>
+  </data>
+  <data name="SupSameDrySeasonSourceofDrinkingWater" xml:space="preserve">
+    <value>(20.1) Halkee ayay reerka gurigaaga ka helaan biyaha la cabo xilliga jiilaalka?</value>
+  </data>
+  <data name="SaveConfirmation" xml:space="preserve">
+    <value>Xaqiijin Keydinta</value>
+  </data>
+  <data name="SaveHousehold" xml:space="preserve">
+    <value>Kaydi Faahfaahinta Cusub ee Qoyska</value>
+  </data>
+  <data name="SaveHouseholdMember" xml:space="preserve">
+    <value>Kaydi Xubinta Qoyska</value>
+  </data>
+  <data name="SavingLocally" xml:space="preserve">
+    <value>Waxaa lagu keydinayaa Database-ka maxalliga ah…</value>
+  </data>
+  <data name="ScanDevices" xml:space="preserve">
+    <value>Baadh Qalabka Isku Xiran</value>
+  </data>
+  <data name="ScannedPairedDevices" xml:space="preserve">
+    <value>Scan Paired Devices</value>
+  </data>
+  <data name="ScanningDevices" xml:space="preserve">
+    <value>Fadlan sug… Waxaa la baadhayaa dhammaan qalabka la heli karo</value>
+  </data>
+  <data name="SearchHousehold" xml:space="preserve">
+    <value>Raadi Qoyska</value>
+  </data>
+  <data name="SearchHouseholdMember" xml:space="preserve">
+    <value>Raadi Xubnaha Qoyska</value>
+  </data>
+  <data name="SearchHouseholds" xml:space="preserve">
+    <value>Raadi Qoysyada</value>
+  </data>
+  <data name="SearchHouseholdsMembers" xml:space="preserve">
+    <value>Raadi Xubnaha Qoyska</value>
+  </data>
+  <data name="SearchVerificationVisitsHouseholds" xml:space="preserve">
+    <value>Raadi Qoysaska Booqashada Xaqiijinta</value>
+  </data>
+  <data name="SecondName" xml:space="preserve">
+    <value>(1.9) Applicant's  Second Name*</value>
+  </data>
+  <data name="Section4bChildMortality" xml:space="preserve">
+    <value>Qaybta 4b: Dhimashada (Mortality)</value>
+  </data>
+  <data name="SectorId" xml:space="preserve">
+    <value>(22.2)  Qaybtee ayaa xubintu ka shaqaynaysay 7-dii maalmood ee la soodhaafay? (Doorohalkaliya)?*</value>
+  </data>
+  <data name="SectorIdSupervisor" xml:space="preserve">
+    <value>(22.3)  Qaybtee ayaa xubintu ka shaqaynaysay 7-dii maalmood ee la soodhaafay? (Doorohalkaliya)?*</value>
+  </data>
+  <data name="SectorIdHead" xml:space="preserve">
+    <value>(25.2)  Qaybtee ayaa xubintu ka shaqaynaysay 7-dii maalmood ee la soodhaafay? (Doorohalkaliya)?*</value>
+  </data>
+  <data name="Select" xml:space="preserve">
+    <value>Dooro</value>
+  </data>
+  <data name="SelectSerialNumber" xml:space="preserve">
+    <value>Waxaad dooran kartaa hal nambar taxane ah oo keliya.</value>
+  </data>
+  <data name="SentToEnumerators" xml:space="preserve">
+    <value>Isweydaarsiga Xogta </value>
+  </data>
+  <data name="SerialNo" xml:space="preserve">
+    <value>Nambarka Xubinta</value>
+  </data>
+  <data name="SerialNumber" xml:space="preserve">
+    <value>(1.0)  Member Reference Number</value>
+  </data>
+  <data name="SerialNumberPlaceholder" xml:space="preserve">
+    <value>Gali Nambarka Taxanaha</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Dejinta </value>
+  </data>
+  <data name="SettingupLocally" xml:space="preserve">
+    <value>Dejin maxalli ah oo socda…</value>
+  </data>
+  <data name="ShareAllData" xml:space="preserve">
+    <value>La wadaag Xogta</value>
+  </data>
+  <data name="ShareData" xml:space="preserve">
+    <value>La Wadaag Xogta Qoyska</value>
+  </data>
+  <data name="ShareDataOnline" xml:space="preserve">
+    <value>LA WADAAG XOGTA ONLINE</value>
+  </data>
+  <data name="ShareDataViaBluetooth" xml:space="preserve">
+    <value>La wadaag xogta Bluetooth</value>
+  </data>
+  <data name="ShareRecordswithEnumerator" xml:space="preserve">
+    <value>La wadaag diiwaannada Tiriyaha</value>
+  </data>
+  <data name="ShareRecordswithSupervisor" xml:space="preserve">
+    <value>La wadaag diiwaannada Kormeeraha</value>
+  </data>
+  <data name="ShareRegistrationData" xml:space="preserve">
+    <value>La wadaag xogta diiwaangelinta</value>
+  </data>
+  <data name="SigninError" xml:space="preserve">
+    <value>Khalad Gelitaanka</value>
+  </data>
+  <data name="SigninInformation" xml:space="preserve">
+    <value>Macluumaadka Soo-galidda</value>
+  </data>
+  <data name="SigninInformationText" xml:space="preserve">
+    <value>Waxaan u baahanahay PIN-kaaga, fadlan geli PIN-ka saxda ah</value>
+  </data>
+  <data name="SimSerialNumber" xml:space="preserve">
+    <value>Lambarka Taxanaha SIM-ka </value>
+  </data>
+  <data name="SoftwareVersion" xml:space="preserve">
+    <value>Nooca Barnaamijka</value>
+  </data>
+  <data name="Sorry" xml:space="preserve">
+    <value>Waan ka xunnahay</value>
+  </data>
+  <data name="SourcesofIncome" xml:space="preserve">
+    <value>Qaybta 7. Ilaha Dakhliga</value>
+  </data>
+  <data name="SRN" xml:space="preserve">
+    <value>SRN...</value>
+  </data>
+  <data name="State" xml:space="preserve">
+    <value>(1.0) Goobta guriga - Dawlad goboleed</value>
+  </data>
+  <data name="Region" xml:space="preserve">
+    <value>(2.0) Goobta guriga - Gobolka</value>
+  </data>
+  <data name="StateHomePage" xml:space="preserve">
+    <value>(8.0) Goobta guriga - Dawlad goboleed</value>
+  </data>
+  <data name="IdentityTypeHomePage" xml:space="preserve">
+    <value>(7.0) Nooca Aqoonsiga Gaarka ah ee [Madaxda Qoyska, adiga, ama Xubinkan Qoyska]</value>
+  </data>
+  <data name="SupStateHomePage" xml:space="preserve">
+    <value>(1.0) Goobta guriga - Dawlad goboleed</value>
+  </data>
+  <data name="Statistics" xml:space="preserve">
+    <value>Tiro-koobyadayda </value>
+  </data>
+  <data name="Success" xml:space="preserve">
+    <value>Guul!</value>
+  </data>
+  <data name="SupApplicationData" xml:space="preserve">
+    <value>Section 1: Applicant Data</value>
+  </data>
+  <data name="SupervisorAssignedDevice" xml:space="preserve">
+    <value>Your Assigned Supervisor is missing Registered Device. Kindly ensure that the Supervisor is assigned to a Registered Device for ease of Bluetooth Data Exchange and Try again later</value>
+  </data>
+  <data name="SupervisorBluetoothAddress" xml:space="preserve">
+    <value>Wrong Supervisor Device, Bluetooth Address Mismatch</value>
+  </data>
+  <data name="SupervisorBluetoothAddressDescription" xml:space="preserve">
+    <value>The data cannot be shared with the selected device,the device bluetooth address doess not match with your Supervisor bluetooth address. Ensure that you are sharing data to your correct Supervisor Device</value>
+  </data>
+  <data name="SupervisorComments" xml:space="preserve">
+    <value>Faallooyinka Kormeeraha</value>
+  </data>
+  <data name="SupervisorConfirmed" xml:space="preserve">
+    <value>Xaqiijin ayaa looga baahan yahay Kormeeraha</value>
+  </data>
+  <data name="SupervisorConfirmsData" xml:space="preserve">
+    <value>Waxaan xaqiijinayaa in aan dib u eegay xogta uu soo gudbiyay Tiriyaha oo ay sax tahay</value>
+  </data>
+  <data name="SupervisorDetails" xml:space="preserve">
+    <value>Faahfaahinta Qalabka Kormeeraha waa maqan</value>
+  </data>
+  <data name="SupervisorDetailsDescription" xml:space="preserve">
+    <value>Faahfaahinta qalabka Kormeeraha lama helin. Fadlan hubi in Kormeeraha lagu xidhay qalab loo qorsheeyay in xogta lagu helo</value>
+  </data>
+  <data name="SupervisorDevice" xml:space="preserve">
+    <value>Faahfaahinta Qalabka Kormeeraha waa maqan</value>
+  </data>
+  <data name="SupervisorDeviceDescription" xml:space="preserve">
+    <value>Waxaa dhacay khalad isku xirka qalabka Bluetooth ee Kormeeraha. Qalabka Kormeeraha lama helin liiska Qalabka Diiwaangashan. Fadlan hubi in qalabka Kormeeraha la diiwaangeliyay lana isku xidhay qalabkaaga.</value>
+  </data>
+  <data name="SupervisorMembersDevices" xml:space="preserve">
+    <value>Qalab Tiriyeyaasha loo qoondeeyay lama helin. Fadlan hubi in laguu qoondeeyay ugu yaraan hal Tiriye oo leh qalab diiwaangashan.</value>
+  </data>
+  <data name="SupervisorName" xml:space="preserve">
+    <value>Magaca Kormeeraha oo buuxa</value>
+  </data>
+  <data name="SupervisorProfile" xml:space="preserve">
+    <value>Kormeeraha</value>
+  </data>
+  <data name="SupervisorRejectConfirmation" xml:space="preserve">
+    <value>Waxaan xaqiijinayaa in aan dib u eegay xogta uu soo gudbiyay Tiriyaha oo ay u baahan tahay sixid sababo tan iyo tan…</value>
+  </data>
+  <data name="SupervisorShareRecords" xml:space="preserve">
+    <value>La wadaag diiwaannada Kormeeraha</value>
+  </data>
+  <data name="SurveyConsented" xml:space="preserve">
+    <value>Ogow Raali ahaanshaha Sahanka </value>
+  </data>
+  <data name="SurveyConsentedPlaceHolder" xml:space="preserve">
+    <value>Dooro haddii la oggolaaday Sahanka</value>
+  </data>
+  <data name="SurveyLocation" xml:space="preserve">
+    <value>(1.12) Survey Location</value>
+  </data>
+  <data name="SurveyLocationPlaceHolder" xml:space="preserve">
+    <value>Geli Goobta Sahanka</value>
+  </data>
+  <data name="SurveyTime" xml:space="preserve">
+    <value>(1.11) Survey Date</value>
+  </data>
+  <data name="SyncComplete" xml:space="preserve">
+    <value>Isku-dubarid Dhameystiran</value>
+  </data>
+  <data name="Syncdata" xml:space="preserve">
+    <value>Isku-dubarid xogta </value>
+  </data>
+  <data name="SyncFailed" xml:space="preserve">
+    <value>Isku-dubarid fashilmay </value>
+  </data>
+  <data name="SyncFailedAlert" xml:space="preserve">
+    <value>Uh Oh, waxay u muuqataa in aad offline noqotay. \n Fadlan hubi internet-kaaga oo isku day mar kale.</value>
+  </data>
+  <data name="SyncFailedDescription" xml:space="preserve">
+    <value>Isku-dubaridkii waa uu fashilmay. Fadlan isku day mar kale.</value>
+  </data>
+  <data name="Syncronizewithserver" xml:space="preserve">
+    <value>Isku-dubarid Server-ka </value>
+  </data>
+  <data name="SyncWithSupervisor" xml:space="preserve">
+    <value>Isweydaarsiga Xogta</value>
+  </data>
+  <data name="HouseholdTelephoneNumber" xml:space="preserve">
+    <value>(7.0) Lambarka telefoonka ugu weyn/muhiimsan ee guriga*</value>
+  </data>
+  <data name="TelephoneNumberHomePage" xml:space="preserve">
+    <value>(6.0) Main Phone Number *</value>
+  </data>
+  <data name="TelephoneNumber" xml:space="preserve">
+    <value>(12.0) Main Phone Number *</value>
+  </data>
+  <data name="SupTelephoneNumber" xml:space="preserve">
+    <value>(7.0) Lambarka Taleefanka ugu Muhiimsan *</value>
+  </data>
+  <data name="RespondentTelephoneNumber" xml:space="preserve">
+    <value>(6.0) Nambarka ugu weyn ee Telefoonka Jawaabaha*</value>
+  </data>
+  <data name="TelephoneNumberPlaceholder" xml:space="preserve">
+    <value>Gali Nambarka Telefoonka</value>
+  </data>
+  <data name="TelNumber" xml:space="preserve">
+    <value>Nambarka Telefoonka</value>
+  </data>
+  <data name="Testing" xml:space="preserve">
+    <value>Okey</value>
+    <comment>Okey</comment>
+  </data>
+  <data name="ThirdName" xml:space="preserve">
+    <value>(1.8) Applicant's Third Name*</value>
+  </data>
+  <data name="IsHouseholdHeadRespondent" xml:space="preserve">
+    <value>(28.0) Ma madaxa qoyska ayaa ka jawaabaya??</value>
+  </data>
+  <data name="IsHouseholdMemberRespondent" xml:space="preserve">
+    <value>(1.0) Ma xubinta qoyska ee ka jawaabaysa waa qofka la wareysanayo?</value>
+  </data>
+  <data name="ToiletSharedId" xml:space="preserve">
+    <value>(24.2) Miyay qoysas kale kula wadaagaan musqushaada
+(noocay doontaba ha ahaatee)?*</value>
+  </data>
+  <data name="SupToiletSharedId" xml:space="preserve">
+    <value>(25.2) Miyay qoysas kale kula wadaagaan musqushaada
+(noocay doontaba ha ahaatee)?*</value>
+  </data>
+  <data name="TotalCenters" xml:space="preserve">
+    <value>Wadarta Xarumaha</value>
+  </data>
+  <data name="TotalHousehold" xml:space="preserve">
+    <value>Wadarta Diiwaannada Qoysaska</value>
+  </data>
+  <data name="Totalhouseholdmembers" xml:space="preserve">
+    <value>Wadarta Xubnaha Qoyska</value>
+  </data>
+  <data name="TotalNonAgriculturalPlotArea" xml:space="preserve">
+    <value>(4.6)  What is the area of the plot? If more than one plot, then indicate the total area of all plots*</value>
+  </data>
+  <data name="NumberofPlots" xml:space="preserve">
+    <value>(30.1)  Immisa dhul oo beerasho ah ayuu qoyskaagu heli karaa ama isticmaali karaa?*</value>
+  </data>
+  <data name="SupNumberofPlots" xml:space="preserve">
+    <value>(35.1)  Immisa dhul oo beerasho ah ayuu qoyskaagu heli karaa ama isticmaali karaa?*</value>
+  </data>
+  <data name="TotalPlotArea" xml:space="preserve">
+    <value>(30.2)  Waa meeqa cabbirka ku habboon dhulka beerashada ee uu qoykaagu leeyahay?*</value>
+  </data>
+  <data name="SupTotalPlotArea" xml:space="preserve">
+    <value>(35.2)  Waa meeqa cabbirka ku habboon dhulka beerashada ee uu qoykaagu leeyahay?*</value>
+  </data>
+  <data name="TotalProgrammes" xml:space="preserve">
+    <value>Total Programmes</value>
+  </data>
+  <data name="Town" xml:space="preserve">
+    <value>Town</value>
+  </data>
+  <data name="TypeOfDisability" xml:space="preserve">
+    <value>(20.1) Miyuu qabaa [Madaxa qoyska, adiga, xubin qoyskan] dhib weyn oo ku haya saamayn... [Dooro dhammaan kuwa khuseeya)</value>
+  </data>
+  <data name="TypeOfDisabilityHead" xml:space="preserve">
+    <value>(20.1) Miyuu qabaa [Madaxa qoyska, adiga, xubin qoyskan] dhib weyn oo ku haya saamayn... [Dooro dhammaan kuwa khuseeya)</value>
+  </data>
+  <data name="TypeofFloorId" xml:space="preserve">
+    <value>(27.0) Maxuu ka sameysanyahay SAGXADDA gudaha qolalka guriga?</value>
+  </data>
+  <data name="SupTypeofFloorId" xml:space="preserve">
+    <value>(27.0) Maxuu ka sameysanyahay SAGXADDA gudaha qolalka guriga?</value>
+  </data>
+  <data name="TypeofRoofId" xml:space="preserve">
+    <value>(26.0) Gurigaaga SAQAFKA saaranwaa mid noocee ah?</value>
+  </data>
+  <data name="SupTypeofRoofId" xml:space="preserve">
+    <value>(26.0) Gurigaaga SAQAFKA saaranwaa mid noocee ah?</value>
+  </data>
+  <data name="TypeofRoomId" xml:space="preserve">
+    <value>Kale</value>
+  </data>
+  <data name="TypeofWalls" xml:space="preserve">
+    <value>(28.0) Walxo nuucee ah ayaa Derbiyada guriga qoyska  laga sameeyey ? (door hal keliya)?</value>
+  </data>
+  <data name="SupTypeofWalls" xml:space="preserve">
+    <value>(28.0) Walxo nuucee ah ayaa Derbiyada guriga qoyska  laga sameeyey ? (door hal keliya)?</value>
+  </data>
+  <data name="TypesofLivestocks" xml:space="preserve">
+    <value>(35.0) Xubin ka mid ah qoyskaaga ma leedahay ama ma xanaanaysaa xoolo ama digaag hadda?  </value>
+  </data>
+  <data name="SupTypesofLivestocks" xml:space="preserve">
+    <value>(40.0) Xubin ka mid ah qoyskaaga ma leedahay ama ma xanaanaysaa xoolo ama digaag hadda?  </value>
+  </data>
+  <data name="UnableSignin" xml:space="preserve">
+    <value>Ma suurtagelin in la galo </value>
+  </data>
+  <data name="UnableSigninRegistrationCentre" xml:space="preserve">
+    <value>Ma suurtagelin in la galo. In kasta oo aan ku guulaysanay gelitaanka, haddana xaruntaada diiwaangelinta lama helin.</value>
+  </data>
+  <data name="UnabletoLogout" xml:space="preserve">
+    <value>Ma suurtagelin in laga baxo </value>
+  </data>
+  <data name="UnabletoSigninDevice" xml:space="preserve">
+    <value>Qalabka aad isticmaalayso lama diiwaangelin. Fadlan isticmaal qalab la diiwaangeliyay oo isku day mar kale. Faahfaahinta qalabkaagu waa…</value>
+  </data>
+  <data name="UnabletoSync" xml:space="preserve">
+    <value>Ma suurtagelin isku-dubaridka </value>
+  </data>
+  <data name="UnavaillablePairedDevices" xml:space="preserve">
+    <value>UnAvaillable Paired Devices</value>
+  </data>
+  <data name="UnavaillablePairedDevicesDescription" xml:space="preserve">
+    <value>You don't have any Paired Supervisor/Enumerator Device to share Household Data. Kindly Pair with the devices to share data</value>
+  </data>
+  <data name="UnifiedSingleRegistry" xml:space="preserve">
+    <value>Diiwaanka Midaysan</value>
+  </data>
+  <data name="UniqueIdentifiers" xml:space="preserve">
+    <value>Aqoonsi Caalami ah oo gaar ah </value>
+  </data>
+  <data name="UniqueIdentifiersdescription" xml:space="preserve">
+    <value>Waxaa jiray arrin isku xirnaanta Bluetooth ee qalabka Kormeeraha. Fadlan hubi in Bluetooth-ka Kormeeraha la shiday oo isku day mar kale.</value>
+  </data>
+  <data name="UniqueMemberIdenityNumber" xml:space="preserve">
+    <value>Lambarka Aqoonsiga wuxuu ka tirsan yahay xubin kale oo qoyskaaga ah.\n</value>
+  </data>
+  <data name="UniqueMemberSerialNumber" xml:space="preserve">
+    <value>Lambarka Taxanaha (Serial Number) wuxuu ka tirsan yahay xubin kale oo qoyskaaga ah.\n</value>
+  </data>
+  <data name="UpdateNumberofHouseholdMembers" xml:space="preserve">
+    <value>(AP15) Imisa xubnood ayaa ku jira qoyska?*</value>
+  </data>
+  <data name="UpdateSettings" xml:space="preserve">
+    <value>CUSBOONAYN DEJINTA APP-KA </value>
+  </data>
+  <data name="UpdatingDatabase" xml:space="preserve">
+    <value>Waxaa la cusboonaysiinayaa database-ka maxalliga ah…</value>
+  </data>
+  <data name="UploadAllHouseholdData" xml:space="preserve">
+    <value>SOO GELI QOYSASKA ANSIXIYAY (UPLOAD APPROVED HOUSEHOLDS)</value>
+  </data>
+  <data name="UploadAllVerificationVisits" xml:space="preserve">
+    <value>SOO GELI BOOQASHOOYINKA XAQIIJINTA QOYSKA</value>
+  </data>
+  <data name="UploadComplete" xml:space="preserve">
+    <value>Soo gelin dhameystiran</value>
+  </data>
+  <data name="UploadDownloadData" xml:space="preserve">
+    <value>Soo geli/Soo dejiso Xogta USR </value>
+  </data>
+  <data name="UploadDownloadfromServer" xml:space="preserve">
+    <value>Soo geli/Soo dejiso Server-ka </value>
+  </data>
+  <data name="UploadHouseholdRegistrationUpdates" xml:space="preserve">
+    <value>SOO GELI DIB-U-CUSBOONAYNTA QOYSKA</value>
+  </data>
+  <data name="UploadingAllVerificationVisits" xml:space="preserve">
+    <value>Waxaa la soo gelinayaa Xogta Booqashada Xaqiijinta Qoyska</value>
+  </data>
+  <data name="UploadingHouseholdRegistration" xml:space="preserve">
+    <value>Waxaa la soo gelinayaa Xogta Diiwaangelinta Qoyska</value>
+  </data>
+  <data name="UploadVerificationVisits" xml:space="preserve">
+    <value>Soo geli xogta booqashada xaqiijinta qoyska</value>
+  </data>
+  <data name="UserName" xml:space="preserve">
+    <value>Magaca Isticmaalaha:</value>
+  </data>
+  <data name="UserNamePlaceholder" xml:space="preserve">
+    <value>Geli Magaca Isticmaalaha</value>
+  </data>
+  <data name="Validating" xml:space="preserve">
+    <value>Hubin…!!!!!!</value>
+  </data>
+  <data name="VerifcationVisitsRejected" xml:space="preserve">
+    <value>Booqashada Xaqiijinta Qoyska waxaa loo calaamadeeyay La diiday. Looma diyaarsana isku-dubarid ilaa laga ansixiyo.</value>
+  </data>
+  <data name="VerifcationVisitsWillBeRejected" xml:space="preserve">
+    <value>Booqashada Xaqiijinta Qoyska waxaa loo calaamadeeyaa La diiday. Looma diyaari doono isku-dubarid ilaa laga ansixiyo.</value>
+  </data>
+  <data name="VerificationsVisitsnotInitiated" xml:space="preserve">
+    <value>Soo gelinta Booqashada Xaqiijinta lama bilaabin</value>
+  </data>
+  <data name="VerificationsVisitsnotInitiatedAlert" xml:space="preserve">
+    <value>Ma jiro xog booqashooyinka xaqiijinta ah oo ansax ah oo diyaar u ah in la soo geliyo. Fadlan hubi in dhammaan diiwaannada ay xaqiijiyeen Madaxa Qoyska lana ansixiyay Kormeeraha.</value>
+  </data>
+  <data name="VerificationVisits" xml:space="preserve">
+    <value>Booqashooyinka Xaqiijinta </value>
+  </data>
+  <data name="VerificationVisitsApprovals" xml:space="preserve">
+    <value>Ansixinta Booqashooyinka Xaqiijinta</value>
+  </data>
+  <data name="VerificationVisitsComplete" xml:space="preserve">
+    <value>Qoyska Booqashada Xaqiijinta waxaa loo calaamadeeyay Dhameystiran. Hadda waa diyaar in la Isku-dubo (Sync).</value>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>Nooca</value>
+  </data>
+  <data name="ViewInterviews" xml:space="preserve">
+    <value>Eeg Wareysiyada La Ururiyey</value>
+  </data>
+  <data name="ViewRegistrations" xml:space="preserve">
+    <value>Eeg Diiwaangelinnada</value>
+  </data>
+  <data name="Village" xml:space="preserve">
+    <value>Village</value>
+  </data>
+  <data name="VillageId" xml:space="preserve">
+    <value>(1.15) Village Name</value>
+  </data>
+  <data name="WaterSourceId" xml:space="preserve">
+    <value>(18.0) Maxay tahay isha ugu muhiimsan ee biyaha lacabo ee qoyskaaga xilliga roobka?*</value>
+  </data>
+  <data name="SupWaterSourceId" xml:space="preserve">
+    <value>(19.0) Maxay tahay isha ugu muhiimsan ee biyaha lacabo ee qoyskaaga xilliga roobka?*</value>
+  </data>
+  <data name="WaterSourceTimeDuringDrySeason" xml:space="preserve">
+    <value>(HH22a)  How long does it take to walk (one way) to the main source of drinking water from this dwelling during dry season?</value>
+  </data>
+  <data name="SupWaterSourceTimeDuringDrySeason" xml:space="preserve">
+    <value>(21.0)  How long does it take to walk (one way) to the main source of drinking water from this dwelling during dry season?</value>
+  </data>
+  <data name="WaterSourceTimeId" xml:space="preserve">
+    <value>(19.0)  Intee ayey la’eg ayay qaadanaysaa in loo socdo (halwaddo) mesha laga helo biyaha laga cabo qoyskan?</value>
+  </data>
+  <data name="SupWaterSourceTimeId" xml:space="preserve">
+    <value>(19.1)  Intee ayey la’eg ayay qaadanaysaa in loo socdo (halwaddo) mesha laga helo biyaha laga cabo qoyskan?</value>
+  </data>
+  <data name="WillbeMarkedAwaitingReview" xml:space="preserve">
+    <value>Qoyska waxaa lagu calaamadeeyay “Sugaya Dib-u-eegis.” Tani waxay u baahan doontaa ogolaanshaha Kormeeraha mar kale.</value>
+  </data>
+  <data name="WomanDiedDuringCHildBirth" xml:space="preserve">
+    <value>(11.0) Labadii sano ee la soo dhaafay, ma jirtaa qof dumar ah oo qoyskan ka tirsan oo dhimatay intii lagu jiray habka dhalmada?</value>
+  </data>
+  <data name="SupWomanDiedDuringCHildBirth" xml:space="preserve">
+    <value>(12.0) Labadii sano ee la soo dhaafay, ma jirtaa qof dumar ah oo qoyskan ka tirsan oo dhimatay intii lagu jiray habka dhalmada?</value>
+  </data>
+  <data name="WorkedinHouseholdActivities" xml:space="preserve">
+    <value>(22.4) Marka la eego dhammaan wax-soo-saarka uu [madaxa qoyska, adiga, ama xubnahan] ka shaqeeyay dhinacyada beeralayda qoyska, dhaqashada xoolaha, kalluumeysiga, ama hawlaha kaymaha waa maxay ujeeddada loo sameeyay?*</value>
+  </data>
+  <data name="WorkedinHouseholdActivitiesSupervisor" xml:space="preserve">
+    <value>(22.5) Marka la eego dhammaan wax-soo-saarka uu [madaxa qoyska, adiga, ama xubnahan] ka shaqeeyay dhinacyada beeralayda qoyska, dhaqashada xoolaha, kalluumeysiga, ama hawlaha kaymaha waa maxay ujeeddada loo sameeyay?*</value>
+  </data>
+  <data name="WorkedinHouseholdActivitiesHead" xml:space="preserve">
+    <value>(25.4) Marka la eego dhammaan wax-soo-saarka uu [madaxa qoyska, adiga, ama xubnahan] ka shaqeeyay dhinacyada beeralayda qoyska, dhaqashada xoolaha, kalluumeysiga, ama hawlaha kaymaha waa maxay ujeeddada loo sameeyay?*</value>
+  </data>
+  <data name="Working" xml:space="preserve">
+    <value>Shaqaynayaa…</value>
+  </data>
+  <data name="YearMainActivityId" xml:space="preserve">
+    <value>(4.5)  What was main activity in last 12 months?*</value>
+  </data>
+  <data name="YourTeam" xml:space="preserve">
+    <value>Xubnaha Kooxdaada</value>
+  </data>
+  <data name="Section2AHouseholdRostaHelp" xml:space="preserve">
+    <value>Xogta qaybtaan waa in la bixiyaa xubin kasta oo qoyska ka tirsan, iyadoo loo tirinayo si taxane ah, laga bilaabo Madaxa Qoyska (HoH).</value>
+  </data>
+  <data name="HouseholdRosterConfirm" xml:space="preserve">
+    <value>(HM06) Waa kan liiska dhammaan xubnaha qoyska [magacyada akhri]. Ma jiraan xubno kale oo qoyska ka tirsan?</value>
+  </data>
+  <data name="Section2AHouseholdRosterHelp" xml:space="preserve">
+    <value>Xogta qaybtaan waa in la bixiyaa xubin kasta oo qoyska ka tirsan, iyadoo loo tirinayo si taxane ah, laga bilaabo Madaxa Qoyska (HoH).</value>
+  </data>
+  <data name="AddNewMember" xml:space="preserve">
+    <value>+ Xubin cusub</value>
+  </data>
+  <data name="HouseholdMemberDetailTitle" xml:space="preserve">
+    <value>Faahfaahinta Diiwaangelinta Xubnaha Qoyska</value>
+  </data>
+  <data name="Section2BHouseholdMemberData" xml:space="preserve">
+    <value>Qaybta 2b: Xogta Xubinta Qoyska</value>
+  </data>
+  <data name="Section2BHouseholdMemberDataHelp" xml:space="preserve">
+    <value>Xogta qaybtaan waa in la bixiyaa xubin kasta oo ku qoran liiska qoyska ee 2a.</value>
+  </data>
+  <data name="Section2BHouseholdMemberDataHelp2" xml:space="preserve">
+    <value>Waxaa lagaa rabaa inaad kaydiso dhammaan faahfaahinta xubnaha qoyska ka hor inta aadan kaydin guud ahaan.</value>
+  </data>
+  <data name="DrySeasonSourceofDrinkingWater" xml:space="preserve">
+    <value>(20.0) Xilliyada jiilaalka, isha biyaha lacabo ee qoyskaaaga mala midaa isha biyahay aad ka heshaan xilliga roobka?  </value>
+  </data>
+  <data name="SupDrySeasonSourceofDrinkingWater" xml:space="preserve">
+    <value>(20.0) Xilliyada jiilaalka, isha biyaha lacabo ee qoyskaaaga mala midaa isha biyahay aad ka heshaan xilliga roobka?  </value>
+  </data>
+  <data name="OtherDrySeasonSourceOfWater" xml:space="preserve">
+    <value>(20.2) Kuwa kale ee biyaha la cabo laga helos heeg?</value>
+  </data>
+  <data name="SupOtherDrySeasonSourceOfWater" xml:space="preserve">
+    <value>(20.2) Kuwa kale ee biyaha la cabo laga helos heeg?</value>
+  </data>
+  <data name="DrySeasonSourceofDrinkingWaterDistance" xml:space="preserve">
+    <value>(20.3) intee la’eg ayay qaadanaysaa in loo socdo (halwaddo)
+mesha laga helo biyaha laga cabo qoyskan?</value>
+  </data>
+  <data name="Cattle" xml:space="preserve">
+    <value>Lo'</value>
+  </data>
+  <data name="GoatsSheep" xml:space="preserve">
+    <value>(HH52) Goats or Sheep</value>
+  </data>
+  <data name="Chickens" xml:space="preserve">
+    <value>Digaag</value>
+  </data>
+  <data name="Horses" xml:space="preserve">
+    <value>Fardo</value>
+  </data>
+  <data name="Camels" xml:space="preserve">
+    <value>Geel</value>
+  </data>
+  <data name="Donkeys" xml:space="preserve">
+    <value>Dameer</value>
+  </data>
+  <data name="Definitions" xml:space="preserve">
+    <value>Aasaaska Fikradaha iyo qeexida</value>
+  </data>
+  <data name="Household" xml:space="preserve">
+    <value>Qoys</value>
+  </data>
+  <data name="HouseholdDefinition" xml:space="preserve">
+    <value>Waxaa loola jeedaa qof ama koox dad ah (xiriir ha ahaadeen ama yaanay ahayn) oo si joogto ah hal guri ugu nool—haddii si buuxda ama qayb ahaan loo deggen yahay—una karinta iyo cuntada ka wada cunta hal meel. Hal qoys wuxuu ka koobnaan karaa hal ama in ka badan oo qoysas ah. Sida ay qeexday Wasaaradda Shaqada iyo Arrimaha Bulshada (MoLSA), qoyska waxaa laga yaabaa inuu yahay:</value>
+  </data>
+  <data name="SingleHousehold" xml:space="preserve">
+    <value>Qoys hal qof ah</value>
+  </data>
+  <data name="SingleHouseholdDefinition" xml:space="preserve">
+    <value>xaalad uu qofku keligiis u noolaado oo uu isaga iskiis uga mas’uul yahay cuntadiisa iyo baahiyaha kale</value>
+  </data>
+  <data name="MultiPersonHousehold" xml:space="preserve">
+    <value>multi-person household</value>
+  </data>
+  <data name="MultiPersonHouseholdDefinition" xml:space="preserve">
+    <value> a group of people who make common provisions for food and other household essentials and have no place of residence elsewhere. In principle, a household combines a group of persons ‘who live and eat together’.</value>
+  </data>
+  <data name="RefugeeDefinition" xml:space="preserve">
+    <value>Qaxooti waa qof ka tagay dalkiisii joogtada ahaa sababo la xiriira colaad, rabshado, xadgudubyo xuquuqda aadanaha, musiibo dabiici ah ama bini’aadan (tusaale, abaar, macluul, ama ka saarid guryo), oo hadda ku nool Soomaaliya oo aan awoodin inuu ku laabto dalkiisii joogtada ahaa.</value>
+  </data>
+  <data name="Refugee" xml:space="preserve">
+    <value>Qaxooti</value>
+  </data>
+  <data name="Returnee" xml:space="preserve">
+    <value>Soo laabtay (Returnee)</value>
+  </data>
+  <data name="ReturneeDefinition" xml:space="preserve">
+    <value>A returnee is an individual who voluntarily or involuntarily returns to their original community after a protracted forced displacement (of more than 1 year). Returnees may be individuals who have decided to go back to their previous homes or those who are settling in camps designated for IDP camps.</value>
+  </data>
+  <data name="ChronicIllness" xml:space="preserve">
+    <value>Cudur daba-dheer</value>
+  </data>
+  <data name="HouseholdHead" xml:space="preserve">
+    <value>Madaxa Qoyska</value>
+  </data>
+  <data name="HouseholdHeadDefinition" xml:space="preserve">
+    <value> Refers to the person regarded as the head of the household by its other members and who normally cares for the children/dependents. 
+ The household head: Is the primary income earner or food provider OR    
+ Is the owner of income generating assets for the household AND    
+ Lives in the household most of the year.  </value>
+  </data>
+  <data name="HHMembers" xml:space="preserve">
+    <value>Xubnaha qoyska dhammaantood waa deggan yihiin.</value>
+  </data>
+  <data name="HHMembersDefinition" xml:space="preserve">
+    <value>during at least 3 of the last 12 months preceding the survey, except for temporary occupants, visitors and domestic employees who work on schedule. They ‘live and eat together’ and consider the household's living space as their usual residence.</value>
+  </data>
+  <data name="Applicant" xml:space="preserve">
+    <value>Codsade:</value>
+  </data>
+  <data name="MemberSerialNo" xml:space="preserve">
+    <value>Nambarka taxanaha ee xubinta:</value>
+  </data>
+  <data name="MemberSerialNoDefinition" xml:space="preserve">
+    <value>Nambarka taxanaha ah ee gaarka ah si loogu aqoonsado qof kasta oo qoyska ka tirsan.</value>
+  </data>
+  <data name="IsMotherHeadResidentHelp" xml:space="preserve">
+    <value>Haddii hooyadu la degan tahay qoyska, dooro magaca hooyada liiska xubnaha qoyska.</value>
+  </data>
+  <data name="IsHeadMotherResidentHelp" xml:space="preserve">
+    <value>If the Mother resides with the HH, Pick mother Name from the household roster provided in Section 2a.</value>
+  </data>
+  <data name="IsMotherNotResidentHelp" xml:space="preserve">
+    <value>Haddii xubintu ay tahay Madaxa Qoyska oo hooyaduna aysan la deggenayn qoyska.</value>
+  </data>
+  <data name="FatherSerialNumber" xml:space="preserve">
+    <value>(11.1) If father resides in the household, what is his serial number?  </value>
+  </data>
+  <data name="FatherSerialNumberHelp" xml:space="preserve">
+    <value>Ka dooro aabaha liiska xubnaha reerka ee lagu bixiyay Qaybta 2a.</value>
+  </data>
+  <data name="MemberPhoneNumber" xml:space="preserve">
+    <value>(7.0) Lambarka Taleefanka Shakhsiga*</value>
+  </data>
+  <data name="TrackingNumber" xml:space="preserve">
+    <value>Lambarka Raadka Qoyska </value>
+  </data>
+  <data name="IdentityPhotoHomePage" xml:space="preserve">
+    <value>(13.0) Sawirka Aqoonsiga Madaxa Qoyska</value>
+  </data>
+  <data name="SupMainApplicantConsentNote" xml:space="preserve">
+    <value>(1.0) Madaxa qoyska / adiga / xubin qoyska ka tirsan ma ogol yahay in laga qaado faraha?*</value>
+  </data>
+  <data name="NationalIdNumberHomePage" xml:space="preserve">
+    <value>(7.1) Nambarka qoonsi Qarameedka *</value>
+  </data>
+  <data name="SupNationalIdNumberHomePage" xml:space="preserve">
+    <value>(2.1) Nambarka qoonsi Qarameedka  *</value>
+  </data>
+  <data name="SupPassportNumberHomePage" xml:space="preserve">
+    <value>(2.1)  Baasaboor namabr *</value>
+  </data>
+  <data name="SupDrivingLicenseHomePage" xml:space="preserve">
+    <value>(2.1) Household Head Driving License Number  *</value>
+  </data>
+  <data name="SupBirthCertificateHomePage" xml:space="preserve">
+    <value>(2.1) Nambarka Shahaadada Dhalashada*</value>
+  </data>
+  <data name="SupIsApplicantHouseholdMember" xml:space="preserve">
+    <value>(10.0)  Ma ka jawaabuhu waa xubin qoyska ka tirsan?*</value>
+  </data>
+  <data name="WhatareSourceOfIncome" xml:space="preserve">
+    <value>(26.0)  Waa maxay ilaha dakhliga ka soo galo qoyska? (Hal waa in la doortaa),*</value>
+  </data>
+  <data name="SupWhatareSourceOfIncome" xml:space="preserve">
+    <value>(30.0)  Waa maxay ilaha dakhliga ka soo galo qoyska? (Hal waa in la doortaa),*</value>
+  </data>
+  <data name="IsFatherHeadResidentHelp" xml:space="preserve">
+    <value>If the Father resides with the HH, Pick Father Name from the household roster</value>
+  </data>
+  <data name="OriginRegion" xml:space="preserve">
+    <value>(15.3)  Haddii ay haatahay, degmadee ayaad kunoolayd ka
+hor intaaanad sooguurin?</value>
+  </data>
+  <data name="OriginStateId" xml:space="preserve">
+    <value>(15.2)  Haddii ay haatahay, gobolkee ayaad kunoolayd ka
+hor intaaanad soo guurin?</value>
+  </data>
+  <data name="MainApplicantConsentReasonsOther" xml:space="preserve">
+    <value>(1.3) Haddii kale, sharax?*</value>
+  </data>
+  <data name="MemberConsentReasonsOther" xml:space="preserve">
+    <value>(26.1) Haddii kale, sharax*</value>
+  </data>
+  <data name="REGISTRATION.CONSENT" xml:space="preserve">
+    <value>Diiwaanka Bulshada Mideysan (USR)
+Diiwaanka Bulshada Mideysan waa diiwaan qaran oo ururiya macluumaadka ku saabsan adiga iyo tirada qoyskaaga, iyo xaaladda dhaqaale-bulsho ee qoyska, si loo fududeeyo qiimeynta u-qalmitaanka qoyskaaga adeegyada iyo kaalmooyinka bulshada marka barnaamijyo bulsho la qorsheeyo lana maalgeliyo.
+Xogta la ururiyo waxay ka mid noqon doontaa: xogta shakhsiga (taariikh nololeed), waxbarashada, caafimaadka, shaqada, dakhliga, hoyga, hantida, iyo helitaanka adeegyada.
+Dowladda Federaalka Soomaaliya iyo la-hawlgalayaasheeda ayaa maamuli doona xogtan, waxaana lala wadaagi karaa hay’adaha kale ee dowliga ah iyo kuwa aan dowliga ahayn una adeegsada ujeeddooyin gaar ah oo ay ka mid yihiin:
+• Ururinta iyo diiwaangelinta xogta qoysaska
+• Qiimeynta u-qalmitaanka iyo bixinta adeegyada iyo kaalmooyinka bulshada
+• Hubinta saxnaanta xogta qoyska ama cusboonaysiinta xogta
+• Maareynta su’aalaha ama cabashooyinka la xiriira diiwaangelinta, kaalmooyinka, ama arrimo kale oo la xiriira
+• Kormeerka iyo qiimaynta barnaamijyada iyo adeegyada
+• U hoggaansanaanta waajibaadka sharciyeed iyo kuwa xeerarka dejisan
+Haddii aad qabto su’aalo ama walaac ku saabsan xogtaada, waxaad mar kasta codsan kartaa nuqul, sixid, ama tirtirid. Si kastaba ha ahaatee, haddii aad diido bixinta ogolaansho ama aad ka laabato ogolaanshahaaga, arrintani waxay sababi kartaa hakad ku yimaadda kaalmooyinka ama qoyskaaga oo aan loo tixgelin diiwaangelinta barnaamijyada kaalmada bulshada, haddii xogta loo arko mid lagama maarmaan u ah bixinta adeegyada iyo/ama kaalmooyinka.
+Codsiyada noocaas ah waxaa lagu gudbin karaa lambarka telefoonka ee lacag-la’aanta ah 2668 ama cinwaanka iimaylka info@usr.gov.so.
+
+Bayaanka Ogolaanshaha
+Anigu waxaan ku caddeynayaa inaan akhriyey oo aan fahmay macluumaadka ku jira dukumeentigan, Ogeysiiska Qarsoodiga iyo Bayaanka Ogolaanshaha ee Diiwaangelinta Qoyska. Waxaan xaqiijinayaa inaan helay oo aan si buuxda u fahmay sharaxaaddii la i siiyey.
+Waxaan intaas ku caddeynayaa in macluumaadka aan ku bixiyey Foomka Diiwaangelinta Guud uu yahay mid run ah, sax ah, oo dhammaystiran, sida uu uga muuqdo aqoontayda iyo rumaysadkayga. Waxaan kaloo xaqiijinayaa inaan haysto ogolaanshaha dhammaan xubnaha qoyska, sidaas darteedna waxaan si buuxda u idmanahay:
+a) Inaan bixiyo xogtooda shaqsiga ah ee loo baahan yahay si loo buuxiyo foomka diiwaangelinta, iyo
+b) Inaan ogolaado Wasaaradda Shaqada iyo Arrimaha Bulshada, wakiilladeeda, ergooyinkeeda, iyo hay’adaha kale ee dowliga ah iyo kuwa aan dowliga ahayn ee ka qayb qaadanaya ama mustaqbalka ka qayb qaadan doona Diiwaanka Bulshada Mideysan (USR) inay isticmaalaan xogta ku qoran foomka diiwaangelinta, ujeeddo ahaan: fulinta barnaamijyada bulshada, bixinta adeegyada iyo kaalmooyinka ay hay’aduhu siiyaan bulshada, iyo dabagalka iyo qiimaynta waxqabadka barnaamijyadan, iyadoo la raacayo sharaxaadda ku qoran ogeysiiska qarsoodiga ee la i siiyey.
+Waxaan ku raacsanahay in xogtayda la ururiyey loo isticmaalo ujeeddooyinka iyo hababka lagu sharaxay dukumeentigan.</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Haa</value>
+  </data>
+  <data name="TakePhotoInstruction" xml:space="preserve">
+    <value>Fadlan sawir ka qaad dhismaha guriga oo dhan dibadda ah. Haddii gurigu ku jiro qol ama qol gaar ah, sawir ka qaad albaabka hore. Goobta GPS ayaa qaadmaya.</value>
+  </data>
+  <data name="National ID" xml:space="preserve">
+    <value>Aqoonsi Qarameed</value>
+  </data>
+  <data name="Passport" xml:space="preserve">
+    <value>Baasaboor</value>
+  </data>
+  <data name="DL" xml:space="preserve">
+    <value>Liisanka Darawalnimada</value>
+  </data>
+  <data name="BirthCertificate" xml:space="preserve">
+    <value>Shahaadada Dhalashada</value>
+  </data>
+  <data name="NONE" xml:space="preserve">
+    <value>Midna ma aha kuwa kor ku xusan</value>
+  </data>
+  <data name="NationalIDRegistrationCertificate" xml:space="preserve">
+    <value>Shahaadada Diiwaangelinta NIRA</value>
+  </data>
+  <data name="Married" xml:space="preserve">
+    <value>Reerleh</value>
+  </data>
+  <data name="Single" xml:space="preserve">
+    <value>Aanwaligii/weligeedguursan (single).</value>
+  </data>
+  <data name="Divorced" xml:space="preserve">
+    <value>Is-furay</value>
+  </data>
+  <data name="Separated" xml:space="preserve">
+    <value>Kala Maqan-aan is-furin</value>
+  </data>
+  <data name="Sale" xml:space="preserve">
+    <value>Kaliya iib</value>
+  </data>
+  <data name="MainlyForSale" xml:space="preserve">
+    <value>Inta badan iib</value>
+  </data>
+  <data name="HouseholdUse" xml:space="preserve">
+    <value>Inta badan isticmaalka guriga</value>
+  </data>
+  <data name="OnlyHouseholdUse" xml:space="preserve">
+    <value>Isticmaalka guriga oo kaliya</value>
+  </data>
+  <data name="Forestry" xml:space="preserve">
+    <value>Keymaha</value>
+  </data>
+  <data name="Crops" xml:space="preserve">
+    <value>Dalaga</value>
+  </data>
+  <data name="Fishing/Hunting" xml:space="preserve">
+    <value>kalluumeysiga iyo ugaarsiga</value>
+  </data>
+  <data name="Livestock" xml:space="preserve">
+    <value>Xoolaha (oo ay kujiraandigaaga)</value>
+  </data>
+  <data name="Employee" xml:space="preserve">
+    <value>Qof kale ayuu u shaqayn jiray</value>
+  </data>
+  <data name="OwnBusiness" xml:space="preserve">
+    <value> Ka shaqeeyey meherad ama beer uu maamulo qoys ama xubin qoys</value>
+  </data>
+  <data name="FamilyMemberBusiness" xml:space="preserve">
+    <value>Ka shaqeeyey meherad ama beer uu maamulo qoys ama xubin qoys</value>
+  </data>
+  <data name="ApprenticeshipTraining" xml:space="preserve">
+    <value>Wuxuu u shaqeeyay sidii tababarte, tababare, layli</value>
+  </data>
+  <data name="HelpingFamilyMemberWorkingForSomeone" xml:space="preserve">
+    <value>Wuxuu caawiyay xubin qoyska ka mid ah oo u shaqeeya qof kale</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>Maya</value>
+  </data>
+  <data name="NOALIVE" xml:space="preserve">
+    <value>Maya, waa nooshahay</value>
+  </data>
+  <data name="NODECEASED" xml:space="preserve">
+    <value>Maya, waa geeriyootay</value>
+  </data>
+  <data name="NODONTKNOW" xml:space="preserve">
+    <value>Maya, lama oga haddii ay nooshahay</value>
+  </data>
+  <data name="Male" xml:space="preserve">
+    <value>Lab</value>
+  </data>
+  <data name="Female" xml:space="preserve">
+    <value>Dheddig</value>
+  </data>
+  <data name="Self" xml:space="preserve">
+    <value>Isla-isaga (tusaale madaxa qoyska)</value>
+  </data>
+  <data name="Wife or husband" xml:space="preserve">
+    <value>Xaaska ama Seeyga</value>
+  </data>
+  <data name="Son or daughter" xml:space="preserve">
+    <value>Wiilkaga ama gabadhada (uu kujiro ilmaha la korsaday)</value>
+  </data>
+  <data name="Grandson or granddaughter" xml:space="preserve">
+    <value>wiilka iyo gabadha awoowga ama ayeeyada loo yahay</value>
+  </data>
+  <data name="Niece or nephew" xml:space="preserve">
+    <value>wiilka ama gabadha abtiga ama adeerka loo yahay</value>
+  </data>
+  <data name="Father or mother" xml:space="preserve">
+    <value>Aabe ama hooyo</value>
+  </data>
+  <data name="Brother or sister" xml:space="preserve">
+    <value>Walaalka ama walaasha</value>
+  </data>
+  <data name="Son or daughter in law" xml:space="preserve">
+    <value>wiilka ama gabadha sodohda/sodogga</value>
+  </data>
+  <data name="Brother or sister in law" xml:space="preserve">
+    <value>Walaalka ama walaasha sodohda</value>
+  </data>
+  <data name="Grandfather or grandmother" xml:space="preserve">
+    <value>Awoowe ama Ayeeyo</value>
+  </data>
+  <data name="Father or mother in law" xml:space="preserve">
+    <value>sodogga ama sodohda</value>
+  </data>
+  <data name="Servant" xml:space="preserve">
+    <value>Shaqaale ama qaraabada shaqaalaha guriga</value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>kale</value>
+  </data>
+  <data name="OtherIDP" xml:space="preserve">
+    <value>(15.6.1)  kale</value>
+  </data>
+  <data name="StepMotherFather" xml:space="preserve">
+    <value>eedo aabe qabo/adeer hooyo qabo</value>
+  </data>
+  <data name="StepSisterBrother" xml:space="preserve">
+    <value>abaayo/abowe eedo aabe qabo/adeer hooyo qabo dhalay</value>
+  </data>
+  <data name="StepSonDaughter" xml:space="preserve">
+    <value>Gabadha/wiilka uu dhalay Xaaska ama Seeyga</value>
+  </data>
+  <data name="PrivacyConcerns" xml:space="preserve">
+    <value>welwelka gaar ah</value>
+  </data>
+  <data name="SecurityRisk" xml:space="preserve">
+    <value>Khatarta Amniga</value>
+  </data>
+  <data name="Others" xml:space="preserve">
+    <value>kuwa kale</value>
+  </data>
+  <data name="YESQURANIC" xml:space="preserve">
+    <value>Haa dugsi quraan</value>
+  </data>
+  <data name="YESBOTH" xml:space="preserve">
+    <value>Haa labadaba maadi iyo dugsi quraan</value>
+  </data>
+  <data name="YesNonQuranic" xml:space="preserve">
+    <value>Haa, maadi</value>
+  </data>
+  <data name="PreSchool" xml:space="preserve">
+    <value>Xannaano</value>
+  </data>
+  <data name="LowerPrimary" xml:space="preserve">
+    <value>dugsihoose (fasallada 1-5)</value>
+  </data>
+  <data name="Secondary" xml:space="preserve">
+    <value>dugsisare (fasallada 9-12)</value>
+  </data>
+  <data name="OtherPostSecondary" xml:space="preserve">
+    <value>waxbarasho kale (jaamacad heerka koowaad, Mastars, Ph.D.)</value>
+  </data>
+  <data name="UpperPrimary" xml:space="preserve">
+    <value>dugsidhexe (fasallada 6-8)</value>
+  </data>
+  <data name="PostSecondaryTechnical" xml:space="preserve">
+    <value>waxbarashada machadyada barashada farsamada gacanta</value>
+  </data>
+  <data name="WalkingDisability" xml:space="preserve">
+    <value>Socod ama jaranjaro fuulid</value>
+  </data>
+  <data name="SeeingDisability" xml:space="preserve">
+    <value>Wax arka (xitaa muraayadaha)</value>
+  </data>
+  <data name="HearingDisability" xml:space="preserve">
+    <value>Maqalka (xitaa qalabka gargaarka maqalka)</value>
+  </data>
+  <data name="RememberingDisability" xml:space="preserve">
+    <value>Xusuusta ama xooga saarida</value>
+  </data>
+  <data name="SelfcareDisability" xml:space="preserve">
+    <value>Isdaryeelid (sida dhar-xidhashada ama maydhista)</value>
+  </data>
+  <data name="Communicating" xml:space="preserve">
+    <value>Xiriirinta (hadalka, fahamka dadka kale, ama ay fahmaan)</value>
+  </data>
+  <data name="InsideSomalia" xml:space="preserve">
+    <value>Gudaha Soomaaliya</value>
+  </data>
+  <data name="OutsideSomalia" xml:space="preserve">
+    <value>Dibadda Soomaaliya</value>
+  </data>
+  <data name="Villa" xml:space="preserve">
+    <value>Fillo</value>
+  </data>
+  <data name="Apartment" xml:space="preserve">
+    <value>Guri dabaq ah</value>
+  </data>
+  <data name="Room" xml:space="preserve">
+    <value>Qol</value>
+  </data>
+  <data name="PartOfEstablishmentBusiness" xml:space="preserve">
+    <value>Qeyb kamid ah goobta ganacsiga</value>
+  </data>
+  <data name="Tent" xml:space="preserve">
+    <value>Teendho</value>
+  </data>
+  <data name="ImprovisedHome" xml:space="preserve">
+    <value>Guri la hagaajiyay oo aan ahayn teendho</value>
+  </data>
+  <data name="Homeless" xml:space="preserve">
+    <value>guriLa’a/Darbijiif</value>
+  </data>
+  <data name="Own" xml:space="preserve">
+    <value>Milkiyad</value>
+  </data>
+  <data name="Rent" xml:space="preserve">
+    <value>Kiro</value>
+  </data>
+  <data name="StayAuthorized" xml:space="preserve">
+    <value>Bilaash ku nool, idman (yacni ogolaanshaha mulkiilaha)</value>
+  </data>
+  <data name="StayUnAuthorized" xml:space="preserve">
+    <value>Bilaash ku nool, aan la ogolayn (ie, fasax la'aan mulkiilaha)</value>
+  </data>
+  <data name="Monthly" xml:space="preserve">
+    <value>Bilkasta</value>
+  </data>
+  <data name="Once in 2-4 months" xml:space="preserve">
+    <value>Hal mar 2 ilaa 4tii bilood</value>
+  </data>
+  <data name="Twice a year" xml:space="preserve">
+    <value>Labo mar sanadkiiba</value>
+  </data>
+  <data name="Once a year" xml:space="preserve">
+    <value>Hal mar sanadkiiba</value>
+  </data>
+  <data name="Less than once a year" xml:space="preserve">
+    <value>Wax ka yar hal mar sanadkiiba</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Marnaba</value>
+  </data>
+  <data name="LessThan30Minutes" xml:space="preserve">
+    <value>kayar 30 minutes</value>
+  </data>
+  <data name="30Minutes1Hour" xml:space="preserve">
+    <value>30 daqiiqo ilaa 1 saac</value>
+  </data>
+  <data name="MoreThan1Hour" xml:space="preserve">
+    <value>Ka badan 1 saac laakiin ka yar 2 saac</value>
+  </data>
+  <data name="MoreThan4hours" xml:space="preserve">
+    <value>kabadan 4 hours</value>
+  </data>
+  <data name="4Hours" xml:space="preserve">
+    <value>2 ilaa 4 saacadood</value>
+  </data>
+  <data name="Air conditioner" xml:space="preserve">
+    <value>Qaboojiye hawada</value>
+  </data>
+  <data name="Car" xml:space="preserve">
+    <value>Gaari gaar loo leeyahay</value>
+  </data>
+  <data name="MotorcycleScooter" xml:space="preserve">
+    <value>Mooto</value>
+  </data>
+  <data name="Truck" xml:space="preserve">
+    <value>Gaari xamuul</value>
+  </data>
+  <data name="Tractor" xml:space="preserve">
+    <value>Cagaf cagaf dhul-beereed ama qalab kale oo koronto ku shaqeeya</value>
+  </data>
+  <data name="Boat with a motor" xml:space="preserve">
+    <value>Doon leh matoor</value>
+  </data>
+  <data name="Non-motorized boat" xml:space="preserve">
+    <value>Doon aan lahayn matoor</value>
+  </data>
+  <data name="Refrigerator" xml:space="preserve">
+    <value> Tallaagad/Firinjiyeer</value>
+  </data>
+  <data name="WashingMachine" xml:space="preserve">
+    <value>Mashiinka dhaqida dharka</value>
+  </data>
+  <data name="SmartPhone" xml:space="preserve">
+    <value>Taleefan casri ah</value>
+  </data>
+  <data name="ElectricStove" xml:space="preserve">
+    <value>Korka korontada</value>
+  </data>
+  <data name="GasStove" xml:space="preserve">
+    <value>Korka gaaska</value>
+  </data>
+  <data name="TV" xml:space="preserve">
+    <value>Telefishin </value>
+  </data>
+  <data name="ComputerEquipment" xml:space="preserve">
+    <value>Kombiyuutar, laptop</value>
+  </data>
+  <data name="Cupboard" xml:space="preserve">
+    <value>Kabadh / armaajo</value>
+  </data>
+  <data name="Generator" xml:space="preserve">
+    <value>Matoor</value>
+  </data>
+  <data name="SolarPanel" xml:space="preserve">
+    <value>Soolar</value>
+  </data>
+  <data name="Mini-bus" xml:space="preserve">
+    <value>Gaari bas yar</value>
+  </data>
+  <data name="WaterPump" xml:space="preserve">
+    <value>Bamka biyaha</value>
+  </data>
+  <data name="CellularPhone" xml:space="preserve">
+    <value>Taleefan gacanta oo aan internet lahayn</value>
+  </data>
+  <data name="GoatsSheeps" xml:space="preserve">
+    <value>Riyo/Ido</value>
+  </data>
+  <data name="Wage/salary labor" xml:space="preserve">
+    <value>Mushahaarka laga qaato shaqada</value>
+  </data>
+  <data name="Remittances" xml:space="preserve">
+    <value> Lacag laguu soo diro dibada wadanka</value>
+  </data>
+  <data name="Remittances from within the country" xml:space="preserve">
+    <value>Lacag lagu soo diro wadanka gudahisa </value>
+  </data>
+  <data name="MoneyInKindSupport" xml:space="preserve">
+    <value> lacag ama kaalmo kale oo laga helo shaqsiyaad reerka kamid ah ama bulshada</value>
+  </data>
+  <data name="SavingOtherInvestments" xml:space="preserve">
+    <value>Maalgashi, dakhliga kirada</value>
+  </data>
+  <data name="RevenuesFromSales" xml:space="preserve">
+    <value> Dakhliga ka yimaada iibka hantida</value>
+  </data>
+  <data name="Small family business" xml:space="preserve">
+    <value>Ganacsi qoys yar</value>
+  </data>
+  <data name="AgricultureFishing" xml:space="preserve">
+    <value>Beeraha, kalluumaysiga, ugaarsiga iyo xanaanada xoolaha</value>
+  </data>
+  <data name="PublicSafety" xml:space="preserve">
+    <value>Shabakadda badbaadada bulshada / kaalmo bulsho</value>
+  </data>
+  <data name="FormalPension" xml:space="preserve">
+    <value>Pensions rasmi ah</value>
+  </data>
+  <data name="HumanitarianAid" xml:space="preserve">
+    <value>Gargaar bini’aadanimo</value>
+  </data>
+  <data name="Charity" xml:space="preserve">
+    <value>Sadaqo (Sakaat, Sadaqo)</value>
+  </data>
+  <data name="Stones" xml:space="preserve">
+    <value>Dhagax</value>
+  </data>
+  <data name="Cement" xml:space="preserve">
+    <value>Bulo sibidh ah</value>
+  </data>
+  <data name="MudAndWood" xml:space="preserve">
+    <value>Dhoobo iyo alwaax</value>
+  </data>
+  <data name="BakedBricks" xml:space="preserve">
+    <value>Bulo gub ah</value>
+  </data>
+  <data name="Wood" xml:space="preserve">
+    <value>Alwaax</value>
+  </data>
+  <data name="IronSheet" xml:space="preserve">
+    <value>Bir xaashi ah/jiingad</value>
+  </data>
+  <data name="Grass" xml:space="preserve">
+    <value>Caws</value>
+  </data>
+  <data name="Cement/Concrete" xml:space="preserve">
+    <value>shub/shamiito</value>
+  </data>
+  <data name="Tiles (ceramic)" xml:space="preserve">
+    <value>Mutuleel</value>
+  </data>
+  <data name="Mud/Sand" xml:space="preserve">
+    <value>Dhoobo/carro</value>
+  </data>
+  <data name="MetalSheets" xml:space="preserve">
+    <value>Bir duub ah (Saqaf bir ah)</value>
+  </data>
+  <data name="Tiles" xml:space="preserve">
+    <value>mutuleel</value>
+  </data>
+  <data name="Plastic" xml:space="preserve">
+    <value>Bac / xaashi caag ah</value>
+  </data>
+  <data name="Concrete" xml:space="preserve">
+    <value>shub</value>
+  </data>
+  <data name="FlushedToPipedSewerSystem" xml:space="preserve">
+    <value>musqusha casriga biyaha leh ee saxarada isdhaafiso</value>
+  </data>
+  <data name=" FlushElsewhere" xml:space="preserve">
+    <value>Musqul biyo raac ah oo aan ku xirnayn bulaacad</value>
+  </data>
+  <data name="VentilatedPitLatrine" xml:space="preserve">
+    <value>Musqul god leh oo leh dhuun hawada u furan(VIP)</value>
+  </data>
+  <data name="OpenPitLatrine" xml:space="preserve">
+    <value>musqusha caadiga ee godka tooska</value>
+  </data>
+  <data name="DryCompost" xml:space="preserve">
+    <value>musqul qashin u beddesha bacriminta</value>
+  </data>
+  <data name="Bucket" xml:space="preserve">
+    <value>Musqul baaldi ah</value>
+  </data>
+  <data name="NoToilet" xml:space="preserve">
+    <value>Musqul la’aan /duur /beer</value>
+  </data>
+  <data name="Electricity" xml:space="preserve">
+    <value>Korontada</value>
+  </data>
+  <data name="Solar" xml:space="preserve">
+    <value>Qorraxda</value>
+  </data>
+  <data name="Kerosene" xml:space="preserve">
+    <value>gaas</value>
+  </data>
+  <data name="Firewood" xml:space="preserve">
+    <value>Xabo</value>
+  </data>
+  <data name="Gas" xml:space="preserve">
+    <value>gaas</value>
+  </data>
+  <data name="FarmResiduals" xml:space="preserve">
+    <value>Hadhaaga beeraha</value>
+  </data>
+  <data name="AnimalDung" xml:space="preserve">
+    <value>Xaarka xoolaha</value>
+  </data>
+  <data name="Charcoal" xml:space="preserve">
+    <value>Dhuxul</value>
+  </data>
+  <data name="Torch" xml:space="preserve">
+    <value>Tooshka</value>
+  </data>
+  <data name="Candles" xml:space="preserve">
+    <value>Shumac</value>
+  </data>
+  <data name="NoElectricity" xml:space="preserve">
+    <value>Koronto la'aan</value>
+  </data>
+  <data name="GridConnectionFromPrivateCompany" xml:space="preserve">
+    <value>Isku xirka grid ee shirkad gaar ah</value>
+  </data>
+  <data name="SolaHomeSystem" xml:space="preserve">
+    <value> Nidaamka solarka guriga </value>
+  </data>
+  <data name="RechargeableBattery" xml:space="preserve">
+    <value>Batari dib loo dallaci karo</value>
+  </data>
+  <data name="Less than 30 mins" xml:space="preserve">
+    <value>wax ka yar (30) sodon daqiiqo</value>
+  </data>
+  <data name="30 mins to 1 hour" xml:space="preserve">
+    <value>30 daqiiqo ilaa 1 saac</value>
+  </data>
+  <data name="more than 2 hours" xml:space="preserve">
+    <value>kabadan  2 hours</value>
+  </data>
+  <data name="1hour2hours" xml:space="preserve">
+    <value>1 saac ilaa 2 saacadood</value>
+  </data>
+  <data name="PipedWaterHome" xml:space="preserve">
+    <value>Tubo toos biyaha guriga u keenta</value>
+  </data>
+  <data name="PipedWaterCompound" xml:space="preserve">
+    <value>tubo biyaha keenta ilaa dhulka dhismah aguriga kuyaalo</value>
+  </data>
+  <data name="Public tap" xml:space="preserve">
+    <value>tubodadweynaha ka wadadhexeysa</value>
+  </data>
+  <data name="Tubewell / borehole" xml:space="preserve">
+    <value>ceel / ceelbiyood Berked</value>
+  </data>
+  <data name="Protected dug well" xml:space="preserve">
+    <value>ceel aan af feednayn</value>
+  </data>
+  <data name="UnprotectedDugWell" xml:space="preserve">
+    <value>ceel afka ka feedan</value>
+  </data>
+  <data name="Water catchment" xml:space="preserve">
+    <value>Biyo galeen</value>
+  </data>
+  <data name="Rainwater collection" xml:space="preserve">
+    <value>biyaha xareeda ee la keydsado Majaroor</value>
+  </data>
+  <data name="CartWithSmallTank" xml:space="preserve">
+    <value>biyo-gaari gacan/jirgaamo</value>
+  </data>
+  <data name="Tanker-truck" xml:space="preserve">
+    <value>biyo-booyad</value>
+  </data>
+  <data name="Surface water" xml:space="preserve">
+    <value>biyaha oogada dhulka (sida wabi, biyoxireen, harro, balliyada, durduro, kanaallada, biyo mareenka waraabka</value>
+  </data>
+  <data name="Protected spring" xml:space="preserve">
+    <value>tubad abiyaha ee dhisan</value>
+  </data>
+  <data name="Bottled water" xml:space="preserve">
+    <value>biyaha caagadaha kujira</value>
+  </data>
+  <data name="UnProtectedSpring" xml:space="preserve">
+    <value>Biyo-qabatin/Xurfad/War/Bali</value>
+  </data>
+  <data name="Agriculture" xml:space="preserve">
+    <value>Beeraha, keymahaiyokalluumeysiga</value>
+  </data>
+  <data name="Mining" xml:space="preserve">
+    <value>qodi damac danta iyo dhagaxa</value>
+  </data>
+  <data name="Manufacturing" xml:space="preserve">
+    <value>wax soosaarka warshahada</value>
+  </data>
+  <data name="Electricity, gas, steam and air" xml:space="preserve">
+    <value>Korontada, gaas, uumiyo hawo</value>
+  </data>
+  <data name="Water supply" xml:space="preserve">
+    <value>Qaybinta biyaha, qashinka</value>
+  </data>
+  <data name="Construction" xml:space="preserve">
+    <value>Wax-dhisidda</value>
+  </data>
+  <data name="Wholesale " xml:space="preserve">
+    <value>Ganacsiga jumlada iyo tafaariiqda iyo dayactirka baaburka</value>
+  </data>
+  <data name="Transportation" xml:space="preserve">
+    <value>Gaadiid-ku-qaadida iyo keydinta</value>
+  </data>
+  <data name="Accommodation" xml:space="preserve">
+    <value>Hooygaiyoaddeegyadacuno</value>
+  </data>
+  <data name="Information" xml:space="preserve">
+    <value>Macluumaadka iyo isgaarsiinta</value>
+  </data>
+  <data name="Financial" xml:space="preserve">
+    <value>Maaliyadaiyocaymisyada</value>
+  </data>
+  <data name="RealEstate" xml:space="preserve">
+    <value>hantida ma guurtada ah</value>
+  </data>
+  <data name="ProffessionalScientificTechnical" xml:space="preserve">
+    <value>xirfad leh, seynis kusaleysan, shaqada farsamo</value>
+  </data>
+  <data name="AdministrativeSupport" xml:space="preserve">
+    <value>Hawlaha maamulka iyo adeegyada taageera</value>
+  </data>
+  <data name="PublicAdministration" xml:space="preserve">
+    <value>maamulka dadweynaha iyo difaacidda/amniga</value>
+  </data>
+  <data name="Education" xml:space="preserve">
+    <value>waxbarashada</value>
+  </data>
+  <data name="HumanHealth" xml:space="preserve">
+    <value>caafimaadkaaadanaha, iyoshaqooyinkabulsho</value>
+  </data>
+  <data name="ArtsEntertainment" xml:space="preserve">
+    <value>fanka, madadaalada, addegyada kale</value>
+  </data>
+  <data name="WorkAsEmployers" xml:space="preserve">
+    <value>Shaqada guriga sida loo-shaqeeyayaal iyo mid u gaar ah</value>
+  </data>
+  <data name="ExtraTerritorialOrganizations" xml:space="preserve">
+    <value>Hawlo loo qabto ururada xadka-waddanka ka baxsan</value>
+  </data>
+  <data name="ApplicantOwned" xml:space="preserve">
+    <value>Madaxa qoyska ayaa leh</value>
+  </data>
+  <data name="MemberOwned" xml:space="preserve">
+    <value>Xubin kale oo qoyska ka tirsan ayaa leh</value>
+  </data>
+  <data name="OutsidePersonOwned" xml:space="preserve">
+    <value>Qof ka baxsan qoyska ayaa leh</value>
+  </data>
+  <data name="OneToThreeMonths" xml:space="preserve">
+    <value>Hal ilaa saddex bilood</value>
+  </data>
+  <data name="ThreeToSixMonths" xml:space="preserve">
+    <value>Saddex ilaa lix bilood</value>
+  </data>
+  <data name="SixMonthsTo12Months" xml:space="preserve">
+    <value>Lix ilaa 12 bilood</value>
+  </data>
+  <data name="Over12months" xml:space="preserve">
+    <value>In ka badan 12 bilood</value>
+  </data>
+  <data name="FingerPrintCaptureWaiting" xml:space="preserve">
+    <value>Waxaa socda farsameynta faraha la qabtay, fadlan sug.........</value>
+  </data>
+  <data name="FingerPrintCaptureWaiting1" xml:space="preserve">
+    <value>Waxaa socda farsameynta faraha la qabtay, fadlan sug.........</value>
+  </data>
+  <data name="deceased" xml:space="preserve">
+    <value>Maya, waa geeriyootay</value>
+  </data>
+  <data name="DK" xml:space="preserve">
+    <value>Maya, lama hubin in uu nool yahay</value>
+  </data>
+  <data name="1" xml:space="preserve">
+    <value>Janaayo</value>
+  </data>
+  <data name="2" xml:space="preserve">
+    <value>Febraayo</value>
+  </data>
+  <data name="3" xml:space="preserve">
+    <value>Maarso</value>
+  </data>
+  <data name="4" xml:space="preserve">
+    <value>Abriil</value>
+  </data>
+  <data name="5" xml:space="preserve">
+    <value>Maajo</value>
+  </data>
+  <data name="6" xml:space="preserve">
+    <value>Juun</value>
+  </data>
+  <data name="7" xml:space="preserve">
+    <value>Luulyo</value>
+  </data>
+  <data name="8" xml:space="preserve">
+    <value>Agoosto</value>
+  </data>
+  <data name="9" xml:space="preserve">
+    <value>Sebteembar</value>
+  </data>
+  <data name="10" xml:space="preserve">
+    <value>Oktoobar</value>
+  </data>
+  <data name="11" xml:space="preserve">
+    <value>Nofeembar</value>
+  </data>
+  <data name="12" xml:space="preserve">
+    <value>Diseembar</value>
+  </data>
+  <data name="0" xml:space="preserve">
+    <value>Don't Know</value>
+  </data>
+  <data name="Fingerprint" xml:space="preserve">
+    <value>Faraha (Biometrics)</value>
+  </data>
+  <data name="AssignDevices" xml:space="preserve">
+    <value>📱Qalab loo xilsaaray? Guji si aad u xilsaarato</value>
+  </data>
+  <data name="PINPlaceHolder" xml:space="preserve">
+    <value>PIN</value>
+  </data>
+  <data name="ChangeLanguage" xml:space="preserve">
+    <value>Change Language</value>
+  </data>
+  <data name="EnumerationArea" xml:space="preserve">
+    <value>Aagga Diiwaangelinta</value>
+  </data>
+  <data name="HouseholdAnalysis" xml:space="preserve">
+    <value>Falanqaynta Diiwaangelinta Qoysaska</value>
+  </data>
+  <data name="DeviceHouseholdStatistics" xml:space="preserve">
+    <value>Device Households Statistics Overview</value>
+  </data>
+  <data name="IncompleteRegistrations" xml:space="preserve">
+    <value>Diiwaangelinno Aan Dhammaystirnayn</value>
+  </data>
+  <data name="CompleteRegistrations" xml:space="preserve">
+    <value>Diiwaangelinno Dhammaystiran</value>
+  </data>
+  <data name="RejectedRegistrations" xml:space="preserve">
+    <value>Rejected Registrations</value>
+  </data>
+  <data name="DeclinedRegistrations" xml:space="preserve">
+    <value>Diiwaangelinno La Diiday</value>
+  </data>
+  <data name="TotalPopulation" xml:space="preserve">
+    <value>Tirada Guud ee Dadka</value>
+  </data>
+  <data name="TotalHouseholds" xml:space="preserve">
+    <value>Tirada Guud ee Qoysaska</value>
+  </data>
+  <data name="ApprovedRegistrations" xml:space="preserve">
+    <value>Diiwaangelinno La Ansixiyay</value>
+  </data>
+  <data name="HouseholdMetrics" xml:space="preserve">
+    <value>Household Registration Metrics</value>
+  </data>
+  <data name="TotalRegistrationMetric" xml:space="preserve">
+    <value>🔢 Tirada Guud ee Diiwaangelinnada:</value>
+  </data>
+  <data name="AverageSizemetric" xml:space="preserve">
+    <value>👨‍👩‍👧‍👦Celceliska Cabbirka Qoyska:</value>
+  </data>
+  <data name="TotalPopulationmetric" xml:space="preserve">
+    <value>📶 Tirada Guud ee Dadka:</value>
+  </data>
+  <data name="DeclinedRegistrationsMetric" xml:space="preserve">
+    <value>📶 Diiwaangelinno La Diiday:</value>
+  </data>
+  <data name="HouseholdStructurePhoto" xml:space="preserve">
+    <value>Sawirka Qaab-dhismeedka Qoyska</value>
+  </data>
+  <data name="SupHouseholdStructurePhoto" xml:space="preserve">
+    <value>(9.0) Sawirka Qaab-dhismeedka Qoyska</value>
+  </data>
+  <data name="SupHouseholdTrackingPhoto" xml:space="preserve">
+    <value>(47.0) Household Number Photo</value>
+  </data>
+  <data name="FamilyTreeNotes" xml:space="preserve">
+    <value>📌 Qoraalo:  
+NW = Nin qaan gaara,  W = wiil,  HW = Haweeney Waayeel,  FC = Gabadh.
+(1) Si aad ugu darto xubin, ka jiid dhinaca panelka kuna rid xubin jirta.
+(2) Si aad ugu darto xiriirka ilmaha agoomada ah, ka jiid dhinaca panelka kuna rid toos canvas-ka..
+(3) Si aad u tirtirto xubin, taabo xubinta la rabo in la saaro kadibna dooro Tir/ka saar
+(4) Si aad u tafatirto xubin, taabo xubinta kadibna dooro Edit..</value>
+  </data>
+  <data name="ResetFamilyTree" xml:space="preserve">
+    <value>🔄 Dib u dajin Geedka Qoyska</value>
+  </data>
+  <data name="NextSection" xml:space="preserve">
+    <value>➡️ Xiga</value>
+  </data>
+  <data name="EnumeratorShadowing" xml:space="preserve">
+    <value>Kormeeridda Diiwaangeliyaha (Shadowing)</value>
+  </data>
+  <data name="HouseholdsApprovals" xml:space="preserve">
+    <value>Ansixinta Qoysaska</value>
+  </data>
+  <data name="EnumeratorAreaClosure" xml:space="preserve">
+    <value>Xidhitaanka Aagga Diiwaangelinta</value>
+  </data>
+  <data name="ResetPin" xml:space="preserve">
+    <value>Dib-u-deji PIN</value>
+  </data>
+  <data name="FingerPrintEnrolment" xml:space="preserve">
+    <value>Diiwaangelinta Faraha</value>
+  </data>
+  <data name="IncompleteHouseholdRegistrations" xml:space="preserve">
+    <value>Diiwaangelinno Qoys oo Aan Dhammaystirnayn</value>
+  </data>
+  <data name="RejectedIncorrectHouseholdRegistrations" xml:space="preserve">
+    <value>Diiwaangelinno Qoys oo Khaldan oo La Diiday</value>
+  </data>
+  <data name="RejectedIncompleteHouseholds" xml:space="preserve">
+    <value>Diiwaangelinno Qoys oo Aan Dhammaystirnayn oo La Diiday</value>
+  </data>
+  <data name="CompleteHouseholdsRegistrations" xml:space="preserve">
+    <value>Diiwaangelinta Qoysaska oo Dhammaystiran</value>
+  </data>
+  <data name="DeclinedHouseholds" xml:space="preserve">
+    <value>Diiwaangelinno Qoys oo La Diiday</value>
+  </data>
+  <data name="HouseholdRegistrations" xml:space="preserve">
+    <value>Diiwaangelinta Qoysaska</value>
+  </data>
+  <data name="IncorrectHouseholds" xml:space="preserve">
+    <value>Diiwaangelinno Qoys oo Khaldan</value>
+  </data>
+  <data name="NoIncorrectRejectedHouseholds" xml:space="preserve">
+    <value>Lama helin Diiwaangelinno Qoys oo Khaldan oo La Diiday</value>
+  </data>
+  <data name="IncompleteHouseholdsRegistrations" xml:space="preserve">
+    <value>Diiwaangelinno Qoys oo Aan Dhammaystirnayn</value>
+  </data>
+  <data name="NoIncompleteRejectedHouseholds" xml:space="preserve">
+    <value>Lama helin Diiwaangelinno Qoys oo Aan Dhammaystirnayn oo La Diiday</value>
+  </data>
+  <data name="LinkDeviceWithUser" xml:space="preserve">
+    <value>Ku Xidho Qalabka Adeegsadaha</value>
+  </data>
+  <data name="PermissionDenied" xml:space="preserve">
+    <value>Ogolaansho La Diiday</value>
+  </data>
+  <data name="CameraPermissionRequired" xml:space="preserve">
+    <value>Ogolaanshaha kamarada ayaa loo baahan yahay si loo sawiro QR-code-yada.</value>
+  </data>
+  <data name="NoQRCodeDetected" xml:space="preserve">
+    <value>Lama helin QR-code. Fadlan isku day mar kale</value>
+  </data>
+  <data name="InvalidQRCode" xml:space="preserve">
+    <value>Invalid QR code format. Please scan a valid QR code.</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="GridFirstName" xml:space="preserve">
+    <value>Magaca Kowaad</value>
+  </data>
+  <data name="GridUserName" xml:space="preserve">
+    <value>Magaca Adeegsadaha</value>
+  </data>
+  <data name="GridMiddleName" xml:space="preserve">
+    <value>Magaca Dhexe</value>
+  </data>
+  <data name="GridLastName" xml:space="preserve">
+    <value>Magaca Dambe</value>
+  </data>
+  <data name="GridFourthName" xml:space="preserve">
+    <value>Magaca Afraad</value>
+  </data>
+  <data name="GridPhoneNumber" xml:space="preserve">
+    <value>Lambarka Taleefanka</value>
+  </data>
+  <data name="GridAddress" xml:space="preserve">
+    <value>Cinwaan</value>
+  </data>
+  <data name="GridIDNumber" xml:space="preserve">
+    <value>Lambarka Aqoonsiga</value>
+  </data>
+  <data name="GridCommunityName" xml:space="preserve">
+    <value>Magaca Bulshada</value>
+  </data>
+  <data name="RandomQuestionNote" xml:space="preserve">
+    <value>The random questions should be completed by asking the respondent, not from memory. This note should be added on the mobile app.</value>
+  </data>
+  <data name="ConfirmHouseholdDetail" xml:space="preserve">
+    <value>Confirm Household Details</value>
+  </data>
+  <data name="HouseholdConfirmations" xml:space="preserve">
+    <value>Household Confirmation</value>
+  </data>
+  <data name="GoHome" xml:space="preserve">
+    <value>+ U Noqo Bogga Hore</value>
+  </data>
+  <data name="TaptoEditMemberDetails" xml:space="preserve">
+    <value>📌 Guji astaanta ✏️ tafatirka xubin si aad u eegto ama u cusboonaysiiso faahfaahintiisa.</value>
+  </data>
+  <data name="GridSex" xml:space="preserve">
+    <value>Jinsiga</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>⬅️ Previous</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>➡️ Xiga</value>
+  </data>
+  <data name="RegistrationConfirmation" xml:space="preserve">
+    <value>Xaqiijinta Diiwaangelinta Qoyska</value>
+  </data>
+  <data name="SurveyInformation" xml:space="preserve">
+    <value>Macluumaadka Sahanka</value>
+  </data>
+  <data name="TakePhotoTrackingNumber" xml:space="preserve">
+    <value>Please take a photo of Household Tracking Number Slip</value>
+  </data>
+  <data name="EnumerationAreaClosingForm" xml:space="preserve">
+    <value>Foomka Xidhitaanka Aagga Diiwaangelinta</value>
+  </data>
+  <data name="NewShadowing" xml:space="preserve">
+    <value>+ New Shadowing</value>
+  </data>
+  <data name="SearchShadowing" xml:space="preserve">
+    <value>Ka Raadi Kormeeridda (Shadowing) Diiwaangeliye Halkan...</value>
+  </data>
+  <data name="NoShadowingFound" xml:space="preserve">
+    <value>Lama helin Kormeeridda (Shadowing) Diiwaangeliye</value>
+  </data>
+  <data name="SelectOption" xml:space="preserve">
+    <value>Dooro Ikhtiyaar</value>
+  </data>
+  <data name="ShadowingDate" xml:space="preserve">
+    <value>Taariikhda Kormeeridda (Shadowing)</value>
+  </data>
+  <data name="ScanEnumertaorregistrationForm" xml:space="preserve">
+    <value>Scan Enumerator Registration Form</value>
+  </data>
+  <data name="TapToViewHousehold" xml:space="preserve">
+    <value>📌 Guji 👁️ astaanta si aad u eegto faahfaahinta qoyska.</value>
+  </data>
+  <data name="ApprovedHouseholds" xml:space="preserve">
+    <value>APPROVED  HOUSEHOLD  REGISTRATIONS</value>
+  </data>
+  <data name="HouseholdFamilyTree" xml:space="preserve">
+    <value>🌳 Geedka Qoyska</value>
+  </data>
+  <data name="SupervisorTreeNotes" xml:space="preserve">
+    <value>📌 Notes: This is the family tree  of the Household. Confirm all the Member Details</value>
+  </data>
+  <data name="RandomResponses" xml:space="preserve">
+    <value>Random Survey Reponses</value>
+  </data>
+  <data name="EnumeratorRandomSurvey" xml:space="preserve">
+    <value>Jawaabaha Sahanka Tijaabada ah ee Diiwaangeliyaha</value>
+  </data>
+  <data name="GridEnumeratorName" xml:space="preserve">
+    <value>Magaca Diiwaangeliyaha</value>
+  </data>
+  <data name="SupRandomResponses" xml:space="preserve">
+    <value>Random Survey Responses</value>
+  </data>
+  <data name="SupHouseholdFamilyTree" xml:space="preserve">
+    <value>🌳 Geedka Qoyska</value>
+  </data>
+  <data name="PotentialDuplicate" xml:space="preserve">
+    <value>Waxaa la ogaaday xubno qoys oo isku mid noqon kara!</value>
+  </data>
+  <data name="AutomaticRejection" xml:space="preserve">
+    <value>⚠️ Isdiidmo Toos ah. Diiwaangeliyehu wuu ku guuldareystay dhammaan su’aalihii tijaabada ahaa ee diiwaankan!</value>
+  </data>
+  <data name="ReviewPossibleDuplicates" xml:space="preserve">
+    <value>Please review the Households Members for any Possible Duplicates</value>
+  </data>
+  <data name="HouseholdsReviewed" xml:space="preserve">
+    <value>📋 Diiwaangelinno Qoys oo La Eegayo</value>
+  </data>
+  <data name="ReviewedHouseholds" xml:space="preserve">
+    <value>📋 Diiwaangelinno Qoys oo La Eegayo</value>
+  </data>
+  <data name="RejectionReasons" xml:space="preserve">
+    <value>Please select the Reasons for Household Rejection</value>
+  </data>
+  <data name="SoftwareBuild" xml:space="preserve">
+    <value>Software Build</value>
+  </data>
+  <data name="HouseholdRegistrationQRInstructions" xml:space="preserve">
+    <value>📘 Ogeysiis Diiwaangeliyaasha:
+        Foomka waxaa loo qaybiyey si waafaqsan qaybaha CRFka.
+        🟢 Cagaar = Xog La Bixiyay;
+        ⚪ qalin = Xog la waayay;
+        🟠 Oranji = Diiwaangelin La Diiday;
+        ✔️ Hubi in dhammaan qaybaha la buuxiyay. QR CODE-ka hoose waa in uu kormeereha iskaaneeyo inta lagu jiro Shadowing.</value>
+  </data>
+  <data name="HouseholdInformation" xml:space="preserve">
+    <value>Macluumaadka Qoyska</value>
+  </data>
+  <data name="DisplacementHomePage" xml:space="preserve">
+    <value>BARAKAC</value>
+  </data>
+  <data name="SourceOfIncomeHomePage" xml:space="preserve">
+    <value>Ilaha Dakhliga Qoyska</value>
+  </data>
+  <data name="AccessServicesHomePage" xml:space="preserve">
+    <value>Helitaanka Adeegyada</value>
+  </data>
+  <data name="DeclinedRegistrationsHomePage" xml:space="preserve">
+    <value>Diiwaangelin La Diiday</value>
+  </data>
+  <data name="RejectionReasonsHomePage" xml:space="preserve">
+    <value>REJECTION REASONS</value>
+  </data>
+  <data name="QRCodeEnumeratorInstructions" xml:space="preserve">
+    <value>QR CODE-ka waa in loo bandhigaa Kormeeraha si loogu fuliyo kor-meer</value>
+  </data>
+  <data name="HouseholdHeadinformation" xml:space="preserve">
+    <value>Macluumaadka Madaxa Qoyska</value>
+  </data>
+  <data name="CaptureFacialFeatures" xml:space="preserve">
+    <value>Qaado Sawirka Wejiga</value>
+  </data>
+  <data name="TapButtonToTakePhoto" xml:space="preserve">
+    <value>Tap the button above to take a photo.</value>
+  </data>
+  <data name="MissingFingerPrints" xml:space="preserve">
+    <value>Please provide a reason for missing fingerprint:</value>
+  </data>
+  <data name="ConsentAccepted" xml:space="preserve">
+    <value>OGOLAANSHAHA LA AQBALAY</value>
+  </data>
+  <data name="DeclinedConsent" xml:space="preserve">
+    <value>UNABLE TO REGISTER</value>
+  </data>
+  <data name="MainPhoneNumberSameAsAlternate" xml:space="preserve">
+    <value>Taleefanka Ugu Muhiimsan ma noqon karo mid la mid ah Lambarka Kale ee Taleefanka</value>
+  </data>
+  <data name="FingerPrintReasons" xml:space="preserve">
+    <value>Please Indicate reasons why some member fingerprints are missing</value>
+  </data>
+  <data name="HouseholdHeadAgeLimit" xml:space="preserve">
+    <value>Household Member with less than 15 Years of age cannot have National ID Number as the Identification Document</value>
+  </data>
+  <data name="PassportNumberAlphabet" xml:space="preserve">
+    <value>Passport Number must start with an alphabet</value>
+  </data>
+  <data name="PassportDigitsLength" xml:space="preserve">
+    <value>Passport Number must be 9 characters</value>
+  </data>
+  <data name="NationalIdNumberLength" xml:space="preserve">
+    <value>National Id Number must be between 11-14 characters</value>
+  </data>
+  <data name="FinishedAddingMembers" xml:space="preserve">
+    <value>Have you finished adding all household members?</value>
+  </data>
+  <data name="ProceedDisplacement" xml:space="preserve">
+    <value>Yes, proceed to Displacement</value>
+  </data>
+  <data name="AddMoreMembers" xml:space="preserve">
+    <value>No, add more members</value>
+  </data>
+  <data name="TakeIdentityPhoto" xml:space="preserve">
+    <value>Sawir ka qaad dukumentiga aqoonsiga</value>
+  </data>
+  <data name="AlternatePhoneNumberLength" xml:space="preserve">
+    <value>Alternate Phone Number should be at least 9 digits. Please provide a valid Phone Number</value>
+  </data>
+  <data name="MobilePhoneNumberLength" xml:space="preserve">
+    <value>Mobile Phone Number should be at least 9 digits. Please provide a valid Phone Number</value>
+  </data>
+  <data name="MemberPhoto" xml:space="preserve">
+    <value>Household Member Photo</value>
+  </data>
+  <data name="SupMemberIdentityPhoto" xml:space="preserve">
+    <value>(2.2) Member Identity Photo</value>
+  </data>
+  <data name="FingerPrintIntialization" xml:space="preserve">
+    <value>Please Wait, Fingerprint Initialization Loading.........</value>
+  </data>
+  <data name="PressFinger" xml:space="preserve">
+    <value>Press Finger on the  Capture Area</value>
+  </data>
+  <data name="MissingFinger" xml:space="preserve">
+    <value>Missing Finger</value>
+  </data>
+  <data name="IssueGettingFinger" xml:space="preserve">
+    <value>There was an issue  getting the finger, Please try again</value>
+  </data>
+  <data name="FatalError" xml:space="preserve">
+    <value>Fatal Error</value>
+  </data>
+  <data name="InitializationError" xml:space="preserve">
+    <value>Initialization Error</value>
+  </data>
+  <data name="MaximumAllowedChildren" xml:space="preserve">
+    <value>The Maximum allowed number of children is 24.The maximum number of Members in a household is 25 Members</value>
+  </data>
+  <data name="MaximumWomenNumber" xml:space="preserve">
+    <value>The Maximum allowed number of women is 24.The maximum number of Members in a household is 25 Members</value>
+  </data>
+  <data name="MissingEnumeratorArea" xml:space="preserve">
+    <value>Missing Enumeration Area. Please Ensure you are assigned the correct Enumeration Area</value>
+  </data>
+  <data name="MissingregistrationPlan" xml:space="preserve">
+    <value>Missing Active Registration Plan . Please Ensure you are assigned the correct Registration Plan</value>
+  </data>
+  <data name="LocationError" xml:space="preserve">
+    <value>Khalad Meelmarin/Goobta</value>
+  </data>
+  <data name="UnabletoFetchLocations" xml:space="preserve">
+    <value>Unable to fetch location. Ensure location services are enabled.</value>
+  </data>
+  <data name="NumberofHouseholdNumbers" xml:space="preserve">
+    <value>Number of Household Members cannot exceed 25 Household Members</value>
+  </data>
+  <data name="UniqueQRCodePerHousehold" xml:space="preserve">
+    <value>Koodhkan QR waa mid gaar ah qoys walba, waxaana iskaanka ku samaynaya kormeeraha u jooga shadowing-ka</value>
+  </data>
+  <data name="RegistrationFormQRCode" xml:space="preserve">
+    <value>📄 Household Registration Form QR Code</value>
+  </data>
+  <data name="RepresentativeProvidedInformation" xml:space="preserve">
+    <value>(1.0) Wakiilka qoyska ma ku raacay inuu bixiyo xog?</value>
+  </data>
+  <data name="HouseholdDoesNotConsent" xml:space="preserve">
+    <value>(1.1) Haddii qoyska uusan oggolaan in xog laga qaato, waa maxay sababta?</value>
+  </data>
+  <data name="GPSDetecting" xml:space="preserve">
+    <value>Waxaa socda ogaanshaha isku-duwaha GPS..</value>
+  </data>
+  <data name="Lefthand" xml:space="preserve">
+    <value>Gacanta Bidix</value>
+  </data>
+  <data name="Righthand" xml:space="preserve">
+    <value>Gacanta Midig</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Ka Saar</value>
+  </data>
+  <data name="InterviewConductedDoorStep" xml:space="preserve">
+    <value>(2.0) Wareysiga ma ka dhacay albaabka guriga mise gudaha guriga?
+Wareysigu meel kale kama dhici karo.
+</value>
+  </data>
+  <data name="EnumeratorIntroduceHimself" xml:space="preserve">
+    <value>(3.0) Qoruhu ma isku baray magaciisa oo ma cadeeyey cidda uu yahay?</value>
+  </data>
+  <data name="EnumeratorExplainObjective" xml:space="preserve">
+    <value>(4.0) Qoruhu ma isku baray magaciisa oo ma cadeeyey cidda uu yahay?</value>
+  </data>
+  <data name="AllowedRepresentativetoAskQuestions" xml:space="preserve">
+    <value>(5.0) Qoruhu ma u oggolaaday wakiilka qoyska iyo xubnaha kale inay su’aalo weydiiyaan?</value>
+  </data>
+  <data name="EnumeratorAnsweredQuestionsWell" xml:space="preserve">
+    <value>(5.1) Haddii wakiilka qoyska ama xubin kale su’aalo waydiiyey, qoruhu si wanaagsan ma uga jawaabay?</value>
+  </data>
+  <data name="AppliedCorrectDefinationofHousehold" xml:space="preserve">
+    <value>(6.0) Qoruhu ma adeegsaday qeexidda saxda ah ee “qoyska” ka hor intaan sahanku bilaaban (dadka isla kariya oo isla cuna, inta badan wada deggan)?</value>
+  </data>
+  <data name="AdultRespondent" xml:space="preserve">
+    <value>(7.0) Ma qof weyn (15 sano ama ka weyn) ayaa jawaab bixiyey? 
+Jawaab bixiyuhu waa inuu ahaadaa qof weyn.
+</value>
+  </data>
+  <data name="RespondmemberHousehold" xml:space="preserve">
+    <value>(8.0) Jawaab bixiyuhu ma xubin qoyska ka mid ah? Waa inuu ahaadaa xubin qoyska ka tirsan (marka laga reebo qoysaska carruurta madaxda u yihiin).</value>
+  </data>
+  <data name="AskedRespondentIdentitificationDocument" xml:space="preserve">
+    <value>(9.0) Qoruhu ma weydiiyey jawaab bixiyaha iyo xubnaha qoyska inay soo bandhigaan dukumentiyada aqoonsiga ee jira?</value>
+  </data>
+  <data name="RespondentProvidedIDs" xml:space="preserve">
+    <value>(10.0) Haddii la bixiyey aqoonsiyo, qoruhu si toos ah ma uga qaaday xogta ID-yada?</value>
+  </data>
+  <data name="EnumeratorAskedAllQuestions" xml:space="preserve">
+    <value>(11.0) Haddii la bixiyey aqoonsiyo, qoruhu si toos ah ma uga qaaday xogta ID-yada?</value>
+  </data>
+  <data name="MakeMobileAppPhoneNumberEffort" xml:space="preserve">
+    <value>(12.0) Qoruhu dadaal ma geliyey in uu helo lambarka taleefanka xubnaha qoyska?</value>
+  </data>
+  <data name="EnuemratorAskedLeadingQuestions" xml:space="preserve">
+    <value>(13.0) Qoruhu ma weydiiyey su’aalo tilmaamaya jawaabta (leading questions)?</value>
+  </data>
+  <data name="EnumeratorWasPermittedtoEnterDwelling" xml:space="preserve">
+    <value>(14.0) Haddii loo oggolaaday inuu galo gudaha guriga, qoruhu ma xaqiijiyey hantida qoyska?</value>
+  </data>
+  <data name="EnumeratorRemainPleasant" xml:space="preserve">
+    <value>(15.0) Qoruhu intii wareysigu socday ma ahaa mid edeb leh oo xirfad leh?</value>
+  </data>
+  <data name="RespondentAppearUnComfortable" xml:space="preserve">
+    <value>(16.0)Ma jiray waqti jawaab bixiyuhu uusan raaxo ku dareemin wareysiga?</value>
+  </data>
+  <data name="ReasonsWhyUnconfortable" xml:space="preserve">
+    <value>(16.1) Haddii haa, maxay kula tahay sababtu?</value>
+  </data>
+  <data name="ReadBiometricInformedConsentScript" xml:space="preserve">
+    <value>(17.0) Qoruhu ma akhriyey qoraalka oggolaanshaha xogta biometric (sawirrada iyo faraha) xubnaha qoyska mid kasta?</value>
+  </data>
+  <data name="EnumeratorProvidedReceipt" xml:space="preserve">
+    <value>(18.0) Qoruhu ma siiyey rasiid jawaab bixiyaha?</value>
+  </data>
+  <data name="SatisfiedWithdataCollection" xml:space="preserve">
+    <value>(19.0) Ma ku qanacsan tahay tayada xog ururinta?</value>
+  </data>
+  <data name="TimeTakenForInterView" xml:space="preserve">
+    <value>(20.0) Waqti intee le’eg ayaa qaatay wareysigu?</value>
+  </data>
+  <data name="ExplainedAnotherEnumeratorVisit" xml:space="preserve">
+    <value>(21.0)Qoruhu ma sharxay in qoyska laga yaabo inuu mar kale booqdo qore kale oo habraac isku mid ah raacaya si loo hubiyo tayada xogta?</value>
+  </data>
+  <data name="EnumeratorAssessement" xml:space="preserve">
+    <value>(22.0) Sidee ayaad u qiimeysay qoraha wareysigan?</value>
+  </data>
+  <data name="ShadowingSupervisorComments" xml:space="preserve">
+    <value>(23.0) Faallooyin</value>
+  </data>
+  <data name="VeryPoor" xml:space="preserve">
+    <value>aad uliita</value>
+  </data>
+  <data name="Poor" xml:space="preserve">
+    <value>liita</value>
+  </data>
+  <data name="Adequate" xml:space="preserve">
+    <value>celcelis</value>
+  </data>
+  <data name="Good" xml:space="preserve">
+    <value>wanagsan</value>
+  </data>
+  <data name="Excellent" xml:space="preserve">
+    <value>aad u wanaagsan</value>
+  </data>
+  <data name="DistrictNameHomepage" xml:space="preserve">
+    <value>(9.0) Goobta qoyska ku nool yahay- Gobolka</value>
+  </data>
+  <data name="SupDistrictNameHomepage" xml:space="preserve">
+    <value>(2.0) Goobta qoyska ku nool yahay- Gobolka</value>
+  </data>
+  <data name="ProfileSupervisorName" xml:space="preserve">
+    <value>Supervisor Name:</value>
+  </data>
+  <data name="SupervisorPhoneNumber" xml:space="preserve">
+    <value>Supervisor Phone No:</value>
+  </data>
+  <data name="EnumerationAreaName" xml:space="preserve">
+    <value>Enumeration Area Name:</value>
+  </data>
+  <data name="HouseholdsPendingreviews" xml:space="preserve">
+    <value>Households Pending Reviews:</value>
+  </data>
+  <data name="EnumeratorHouseholdsPendingReviews" xml:space="preserve">
+    <value>Enumerator Households Pending Reviews</value>
+  </data>
+  <data name="SynchronizeEnumerator" xml:space="preserve">
+    <value>Synchronize Data with Enumerator</value>
+  </data>
+  <data name="RegistrationSupervisorDevice" xml:space="preserve">
+    <value>This page allows you to share your registration data with a supervisor device. Please ensure that the supervisor device is paired with your device.</value>
+  </data>
+  <data name="DeclinedHouseholdRegistration" xml:space="preserve">
+    <value>Declined Household Registrations</value>
+  </data>
+  <data name="DeclinedHouseholdRegistrations" xml:space="preserve">
+    <value>NO DECLINED HOUSEHOLD REGISTRATIONS FOUND</value>
+  </data>
+  <data name="DeclinedFirstName" xml:space="preserve">
+    <value>(1.0) Magaca Kowaad</value>
+  </data>
+  <data name="DeclinedMiddleName" xml:space="preserve">
+    <value>(2.0) Magaca Dhexe</value>
+  </data>
+  <data name="DeclinedLastName" xml:space="preserve">
+    <value>(3.0) Magaca Dambe</value>
+  </data>
+  <data name="DeclinedFourthName" xml:space="preserve">
+    <value>(4.0) Magaca Afraad</value>
+  </data>
+  <data name="DeclinedAddress" xml:space="preserve">
+    <value>(5.0) Cinwaan</value>
+  </data>
+  <data name="DeclinedNumber" xml:space="preserve">
+    <value>(6.0) Lambarka Taleefanka</value>
+  </data>
+  <data name="GridNumberMembers" xml:space="preserve">
+    <value>(7.0) Number of Members</value>
+  </data>
+  <data name="DeclinedMembers" xml:space="preserve">
+    <value>(7.0) Number of Members</value>
+  </data>
+  <data name="DeclinedCommunityName" xml:space="preserve">
+    <value>(8.0) Magaca Bulshada</value>
+  </data>
+  <data name="DeclinedReasons" xml:space="preserve">
+    <value>(9.0)  Reasons for being unable to Register the Household</value>
+  </data>
+  <data name="ApprovedDeclinedRegistrations" xml:space="preserve">
+    <value>Approved Declined Registrations</value>
+  </data>
+  <data name="CompleteHouseholdRegistration" xml:space="preserve">
+    <value>COMPLETE HOUSHEOLD REGISTRATIONS WAS NOT FOUND</value>
+  </data>
+  <data name="ConfirmConsentNote" xml:space="preserve">
+    <value>Confirm Consent Note</value>
+  </data>
+  <data name="ConsentNoteRegistration" xml:space="preserve">
+    <value>Household Registration Consent Note</value>
+  </data>
+  <data name="SavedDeclinedHousehold" xml:space="preserve">
+    <value>Save Declined Household</value>
+  </data>
+  <data name="DeleteDeclinedHousehold" xml:space="preserve">
+    <value>Delete Declined Household</value>
+  </data>
+  <data name="EnrollFingerPrints" xml:space="preserve">
+    <value>Enroll FingerPrints</value>
+  </data>
+  <data name="MC" xml:space="preserve">
+    <value>👦 W</value>
+  </data>
+  <data name="MA" xml:space="preserve">
+    <value>👨 NW</value>
+  </data>
+  <data name="FA" xml:space="preserve">
+    <value>👩 HW</value>
+  </data>
+  <data name="FC" xml:space="preserve">
+    <value>👩 G</value>
+  </data>
+  <data name="CaptureIdentityPhoto" xml:space="preserve">
+    <value>Sawir ka qaad dukumentiga aqoonsiga</value>
+  </data>
+  <data name="EnumerationClosureAreaName" xml:space="preserve">
+    <value>(1.0) Magaca Aagga Tirakoobka</value>
+  </data>
+  <data name="EstimatedPopulation" xml:space="preserve">
+    <value>(2.0) Tirada Qoysaska La Qiyaasay</value>
+  </data>
+  <data name="EstimatedPopulationPercentage" xml:space="preserve">
+    <value>(3.0) Boqolkiiba Qoysaska La Qiyaasay</value>
+  </data>
+  <data name="SurveyedPopulation" xml:space="preserve">
+    <value>(4.0) Tirada Qoysaska La Diiwaangeliyey</value>
+  </data>
+  <data name="EAClosureSupervisorName" xml:space="preserve">
+    <value>(5.0) Magaca Kormeeraha</value>
+  </data>
+  <data name="VillageHeadFirstName" xml:space="preserve">
+    <value>(6.0)Magaca Koowaad ee Guddoomiyaha tuulada ama Xubin Sare oo Guddiga ah</value>
+  </data>
+  <data name="VillageHeadSecondName" xml:space="preserve">
+    <value>(7.0) Magaca Labaad ee Guddoomiyaha tuulada ama Xubin Sare oo Guddiga ah</value>
+  </data>
+  <data name="VillageHeadThirdName" xml:space="preserve">
+    <value>Magaca Saddexaad ee Guddoomiyaha tuulada ama Xubin Sare oo Guddiga ah</value>
+  </data>
+  <data name="VillageHeadFourthName" xml:space="preserve">
+    <value>(9.0) Magaca Afraad ee Guddoomiyaha tuulada ama Xubin Sare oo Guddiga ah</value>
+  </data>
+  <data name="VillageHeadNationalIdNumber" xml:space="preserve">
+    <value>(10.0) Lambarka Aqoonsiga Qaranka (WAA LAGAMA MAARMAAN)</value>
+  </data>
+  <data name="VillageHeadPhoneNumber" xml:space="preserve">
+    <value>(11.0) Lambarka Taleefanka (WAA LAGAMA MAARMAAN)</value>
+  </data>
+  <data name="HouseholdRespondentAgeValidation" xml:space="preserve">
+    <value>Household Respondent cannot be less than 15 Years of Age. Ensure that the Household Respondent is Above 14 Years of Age</value>
+  </data>
+  <data name="HouseholdFamilyTreeTitle" xml:space="preserve">
+    <value>Geedka qoyska</value>
+  </data>
+  <data name="EnumeratorDataSyncInstructions" xml:space="preserve">
+    <value>📋 Tirakoobe – Sida Loola Wadaago Xogta Kormeeraha (Hotspot) (Hotspot):
+✓ Hubi in Hotspot-ka Kormeeruhu uu shidan yahay.
+✓ Ku xiro qalabkaaga shabakadda Wi-Fi ee Hotspot-ka Kormeeraha.
+✓ Fur app-ka oo aad qaybta Waafajinta Xogta.
+✓ TTaabo badhanka hoose ee ‘Iswaafajinta xogta ayadoo la adeegsanayo Wi-Fi Hotspot’ si aad xogta iskula weydaarsataan Kormeeraha.
+✓ Sug ilaa iswaafajintu dhammaato.
+✓ Diiwaannada aad soo dhameysay iyo kuwa la diiday waxaa loo diri doonaa Kormeeraha.
+✓ Diiwaannada uu Kormeeruhu diiday si toos ah ayay usoo geli doonaan qalabkaaga.</value>
+  </data>
+  <data name="EnterNumberofYearsTip" xml:space="preserve">
+    <value>Geli tirada sannadka</value>
+  </data>
+  <data name="Pitlatrinewithslab" xml:space="preserve">
+    <value>musqusha caadiga ee godka tooska</value>
+  </data>
+  <data name="Guardian" xml:space="preserve">
+    <value>Wakiilka</value>
+  </data>
+  <data name="SupervisorHumaniterianAidPhoneNumber" xml:space="preserve">
+    <value>(30.2.1) Waa kee nambarka taleefanka ee loo adeegsaday in lagu helo lacagaha dhijitaalka ah?</value>
+  </data>
+  <data name="RegisterHousehold" xml:space="preserve">
+    <value>Register Household</value>
+  </data>
+</root>

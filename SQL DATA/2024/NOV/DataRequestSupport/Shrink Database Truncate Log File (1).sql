@@ -1,0 +1,9 @@
+USE CCTPMIS;  
+ALTER DATABASE CCTPMIS SET RECOVERY SIMPLE;
+GO
+CHECKPOINT;
+GO
+CHECKPOINT; -- run twice to ensure file wrap-around
+GO
+DBCC SHRINKFILE(CCTPMIS_log, 0); -- unit is set in MBs
+GO

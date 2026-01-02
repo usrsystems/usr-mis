@@ -1,0 +1,147 @@
+﻿@model USR.ViewModels.Registration.AllTeamViewModel
+@{
+    ViewData["Title"] = "Enumeration Teams";
+    var userProfile = User.FindFirst("UserProfile").Value;
+    var partnerId = User.GetPartnerId();
+}
+@section buttons {
+    @if (userProfile.Contains("ENUMERATION TEAMS:ENTRY"))
+    {
+        <partial name="Common/_AddButton"></partial>
+    }
+}
+
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form asp-action="Index" class="form-paginated" method="get">
+            <div class="row row-cols-1 row-cols-md-5">
+                @if (partnerId == null)
+                {
+                    <div class="col form-group">
+                        <label asp-for="PartnerId" class="control-label"></label>
+                        <select asp-for="PartnerId" class="form-control form-select" asp-items="ViewBag.PartnerId">
+                            <option value="">All</option>
+                        </select>
+                        <span asp-validation-for="PartnerId" class="text-danger"></span>
+                    </div>
+                }
+                <div class="form-group col">
+                    <label asp-for="TeamName" class="control-label"></label>
+                    <input asp-for="TeamName" class="form-control" />
+                </div>
+                <div class="form-group col">
+                    <label asp-for="MemberName" class="control-label"></label>
+                    <input asp-for="MemberName" class="form-control" />
+                </div>
+                <div class="col form-group">
+                    <label asp-for="PageSize" class="control-label"></label>
+                    <select asp-for="PageSize" class="form-control form-select" asp-items="ViewBag.PageSize">
+                    </select>
+                </div>
+                <partial name="Common/_FilterButtons" />
+            </div>
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.PartnerName)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.TeamName)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.SupervisorNames)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.OutreachOfficerNames)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.TotalMembers)
+                        </th>
+
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.EnumeratorNames)
+                        </th>
+
+
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            Actions
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.EnumerationTeamsView)
+                    {
+
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.PartnerName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.TeamName)
+                            </td>
+                            <td>
+                                @item.SupervisorNames
+                            </td>
+                            <td>
+                                @item.OutreachOfficerNames
+                            </td>
+
+                            <td>
+                                @item.TotalSize
+                            </td>
+                            <td class="text-center">
+                                @{
+                                    var enumeratorList = (item.EnumeratorNames ?? "")
+                                    .Split(',')
+                                    .Select(name => name.Trim())
+                                    .Where(name => !string.IsNullOrEmpty(name))
+                                    .ToList();
+                                }
+                                @Html.DropDownList(
+                                "SelectedEnumerator_" + item.TeamId, new SelectList(enumeratorList),"View Enumerators",new { @class = "form-control", style = "min-width:250px;" })
+                            </td>
+
+                        <td class="text-center">
+                            <div class="dropdown min-h-0">
+                                <button class="btn btn-text btn-text-warning fs-5" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="bi bi-arrow-down-square"></i>
+                                </button>
+                                <div class="dropdown-menu shadow-sm border-gray-300 py-0 mt-2">
+                                    <ul class="list-group list-group-flush">
+                                        <li>
+                                            <a asp-action="Members" asp-route-id="@item.TeamId" class="dropdown-item">
+                                                <i class="fa-solid fa-users"></i> Members
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a asp-action="AssignOutreachOfficers" asp-route-id="@item.TeamId" class="dropdown-item">
+                                                <i class="fa-solid fa-user-plus"></i> Add Outreach Officers
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                                        }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12 d-flex">
+                    <span class="flex-grow-1">Page @(Model.EnumerationTeamsView.PageCount < Model.EnumerationTeamsView.PageNumber ? 0 : Model.EnumerationTeamsView.PageNumber) of @Model.EnumerationTeamsView.PageCount, Showing @(((Model.EnumerationTeamsView.PageNumber - 1) * Model.PageSize) + Model.EnumerationTeamsView.Count) of @Model.EnumerationTeamsView.TotalItemCount</span>
+                    @Html.PagedListPager(Model.EnumerationTeamsView, page => Url.Action("Index", new { page = page }))
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

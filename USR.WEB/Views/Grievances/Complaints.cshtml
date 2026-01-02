@@ -1,0 +1,247 @@
+﻿@model USR.Business.Models.Grievance
+@{
+    ViewData["Title"] = "Complaints";
+    Layout = "_LayoutPublic";
+}
+
+
+<section class="page-feature-7">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+
+                <div class="page-feature-7__header text-center py-10">
+                    <h3 class="fs-1 lh-60 mb-6">Register a Complaint</h3>
+                    <p class="lead text-gray-700">Please fill out this form to register a complaint.</p>
+                    <partial name="_SubMenu"/>
+                    <div class="text-danger">@ViewBag.Error</div>
+                    <div class="text-success">@ViewBag.Success</div>
+                </div>
+                <div class="page-feature-7__body pb-24">
+                    <form id="ttm-quote-form" class="row ttm-quote-form clearfix" method="post" asp-area="" asp-controller="Grievances" asp-action="Complaints">
+                        @Html.AntiForgeryToken()
+                        <div class="row row-cols-1 row-cols-lg-3">
+                            <div class="mb-6">
+                                <label asp-for="ChannelId" class="form-label fs-7 text-gray-800"></label>
+                                <select asp-for="ChannelId" class="form-select form-control">
+                                    <option value="">@Localizer["General Complaint"]?</option>
+                                    <option value=0>No</option>
+                                    <option value=1>Yes</option>
+                                </select>
+                                <span asp-validation-for="ChannelId" class="text-danger"></span>
+                            </div>
+                            <div id="receiverName" class="mb-6">
+                                <label asp-for="ReceiverName" class="form-label fs-7 text-gray-800"></label>
+                                <input asp-for="ReceiverName" class="form-control required" placeholder="SRN #*" required="required">
+                            </div>
+                            <div id="receiverPhone" class="mb-6">
+                                <label asp-for="ReceiverTelephone" class="form-label fs-7 text-gray-800"></label>
+                                <input asp-for="ReceiverTelephone" class="form-control required" placeholder="Telephone #*" required="required">
+                            </div>
+                            <div class="mb-6">
+                                <label asp-for="IsAnonymousId" class="form-label fs-7 text-gray-800"></label>
+                                <select asp-for="IsAnonymousId" class="form-select required">
+                                    <option value="">@Localizer["Anonymous"]?</option>
+                                    <option value="0">No</option>
+                                    <option value="1">Yes</option>
+                                </select>
+                                <span asp-validation-for="IsAnonymousId" class="text-danger"></span>
+                            </div>
+                            <div class="mb-6">
+                                <div id="fullName" class="form-group">
+                                    <label asp-for="ClaimantFullName" class="form-label fs-7 text-gray-800"></label>
+                                    <input asp-for="ClaimantFullName" class="form-control required" placeholder='@Localizer["Full Name"]'>
+                                    <span asp-validation-for="ClaimantFullName" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="mb-6">
+                                <div id="phoneNumber" class="form-group ">
+                                    <label asp-for="ClaimantTelephone" class="form-label fs-7 text-gray-800"></label>
+                                    <input type="text" asp-for="ClaimantTelephone" class="form-control" placeholder='@Localizer["Telephone e.g. 0912345678"]' minlength="10" maxlength="10">
+                                    <span asp-validation-for="ClaimantTelephone" class="text-danger"></span>
+                                    </div>
+                            </div>
+                            <div class="mb-6">
+                                <div id="address" class="form-group">
+                                    <label asp-for="ClaimantAddress" class="form-label fs-7 text-gray-800"></label>
+                                    <input asp-for="ClaimantAddress" placeholder='@Localizer["Email Address"]' class="form-control" type="email">
+                                    <span asp-validation-for="ClaimantAddress" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="mb-6">
+                                <div id="nationalid" class="form-group">
+                                    <label asp-for="ClaimantNationalId" class="form-label fs-7 text-gray-800"></label>
+                                    <input asp-for="ClaimantNationalId" placeholder='@Localizer["National ID"]' class="form-control">
+                                    <span asp-validation-for="ClaimantNationalId" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="mb-6">
+                                <div id="gender" class="form-group">
+                                    <label asp-for="ClaimantGenderId" class="form-label fs-7 text-gray-800"></label>
+                                    <select asp-for="ClaimantGenderId" class="form-select form-control required" asp-items="ViewBag.SexId">
+                                        <option value="">@Localizer["Gender"]</option>
+                                    </select>
+                                    <span asp-validation-for="ClaimantGenderId" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="mb-6">
+                                <div class="form-group">
+                                    <label asp-for="ClaimantTypeId" class="form-label fs-7 text-gray-800"></label>
+                                    <select asp-for="ClaimantTypeId" class="form-select form-control required" asp-items="ViewBag.ClaimantTypeId" required>
+                                        <option value="">@Localizer["Claimant Type"]* </option>
+                                    </select>
+                                    <span asp-validation-for="ClaimantTypeId" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="mb-6">
+                                <div class="form-group">
+                                    <label asp-for="DistrictId" class="form-label fs-7 text-gray-800"></label>
+                                    <select asp-for="DistrictId" class="form-select form-control required" asp-items="ViewBag.DistrictId" required>
+                                        <option value="">@Localizer["District"]* </option>
+                                    </select>
+                                    <span asp-validation-for="DistrictId" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-group">
+                                    <label asp-for="GrievanceDescription" class="form-label fs-7 text-gray-800"></label>
+                                    <textarea asp-for="GrievanceDescription" placeholder="Description" class="form-control required"></textarea>
+                                    <span asp-validation-for="GrievanceDescription" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="mb-6">
+                                <label asp-for="DocumentTypeId" class="control-label"></label>
+                                <select asp-for="DocumentTypeId" class="form-select form-control " asp-items="ViewBag.DocumentTypeId">
+                                    <option value="">@Localizer["Select"]</option>
+                                </select>
+                                <span asp-validation-for="DocumentTypeId" class="text-danger"></span>
+                            </div>
+                            <div class="mb-2">
+                                <label asp-for="DocumentName" class="control-label col-md-12"></label>
+                                <div class="form-group">
+                                    <div class="col-md-12">
+                                        <input type="file" name="file" class="form-control" accept="application/pdf" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-2">
+                                 <span class="text-danger">@ViewBag.CaptchaErrorMessage </span>
+                            </div>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" id="submit" class="btn btn-primary pull-right fs-7 lh-20">
+                                Submit
+                            </button>
+                        </div>
+                        <input type="hidden" id="recaptcha-response" name="RecaptchaResponse" />
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+@section scripts {
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            $('.input-group-append.refresh').on('click', function (e) {
+                e.preventDefault();
+                $("#captcha-code").removeAttr("src").attr("src", "/get-captcha-image?timestamp=" + new Date().getTime());
+            });
+
+            $('#ChannelId').on('change', function () {
+                var str = $("#ChannelId option:selected").text();
+                if (str.indexOf("Yes") >= 0) {
+                    document.getElementById('receiverName').style.display = 'none';
+                    document.getElementById('receiverPhone').style.display = 'none';
+                    document.getElementById('receiverAddress').style.display = 'none';
+                } else {
+
+                    document.getElementById('receiverName').style.display = 'block';
+                    document.getElementById('receiverPhone').style.display = 'block';
+                    document.getElementById('receiverAddress').style.display = 'block';
+                }
+            });
+
+            $('#IsAnonymousId').on('change', function () {
+                var str = $("#IsAnonymousId option:selected").text();
+                if (str.indexOf("Yes") >= 0) {
+                    $('#ClaimantFullName').rules('add', { required: true });
+                    $('#ClaimantGenderId').rules('add', { required: true });
+                    $('.fullName').removeClass('hidden');
+                    $('.phoneNumber').removeClass('hidden');
+                    $('.claimantAddress').removeClass('hidden');
+                    $('.claimantGender').removeClass('hidden');
+                    document.getElementById('fullName').style.display = 'none';
+                    document.getElementById('phoneNumber').style.display = 'none';
+                    document.getElementById('address').style.display = 'none';
+                    document.getElementById('gender').style.display = 'none';
+                    document.getElementById('nationalid').style.display = 'none';
+
+
+                } else {
+                    $('#ClaimantFullName').rules('remove', 'required');
+                    $('#ClaimantGenderId').rules('remove', 'required');
+                    $('.fullName').addClass('hidden');
+                    $('.phoneNumber').addClass('hidden');
+                    $('.claimantAddress').addClass('hidden');
+                    $('.claimantGender').addClass('hidden');
+                    document.getElementById('fullName').style.display = 'block';
+                    document.getElementById('phoneNumber').style.display = 'block';
+                    document.getElementById('address').style.display = 'block';
+                    document.getElementById('gender').style.display = 'block';
+                    document.getElementById('nationalid').style.display = 'block';
+
+                }
+            });
+
+            var str = $("#IsAnonymousId option:selected").text();
+            if (str == "") {
+                str = "No";
+            }
+            if (str.indexOf("Yes") >= 0) {
+                $('#ClaimantFullName').rules('add', { required: true });
+                $('#ClaimantGenderId').rules('add', { required: true });
+                $('.fullName').removeClass('hidden');
+                $('.phoneNumber').removeClass('hidden');
+                $('.claimantAddress').removeClass('hidden');
+                $('.claimantGender').removeClass('hidden');
+                document.getElementById('fullName').style.display = 'none';
+                document.getElementById('phoneNumber').style.display = 'none';
+                document.getElementById('address').style.display = 'none';
+                document.getElementById('gender').style.display = 'none';
+                document.getElementById('nationalid').style.display = 'none';
+
+            } else {
+                $('#ClaimantFullName').rules('remove', 'required');
+                $('#ClaimantGenderId').rules('remove', 'required');
+                $('.fullName').addClass('hidden');
+                $('.phoneNumber').addClass('hidden');
+                $('.claimantAddress').addClass('hidden');
+                $('.claimantGender').addClass('hidden');
+                document.getElementById('fullName').style.display = 'block';
+                document.getElementById('phoneNumber').style.display = 'block';
+                document.getElementById('address').style.display = 'block';
+                document.getElementById('gender').style.display = 'block';
+                document.getElementById('nationalid').style.display = 'block';
+            }
+            var strw = $("#ChannelId option:selected").text();
+            if (strw == "") {
+                strw = "No";
+            }
+            if (strw.indexOf("Yes") >= 0) {
+                document.getElementById('receiverName').style.display = 'none';
+                document.getElementById('receiverPhone').style.display = 'none';
+                document.getElementById('receiverAddress').style.display = 'none';
+            } else {
+
+                document.getElementById('receiverName').style.display = 'block';
+                document.getElementById('receiverPhone').style.display = 'block';
+                document.getElementById('receiverAddress').style.display = 'block';
+            }
+        });</script>
+}

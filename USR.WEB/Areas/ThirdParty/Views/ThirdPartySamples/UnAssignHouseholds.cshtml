@@ -1,0 +1,146 @@
+﻿@model USR.ViewModels.ThirdParty.ThirdPartyViewModel
+@{
+
+    ViewData["Title"] = "Un-assign Pending QA Households";
+    ViewData["Subtitle"] = $"Enumeration Area: {Model.ThirdPartySampleHeader.EnumerationArea.Name}, Enumerator: {Model.EnumerationTeamMember.Enumerator.FullName}";
+}
+<form class="data-table-card card overflow-hidden" method="post" asp-action="ConfirmedUnAssignHouseholds">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="EnumerationTeamMemberId" />
+    <div class="card-header bg-white">
+        <div class="row row-cols-1 row-cols-md-4 align-items-end">
+            <div class="col form-group">
+                <label asp-for="PageSize" class="control-label"></label>
+                <select asp-for="PageSize" class="form-control form-select" asp-items="ViewBag.PageSize">
+                </select>
+                <span asp-validation-for="PageSize" class="text-danger"></span>
+            </div>
+            <partial name="Common/_FilterButtons" />
+        </div>
+        <input type="hidden" name="Page" id="pagination-page" value="1" />
+        <div class="d-flex flex-row align-items-center justify-content-between mt-1 mb-3">
+            <div class="text-muted">
+                <span id="SelectedRecordsNumber">0</span> record(s) selected
+            </div>
+            <button type="submit" class="btn btn-primary" id="SubmitSelectedRecords">Un-assign Selected Households</button>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            <div class="form-check ms-1">
+                                <input type="checkbox" name="SelectAll" class="form-check-input" value="" />
+                            </div>
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(Model => Model.Household.ApplicantFullName)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(Model => Model.Household.Srn)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(Model => Model.Household.Address)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(Model => Model.Household.PhoneNumber)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(Model => Model.Household.Community)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(Model => Model.DownloadedOn)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(Model => Model.SharedWithSupervisorOn)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(Model => Model.Status)
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @if (Model.ThirdPartySampleDetails != null && Model.ThirdPartySampleDetails.Any())
+                    {
+                        @foreach (var item in Model.ThirdPartySampleDetails)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="form-check">
+                                        <input type="checkbox" name="SelectedRecordIds" class="form-check-input" value="@item.Id" />
+                                    </div>
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Household.ApplicantFullName)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Household.Srn)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Household.Address)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Household.PhoneNumber)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Household.Community.Name)
+                                </td>
+                               <td>
+                                    @(item.DownloadedOn?.ToString("dd/MM/yyyy HH:mm:ss") ?? "Pending Download")
+                                </td>
+                                <td>
+                                    @(item.SharedWithSupervisorOn?.ToString("dd/MM/yyyy HH:mm:ss") ?? "Pending Sharing")
+                                </td>
+                                <td>
+                                    @if (item.Status?.Code == "Registered" || item.Status?.Code == "Supervision")
+                                    {
+                                        <span class="badge rounded-pill text-bg-success">
+                                            @Html.DisplayFor(modelItem => item.Status.Code)
+                                        </span>
+                                    }
+                                    else if (item.Status?.Code == "Declined")
+                                    {
+                                        <span class="badge rounded-pill text-bg-danger">
+                                            @Html.DisplayFor(modelItem => item.Status.Code)
+                                        </span>
+                                    }
+                                    else if (item.Status?.Code == "Generated")
+                                    {
+                                        <span class="badge rounded-pill text-bg-warning">
+                                            @Html.DisplayFor(modelItem => item.Status.Code)
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge rounded-pill text-bg-secondary">
+                                            @Html.DisplayFor(modelItem => item.Status.Code)
+                                        </span>
+                                    }
+                                </td>
+
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr><td colspan="7" class="text-center">No assigned households found.</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12">
+                    Page @(Model.ThirdPartySampleDetails.PageCount < Model.ThirdPartySampleDetails.PageNumber ? 0 : Model.ThirdPartySampleDetails.PageNumber) of @Model.ThirdPartySampleDetails.PageCount, Showing @(((Model.ThirdPartySampleDetails.PageNumber - 1) * Model.ThirdPartySampleDetails.PageSize) + @Model.ThirdPartySampleDetails.Count) of @Model.ThirdPartySampleDetails.TotalItemCount
+                    @Html.PagedListPager(Model.ThirdPartySampleDetails, page => Url.Action("UnAssignHouseholds", new { page = page }))
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<a asp-action="AssignedEnumeratorHouseholds" asp-route-id="@Model.ThirdPartySampleHeader.Id" class="btn btn-default"><i class="fa fa-arrow-circle-left"></i> Back to List</a>

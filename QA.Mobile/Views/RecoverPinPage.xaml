@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QA.Mobile.Views.RecoverPinPage"
+             xmlns:resource="clr-namespace:QA.Mobile.Translations"  
+             Title="Recover Pin"
+           ControlTemplate="{StaticResource FooterTemplate}"
+            Shell.NavBarIsVisible="False"
+          BackgroundImageSource="backgroundimage.png">
+
+    <ContentPage.Resources />
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout x:Name="Form" Padding="10">
+                <StackLayout x:Name="ResetPasswordForm" Orientation="Vertical">
+                    <StackLayout Margin="30" Padding="20" CompressedLayout.IsHeadless="true">
+                        <Image HeightRequest="150" Source="logo.png" />
+                        <Label Style="{StaticResource TitleLabel}" 
+                               Text="{x:Static resource:AppResources.ResetPassword}" />
+                    </StackLayout>
+                    <Label Text="{x:Static resource:AppResources.UserNamePlaceholder}" />
+                    <Entry
+                        x:Name="UserNameId"
+                        IsSpellCheckEnabled="False"
+                        IsTextPredictionEnabled="False"
+                        Keyboard="Numeric"
+                        Placeholder="{x:Static resource:AppResources.UserNamePlaceholder}"
+                        Text="{Binding UserNameId,Mode=TwoWay}" />
+
+                    <Button
+                        CornerRadius="20"
+                        Margin="20"
+                        BackgroundColor="{AppThemeBinding Dark=White,Light={StaticResource SomaliaOrange}}"
+                        Text="Recover Pin" />
+
+                    <Button
+                        CornerRadius="20"
+                          Margin="20"
+                        Command="{Binding LoginCommand}"
+                        BackgroundColor="{AppThemeBinding Dark=White,Light={StaticResource SomaliaBlue}}"
+                        Text="{x:Static resource:AppResources.LoginButtonName}" />
+                   
+                </StackLayout>
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

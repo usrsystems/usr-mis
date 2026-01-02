@@ -1,0 +1,120 @@
+﻿@model USR.ViewModels.Dashboards.HouseholdsDashboardsViewModel
+
+@{
+    ViewData["Title"] = "Dashboards";
+    ViewBag.Active = ".registrations";
+    Layout = "_LayoutPublic";
+}
+
+<section class="page-feature-8">
+    <div class="page-feature-8__header text-center pt-10 bg-gray-100 ">
+        <h3 class="fs-1 lh-60 mb-6">Track Household Metrics</h3>
+        <p class="lead text-gray-700">Track repository of households and its members in Somalia.</p>
+    </div>
+    <div class="page-feature-8__body">
+        <div class="container">
+            <figure class="page-feature-8__body__img mb-12">
+                <img src="~/assets/imgs/content-images/usr-dashboard-snapshot.png" alt="USR" class="img-fluid border border-5">
+            </figure>
+
+            <div class="page-feature-8__body__text-content pb-24">
+
+                <div class="row row-cols-1 row-cols-md-3 gy-10">
+                    <div class="col">
+                        <div class="page-feature-8__body__text-content__item">
+                            <div class="d-flex flex-row align-items-center gap-4 shadow p-4 rounded-3">
+                                <figure class="icon-holder border border-light text-gray-800 shadow-sm rounded-5 bg-primary">
+                                    <img src="~/assets/imgs/content-images/home-icon.svg" class="img-fluid" width="24" height="24">
+                                </figure>
+                                <h3 class="fs-5">Registrations</h3>
+                                <a asp-action="Index" asp-route-id="registrations" class="link-primary d-flex align-items-center justify-content-center fw-semibold">
+                                    <i class="bi bi-arrow-right-short fs-2 ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="page-feature-8__body__text-content__item">
+                            <div class="d-flex flex-row align-items-center gap-4 shadow p-4 rounded-3">
+                                <figure class="icon-holder border border-light text-gray-800 shadow-sm rounded-5 bg-primary">
+                                    <img src="~/assets/imgs/content-images/briefcase-icon.svg" class="img-fluid" width="24" height="24">
+                                </figure>
+                                <h3 class="fs-5">Employment</h3>
+                                <a asp-action="Index" asp-route-id="employment" class="link-primary d-flex align-items-center justify-content-center fw-semibold">
+                                    <i class="bi bi-arrow-right-short fs-2 ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="page-feature-8__body__text-content__item">
+                            <div class="d-flex flex-row align-items-center gap-4 shadow p-4 rounded-3">
+                                <figure class="icon-holder border border-light text-gray-800 shadow-sm rounded-5 bg-primary">
+                                    <img src="~/assets/imgs/content-images/book-open-icon.svg" class="img-fluid" width="24" height="24">
+                                </figure>
+                                <h3 class="fs-5">Education & Health</h3>
+                                <a asp-action="Index" asp-route-id="health" class="link-primary d-flex align-items-center justify-content-center fw-semibold">
+                                    <i class="bi bi-arrow-right-short fs-2 ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="page-feature-8__body__text-content__item">
+                            <div class="d-flex flex-row align-items-center gap-4 shadow p-4 rounded-3">
+                                <figure class="icon-holder border border-light text-gray-800 shadow-sm rounded-5 bg-primary">
+                                    <img src="~/assets/imgs/content-images/unlock-icon.svg" class="img-fluid" width="24" height="24">
+                                </figure>
+                                <h3 class="fs-5">Access to Service</h3>
+                                <a asp-action="Index" asp-route-id="services" class="link-primary d-flex align-items-center justify-content-center fw-semibold">
+                                    <i class="bi bi-arrow-right-short fs-2 ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="page-feature-8__body__text-content__item">
+                            <div class="d-flex flex-row align-items-center gap-4 shadow p-4 rounded-3">
+                                <figure class="icon-holder border border-light text-gray-800 shadow-sm rounded-5 bg-primary">
+                                    <img src="~/assets/imgs/content-images/dollar-sign-icon.svg" class="img-fluid" width="24" height="24">
+                                </figure>
+                                <h3 class="fs-5">Housing & Assets</h3>
+                                <a asp-action="Index" asp-route-id="assets" class="link-primary d-flex align-items-center justify-content-center fw-semibold">
+                                    <i class="bi bi-arrow-right-short fs-2 ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="page-feature-8__body__text-content__item">
+                            <div class="d-flex flex-row align-items-center gap-4 shadow p-4 rounded-3">
+                                <figure class="icon-holder border border-light text-white bg-primary rounded-5">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 16 16">
+                                        <g fill="none" stroke="currentColor" stroke-width="0.5">
+                                            <circle cx="8" cy="8" r="7.5"/>
+                                            <line x1="4.5" y1="10.5" x2="11.5" y2="10.5"/>
+                                            <line x1="4.5" y1="6.5" x2="6.5" y2="6.5"/>
+                                            <line x1="9.5" y1="6.5" x2="11.5" y2="6.5"/>
+                                        </g>
+                                    </svg>
+                                </figure>
+                                <h3 class="fs-5 mb-0">Grievances</h3>
+                                <a asp-action="Index" asp-route-id="grievances" class="link-primary d-flex align-items-center justify-content-center fw-semibold">
+                                    <i class="bi bi-arrow-right-short fs-2 ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+    </div>
+</section>

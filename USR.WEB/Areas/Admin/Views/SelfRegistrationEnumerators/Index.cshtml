@@ -1,0 +1,215 @@
+﻿@model SelfRegistrationListModel
+
+@{
+    ViewBag.Title = "Enumerators and Supervisors";
+    Layout = "_Layout";
+    var userProfile = User.FindFirst("UserProfile").Value;
+    var canView = userProfile.Contains("ENUMERATORS & SUPERVISORS:VIEW");
+}
+
+@section buttons {
+    @if (userProfile.Contains("ENUMERATORS & SUPERVISORS:ENTRY"))
+    {
+        <a asp-area="Registration" asp-controller="Enumerators" asp-action="Create" class="btn btn-primary"><i class="fa fa-plus"></i>  Create New</a>
+    }
+}
+
+<ul class="nav nav-tabs mb-4">
+    <li class="nav-item">
+        <a class="nav-link" asp-area="Registration" asp-controller="Enumerators" asp-action="Index">Approved</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link active" aria-current="page">Pending</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" asp-area="Admin" asp-controller="SelfRegistrationEnumerators" asp-action="Rejected">Rejected</a>
+    </li>
+</ul>
+
+
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form asp-action="Index" class="form-paginated filter-form row">
+            <div class="row row-cols-1 row-cols-md-4">
+
+                <div class="col form-group">
+                    <label asp-for="StateId" class="control-label"></label>
+                    <select asp-for="StateId" class="form-select get-regions filter-list" asp-items="ViewBag.StateId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="StateId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="RegionId" class="control-label"></label>
+                    <select asp-for="RegionId" class="form-select get-districts filter-list" asp-items="ViewBag.RegionId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="RegionId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="DistrictId" class="control-label"></label>
+                    <select asp-for="DistrictId" class="form-select get-communities filter-list" asp-items="ViewBag.DistrictId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="DistrictId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="CommunityId" class="control-label"></label>
+                    <select asp-for="CommunityId" class="form-select get-centres filter-list" asp-items="ViewBag.CommunityId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="CommunityId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="PartnerId" class="control-label"></label>
+                    <select asp-for="PartnerId" class="form-control form-select filter-list" asp-items="ViewBag.PartnerId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="PartnerId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="StartDate" class="control-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-regular fa-calendar"></i>
+                        </span>
+                        <input asp-for="StartDate" type="text" autocomplete="off" class="form-control dob-txt no-typing date-picker" />
+                    </div>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="EndDate" class="control-label"></label>
+                    <div class='input-group date'>
+                        <span class="input-group-text">
+                            <i class="fa-regular fa-calendar"></i>
+                        </span>
+                        <input asp-for="EndDate" type="text" autocomplete="off" class="form-control dob-txt no-typing date-picker" />
+                    </div>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="Email" class="control-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                </div>
+                <div class="col form-group">
+                    <label asp-for="PhoneNumber" class="control-label"></label>
+                    <input asp-for="PhoneNumber" class="form-control" />
+                </div>
+                <div class="col form-group">
+                    <label asp-for="PageSize" class="control-label"></label>
+                    <select asp-for="PageSize" class="form-control form-select" asp-items="ViewBag.PageSize">
+                    </select>
+                </div>
+            </div>
+            <partial name="Common/_FilterButtons" />
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <div class="table-responsive">
+                <table class="data-table-card-table table mb-0">
+                    <thead class="table-light fs-7 lh-18 border-gray-300">
+                        <tr>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.UserTypeId)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.SelfRegisteredEnumerator.Partner)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.SelfRegisteredEnumerator.IdNumber)
+                            </th>
+
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.SelfRegisteredEnumerator.FullName)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.SelfRegisteredEnumerator.PhoneNumber)
+                            </th>
+
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.SelfRegisteredEnumerator.District.Region.StateId)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.SelfRegisteredEnumerator.District.RegionId)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.SelfRegisteredEnumerator.DistrictId)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.SelfRegisteredEnumerator.CreatedOn)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300 fit" scope="col">
+                                @Localizer["View"]
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="fs-7 lh-20">
+                        @foreach (var item in Model.SelfRegisteredEnumerators)
+                        {
+                            <tr>
+                                <td>
+                                    @if (item.UserType.Code == "Enumerators")
+                                    {
+                                        <span class="badge rounded-pill text-bg-info">   @Html.DisplayFor(modelItem => item.UserType.Description)</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge rounded-pill text-bg-secondary">  @Html.DisplayFor(modelItem => item.UserType.Description)</span>
+                                    }
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(model => item.Partner.PartnerName)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(model => item.IdNumber)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(model => item.FullName)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(model => item.PhoneNumber)
+                                </td>
+
+                                <td>
+                                    @Html.DisplayFor(model => item.District.Region.State.Name)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(model => item.District.Region.Name)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(model => item.District.Name)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(model => item.CreatedOn)
+                                </td>
+                                <td class="text-center">
+                                    @if (canView)
+                                    {
+                                        <a asp-action="Details" class="fa fa-eye" asp-route-id="@item.Id"></a>
+                                    }
+
+                                </td>
+                            </tr>
+                        }
+                        @if (!Model.SelfRegisteredEnumerators.Any())
+                        {
+                            <tr>
+                                <td class="dataTables_empty" colspan="15">No data found.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="card-footer px-6 py-3 bg-white">
+    <div class="data-table-card-table-pagination">
+        <div class="row">
+            <div class="col-md-12">
+                Page @(Model.SelfRegisteredEnumerators.PageCount < Model.SelfRegisteredEnumerators.PageNumber ? 0 : Model.SelfRegisteredEnumerators.PageNumber) of @Model.SelfRegisteredEnumerators.PageCount, Showing @(((Model.SelfRegisteredEnumerators.PageNumber - 1) * Model.SelfRegisteredEnumerators.PageSize) + @Model.SelfRegisteredEnumerators.Count) of @Model.SelfRegisteredEnumerators.TotalItemCount
+                @Html.PagedListPager(Model.SelfRegisteredEnumerators, page => Url.Action("Index", new { page = page }))
+            </div>
+        </div>
+    </div>
+</div>

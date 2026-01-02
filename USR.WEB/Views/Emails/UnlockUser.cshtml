@@ -1,0 +1,24 @@
+﻿@model USR.ViewModels.Emails.UnlockUserEmail
+
+@{
+}
+
+<p>
+    Dear @Model.FirstName,
+</p>
+
+<p>
+ Your Account has been unlocked.
+</p>
+
+<p>
+    Please visit the  site and sign into your account.
+</p>
+
+<p>
+    The following are your new credentials
+    <br />
+    Username: <strong>@Model.To</strong>
+    <br />
+    Your One Time Password : <strong>@Model.Password</strong>
+</p>

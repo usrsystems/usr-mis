@@ -1,0 +1,105 @@
+﻿@model USR.ViewModels.Registration.AddEnumerationTeamMembersWithOutreachViewModel
+
+@{
+    ViewData["Title"] = "Create Team";
+    var hasPartner = Model.PartnerId != null;
+    var hasMembers = Model.DCTUsers != null && Model.DCTUsers.Any();
+}
+
+<div class="card">
+    <div class="card-body">
+        <form method="post">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="row row-cols-1 row-cols-md-3">
+                <div class="form-group col">
+                    <label asp-for="TeamName" class="control-label"></label>
+                    <input asp-for="TeamName" class="form-control required" required />
+                    <span asp-validation-for="TeamName" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="PartnerId" class="control-label"></label>
+                    <select asp-for="PartnerId" class="form-control form-select" asp-items="ViewBag.PartnerId" onchange="this.form.submit()">
+                        <option value="">None Selected</option>
+                    </select>
+                    <span asp-validation-for="PartnerId" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="d-flex flex-row align-items-center justify-content-between mt-1 mb-3">
+                <div class="text-muted">
+                    <span id="SelectedRecordsNumber">0</span> record(s) selected
+                </div>
+                <button type="submit" formmethod="post" class="btn btn-primary" id="SubmitSelectedRecords">Create Team</button>
+            </div>
+            <div id="teamDataTable" class="mt-3">
+                <table class="data-table-card-table table mb-0">
+                    <thead class="table-light fs-7 lh-18 border-gray-300">
+                        <tr>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">Select</th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">Role</th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">User Name</th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">Full Name</th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">Email</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        @if (!hasPartner)
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center">Select a partner to see available team members.</td>
+                            </tr>
+                        }
+                        else if (!hasMembers)
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center">No team members available for this partner.</td>
+                            </tr>
+                        }
+                        else
+                        {
+                            foreach (var item in Model.DCTUsers)
+                            {
+                                var badgeClass = item.RoleName == "Enumerator" ? "text-bg-info" : "text-bg-secondary";
+                                <tr>
+                                    <td><input type="checkbox" name="@(item.RoleName == "Outreach Officer" ? "SelectedOutreachOfficerIds" : "SelectedEnumeratorIds")"
+                                               class="form-check-input row-select" value="@(item.RoleName == "Outreach Officer" ? item.UserId : item.EnumeratorId)" />
+                                    </td>
+                                    <td><span class="badge rounded-pill @badgeClass">@item.RoleName</span></td>
+                                    <td>@item.Username</td>
+                                    <td>@item.FullName</td>
+                                    <td>@item.Email</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <partial name="Common/_SaveFooter" />
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script type="text/javascript">
+            document.addEventListener('DOMContentLoaded', function () {
+            const rowCheckboxes = document.querySelectorAll('.row-select');
+            const selectedRecordsNumber = document.getElementById('SelectedRecordsNumber');
+            const submitBtn = document.getElementById('SubmitSelectedRecords');
+
+            // Initial state
+            function updateSelectionState() {
+                const checkedRows = document.querySelectorAll('.row-select:checked');
+                selectedRecordsNumber.innerText = checkedRows.length;
+                submitBtn.disabled = checkedRows.length === 0;
+            }
+
+            // Update when page loads
+            updateSelectionState();
+
+            // Update when any checkbox changes
+            rowCheckboxes.forEach(row => {
+                row.addEventListener('change', updateSelectionState);
+            });
+        });
+
+    </script>
+}

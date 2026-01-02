@@ -1,0 +1,140 @@
+﻿@using Microsoft.AspNetCore.Builder
+@using Microsoft.AspNetCore.Localization
+@using Microsoft.Extensions.Options
+@using USR.Services
+@inject DBService DBService
+@inject IViewLocalizer Localizer
+@inject IOptions<RequestLocalizationOptions> LocOptions
+@{
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var cultureItems = LocOptions.Value.SupportedUICultures
+        .Select(c => new SelectListItem { Value = c.Name, Text = c.DisplayName })
+        .ToList();
+    var returnUrl = string.IsNullOrEmpty(Context.Request.Path) ? "~/" : $"~{Context.Request.Path.Value}";
+    var userFullName = User.GetDisplayName();
+    var nameSplit = userFullName.Split(' ');
+    var initials = (nameSplit != null && nameSplit.Length > 0)
+     ? string.Join("", nameSplit.Where((_, index) => index == 0 || index == nameSplit.Length - 1)
+                                .Select(s => s.Length > 0 ? s[0].ToString().ToUpper() : "")
+                                .ToArray())
+     : "";
+
+    var userEmail = User.GetUserEmail();
+    var role = User.GetRoleName();
+}
+<div class="page-content-header pb-1 d-flex flex-column flex-md-row align-items-start">
+    <div class="page-content-header-text d-flex align-items-start">
+        <header>
+            <h1 class="page-content-header-text-title h3 fw-semibold lh-38 text-gray-900 mb-0">
+                @ViewBag.Title
+            </h1>
+            <p class="page-content-header-text-subtitle">
+                @ViewBag.SubTitle
+            </p>
+        </header>
+    </div>
+    <!-- Language switcher -->
+    <div class="page-content-header-misc  ms-md-auto align-items-start">
+        <div class="badge rounded-pill fs-7 mt-2 p-2" style="background-color:#dbe9fe;color:#1d40b0;"><i class="fa-solid fa-user-shield"></i> @role</div>
+        <button class="languages-selector btn btn-white d-flex align-items-center fs-7 lh-24 dropdown-toggle" data-bs-toggle="dropdown">
+            <span class="btn-icon-flags rounded-circle overflow-hidden text-gray-800 lh-1 me-2">
+                <img src="~/front/assets/imgs/content-images/australia-flag-square-medium.jpg" alt="English Language">
+            </span>
+            <span class="btn-text fw-medium pe-1 text-gray-900">En</span>
+        </button>
+
+        <div class="dropdown-menu">
+            <ul class="dropdown-menu-actions list-unstyled mb-0">
+                <li class="mb-0">
+                    <a href="~/home/SetLanguage?culture=en&returnUrl=@returnUrl" class="dropdown-menu-action d-flex align-items-center text-gray-800">
+                        <span class="me-2 btn-icon-flags rounded-circle overflow-hidden">
+                            <img src="~/front/assets/imgs/content-images/australia-flag-square-medium.jpg" alt="English Language">
+                        </span>
+                        <span class="fw-medium fs-7 lh-20">En</span>
+                    </a>
+                </li>
+                <li class="mb-0">
+                    <a href="~/home/SetLanguage?culture=ar&returnUrl=@returnUrl" class="dropdown-menu-action d-flex align-items-center text-gray-800">
+                        <span class="me-2 btn-icon-flags rounded-circle overflow-hidden">
+                            <img src="~/front/assets/imgs/content-images/somalia-flag-square-medium.jpg" alt="English Language">
+                        </span>
+                        <span class="fw-medium fs-7 lh-20">So</span>
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+
+        <!-- Theme switcher -->
+        <div class="dropdown">
+            <button class="btn btn-lg btn-outline-gray-400 text-gray-800 dropdown-toggle d-flex align-items-center justify-content-center" id="color-mode-theme" type="button" aria-expanded="false" data-bs-toggle="dropdown" data-bs-display="static" aria-label="Toggle theme (auto)">
+
+                <span class="theme-icon-active">
+                    <i class="text-gray-800"></i>
+                </span>
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="color-mode-theme-text">
+                <li>
+                    <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light" aria-pressed="false">
+
+
+                        <span class="me-3 fs-6 color-mode-theme-item-icon">
+                            <i class="bi bi-brightness-high"></i>
+                        </span>
+                        <span class="fw-medium fs-7 lh-20 color-mode-theme-item-text">Light</span>
+
+                    </button>
+                </li>
+                <li>
+                    <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark" aria-pressed="false">
+
+                        <span class="me-3 fs-6 color-mode-theme-item-icon">
+                            <i class="bi bi-moon"></i>
+                        </span>
+                        <span class="fw-medium fs-7 lh-20 color-mode-theme-item-text">Dark</span>
+
+                    </button>
+                </li>
+                <li>
+                    <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="auto" aria-pressed="true">
+
+                        <span class="me-3 fs-6 color-mode-theme-item-icon">
+                            <i class="bi bi-laptop"></i>
+                        </span>
+                        <span class="fw-medium fs-7 lh-20 color-mode-theme-item-text">Auto</span>
+
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="dropdown">
+            <button class="icon-holder p-0 rounded-circle flex-shrink-0 overflow-hidden" data-bs-toggle="dropdown">
+                @if (!String.IsNullOrEmpty(initials))
+                {
+                    @initials
+                }
+                else
+                {
+                    <i class="fa fa-user"></i>
+                }
+            </button>
+            <ul class="dropdown-menu">
+                <div class="px-4 pt-1">
+                    <div>@userFullName</div>
+                    <div class="text-muted mt-1">@userEmail</div>
+                </div>
+                <hr>
+                <li><a href="~/admin/profile" class="dropdown-item"> @Localizer["Change Password"]</a></li>
+                <li>
+                    <form class="form-inline dropdown-item d-flex align-items-center text-gray-800" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new {area = ""})">
+                        <button type="submit" class="nav-link btn btn-link text-dark">
+                            @Localizer["Logout"]
+                        </button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>

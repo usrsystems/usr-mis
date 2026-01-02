@@ -1,0 +1,139 @@
+﻿@model USR.ViewModels.Registration.AssignTeamsToEnumerationAreaVm
+
+@{
+    Layout = "_LayoutPopupBig";
+    var teamType = Model.TeamType == "QualityAssurance" ? "Quality Assurance" : "Data Collection";
+
+    ViewData["Title"] = $"Assign {teamType} Teams to Enumeration Area";
+    ViewData["Subtitle"] = $"Plan: {Model.EnumerationArea.RegistrationPlanDistrict.RegistrationPlanState.RegistrationPlan.Name}, Enumeration Area: {Model.EnumerationArea.Name}";
+    var fullTeamMembersCount = (int)int.Parse(ViewBag.MaxSupervisors) + (int)int.Parse(ViewBag.MaxEnumerators);
+}
+
+<div class="d-flex justify-content-between">
+    <div class="mb-3 d-flex flex-row gap-3 align-content-center">
+        @{
+            var proposedTeams = Model.TeamType == "QualityAssurance"
+            ? Model.EnumerationArea.ProposedNoOfQATeams
+            : Model.EnumerationArea.ProposedNoOfDataCollectionTeams;
+        }
+        <div class="p-2 d-flex rounded">
+            Proposed <span class="badge ms-3 bg-secondary">@proposedTeams</span>
+        </div>
+        <div class="p-2 d-flex rounded">
+            Assigned <span class="badge ms-3 bg-info">@Model.AssignedTeamsNo</span>
+        </div>
+    </div>
+    <div class="card-header bg-white">
+        <div class="d-flex flex-row align-items-center justify-content-between mt-1 mb-3">
+            <button type="submit" class="btn btn-primary" id="SubmitSelectedRecords" form="teamAssignmentForm">
+                Assign <span id="SelectedRecordsNumber">0</span> Team(s)
+            </button>
+        </div>
+    </div>
+</div>
+@if (Model.TeamType == "DataCollection" && Model.EnumerationArea.PartnerId == null)
+{
+    <div class="alert alert-danger mb-2 mt-2" role="alert">
+        Data Collection Service Provider not assigned. Please contact the USR admin.
+    </div>
+}
+else if (Model.TeamType == "QualityAssurance" && Model.EnumerationArea.QAPartnerId == null)
+{
+    <div class="alert alert-danger mb-2 mt-2" role="alert">
+        Quality Assurance Service Provider not assigned. Please contact the USR admin.
+    </div>
+}
+else
+{
+    <div class="alert alert-danger" role="alert" id="TeamsNumberWarningBanner">
+        Total assigned teams cannot be less than proposed teams
+    </div>
+    <form class="data-table-card card overflow-hidden" method="post" asp-route-id="@Model.EnumerationArea.Id" asp-route-TeamType="@Model.TeamType" id="teamAssignmentForm">
+        <div class="card-body p-0">
+            <div class="table-responsive overflow-auto">
+                <table id="table-filter" class="data-table-card-table table mb-0">
+                    <thead class="table-light fs-7 lh-18 border-gray-300">
+                        <tr>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                <div class="form-check ms-1">
+                                    <input type="checkbox" name="SelectAll" class="form-check-input" value="" />
+                                </div>
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.AvailableEnumerationTeams.FirstOrDefault().TeamName)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                No of Members
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                Supervisor
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="fs-7 lh-20">
+                        @if (Model.AvailableEnumerationTeams.Any())
+                        {
+                            @foreach (var item in Model.AvailableEnumerationTeams)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="form-check">
+                                            @* <input type="checkbox" name="SelectedRecordIds" class="form-check-input" value="@item.Id" @(item.Members.Count() < fullTeamMembersCount ? "disabled" : "") /> *@
+                                            <input type="checkbox" name="SelectedRecordIds" class="form-check-input" value="@item.Id" @(item.Members.Count() < fullTeamMembersCount ? "disabled" : "") />
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <a asp-controller="EnumerationTeams" asp-action="Members" asp-route-id="@item.Id">@Html.DisplayFor(modelItem => item.TeamName)</a>
+                                    </td>
+                                    <td>
+                                        @if (item.Members.Count() < fullTeamMembersCount)
+                                        {
+                                            <span class="badge rounded-pill text-bg-danger">@item.Members.Count()</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge rounded-pill text-bg-success">@item.Members.Count()</span>
+                                        }
+                                    </td>
+                                    <td>
+                                      @(item.Members?
+                                      .Where(i => i.Enumerator != null && i.Enumerator.UserType.Code == "Supervisors")
+                                      .Select(i => i.Enumerator.FullName)
+                                      .FirstOrDefault() ?? "None")
+                                    </td>
+                                </tr>
+                                        }
+                        }
+                        else
+                        {
+                            <tr><td colspan="5" class="text-center">No available teams found.</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </form>
+}
+
+@section scripts {
+    <script type="text/javascript">
+        const proposedTeams = @proposedTeams;
+        const assignedTeams = @Model.AssignedTeamsNo;
+        const warningBanner = document.getElementById("TeamsNumberWarningBanner");
+        warningBanner.style.display = (assignedTeams < proposedTeams) ? "block" : "none";
+        const submitButton = document.getElementById('SubmitSelectedRecords');
+        function validateRules () {
+            console.log("running validation rules");
+            const checkedRows = document.querySelectorAll('input[name="SelectedRecordIds"]:checked').length;
+            if ((checkedRows + assignedTeams) < proposedTeams) {
+                console.log("warning");
+                warningBanner.style.display = "block";
+                submitButton.disabled = true;
+            } else {
+                console.log('all ok');
+                warningBanner.style.display = "none";
+                submitButton.disabled = checkedRows === 0;
+            }
+        }
+    </script>
+}

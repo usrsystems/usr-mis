@@ -1,0 +1,70 @@
+﻿@model USR.ViewModels.Registration.RcCreateViewModel
+
+@{
+    ViewData["Title"] = "Edit Registration Point";
+}
+<div class="col-md-12">
+    <form asp-action="Edit">
+        <div class="row">
+            <input type="hidden" asp-for="Id" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group col-md-6 required">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-6">
+                <label asp-for="Code" class="control-label"></label>
+                <input asp-for="Code" class="form-control" />
+                <span asp-validation-for="Code" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-6 required">
+                <label asp-for="StateId" class="control-label"></label>
+                <select asp-for="StateId" class="form-control form-select get-regions" asp-items="ViewBag.StateId">
+                    <option value="">Select</option>
+                </select>
+                <span asp-validation-for="StateId" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-6 required">
+                <label asp-for="RegionId" class="control-label"></label>
+                <select asp-for="RegionId" class="form-control form-select get-districts" asp-items="ViewBag.RegionId">
+                    <option value="">Select</option>
+                </select>
+                <span asp-validation-for="RegionId" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-6 required">
+                <label asp-for="DistrictId" class="control-label"></label>
+                <select asp-for="DistrictId" class="form-control form-select get-communities" asp-items="ViewBag.DistrictId">
+                    <option value="">Select</option>
+                </select>
+                <span asp-validation-for="DistrictId" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-6 required">
+                <label asp-for="CommunityId" class="control-label"></label>
+                <select asp-for="CommunityId" class="form-control form-select" asp-items="ViewBag.CommunityId">
+                    <option value="">Select</option>
+                </select>
+                <span asp-validation-for="CommunityId" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-6 required">
+                <label asp-for="SupervisorId" class="control-label"></label>
+                <select asp-for="SupervisorId" class="form-control form-select" asp-items="ViewBag.SupervisorId">
+                    <option value="">Select</option>
+                </select>
+                <span asp-validation-for="SupervisorId" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-6">
+                <label asp-for="IsActive" class="control-label"></label>
+                <div class="checkbox-cont">
+                    <label>
+                        <input asp-for="IsActive" />
+                    </label>
+                </div>
+            </div>
+        </div>
+        <partial name="Common/_SaveFooter" />
+    </form>
+</div>
+
+
+

@@ -1,0 +1,61 @@
+﻿@{var userProfile = User.FindFirst("UserProfile").Value;} 
+<div class="data-tabs-header mb-5">
+    <nav class="data-tabs-nav-wrap">
+
+        <div class="data-tabs-nav d-inline-flex nav nav-tabs border border-gray-300 shadow-sm" id="dashboardTabs" role="tablist">
+            <a 
+                asp-action="Index"
+                asp-controller="Dashboard"
+                asp-area="Admin"
+                class="nav-link lh-20 fs-7 fw-semibold @(ViewContext.RouteData.Values["action"].ToString() == "Index" && ViewContext.RouteData.Values["controller"].ToString() == "Dashboard" ? "active" : "")"
+                id="atAGlanceTab"
+            >
+                <span class="nav-link-text">
+                    @Localizer["At A Glance"]
+                </span>
+            </a>
+            @if (userProfile.Contains("DASHBOARDS:HOUSEHOLDS"))
+            {
+                <a
+                    asp-action="Index"
+                    asp-controller="Households"
+                    asp-area="Dashboards"
+                    class="nav-link lh-20 fs-7 fw-semibold @(ViewContext.RouteData.Values["action"].ToString() == "Index" && ViewContext.RouteData.Values["controller"].ToString() == "Households" ? "active" : "")"
+                    id="houseHoldsTab"
+                >
+                    <span class="nav-link-text">
+                        @Localizer["Households"]
+                    </span>
+                </a>
+            }
+            @if (userProfile.Contains("DASHBOARDS:GRIEVANCES"))
+            {
+                <a
+                    asp-action="Index"
+                    asp-controller="Grievances"
+                    asp-area="Dashboards"
+                    class="nav-link lh-20 fs-7 fw-semibold @(ViewContext.RouteData.Values["action"].ToString() == "Index" && ViewContext.RouteData.Values["controller"].ToString() == "Grievances" ? "active" : "")"
+                    id="grievancesTab"
+                >
+                    <span class="nav-link-text">
+                        @Localizer["Grievances"]
+                    </span>
+                </a>
+            }
+            @if (userProfile.Contains("DASHBOARDS:MAPS"))
+            {
+                <a
+                    asp-action="Index"
+                    asp-controller="Maps"
+                    asp-area="Dashboards"
+                    class="nav-link lh-20 fs-7 fw-semibold @(ViewContext.RouteData.Values["action"].ToString() == "Index" && ViewContext.RouteData.Values["controller"].ToString() == "Maps" ? "active" : "")"
+                    id="mapsTab"
+                >
+                    <span class="nav-link-text">
+                        @Localizer["Maps"]
+                    </span>
+                </a>
+            }
+        </div>
+    </nav>
+</div>

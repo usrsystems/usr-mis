@@ -1,0 +1,253 @@
+﻿@model USR.ViewModels.Registration.HouseholdsListViewModel
+@{
+    ViewData["Title"] = "USR Database";
+    var userProfile = User.FindFirst("UserProfile").Value;
+    var canView = userProfile.Contains("USR DATABASE:VIEW");
+}
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form asp-action="UsrDatabase" class="form-paginated">
+            <div class="row row-cols-1 row-cols-md-4">
+                <div class="col form-group">
+                    <label asp-for="PartnerId" class="control-label"></label>
+                    <select asp-for="PartnerId" class="form-select get-registrationplans" asp-items="ViewBag.PartnerId">
+                        <option value="">All</option>
+                    </select>
+                    <span asp-validation-for="PartnerId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="RegistrationPlanId" class="control-label"></label>
+                    <select asp-for="RegistrationPlanId" class="form-control  filter-list  form-select get-centres" asp-items="ViewBag.RegistrationPlanId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="RegistrationPlanId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="SupervisorId" class="control-label"></label>
+                    <select asp-for="SupervisorId" class="form-control filter-list form-select get-enumerators" asp-items="ViewBag.SupervisorId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="SupervisorId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="EnumeratorId" class="control-label"></label>
+                    <select asp-for="EnumeratorId" class="form-control filter-list form-select  form-select" asp-items="ViewBag.EnumeratorId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="EnumeratorId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="Srn" class="control-label"></label>
+                    <input asp-for="Srn" class="form-control" />
+                    <span asp-validation-for="Srn" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="Name" class="control-label"></label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="PhoneNumber" class="control-label"></label>
+                    <input asp-for="PhoneNumber" class="form-control" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="StateId" class="control-label"></label>
+                    <select asp-for="StateId" class="form-control form-select get-regions filter-list" asp-items="ViewBag.StateId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="StateId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="RegionId" class="control-label"></label>
+                    <select asp-for="RegionId" class="form-control form-select get-districts filter-list" asp-items="ViewBag.RegionId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="RegionId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="DistrictId" class="control-label"></label>
+                    <select asp-for="DistrictId" class="form-control form-select get-communities filter-list" asp-items="ViewBag.DistrictId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="DistrictId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="CommunityId" class="control-label"></label>
+                    <select asp-for="CommunityId" class="form-control form-select filter-list" asp-items="ViewBag.CommunityId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="CommunityId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="StartDate" class="control-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-regular fa-calendar"></i>
+                        </span>
+                        <input asp-for="StartDate" type="text" autocomplete="off" class="form-control dob-txt no-typing date-picker" />
+                    </div>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="EndDate" class="control-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-regular fa-calendar"></i>
+                        </span>
+                        <input asp-for="EndDate" type="text" autocomplete="off" class="form-control dob-txt no-typing date-picker" />
+                    </div>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="PageSize" class="control-label"></label>
+                    <select asp-for="PageSize" class="form-control form-select" asp-items="ViewBag.PageSize">
+                    </select>
+                </div>
+                <partial name="Common/_FilterButtons" />
+            </div>
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Household.Srn)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Household.IdentityNumber)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Household.IdentityTypeId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Household.ApplicantFullName)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Household.IsApplicantHeadId)
+                        </th>
+
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Household.PhoneNumber)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.WelfareScore)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Household.District.Region.StateId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Household.District.RegionId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Household.DistrictId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Household.SurveyDate)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Household.RecordAge)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Household.StatusId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300 fit" scope="col">
+                            View
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.UsrHouseholds)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(model => item.Household.Srn)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.Household.IdentityNumber)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.Household.IdentityType.Description)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.Household.ApplicantFullName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.Household.IsApplicantHead.Description)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.Household.PhoneNumber)
+                            </td>
+                            <td>
+                                @if (item.WelfareScore.HasValue)
+                                {
+                                    @Html.DisplayFor(model => item.WelfareScore)
+                                }
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.Household.District.Region.State.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.Household.District.Region.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.Household.District.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.Household.SurveyDate)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.Household.RecordAge)
+                            </td>
+                            <td>
+                                @if (item.Household.Status.Code == "A")
+                                {
+                                    <span class="badge rounded-pill text-bg-success">@Html.DisplayFor(modelItem => item.Household.Status.Description)</span>
+                                }
+                                else if (item.Household.Status.Code == "USRH")
+                                {
+                                    <span class="badge rounded-pill text-bg-success">@Html.DisplayFor(modelItem => item.Household.Status.Description)</span>
+                                }
+                                else if (item.Household.Status.Code == "R")
+                                {
+                                    <span class="badge rounded-pill text-bg-danger ">@Html.DisplayFor(modelItem => item.Household.Status.Description)</span>
+                                }
+                                else if (item.Household.Status.Code == "CW")
+                                {
+                                    <span class="badge rounded-pill text-bg-danger">@Html.DisplayFor(modelItem => item.Household.Status.Description)</span>
+                                }
+                                else
+                                {
+                                    <span class="badge rounded-pill text-bg-warning">@Html.DisplayFor(modelItem => item.Household.Status.Description)</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                            @if (canView)
+                            {
+                              <a asp-action="Details" class="fa fa-eye" asp-route-id="@item.HouseholdId"></a>
+                            }
+                            </td>
+                        </tr>
+                    }
+                    @if (!Model.UsrHouseholds.Any())
+                    {
+                        <tr>
+                            <td class="dataTables_empty" colspan="15">No data found.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer px-6 py-3 bg-white">
+            <div class="data-table-card-table-pagination">
+                <div class="row">
+                    <div class="col-md-12">
+                        Page @(Model.UsrHouseholds.PageCount < Model.UsrHouseholds.PageNumber ? 0 : Model.UsrHouseholds.PageNumber) of @Model.UsrHouseholds.PageCount, Showing @(((Model.UsrHouseholds.PageNumber - 1) * Model.UsrHouseholds.PageSize) + @Model.UsrHouseholds.Count) of @Model.UsrHouseholds.TotalItemCount
+                        @Html.PagedListPager(Model.UsrHouseholds, page => Url.Action("Index", new { page = page }))
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

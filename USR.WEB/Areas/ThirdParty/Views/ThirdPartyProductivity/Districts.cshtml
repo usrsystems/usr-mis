@@ -1,0 +1,66 @@
+﻿@model USR.ViewModels.ThirdParty.ThirdPartyRegPerformanceViewModel
+
+@{
+    ViewData["Title"] = "Households Registration By Districts";
+}
+<partial name="_Form" />
+@if (Model.HouseholdsByDistricts != null)
+{
+    <div class="card-body p-3">
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th>
+                            @Html.DisplayNameFor(model => model.HouseholdsByDistrict.State)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.HouseholdsByDistrict.Region)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.HouseholdsByDistrict.District)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.HouseholdsByRegion.Registered)
+                        </th>
+                        <th>
+                            View
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.HouseholdsByDistricts)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(model => item.State)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.Region)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.District)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.Registered)
+                            </td>
+                            <td class="text-center">
+                                <a asp-action="HouseholdsDetails" class="fa fa-eye" asp-route-DistrictId="@item.DistrictId"></a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12">
+                    Page @(Model.HouseholdsByDistricts.PageCount < Model.HouseholdsByDistricts.PageNumber ? 0 : Model.HouseholdsByDistricts.PageNumber) of
+                    @Model.HouseholdsByDistricts.PageCount, Showing @(((Model.HouseholdsByDistricts.PageNumber - 1) * Model.HouseholdsByDistricts.PageSize) + @Model.HouseholdsByDistricts.Count) of @Model.HouseholdsByDistricts.TotalItemCount @Html.PagedListPager(Model.HouseholdsByDistricts, page => Url.Action("Index", new { page = page }))
+                </div>
+            </div>
+        </div>
+    </div>
+}

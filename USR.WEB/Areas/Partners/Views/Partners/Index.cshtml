@@ -1,0 +1,180 @@
+﻿@using Microsoft.AspNetCore.Mvc.TagHelpers
+@using USR.ViewModels.DataSharing
+@using X.Web.PagedList
+@model PartnerListViewModel
+
+@{
+    ViewData["Title"] = "Partners & Service Providers";
+
+    var userProfile = User.FindFirst("UserProfile").Value;
+    var canModify = userProfile.Contains("PARTNERS:MODIFIER");
+    var canCreate = userProfile.Contains("PARTNERS:ENTRY");
+    var isPartnerUser = ViewBag.IsPartnerUser;
+    var isPartnerAdmin = ViewBag.IsPartnerAdmin;
+
+    var hasAdminRole = User.IsInRole("Admin");
+    var hasPartnerRole = User.GetPartnerId() != null;
+}
+@section buttons {
+    @if (hasAdminRole && hasPartnerRole == false)
+    {
+        <a asp-action="Create" class="btn btn-primary"><i class="fa fa-plus"></i>  Create Service Provider</a>
+        <a asp-action="CreatePartner" class="btn btn-primary"><i class="fa fa-plus"></i>  Create Partner</a>
+    }
+}
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+
+        @if (hasAdminRole && hasPartnerRole == false)
+        {
+            <form asp-action="Index" class="form-paginated">
+                <div class="row row-cols-1 row-cols-md-5">
+                    <div class="col form-group">
+                        <label asp-for="PartnerName" class="control-label"></label>
+                        <input asp-for="PartnerName" class="form-control" />
+                        <span asp-validation-for="PartnerName" class="text-danger"></span>
+                    </div>
+                    <div class="col form-group">
+                        <label asp-for="PartnerTypeId" class="control-label"></label>
+                        <select asp-for="PartnerTypeId" class="form-control form-select" asp-items="ViewBag.PartnerTypeId">
+                            <option value="">All</option>
+                        </select>
+                        <span asp-validation-for="PartnerTypeId" class="text-danger"></span>
+                    </div>
+                    <div class="col form-group">
+                        <label asp-for="StatusId" class="control-label"></label>
+                        <select asp-for="StatusId" class="form-control form-select" asp-items="ViewBag.StatusId">
+                            <option value="">All</option>
+                        </select>
+                        <span asp-validation-for="StatusId" class="text-danger"></span>
+                    </div>
+                    <div class="col form-group">
+                        <label asp-for="PageSize" class="control-label"></label>
+                        <select asp-for="PageSize" class="form-control  form-select" asp-items="ViewBag.PageSize">
+                        </select>
+                    </div>
+                    <partial name="Common/_FilterButtons" />
+                </div>
+                <input type="hidden" name="Page" id="pagination-page" value="1" />
+            </form>
+        }
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.PartnerName)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.PartnerTypeId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.RegistrationReasonId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.StateId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.RegionId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DistrictId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Partner.Email)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Partner.Telephone)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.ContactPersonName)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Partner.FocalPersonTelephone)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Partner.IsActive)
+                        </th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.Partners)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.PartnerName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.PartnerType.Description)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.RegistrationReason.Description)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.District.Region.State.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.District.Region.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.District.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Email)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Telephone)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ContactPersonName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.FocalPersonTelephone)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.IsActive)
+                            </td>
+                            <td>
+                                <div class="dropdown">
+                                    <button class="btn btn-text btn-text-warning fs-5" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-arrow-down-square"></i></button>
+                                    <div class="dropdown-menu shadow-sm border-gray-300 py-0 mt-2">
+                                        <ul class="list-group list-group-flush">
+                                            @if (canCreate)
+                                            {
+                                                <li>
+                                                    <a class="dropdown-item" asp-action="UsersList" asp-route-id="@item.Id"><i class="fa fa-users"></i> Users</a>
+                                                </li>
+                                            }
+                                            <li>
+                                                <a class="dropdown-item" asp-action="Details" asp-route-id="@item.Id"><i class="fa fa-eye"></i> View</a>
+                                            </li>
+                                            @if (canModify)
+                                            {
+                                                <li>
+                                                    <a class="dropdown-item" asp-action="Edit" asp-route-id="@item.Id"><i class="fa fa-edit"></i> Edit</a>
+                                                </li>
+                                            }
+                                        </ul>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12">
+                    Page @(Model.Partners.PageCount < Model.Partners.PageNumber ? 0 : Model.Partners.PageNumber) of @Model.Partners.PageCount, Showing @(((Model.Partners.PageNumber - 1) * Model.Partners.PageSize) + @Model.Partners.Count) of @Model.Partners.TotalItemCount
+                    @Html.PagedListPager(Model.Partners, page => Url.Action("Index", new { page = page }))
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

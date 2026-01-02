@@ -1,0 +1,63 @@
+cd //Mac/Home/Documents/Projects/SomaliaUSR
+
+git rm -r --cached path_to_your_folder/
+
+
+e.g.
+
+
+git rm -r --cached  bin
+git rm -r --cached  obj
+git rm -r --cached  idea
+git rm -r --cached  config
+git rm -r --cached  .DS_Store
+git rm -r --cached --ignore-unmatch USR.Services/.DS_Store
+git rm -r --cached --ignore-unmatch USR.WEB/.DS_Store
+git rm -r --cached --ignore-unmatch USR.Business/.DS_Store
+git rm -r --cached --ignore-unmatch USR.Essentials/.DS_Store
+git rm -r --cached --ignore-unmatch USR.ViewModels/.DS_Store
+git rm -r --cached --ignore-unmatch USR.Api/.DS_Store
+
+git rm -r --cached --ignore-unmatch USR.Services/obj
+git rm -r --cached --ignore-unmatch USR.Services/bin
+
+
+git rm -r --cached --ignore-unmatch USR.WEB/obj
+git rm -r --cached --ignore-unmatch USR.WEB/bin
+git rm -r --cached --ignore-unmatch USR.Business/obj
+git rm -r --cached --ignore-unmatch USR.Business/bin
+
+
+git rm -r --cached --ignore-unmatch USR.Essentials/obj
+git rm -r --cached --ignore-unmatch USR.Essentials/bin
+
+git rm -r --cached --ignore-unmatch USR.ViewModels/obj
+git rm -r --cached --ignore-unmatch USR.ViewModels/bin
+
+
+git rm -r --cached --ignore-unmatch USR.WEB/Properties
+
+git rm -r --cached --ignore-unmatch .vs
+git rm -r --cached --ignore-unmatch USR.ViewModels/.vs
+git rm -r --cached --ignore-unmatch USR.Essentials/.vs
+git rm -r --cached --ignore-unmatch USR.Business/.vs
+git rm -r --cached --ignore-unmatch USR.WEB/.vs
+git rm -r --cached --ignore-unmatch USR.Services/.vs
+git rm -r --cached --ignore-unmatch USR.Api/.vs
+
+git rm -r --cached --ignore-unmatch USR.WEB/wwwroot/Logs
+
+
+git rm -r --cached --ignore-unmatch USR.WEB/obj
+
+
+git rm -r --cached --ignore-unmatch USR.Api/obj
+git rm -r --cached --ignore-unmatch USR.Api/bin
+
+git rm -r --cached --ignore-unmatch USR.WEB/Temp
+
+git rm -r --cached --ignore-unmatch USR.WEB/wwwroot/Logs
+git rm -r --cached --ignore-unmatch .idea
+git rm -r --cached --ignore-unmatch USR.WEB/.config
+git rm -r --cached --ignore-unmatch USR.Api/.config
+git rm -r --cached --ignore-unmatch USR.Api/.idea

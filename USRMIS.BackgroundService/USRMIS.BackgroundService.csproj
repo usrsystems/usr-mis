@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Worker">
+	<PropertyGroup>
+		<TargetFramework>net9.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<AccelerateBuildsInVisualStudio>true</AccelerateBuildsInVisualStudio>
+		<SatelliteResourceLanguages>en-US</SatelliteResourceLanguages>
+		<UserSecretsId>dotnet-USRMIS.BackgroundService-8BD5F6A2-E947-43AF-879C-5A6442418919</UserSecretsId>
+	</PropertyGroup>
+	<ItemGroup>
+		<Compile Remove="Services\MainBackgroundWorker.cs" />
+		<Compile Remove="Services\RefitApi.cs" />
+		<Compile Remove="Worker.cs" />
+	</ItemGroup>
+	<ItemGroup>
+
+		<PackageReference Include="Dapper" Version="2.1.66" />
+		<PackageReference Include="ElmahCore" Version="2.1.2" />
+		<PackageReference Include="Microsoft.Data.SqlClient" Version="6.0.2" />
+		<PackageReference Include="Microsoft.Data.SqlClient.SNI.runtime" Version="6.0.2" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.7" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.7" />
+		<PackageReference Include="Microsoft.Extensions.Hosting" Version="9.0.7" />
+		<PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="9.0.7" />
+		<PackageReference Include="PuppeteerSharp" Version="20.2.2" />
+		<PackageReference Include="QRCoder" Version="1.6.0" />
+		<PackageReference Include="RestSharp" Version="112.1.0" />
+		<PackageReference Include="System.Data.SqlClient" Version="4.9.0" />
+		<PackageReference Include="System.Text.Json" Version="9.0.7" />
+	</ItemGroup>
+</Project>

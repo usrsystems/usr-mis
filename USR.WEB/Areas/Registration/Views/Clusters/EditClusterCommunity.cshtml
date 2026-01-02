@@ -1,0 +1,27 @@
+﻿@model USR.ViewModels.Registration.EditClusterCommunityVm
+@{
+    Layout = "_LayoutPopupBig";
+    ViewData["Title"] = "Edit Cluster Community";
+}
+<form asp-action="AddDistrict" method="post" asp-route-id="@Model.ClusterId">
+    <div class="modal-body">
+        <div class="row row-cols-3">
+            <div class="form-group col required">
+                <label asp-for="StatusId" class="control-label"></label>
+                <select asp-for="StatusId" class="form-control form-select" asp-items="ViewBag.StatusId"></select>
+                <span asp-validation-for="StatusId" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <div class="d-flex justify-content-between align-items-center " style="width: 100%;">
+            <a asp-action="ClusterCommunities" asp-route-id="@Model.ClusterId" class="btn btn-default btn-white">
+                <i class="fa fa-step-backward"></i> Back to Cluster Communities
+            </a>
+            <button type="submit" id="buttonSave" class="btn btn-primary fs-7 lh-20">
+                <i class="fa fa-paper-plane"></i>
+                Save
+            </button>
+        </div>
+    </div>
+</form>

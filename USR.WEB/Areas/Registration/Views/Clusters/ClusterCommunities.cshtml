@@ -1,0 +1,119 @@
+﻿@model USR.ViewModels.Registration.ClusterCommunitiesListVm
+
+@{
+    ViewData["Title"] = "Cluster Communities";
+    ViewData["Subtitle"] = $"\"{Model.Cluster.ClusterName}\" Cluster";
+    Layout = "_Layout";
+    string StatusColorCode(string status)
+    {
+        if (status == "Active") return "text-bg-success";
+        else return "text-bg-danger";
+    }
+}
+
+@* @section Buttons
+{
+    <a asp-action="AddClusterCommunities" asp-route-id="@Model.Cluster.Id" class="btn btn-primary modal-link"><i class="fa fa-plus"></i> Add Community</a>
+} *@
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form class="form-paginated">
+            <div class="row row-cols-1 row-cols-md-4 align-items-end">
+                <div class="col form-group">
+                    <label asp-for="CommunityName" class="control-label"></label>
+                    <input asp-for="CommunityName" class="form-control" />
+                    <span asp-validation-for="CommunityName" class="text-danger"></span>
+                </div>
+                <partial name="Common/_FilterButtons" />
+            </div>
+
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+    </div>
+    <div class="card-body p-0">
+
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ClusterCommunities.FirstOrDefault().Community.District.Region.State)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ClusterCommunities.FirstOrDefault().Community.District)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ClusterCommunities.FirstOrDefault().Community.Name)
+                        </th>
+                        @* <th>
+                            @Html.DisplayNameFor(model => model.ClusterCommunities.FirstOrDefault().Status)
+                        </th> *@
+                        <th>
+                            @Html.DisplayNameFor(model => model.ClusterCommunities.FirstOrDefault().Community.Population)
+                        </th>
+                        @* <th>
+                            @Html.DisplayNameFor(model => model.ClusterCommunities.FirstOrDefault().CreatedBy)
+                        </th>
+                        <th>Actions</th> *@
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.ClusterCommunities)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Community.District.Region.State.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Community.District.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Community.Name)
+                            </td>
+                           @*  <td>
+                                <span class="badge rounded-pill @StatusColorCode(item.Status.Description)">
+                                    @Html.DisplayFor(modelItem => item.Status.Description)
+                                </span>
+                            </td> *@
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Community.Population)
+                            </td>
+                            @* <td>
+                                @Html.DisplayFor(modelItem => item.CreatedBy.DisplayName)
+                            </td>
+                            <td>
+                                <div class="dropdown min-h-0">
+                                    <button class="btn btn-text btn-text-warning fs-5" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-arrow-down-square"></i></button>
+                                    <div class="dropdown-menu shadow-sm border-gray-300 py-0 mt-2">
+                                        <ul class="list-group list-group-flush">
+                                            <li>
+                                                <a class="dropdown-item modal-link" asp-action="EditClusterCommunity" asp-route-id="@item.Id"><i class="fa fa-edit"></i> Edit</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </td> *@
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12 flex-grow">
+                    <span class="flex-grow-1">Page @(Model.ClusterCommunities.PageCount < Model.ClusterCommunities.PageNumber ? 0 : Model.ClusterCommunities.PageNumber) of @Model.ClusterCommunities.PageCount, Showing @(((Model.ClusterCommunities.PageNumber - 1) * Model.ClusterCommunities.PageSize) + @Model.ClusterCommunities.Count) of @Model.ClusterCommunities.TotalItemCount</span>
+                    <div class="col-1 ms-5">
+                        <label asp-for="PageSize" class="control-label"></label>
+                        <select asp-for="PageSize" class="form-control form-select auto-page-size" asp-items="ViewBag.PageSize">
+                        </select>
+                        <span asp-validation-for="PageSize" class="text-danger"></span>
+                    </div>
+                    @Html.PagedListPager(Model.ClusterCommunities, page => Url.Action("Index", new { page = page }))
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<a asp-action="ClusterDistricts" asp-route-id="@Model.Cluster.Id" class="btn btn-default"><i class="fa fa-step-backward"></i> Back to Cluster Districts</a>

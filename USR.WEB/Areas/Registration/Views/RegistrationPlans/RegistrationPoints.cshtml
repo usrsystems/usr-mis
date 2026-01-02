@@ -1,0 +1,152 @@
+﻿@model USR.ViewModels.Registration.RegistrationCentreAddViewModel
+
+@section buttons {
+    <a asp-action="AddRegistrationPoints" asp-route-id="@Model.Id" class="btn btn-primary"><i class="fa fa-plus"></i>  Add More</a>
+}
+<div class="col-md-12">
+    <form asp-action="Index" class="form-paginated">
+        <div class="row">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="col-md-4">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Code" class="control-label"></label>
+                <input asp-for="Code" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="StateId" class="control-label"></label>
+                <select asp-for="StateId" class="form-control form-select get-regions" asp-items="ViewBag.StateId">
+                    <option value="">Select</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="RegionId" class="control-label"></label>
+                <select asp-for="RegionId" class="form-control form-select get-districts" asp-items="ViewBag.RegionId">
+                    <option value="">Select</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="DistrictId" class="control-label"></label>
+                <select asp-for="DistrictId" class="form-control form-select" asp-items="ViewBag.DistrictId">
+                    <option value="">Select</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="CommunityId" class="control-label"></label>
+                <select asp-for="CommunityId" class="form-control form-select" asp-items="ViewBag.CommunityId">
+                    <option value="">Select</option>
+                </select>
+            </div>
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </div>
+        <partial name="Common/_FilterButtons" />
+    </form>
+</div>
+<form asp-action="CentresSave" class="save-form">
+    <input type="hidden" asp-for="Id" />
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.Centre.District.Region.StateId)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Centre.DistrictId)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Centre.CommunityId)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Centre.SupervisorId)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Centre.Name)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Period.Target)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.StatusId)
+                        </th>
+                        <th class="fit">
+                            Actions
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.PeriodCentres)
+                    {
+                        <tr>
+
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Centre.District.Region.State.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Centre.District.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Centre.Community.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Centre.Supervisor.FullName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Centre.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Target)
+                            </td>
+                            <td>
+                                @if (item.Status.Code == "Open")
+                                {
+                                    <span class="badge rounded-pill text-bg-success"> @Html.DisplayFor(modelItem => item.Status.Description)</span>
+
+                                }
+                                else
+                                {
+                                    <span class="badge rounded-pill text-bg-warning">@Html.DisplayFor(modelItem => item.Status.Description)</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="dropdown">
+                                    <button class="btn btn-text btn-text-warning fs-5" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-arrow-down-square"></i></button>
+                                    <div class="dropdown-menu shadow-sm border-gray-300 py-0 mt-2">
+                                        <ul class="list-group list-group-flush">
+                                          @if (item.Status.Code != "Closed")
+                                          {
+                                                <li>
+                                                    <a class="dropdown-item" asp-action="ClosePoint" asp-route-id="@item.Id"><i class="fa fa-eye"></i> Close Point</a>
+                                                </li>
+                                            }
+                                        </ul>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</form>
+<partial name="Common/_BackToList" />
+@section scripts {
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('.fa-times').on('click', function () {
+                var txt;
+                var r = confirm("Remove the registration point?");
+                if (r !== true) {
+                    return false;
+                }
+
+            });
+        });
+    </script>
+}

@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="USR.Mobile.Views.ConsentConfirmationPage"
+             xmlns:resource="clr-namespace:USR.Mobile.Translations"
+             Title="{x:Static resource:AppResources.ConsentNoteRegistration}">
+    <ContentPage.Content>
+        <ScrollView>
+            <ScrollView>
+                <VerticalStackLayout Margin="8,0,8,8" Spacing="10">
+                    <Label Style="{StaticResource SubtitleStyle}" Text="{x:Static resource:AppResources.ConfirmConsentNote}" />
+
+                    <Border Padding="10" BackgroundColor="WhiteSmoke" >
+                        <Label 
+                     FontSize="12" 
+                     LineBreakMode="WordWrap"
+                     TextColor="Black"
+                     Text="{Binding ConsentNote}" />
+                    </Border>
+                    <ActivityIndicator 
+                    Scale="2.0" 
+                    HeightRequest="30" 
+                    IsRunning="{Binding IsBusy}" 
+                    IsVisible="{Binding IsBusy}" />
+                    <Grid ColumnDefinitions="*,*"
+                    Margin="5,10,10,5">
+                        <Button 
+                    Grid.Column="0"
+                    Command="{Binding HouseholdConsentCommand}"
+                    Text="{x:Static resource:AppResources.ConsentAccepted}"
+                    BackgroundColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaOrange}}"
+                    HorizontalOptions="Start"
+                    CornerRadius="10" />
+
+                        <Button 
+                    Grid.Column="1"
+                    Command="{Binding HouseholdDeclinedConsentCommand}"
+                    Text="{x:Static resource:AppResources.DeclinedConsent}"
+                    BackgroundColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaDarkOrange}}"
+                    HorizontalOptions="End"
+                    CornerRadius="10" />
+                    </Grid>
+                </VerticalStackLayout>
+            </ScrollView>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

@@ -1,0 +1,4034 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="About" xml:space="preserve">
+    <value>About USR</value>
+  </data>
+  <data name="RespondentMemberName" xml:space="preserve">
+    <value>(1.2) Respondent Member Name</value>
+  </data>
+  <data name="FingerprintConsent" xml:space="preserve">
+    <value>As part of the survey, I would like to collect your fingerprints and photograph.The Ministry of Labour and Social Affairs of the Federal Government of Somalia will use this data to help identify you in the future.It may be shared with organizations providing humanitarian support. You may decline but it may limit your access to some support from NGOs in the future. Can I proceed?</value>
+  </data>
+  <data name="TrackingNo" xml:space="preserve">
+    <value>Tracking ID Number</value>
+  </data>
+  <data name="AccessAnyOtherLand" xml:space="preserve">
+    <value>(32.0) Do you or your household members have access to any other land (neither pastoral nor agricultural) ?*</value>
+  </data>
+  <data name="SupAccessAnyOtherLand" xml:space="preserve">
+    <value>(37.0) Do you or your household members have access to any other land (neither pastoral nor agricultural) ?*</value>
+  </data>
+  <data name="AccessToPastoralLand" xml:space="preserve">
+    <value>(31.0) Do you or your household members have access to any pastoral land ?*</value>
+  </data>
+  <data name="SupAccessToPastoralLand" xml:space="preserve">
+    <value>(36.0) Do you or your household members have access to any pastoral land ?*</value>
+  </data>
+  <data name="AccesstoServices" xml:space="preserve">
+    <value>Section 9. Access to Services</value>
+  </data>
+  <data name="ActualAgeInYears" xml:space="preserve">
+    <value>(12.2) Age in Years</value>
+  </data>
+  <data name="ActualAgeInYearsHead" xml:space="preserve">
+    <value>(15.2) Household Head's Age in Years</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>(5.0) Household Address &amp; Directions (Landmarks, streets, Mosques, Building etc.) *</value>
+  </data>
+  <data name="SupAddress" xml:space="preserve">
+    <value>(4.0) Household Address &amp; Directions (Landmarks, streets, Mosques, Building etc.) *</value>
+  </data>
+  <data name="AddressHomePage" xml:space="preserve">
+    <value>(11.0) Household Address &amp; Directions (Landmarks, streets, Mosques, Building etc.) *</value>
+  </data>
+  <data name="AddressName" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="AddressPlaceholder" xml:space="preserve">
+    <value>Enter Address</value>
+  </data>
+  <data name="AgeinMonths" xml:space="preserve">
+    <value>(12.4) Age in Months *</value>
+  </data>
+  <data name="AgeinMonthsHead" xml:space="preserve">
+    <value>(15.3) Household Head's Age in Months *</value>
+  </data>
+  <data name="AgeInYears" xml:space="preserve">
+    <value>(13.3) Age in Years *</value>
+  </data>
+  <data name="AgeInYearsHead" xml:space="preserve">
+    <value>(15.3) Household Head Age in Years *</value>
+  </data>
+  <data name="Agricultureactivity" xml:space="preserve">
+    <value>(22.3)  Please indicate the type of agricultural activity in [the Household Head, you, this Household Member] main job ?*</value>
+  </data>
+  <data name="AgricultureactivitySupervisor" xml:space="preserve">
+    <value>(22.4)  Please indicate the type of agricultural activity in [the Household Head, you, this Household Member] main job ?*</value>
+  </data>
+  <data name="AgricultureactivityHead" xml:space="preserve">
+    <value>(25.3)  Please indicate the type of agricultural activity in [the Household Head, you, this Household Member] main job  ?*</value>
+  </data>
+  <data name="AllMembers" xml:space="preserve">
+    <value>(For All Members)</value>
+  </data>
+  <data name="AlternatePhoneNumber" xml:space="preserve">
+    <value>(9.0)  Do you have an alternative Phone Number? * (Different from the main phone number)</value>
+  </data>
+  <data name="AlternatePhoneNumberRespondent" xml:space="preserve">
+    <value>(8.0)  Do you have an alternative Phone Number? * (Different from the main phone number)</value>
+  </data>
+  <data name="SupAlternatePhoneNumber" xml:space="preserve">
+    <value>(8.0)  Is there another phone number where the household can be reached?</value>
+  </data>
+  <data name="AlternatePhoneNumberOwnership" xml:space="preserve">
+    <value>(9.2) If yes, what is the other Phone number?  *</value>
+  </data>
+  <data name="AlternatePhoneNumberOwnershipRespondent" xml:space="preserve">
+    <value>(8.2) If yes, what is the other Phone number?  *</value>
+  </data>
+  <data name="AlternatePhoneNumberOwnershipHead" xml:space="preserve">
+    <value>(8.1) If yes, what is the other Phone number?  *</value>
+  </data>
+  <data name="SupAlternatePhoneNumberOwnership" xml:space="preserve">
+    <value>(8.1) If yes, what is the other Phone number? *</value>
+  </data>
+  <data name="AP6Help" xml:space="preserve">
+    <value>If national ID, passport, DL, birth certificate – then copy the names exactly as in the documents</value>
+  </data>
+  <data name="ApplicantConsentNote" xml:space="preserve">
+    <value>(1.0) Did the Member consent to provide Biometric Data?*</value>
+  </data>
+  <data name="ApplicantData" xml:space="preserve">
+    <value>Section 8 :Respondent Data</value>
+  </data>
+  <data name="ApplicantfullName" xml:space="preserve">
+    <value>(1.6) Full Name*</value>
+  </data>
+  <data name="ApplicantfullNamePlaceholder" xml:space="preserve">
+    <value>Enter Applicant Full Name</value>
+  </data>
+  <data name="ApplicantIdentityNumber" xml:space="preserve">
+    <value>The Unique Id Number is less than the required number of characters.</value>
+  </data>
+  <data name="ApplicantMotherFirstName" xml:space="preserve">
+    <value>(1.20) Member's Mother First Name *</value>
+  </data>
+  <data name="ApplicantMotherFourthName" xml:space="preserve">
+    <value>(1.23) Member's  Mother Fourth Name *</value>
+  </data>
+  <data name="ApplicantMotherLastName" xml:space="preserve">
+    <value>(1.22)  Member's Mother Last Name *</value>
+  </data>
+  <data name="ApplicantMotherMiddleName" xml:space="preserve">
+    <value>(1.21) Member's Mother Middle Name *</value>
+  </data>
+  <data name="ApplicantRelationship" xml:space="preserve">
+    <value>(6.1)  What is relationship of the Respondent to the Household? *</value>
+  </data>
+  <data name="SupApplicantRelationship" xml:space="preserve">
+    <value>(10.1)  What is relationship of the Respondent to the Household? *</value>
+  </data>
+  <data name="SurveySection" xml:space="preserve">
+    <value>Section 1. Survey Information</value>
+  </data>
+  <data name="Applicant Data" xml:space="preserve">
+    <value>Section 8. Applicant Data</value>
+  </data>
+  <data name="ApplicantSummaryDetails" xml:space="preserve">
+    <value>Section 1. Respondent Summary Details</value>
+  </data>
+  <data name="ApplicationTitle" xml:space="preserve">
+    <value>Unified Social Registry MIS</value>
+  </data>
+  <data name="ApplicationVersionName" xml:space="preserve">
+    <value>Application version</value>
+  </data>
+  <data name="ApprovalNotes" xml:space="preserve">
+    <value>Approval Notes</value>
+  </data>
+  <data name="ApprovedHouseholdRegistrations" xml:space="preserve">
+    <value>Approved Household Registrations</value>
+  </data>
+  <data name="ApprovedHouseholdsRegistrations" xml:space="preserve">
+    <value>Approved Households Registrations</value>
+  </data>
+  <data name="ApprovedRegistrationUpdates" xml:space="preserve">
+    <value>Approved Registration Updates</value>
+  </data>
+  <data name="ApprovedVerificationVisits" xml:space="preserve">
+    <value>Approved Verification Visits</value>
+  </data>
+  <data name="ApproveHousehold" xml:space="preserve">
+    <value>Approve Household</value>
+  </data>
+  <data name="ApproveHouseholdRegistration" xml:space="preserve">
+    <value>Approved Households Registration</value>
+  </data>
+  <data name="Assetid" xml:space="preserve">
+    <value>Asset Id</value>
+  </data>
+  <data name="AssginedDevices" xml:space="preserve">
+    <value>Assigned Devices</value>
+  </data>
+  <data name="AssignedDistricts" xml:space="preserve">
+    <value>Assigned Districts</value>
+  </data>
+  <data name="AssignedHouseholdVerificationVisits" xml:space="preserve">
+    <value>Assigned Verification Visits</value>
+  </data>
+  <data name="AssignedRegions" xml:space="preserve">
+    <value>Assigned Regions</value>
+  </data>
+  <data name="AssignedRegistrationCentres" xml:space="preserve">
+    <value>Assigned Registration Centre</value>
+  </data>
+  <data name="AssignedState" xml:space="preserve">
+    <value>Assigned States</value>
+  </data>
+  <data name="AssignedSupervisor" xml:space="preserve">
+    <value>Assigned Supervisor</value>
+  </data>
+  <data name="Authenticating" xml:space="preserve">
+    <value>Authenticating</value>
+  </data>
+  <data name="BirthCertificateNumber" xml:space="preserve">
+    <value>(1.1) Birth Certificate Number *</value>
+  </data>
+  <data name="RespondentBirthCertificateNumber" xml:space="preserve">
+    <value>(1.1) Birth Certificate Number *</value>
+  </data>
+  <data name="MemberBirthCertificateNumber" xml:space="preserve">
+    <value>(2.4) Birth Certificate Number *</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="CanMemberRead" xml:space="preserve">
+    <value>Can Member Read?</value>
+  </data>
+  <data name="CannotbeReversed" xml:space="preserve">
+    <value>The record and associated details will be deleted. This action CANNOT be reversed.</value>
+  </data>
+  <data name="ChangeLivingArrangment" xml:space="preserve">
+    <value>(2.8) Are there any times during the year, when ALL members of your household move to another living arrangement at the same time?</value>
+  </data>
+  <data name="CheckDataTry" xml:space="preserve">
+    <value>Please Check the Data and Try Again!!</value>
+  </data>
+  <data name="CheckYourUserNamePassword" xml:space="preserve">
+    <value>Unable to Sign in. Check your UserName and Password</value>
+  </data>
+  <data name="ChildrenPregnantWomen" xml:space="preserve">
+    <value>(For Children under 5 and Pregnant/Lactating Women)</value>
+  </data>
+  <data name="ClinicFrequencyId" xml:space="preserve">
+    <value>(41.0) If there is no health facility within 5 km, approximately how often is your village visited by a mobile clinic/health provider unit? (Choose select only one answer that best describes the situation) ?*</value>
+  </data>
+  <data name="SupClinicFrequencyId" xml:space="preserve">
+    <value>(47.0) If there is no health facility within 5 km, approximately how often is your village visited by a mobile clinic/health provider unit? (Choose select only one answer that best describes the situation) ?*</value>
+  </data>
+  <data name="Community" xml:space="preserve">
+    <value>(4.0) Household location - Community</value>
+  </data>
+  <data name="CommunityHomePage" xml:space="preserve">
+    <value>(10.0) Household location - Community</value>
+  </data>
+  <data name="SupCommunityHomePage" xml:space="preserve">
+    <value>(3.0) Household location - Community</value>
+  </data>
+  <data name="CommunityValidations" xml:space="preserve">
+    <value>Community Validation</value>
+  </data>
+  <data name="CompleteDownloadVerificatiomVisits" xml:space="preserve">
+    <value>Completed download of verification visits data ... ...</value>
+  </data>
+  <data name="CompleteForm" xml:space="preserve">
+    <value>Complete Form</value>
+  </data>
+  <data name="CompletePendingUpload" xml:space="preserve">
+    <value>Complete</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="ConfirmDetails" xml:space="preserve">
+    <value>Confirm Details</value>
+  </data>
+  <data name="ConfirmEnumeratorData" xml:space="preserve">
+    <value>Confirm that the Data submitted by the Enumerator is Accurate</value>
+  </data>
+  <data name="ConfirmHouseholdDetails" xml:space="preserve">
+    <value>Please Confirm Household Details</value>
+  </data>
+  <data name="ConfirmIMEINumber" xml:space="preserve">
+    <value>Confirm Device Serial Number</value>
+  </data>
+  <data name="ConnectionEstabblished" xml:space="preserve">
+    <value>Connection Established Successfully</value>
+  </data>
+  <data name="ContactSupervisor" xml:space="preserve">
+    <value>Kindly Contact your Supervisor to Send you a new PIN to Access the Unified Single Registry MIS \n" +
+                         You may be required to answer several questions to prove authenticity and ownership of the Account. </value>
+  </data>
+  <data name="CookingEnergySource" xml:space="preserve">
+    <value>(23.0) What is the main source of energy for cooking food, making tea/coffee and boiling drinking water used in this household (Select only one) ?*</value>
+  </data>
+  <data name="SupCookingEnergySource" xml:space="preserve">
+    <value>(24.0) What is the main source of energy for cooking food, making tea/coffee and boiling drinking water used in this household (Select only one) ?*</value>
+  </data>
+  <data name="CurrentSchoolLevel" xml:space="preserve">
+    <value>(17.1)  If currently attending non-quranic school, what level is [the Household Head, you, this Household Member] attending ?*</value>
+  </data>
+  <data name="CurrentSchoolLevelHead" xml:space="preserve">
+    <value>(20.1)  If currently attending non-quranic school, what level is [the Household Head, you, this Household Member] attending?*</value>
+  </data>
+  <data name="DataAlreadyExists" xml:space="preserve">
+    <value>Uh Oh, It looks like you have already downloaded data. +Please Fill and submit the downloaded data before downloading again</value>
+  </data>
+  <data name="DataAlreadyOnDevice" xml:space="preserve">
+    <value>Uh Oh, It looks like you already have Household Data on your device. Kindly Upload all the records before downloading.</value>
+  </data>
+  <data name="DataProcessed" xml:space="preserve">
+    <value>Data Processed Successfully</value>
+  </data>
+  <data name="DataProcessingFailed" xml:space="preserve">
+    <value>Data Processing Failed</value>
+  </data>
+  <data name="DataProcessingFailedDescription" xml:space="preserve">
+    <value>Uh Oh, The Household details with the give SRN number could not be found.Kindly Try Again</value>
+  </data>
+  <data name="DataSharingInformation" xml:space="preserve">
+    <value>Process the shared Data(Kindly note that this Action Cannot be REVERSED once Completed))</value>
+  </data>
+  <data name="DataUpdates" xml:space="preserve">
+    <value>Data Updates</value>
+  </data>
+  <data name="DateofBirth" xml:space="preserve">
+    <value>(12.1)  Date of Birth*</value>
+  </data>
+  <data name="DateofBirthHead" xml:space="preserve">
+    <value>(15.1)  Household Head's  Date of Birth*</value>
+  </data>
+  <data name="DateofBirthHelp" xml:space="preserve">
+    <value>Date of Birth Format (DD/MM/YYYY)</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="DeleteAllHouseholdData" xml:space="preserve">
+    <value>DELETE ALL HOUSEHOLDS DATA</value>
+  </data>
+  <data name="DeleteAllHouseholds" xml:space="preserve">
+    <value>Delete all household data from your phone</value>
+  </data>
+  <data name="DeleteAllVerificationData" xml:space="preserve">
+    <value>Delete All Verification Visits Data</value>
+  </data>
+  <data name="DeleteAllVerificationVisits" xml:space="preserve">
+    <value>Delete all Verification Visits data from your device</value>
+  </data>
+  <data name="DeleteApplicantDetails" xml:space="preserve">
+    <value>Sorry, Household Applicant Details cannot be deleted. Kindly update Applicant details but if you really need to delete the details then delete the Household details.</value>
+  </data>
+  <data name="DeleteHousehold" xml:space="preserve">
+    <value>DELETE HOUSEHOLD</value>
+  </data>
+  <data name="DeleteMember" xml:space="preserve">
+    <value>Delete Member</value>
+  </data>
+  <data name="DeniedPermissions" xml:space="preserve">
+    <value>Permission to access the Device Details is Denied</value>
+  </data>
+  <data name="DetectingCoordinates" xml:space="preserve">
+    <value>Wait Detecting Geocordinates...</value>
+  </data>
+  <data name="DeviceAddress" xml:space="preserve">
+    <value>Device Address</value>
+  </data>
+  <data name="DeviceConnectionError" xml:space="preserve">
+    <value>During Device Connection</value>
+  </data>
+  <data name="DeviceIMEI" xml:space="preserve">
+    <value>Device IMEI</value>
+  </data>
+  <data name="DeviceName" xml:space="preserve">
+    <value>Assigned Device</value>
+  </data>
+  <data name="DeviceState" xml:space="preserve">
+    <value>Device State</value>
+  </data>
+  <data name="Displacement" xml:space="preserve">
+    <value>Section 6a. Displacement</value>
+  </data>
+  <data name="DistrictId" xml:space="preserve">
+    <value>(3.0) Household location – District</value>
+  </data>
+  <data name="DistrictIdPlaceholder" xml:space="preserve">
+    <value>Select District Id</value>
+  </data>
+  <data name="DistrictName" xml:space="preserve">
+    <value>(3.0) Household location – District</value>
+  </data>
+  <data name="DownloadAllHouseholdData" xml:space="preserve">
+    <value>Download Registered Household Data from the Server</value>
+  </data>
+  <data name="DownloadAllVerificationVisits" xml:space="preserve">
+    <value>DOWNLOAD HOUSEHOLD VERIFICATION VISITS</value>
+  </data>
+  <data name="DownloadDataFromtheServer" xml:space="preserve">
+    <value>Download Data From the Server</value>
+  </data>
+  <data name="DownloadedCleanList" xml:space="preserve">
+    <value>Downloaded Clean List</value>
+  </data>
+  <data name="DownloadingHouseholdRegistration" xml:space="preserve">
+    <value>Downloading Household Registration Data</value>
+  </data>
+  <data name="DownloadingVerificationVisitsData" xml:space="preserve">
+    <value>Downloading  Verification Visits Data</value>
+  </data>
+  <data name="DownloadRegistrationComplete" xml:space="preserve">
+    <value>Completed download of registration data ......</value>
+  </data>
+  <data name="DownloadRegistrationDatafromServer" xml:space="preserve">
+    <value>Download Registration Data from Server</value>
+  </data>
+  <data name="DownloadSettings" xml:space="preserve">
+    <value>Download latest settings from the server</value>
+  </data>
+  <data name="DownloadVerificationVisitsData" xml:space="preserve">
+    <value>Download Verification Visits Data from Server</value>
+  </data>
+  <data name="DriversLicense" xml:space="preserve">
+    <value>(1.1) Driver's license number *</value>
+  </data>
+  <data name="NationalIdCertificate" xml:space="preserve">
+    <value>(1.1) National ID Registration Certificate number *</value>
+  </data>
+  <data name="NationalIdCertificateRespondent" xml:space="preserve">
+    <value>(1.1) National ID Registration Certificate number *</value>
+  </data>
+  <data name="RespondentDriversLicense" xml:space="preserve">
+    <value>(1.1) Driver's license number *</value>
+  </data>
+  <data name="MemberDriversLicense" xml:space="preserve">
+    <value>(2.3) Driver's license number *</value>
+  </data>
+  <data name="MainSeasonSourceofDrinkingWaterDistance" xml:space="preserve">
+    <value>(HH22)How long does it take to walk (one way) to the main source of drinking water from this dwelling during rainy season?</value>
+  </data>
+  <data name="Durablegoods" xml:space="preserve">
+    <value>(36.0)  Does any members of your household own any of the following items at present, exclusively, or jointly with someone else? Allow to select multiple options. *</value>
+  </data>
+  <data name="SupDurablegoods" xml:space="preserve">
+    <value>(41.0)  Does any members of your household own any of the following items at present, exclusively, or jointly with someone else? Allow to select multiple options. *</value>
+  </data>
+  <data name="SupFixedAssetPhoto" xml:space="preserve">
+    <value>(41.1)  Household Asset Photo*</value>
+  </data>
+  <data name="EditDetails" xml:space="preserve">
+    <value>Edit Household</value>
+  </data>
+  <data name="EducationSection" xml:space="preserve">
+    <value>Section 3. Education</value>
+  </data>
+  <data name="ElectricitySourceId" xml:space="preserve">
+    <value>(21.0) What source of electricity – if any - do you use most of the time?*</value>
+  </data>
+  <data name="SupElectricitySourceId" xml:space="preserve">
+    <value>(22.0) What source of electricity – if any - do you use most of the time?*</value>
+  </data>
+  <data name="EmailAddress" xml:space="preserve">
+    <value>Email Address : </value>
+  </data>
+  <data name="Employment" xml:space="preserve">
+    <value>Section 5. Employment</value>
+  </data>
+  <data name="EmptyData" xml:space="preserve">
+    <value>Empty Enumerator Data</value>
+  </data>
+  <data name="EmptyDataDescription" xml:space="preserve">
+    <value>Uh Oh, The Household Data asssign to the Enuerator Could not be found. Kindly Ensure that the Data Shared has been assigned to you by the Supervisor</value>
+  </data>
+  <data name="EmptyFile" xml:space="preserve">
+    <value>Uh Oh, The Shared household records could not be found. The File shared is empty.Kindly Try Again</value>
+  </data>
+  <data name="EndofList" xml:space="preserve">
+    <value>You have reached the end of the list</value>
+  </data>
+  <data name="EnergySourceId" xml:space="preserve">
+    <value>2.8 What is the main source of energy for cooking used in this household?*</value>
+  </data>
+  <data name="EnumeratorBluetoothDescription" xml:space="preserve">
+    <value>There was an Error connecting with the Enumerator Registered device Bluetooth Address.Kindly ensure that the Enumerator Bluetooth Address matches with your Enumerator Address and Try Again Later.</value>
+  </data>
+  <data name="EnumeratorDevice" xml:space="preserve">
+    <value>Missing Enumerator Device</value>
+  </data>
+  <data name="EnumeratorDeviceDescription" xml:space="preserve">
+    <value>The Enumerator device details could not be found. Kindly syncronize the all your Enumerators Details/Devices before Sharing the Data</value>
+  </data>
+  <data name="EnumeratorFirstName" xml:space="preserve">
+    <value>First Name</value>
+  </data>
+  <data name="EnumeratorLastName" xml:space="preserve">
+    <value>Last Name</value>
+  </data>
+  <data name="EnumeratorLocations" xml:space="preserve">
+    <value>Enumerator Locations</value>
+  </data>
+  <data name="EnumeratorMiddleName" xml:space="preserve">
+    <value>Middle Name</value>
+  </data>
+  <data name="EnumeratorPairedDevices" xml:space="preserve">
+    <value>You don't have any Paired Enumerators Devices to share Household Data. Kindly Pair with the Enumerators devices to share data. Only paired devices can be allowed to recived Household Data</value>
+  </data>
+  <data name="EnumeratorProfile" xml:space="preserve">
+    <value>Enumerator</value>
+  </data>
+  <data name="EnumeratorSupervisorNumber" xml:space="preserve">
+    <value>Enumerator/Supervisor ID Number is empty!</value>
+  </data>
+  <data name="EnumeratorUUD" xml:space="preserve">
+    <value>Universal Unique Identifiers(UUD)</value>
+  </data>
+  <data name="EnumeratorUUDescription" xml:space="preserve">
+    <value>There was an Issue connecting with the Enumerator Registered device Bluetooth Address.Kindly ensure that the Enumerator Bluetooth has been SWITCHED ON and Try Again Later.</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Error!!</value>
+  </data>
+  <data name="ErrorConnectingPairedDevice" xml:space="preserve">
+    <value>There was an issue while connecting to the Paired Device. Kindly ensure you pair tje devcices and try again</value>
+  </data>
+  <data name="ErrorOccured" xml:space="preserve">
+    <value>Error Occured</value>
+  </data>
+  <data name="ErrorOccuredPairedDevices" xml:space="preserve">
+    <value>An Error Occurred</value>
+  </data>
+  <data name="ErrorOccuredPairedDevicesDescription" xml:space="preserve">
+    <value>Uh Oh, An error occured when retrieving the Paired Devices. Kindly try again later</value>
+  </data>
+  <data name="ErrorProcessingData" xml:space="preserve">
+    <value>Uh Oh, Something went wrong during data processing request. Kindly Try again Later</value>
+  </data>
+  <data name="ErrorProcessingRecords" xml:space="preserve">
+    <value>Data Processing Failed</value>
+  </data>
+  <data name="ErrorSendingExportingData" xml:space="preserve">
+    <value>There was an Issue Exporting/Sending the data in the required file format. Only the Extracted data will be shared  between devices. Kindly try again</value>
+  </data>
+  <data name="ErrorSigningin" xml:space="preserve">
+    <value>Error Signing in</value>
+  </data>
+  <data name="EstablishingConnection" xml:space="preserve">
+    <value>Establishing secure connection with the Main server ... ...</value>
+  </data>
+  <data name="ExactDateofBirth" xml:space="preserve">
+    <value>(12.0) Do you know the household head / your / this household member's exact date of birth? *</value>
+  </data>
+  <data name="ExactHeadDateofBirth" xml:space="preserve">
+    <value>(15.0) Do you know the household head / your / this household member's exact date of birth? *</value>
+  </data>
+  <data name="ExperiencedLossOfChild" xml:space="preserve">
+    <value>(10.0) Over the last 2 years, has the household experienced loss of a child under 5 years of age, including children who died at birth?</value>
+  </data>
+  <data name="SupExperiencedLossOfChild" xml:space="preserve">
+    <value>(11.0) Over the last 2 years, has the household experienced loss of a child under 5 years of age, including children who died at birth?</value>
+  </data>
+  <data name="ExtractingData" xml:space="preserve">
+    <value>Error Extracting  Data</value>
+  </data>
+  <data name="ExtractingDataDescription" xml:space="preserve">
+    <value>There was an error Extracting Household Data .Kindly try again later</value>
+  </data>
+  <data name="FailedExportingData" xml:space="preserve">
+    <value>Failed Exporting Data</value>
+  </data>
+  <data name="FirstName" xml:space="preserve">
+    <value>(6.0) Household  Head's  First Name *</value>
+  </data>
+  <data name="FirstNameHomePage" xml:space="preserve">
+    <value>(1.0) Household  Head's  First Name *</value>
+  </data>
+  <data name="SupFirstNameHomePage" xml:space="preserve">
+    <value>(6.0) Household  Head's  First Name *</value>
+  </data>
+  <data name="RespondentFirstName" xml:space="preserve">
+    <value>(2.0) Respondent's  First Name *</value>
+  </data>
+  <data name="FlagForVerifications" xml:space="preserve">
+    <value>Flag for Verifications</value>
+  </data>
+  <data name="FolderMissing" xml:space="preserve">
+    <value>Sorry,Folder not Found</value>
+  </data>
+  <data name="FolderMissingDescription" xml:space="preserve">
+    <value>Uh Oh, An error occured during searching the Bluetooth folder</value>
+  </data>
+  <data name="FullName" xml:space="preserve">
+    <value>Full Name</value>
+  </data>
+  <data name="Gender" xml:space="preserve">
+    <value>Gender</value>
+  </data>
+  <data name="GeneralUserProfile" xml:space="preserve">
+    <value>General User Profile</value>
+  </data>
+  <data name="HasAttendedSchool" xml:space="preserve">
+    <value>(17.2)  If not currently attending school, has [the Household Head, you, this Household Member] ever attended school?*</value>
+  </data>
+  <data name="HasAttendedSchoolHead" xml:space="preserve">
+    <value>(20.1)  If not currently attending school, has [the Household Head, you, this Household Member] ever attended school ?*</value>
+  </data>
+  <data name="HasAttendingSchool" xml:space="preserve">
+    <value>Has Attending School</value>
+  </data>
+  <data name="HasChronicillness" xml:space="preserve">
+    <value>(20.0) Does [the Household Head, you, this Household Member] have a Chronic Illness? Chronic diseases are defined broadly as conditions that last 1 year or more and require ongoing medical attention or limit activities of daily living or both. They include blood pressure, heart disease and stroke, diabetes, cancer, arthritis, asthma, HIV/AIDS, epilepsy, dementia etc. ? * </value>
+  </data>
+  <data name="HasChronicillnessHead" xml:space="preserve">
+    <value>(23.0) Does [the Household Head, you, this Household Member] have a Chronic Illness? Chronic diseases are defined broadly as conditions that last 1 year or more and require ongoing medical attention or limit activities of daily living or both. They include blood pressure, heart disease and stroke, diabetes, cancer, arthritis, asthma, HIV/AIDS, epilepsy, dementia etc.? * </value>
+  </data>
+  <data name="HasDisability" xml:space="preserve">
+    <value>(19.0) Does/do [the Household Head, you, this Household Member] have significant difficulty doing... [Select all that apply)</value>
+  </data>
+  <data name="HasDisabilityHead" xml:space="preserve">
+    <value>(22.0) Does/do [the Household Head, you, this Household Member] have significant difficulty doing... [Select all that apply)</value>
+  </data>
+  <data name="HasHealthInsurance" xml:space="preserve">
+    <value>(21.0)  Is [the Household Head, you, this Household Member] covered by health insurance? *</value>
+  </data>
+  <data name="HasHealthInsuranceHead" xml:space="preserve">
+    <value>(24.0) Is [the Household Head, you, this Household Member] covered by health insurance?*</value>
+  </data>
+  <data name="HasLandAccess" xml:space="preserve">
+    <value>(30.0) Do you or your household members have access to any plot of land used for agriculture?*</value>
+  </data>
+  <data name="SupHasLandAccess" xml:space="preserve">
+    <value>(35.0) Do you or your household members have access to any plot of land used for agriculture?*</value>
+  </data>
+  <data name="HasLandAccessHelp" xml:space="preserve">
+    <value>Access if defined as using, owning, or holding use rights for any parcel of agricultural land, either alone or jointly with someone else</value>
+  </data>
+  <data name="HasNonAgriculturalLand" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="HasRealEstate" xml:space="preserve">
+    <value>(33.0) Does your household own any other real estate (e.g. another house, a garage, a shop)?*</value>
+  </data>
+  <data name="SupHasRealEstate" xml:space="preserve">
+    <value>(38.0) Does your household own any other real estate (e.g. another house, a garage, a shop)?*</value>
+  </data>
+  <data name="HasToiletFacility" xml:space="preserve">
+    <value>(24.0) What is the main toilet facility used by your household ?*</value>
+  </data>
+  <data name="SupHasToiletFacility" xml:space="preserve">
+    <value>(25.0) What is the main toilet facility used by your household ?*</value>
+  </data>
+  <data name="HasWorkedInMonth" xml:space="preserve">
+    <value>(22.1) Does [the household head, you, this household member] have a job, business or family farm from which you were absent for the past 7 days, but which you will return to within the next 3 months?*</value>
+  </data>
+  <data name="HasWorkedInMonthSupervisor" xml:space="preserve">
+    <value>(22.1) Does [the household head, you, this household member] have a job, business or family farm from which you were absent for the past 7 days, but which you will return to within the next 3 months?*</value>
+  </data>
+  <data name="HasWorkedInMonthHead" xml:space="preserve">
+    <value>(25.0)  In the past 7 days, did [the household head, you, this household member] do any work for someone else for pay for one or more hours?*</value>
+  </data>
+  <data name="HasWorkedForPay" xml:space="preserve">
+    <value>(22.0)  In the past 7 days, did [the household head, you, this household member] do any work for someone else for pay for one or more hours?*</value>
+  </data>
+  <data name="HasWorkedForPaySupervisor" xml:space="preserve">
+    <value>(22.0)  In the past 7 days, did [the household head, you, this household member] do any work for someone else for pay for one or more hours?*</value>
+  </data>
+  <data name="HasWorkedInYear" xml:space="preserve">
+    <value>(4.4) Has member worked for in last 12 months?*</value>
+  </data>
+  <data name="HeadMonthsAwayOther" xml:space="preserve">
+    <value>other</value>
+  </data>
+  <data name="HeadofHouseholdConfirmation" xml:space="preserve">
+    <value>Confirmation by the household head is required.</value>
+  </data>
+  <data name="HeadofHouseholdConfirmCorrectData" xml:space="preserve">
+    <value>The household must confirm the correctness of the captured household details.</value>
+  </data>
+  <data name="HeadofHouseholdConsent" xml:space="preserve">
+    <value>Data sharing consent by the household head is required.</value>
+  </data>
+  <data name="HeadofHouseholdDataAproval" xml:space="preserve">
+    <value>The head of household gives consent for their data to be shared with state and other non-state social protection initiatives</value>
+  </data>
+  <data name="HeadofHouseholdSection" xml:space="preserve">
+    <value>(This section is  answered by the Head of the Household)</value>
+  </data>
+  <data name="HealthFacilityDistance" xml:space="preserve">
+    <value>(40.0) What is the distance to the nearest public health facility from your house in kms?*</value>
+  </data>
+  <data name="SupHealthFacilityDistance" xml:space="preserve">
+    <value>(46.0) What is the distance to the nearest public  health facility from your house in kms?*</value>
+  </data>
+  <data name="HealthFacilityNearById" xml:space="preserve">
+    <value>(5.5) Is there a health facility located within 5 km from your house?*</value>
+  </data>
+  <data name="HealthFacilityTravelTimeId" xml:space="preserve">
+    <value>(39.0) How long does it usually take to walk (one way) to the nearest health facility from this dwelling?</value>
+  </data>
+  <data name="SupHealthFacilityTravelTimeId" xml:space="preserve">
+    <value>(45.0) How long does it usually take to walk (one way) to the nearest health facility from this dwelling?</value>
+  </data>
+  <data name="HealthNutritionDisability" xml:space="preserve">
+    <value>Section 4. Health,Disability and Mortality</value>
+  </data>
+  <data name="HighSchoolLevelId" xml:space="preserve">
+    <value>(17.3)  If [the Household Head, you, this Household Member] ever attended (Non-Quranic), what was the highest level completed?*</value>
+  </data>
+  <data name="HighSchoolLevelIdHead" xml:space="preserve">
+    <value>(20.3)  If [the Household Head, you, this Household Member] ever attended (Non-Quranic), what was the highest level completed?*</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="HouseholdAdded" xml:space="preserve">
+    <value>Household Details added successfully</value>
+  </data>
+  <data name="HouseholdAssets" xml:space="preserve">
+    <value>Section 8. Household Assets</value>
+  </data>
+  <data name="HouseholdAssetsHomePage" xml:space="preserve">
+    <value>HOUSEHOLD ASSETS</value>
+  </data>
+  <data name="HouseholdConfirmed" xml:space="preserve">
+    <value>Household details successfully confirmed.</value>
+  </data>
+  <data name="HouseholdDeleted" xml:space="preserve">
+    <value>Household details have been successfully deleted.</value>
+  </data>
+  <data name="HouseHoldDetails" xml:space="preserve">
+    <value>Household Registration Details</value>
+  </data>
+  <data name="HouseholdDetailsUpdated" xml:space="preserve">
+    <value>Household Details Updated successfully</value>
+  </data>
+  <data name="HouseholdEngagedFishing" xml:space="preserve">
+    <value>(30.0) Does the household or any member of household engage in fishing?</value>
+  </data>
+  <data name="SupHouseholdEngagedFishing" xml:space="preserve">
+    <value>(34.0) Does the household or any member of household engage in fishing?</value>
+  </data>
+  <data name="HouseholdHeadAge" xml:space="preserve">
+    <value>Household head cannot be below 10 years of age</value>
+  </data>
+  <data name="HouseholdheadAlert" xml:space="preserve">
+    <value>The household does not seem to have a household head. One of the household members must be set as the household head under Relationship Type</value>
+  </data>
+  <data name="HouseholdheadYearsAlert" xml:space="preserve">
+    <value>The household  head must be over 15 years of Age</value>
+  </data>
+  <data name="HouseholdheadAgeAlert" xml:space="preserve">
+    <value>The household does not seem to have a household head. One of the household members must be set as the household head under Relationship Type.</value>
+  </data>
+  <data name="HouseholdHeadConsent" xml:space="preserve">
+    <value>I hereby declare that the information provided by me in this registration form is true, correct, and complete to the best of my knowledge and belief. I confirm that I have the consent of all household members, and therefore I am fully authorised to:</value>
+  </data>
+  <data name="HouseholdHeadGrandParentsAge" xml:space="preserve">
+    <value>Household head's Grandfather or grandmother cannot be below 12 years of age.</value>
+  </data>
+  <data name="HouseholdHeadParentsAge" xml:space="preserve">
+    <value>Household head's Father or mother cannot be below 12 years of age.</value>
+  </data>
+  <data name="HouseholdId" xml:space="preserve">
+    <value>1.0 Household ID</value>
+  </data>
+  <data name="HouseholdMarkedComplete" xml:space="preserve">
+    <value>The Household will be Marked as Complete and Ready to be Shared with the Supervisor.</value>
+  </data>
+  <data name="HouseholdMemberAdedd" xml:space="preserve">
+    <value>Household Member details added successfully</value>
+  </data>
+  <data name="HouseholdMemberDetails" xml:space="preserve">
+    <value>Section 2b.  Household member data</value>
+  </data>
+  <data name="HouseholdMemberFingerprints" xml:space="preserve">
+    <value>Section 6.  Household Member  FingerPrints</value>
+  </data>
+  <data name="HouseholdMemberRegistration" xml:space="preserve">
+    <value>Household Member Registration</value>
+  </data>
+  <data name="HouseholdMembers" xml:space="preserve">
+    <value>Household Members</value>
+  </data>
+  <data name="HouseholdMembersHomePage" xml:space="preserve">
+    <value>HOUSEHOLD MEMBERS</value>
+  </data>
+  <data name="HouseholdMembersDelete" xml:space="preserve">
+    <value>The Household details, including saved members and associated details will be deleted. This action CANNOT be reversed.</value>
+  </data>
+  <data name="HouseholdMonthsAway" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="HouseholdNotAddedd" xml:space="preserve">
+    <value>Household Details could not be saved. Kindly try again</value>
+  </data>
+  <data name="HouseholdOwnLivestock" xml:space="preserve">
+    <value>(34.0) Does  anyone in your household currently own or raise any livestock or poultry ?*</value>
+  </data>
+  <data name="SupHouseholdOwnLivestock" xml:space="preserve">
+    <value>(39.0) Does  anyone in your household currently own or raise any livestock or poultry ?*</value>
+  </data>
+  <data name="Householdregistration" xml:space="preserve">
+    <value>Household Registration</value>
+  </data>
+  <data name="HouseholdRegistrationConsent" xml:space="preserve">
+    <value>Household Registration Consent Confirmation</value>
+  </data>
+  <data name="HouseholdRegistrationPendingSync" xml:space="preserve">
+    <value>Households Registration Pending Sync</value>
+  </data>
+  <data name="HouseholdRegistrationsNotInitiated" xml:space="preserve">
+    <value>Household Registrations Upload not Initiated</value>
+  </data>
+  <data name="HouseholdRegistrationsNotInitiatedAlert" xml:space="preserve">
+    <value>No Approved Household Registration Data found that is ready to be Uploaded.Kindly ensure all the Records has been Confirmed by the Household Head and Approved by the Supervisor</value>
+  </data>
+  <data name="HouseholdRegistrationUpdates" xml:space="preserve">
+    <value>Household Registration Updates</value>
+  </data>
+  <data name="HouseholdRostaRegistration" xml:space="preserve">
+    <value>Household Rosta Registration</value>
+  </data>
+  <data name="Section2AHouseholdRoster" xml:space="preserve">
+    <value>Section 2a. Household Roster</value>
+  </data>
+  <data name="HouseholdSocialReferenceNumber" xml:space="preserve">
+    <value>Enter Household Social Reference Number..........................................</value>
+  </data>
+  <data name="HouseholdsSharingToilet" xml:space="preserve">
+    <value>(24.3) How many other households do you share your toilet facility with? *</value>
+  </data>
+  <data name="SupHouseholdsSharingToilet" xml:space="preserve">
+    <value>(25.3) How many other households do you share your toilet facility with ? *</value>
+  </data>
+  <data name="HouseholdVerificationsVisits" xml:space="preserve">
+    <value>Household Verifications Visits</value>
+  </data>
+  <data name="HouseOwnershipId" xml:space="preserve">
+    <value>(17.0)  Does the household own, rent, or stay for free in the household dwelling? (select one)  ?*</value>
+  </data>
+  <data name="SupHouseOwnershipId" xml:space="preserve">
+    <value>(18.0)  Does the household own, rent, or stay for free in the household dwelling? (select one)  ?*</value>
+  </data>
+  <data name="Housetypeid" xml:space="preserve">
+    <value>(16.0) In what type of house does the household live (Should be the primary dwelling of the household – where most of the household members live most of the time.)?*</value>
+  </data>
+  <data name="SupHousetypeid" xml:space="preserve">
+    <value>(17.0) In what type of house does the household live (Should be the primary dwelling of the household – where most of the household members live most of the time.)?*</value>
+  </data>
+  <data name="Housing" xml:space="preserve">
+    <value>Section 6b. Housing</value>
+  </data>
+  <data name="HousingHomePage" xml:space="preserve">
+    <value>HOUSING</value>
+  </data>
+  <data name="IdenitityNumber" xml:space="preserve">
+    <value>(AP2) Unique ID Number *</value>
+  </data>
+  <data name="IdenitityNumberPlaceholder" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="IdentityType" xml:space="preserve">
+    <value>(1.4)  Unique ID Type *</value>
+  </data>
+  <data name="IdentityTypeRespondent" xml:space="preserve">
+    <value>(1.0)  Unique ID Type *</value>
+  </data>
+  <data name="SupIdentityTypePage" xml:space="preserve">
+    <value>(2.0) Unique ID Type of [the Household Head, you, this Household Member] *</value>
+  </data>
+  <data name="c" xml:space="preserve">
+    <value>(2.0)  Household Head Unique ID Type *</value>
+  </data>
+  <data name="IdentityTypePlaceHolder" xml:space="preserve">
+    <value>Select Identity Type</value>
+  </data>
+  <data name="IdNumber" xml:space="preserve">
+    <value>National ID/Other ID</value>
+  </data>
+  <data name="IdpCampId" xml:space="preserve">
+    <value>(15.6) Select the internally displaced person camp</value>
+  </data>
+  <data name="SupIdpCampId" xml:space="preserve">
+    <value>(15.5) Select the internally displaced person Camp</value>
+  </data>
+  <data name="IDPYears" xml:space="preserve">
+    <value>(15.1) How many years ago was your household displaced</value>
+  </data>
+  <data name="SupIDPYears" xml:space="preserve">
+    <value>(15.1) How many years ago was your household displaced</value>
+  </data>
+  <data name="IMEIDescription" xml:space="preserve">
+    <value>Serial number is the identifier for a smartphone, tablet or other smart devices. You can check your device Serial Number via system settings or by dialing a string of *#06​#.</value>
+  </data>
+  <data name="IncomepletedMemberDetails" xml:space="preserve">
+    <value>The Household Member details is Incomplete. Kindly completed all the member details before you proceed</value>
+  </data>
+  <data name="IncompleteData" xml:space="preserve">
+    <value>Uh Oh, The Shared household records could not be successfully syncronized.The shared household records are missing some critical data/ Incomplete. Kindly Try again later.</value>
+  </data>
+  <data name="IncompleteMemberDetails" xml:space="preserve">
+    <value>Sorry, The Household Applicant Details has not been Completed. Kindly Ensure that you complete Applicant Details before you proceed.</value>
+  </data>
+  <data name="InProgress" xml:space="preserve">
+    <value>In Progress</value>
+  </data>
+  <data name="IsApplicantHead" xml:space="preserve">
+    <value>(1.1) Is the respondent the household head? *</value>
+  </data>
+  <data name="SupIsApplicantHead" xml:space="preserve">
+    <value>(11.0) Is the applicant the household head? *</value>
+  </data>
+  <data name="IsApplicantHeadHomePage" xml:space="preserve">
+    <value>(5.0) Is the respondent the household head? *</value>
+  </data>
+  <data name="IsApplicantHeadPlaceholder" xml:space="preserve">
+    <value>Select</value>
+  </data>
+  <data name="IsApplicantHouseholdMember" xml:space="preserve">
+    <value>(1.0)  Is Respondent a Member of the Household? *</value>
+  </data>
+  <data name="IsAttendingSchool" xml:space="preserve">
+    <value>(17.0)  Is [the Household Head, you, this Household Member] currently attending school?*</value>
+  </data>
+  <data name="IsAttendingSchoolHead" xml:space="preserve">
+    <value>(20.0)  Is [the Household Head, you, this Household Member] currently attending school?*</value>
+  </data>
+  <data name="IsFatherResident" xml:space="preserve">
+    <value>(10.0) Does father reside in the household?*</value>
+  </data>
+  <data name="IsFatherHeadResident" xml:space="preserve">
+    <value>(13.0) Does Household head  father reside in the household?*</value>
+  </data>
+  <data name="IsHouseholdReturnee" xml:space="preserve">
+    <value>(15.8) Within the last 3 years, did your household return to your original community after being forced to live elsewhere for more than one year?*</value>
+  </data>
+  <data name="SupIsHouseholdReturnee" xml:space="preserve">
+    <value>(16.1) Within the last 3 years, did your household return to your original community after being forced to live elsewhere for more than one year?*</value>
+  </data>
+  <data name="IsHouseholdReturneeHelp" xml:space="preserve">
+    <value>Household is considered a returnee if recently (in the last 3 years) it has returned to its original community after a protracted forced displacement (of more than 1 year.</value>
+  </data>
+  <data name="IsIdphousehold" xml:space="preserve">
+    <value>(15.0) Does your household describe itself as an IDP household? *</value>
+  </data>
+  <data name="SupIsIdphousehold" xml:space="preserve">
+    <value>(15.0) Does your household describe itself as an IDP household? *</value>
+  </data>
+  <data name="IsIdphouseholdHelp" xml:space="preserve">
+    <value>An internally displaced person Household is a household forced to leave one’s usual place of residence due to conflict, violence, human rights violations, natural or man-made disaster (e.g., drought, famine, or evictions</value>
+  </data>
+  <data name="IsJobSearching" xml:space="preserve">
+    <value>(22.5) Has [the household, you, this household member, actively searched for a job or business opportunity in the last 7 days ?*</value>
+  </data>
+  <data name="IsJobSearchingSupervisor" xml:space="preserve">
+    <value>(22.6) Has [the household, you, this household member, actively searched for a job or business opportunity in the last 7 days ?*</value>
+  </data>
+  <data name="AvaillableInTwoWeeks" xml:space="preserve">
+    <value>(22.6) Would [the household, you, this household member] be available to start working in the next 2 weeks?*</value>
+  </data>
+  <data name="HeadAvaillableInTwoWeeks" xml:space="preserve">
+    <value>(25.6) Would [the household, you, this household member] be available to start working in the next 2 weeks?*</value>
+  </data>
+  <data name="IsJobSearchingHead" xml:space="preserve">
+    <value>(25.5) Has [the household, you, this household member, actively searched for a job or business opportunity in the last 7 days ?*</value>
+  </data>
+  <data name="IsLivingInIDPCamp" xml:space="preserve">
+    <value>(15.5) Does your household live in an internally displaced person camp?*</value>
+  </data>
+  <data name="SupIsLivingInIDPCamp" xml:space="preserve">
+    <value>(15.4) Does your household live in an internally displaced person camp?*</value>
+  </data>
+  <data name="IsMotherResident" xml:space="preserve">
+    <value>(9.0)  Does the mother of this member reside in the household? *</value>
+  </data>
+  <data name="IsHeadMotherResident" xml:space="preserve">
+    <value>(12.0)  Does the mother of  household head reside in the household?*</value>
+  </data>
+  <data name="IsNomadHousehold" xml:space="preserve">
+    <value>(2.4) Are you a Nomad household?</value>
+  </data>
+  <data name="IsNonIDHousehold" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="IsNonIdpLivingAroundCamp" xml:space="preserve">
+    <value>(15.7) Does your household reside in a host community (i.e. household is a non-IDP household but lives in an area in which significant numbers of IDPs are concentrated)?  </value>
+  </data>
+  <data name="SupIsNonIdpLivingAroundCamp" xml:space="preserve">
+    <value>(16.0) Does your household reside in a host community (i.e. household is a non-IDP household but lives in an area in which significant numbers of IDPs are concentrated)?  </value>
+  </data>
+  <data name="IsPregnantLactating" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="IsPregnantMother" xml:space="preserve">
+    <value>(14.0)  Is this household member pregnant?*</value>
+  </data>
+  <data name="IsPregnantMotherHead" xml:space="preserve">
+    <value>(17.0)  Is the household head  Pregnant?*</value>
+  </data>
+  <data name="IsRefugeeId" xml:space="preserve">
+    <value>(15.13) Is your household  a non-Somali household who left your country of usual residence due to conflict, violence, human rights violations, natural or man-made disaster (e.g., drought, famine, or evictions) living in Somalia because you are unable to return to your country of usual residence. Refugees CANNOT be IDPs or Returnees</value>
+  </data>
+  <data name="SupIsRefugeeId" xml:space="preserve">
+    <value>(16.7) Is your household  a non-Somali household who left your country of usual residence due to conflict, violence, human rights violations, natural or man-made disaster (e.g., drought, famine, or evictions) living in Somalia because you are unable to return to your country of usual residence. Refugees CANNOT be IDPs or Returnees</value>
+  </data>
+  <data name="IsRefugeeIdHelp" xml:space="preserve">
+    <value>A refugee household is a non-Somali household who left its country of usual residence due to conflict, violence, human rights violations, natural or man-made disaster (e.g., drought, famine, or evictions) and who now lives in Somalia and is unable to return to its country of usual residence.</value>
+  </data>
+  <data name="IssueExpoeringDataDescription" xml:space="preserve">
+    <value>There was an Issue Exporting the data to the required file format. Only the Exported data will be shared between devices. Kindly try again later</value>
+  </data>
+  <data name="KindlyTryAgain" xml:space="preserve">
+    <value>Please try again later.</value>
+  </data>
+  <data name="LandOwnershipId" xml:space="preserve">
+    <value>(HH45) What is the tenure status of this land (or largest plot)?*</value>
+  </data>
+  <data name="LandUnitofMeasure" xml:space="preserve">
+    <value>(30.3) In what units is the area reported (Select only one) ? *</value>
+  </data>
+  <data name="SupLandUnitofMeasure" xml:space="preserve">
+    <value>(35.3) In what units is the area reported (Select only one) ? *</value>
+  </data>
+  <data name="LastDataSync" xml:space="preserve">
+    <value>Last Data Shared On</value>
+  </data>
+  <data name="LastDataDownload" xml:space="preserve">
+    <value>Last data Download on</value>
+  </data>
+  <data name="LastName" xml:space="preserve">
+    <value>(8.0) Household Head's  Third Name *</value>
+  </data>
+  <data name="SupLastName" xml:space="preserve">
+    <value>(8.0) Household Head's  Third Name *</value>
+  </data>
+  <data name="LastNameHomePage" xml:space="preserve">
+    <value>(3.0) Household Head's  Third Name *</value>
+  </data>
+  <data name="RespondentLastName" xml:space="preserve">
+    <value>(4.0) Respondent's  Third Name *</value>
+  </data>
+  <data name="Learnmore" xml:space="preserve">
+    <value>Learn more</value>
+  </data>
+  <data name="LightingSource" xml:space="preserve">
+    <value>(22.0) What is the main source of lighting used by the household?(Select only one) *</value>
+  </data>
+  <data name="SupLightingSource" xml:space="preserve">
+    <value>(23.0) What is the main source of lighting used by the household?(Select only one) *</value>
+  </data>
+  <data name="LightingSourceOther" xml:space="preserve">
+    <value>(22.1) Other source of lighting *</value>
+  </data>
+  <data name="SupLightingSourceOther" xml:space="preserve">
+    <value>(23.1) Other source of lighting *</value>
+  </data>
+  <data name="List" xml:space="preserve">
+    <value>List</value>
+  </data>
+  <data name="LivingArrangment" xml:space="preserve">
+    <value>(29.0)  Does the household move to another location arrangement for livestock-related reasons for at least six months out of a year (for example, in search of grazing pasture, water sources or taking livestock to the market)? </value>
+  </data>
+  <data name="SupLivingArrangment" xml:space="preserve">
+    <value>(33.0)  Does the household move to another location arrangement for livestock-related reasons for at least six months out of a year (for example, in search of grazing pasture, water sources or taking livestock to the market)? </value>
+  </data>
+  <data name="LocationPermission" xml:space="preserve">
+    <value>Location Permission required</value>
+  </data>
+  <data name="LocationPermissionDescription" xml:space="preserve">
+    <value>Application needs location permission. Please Turn on Location</value>
+  </data>
+  <data name="LoggedIn" xml:space="preserve">
+    <value>You are Logged in as</value>
+  </data>
+  <data name="LoginButtonName" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="LoginIdName" xml:space="preserve">
+    <value>Enter UserName </value>
+  </data>
+  <data name="LoginPinName" xml:space="preserve">
+    <value>Enter Pin</value>
+  </data>
+  <data name="LoginTitle" xml:space="preserve">
+    <value>Login to USR-MIS</value>
+  </data>
+  <data name="LoginUserNamePlaceholder" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Logout</value>
+  </data>
+  <data name="LogoutInstructions" xml:space="preserve">
+    <value>To login again. You will be required to supply Enumerator/Supervisor ID and PIN. Before you logout, you must upload all the data that is captured in the application.</value>
+  </data>
+  <data name="LogoutNow" xml:space="preserve">
+    <value>Log out Now!</value>
+  </data>
+  <data name="LogoutofUSR" xml:space="preserve">
+    <value>Logout of USR</value>
+  </data>
+  <data name="MainApplicantConsentNote" xml:space="preserve">
+    <value>(1.0) Does [the Household Head, you, this Household Member] consent to the capture of fingerprints?*</value>
+  </data>
+  <data name="HouseholdMemberConsentNoteFingerPrint" xml:space="preserve">
+    <value>(25.0) Does [the Household Head, you, this Household Member] consent to the capture of fingerprints?*</value>
+  </data>
+  <data name="SupMemberConsentNoteFingerPrint" xml:space="preserve">
+    <value>(1.0) Does [the Household Head, you, this Household Member] consent to the capture of fingerprints?*</value>
+  </data>
+  <data name="HeadConsentNoteFingerPrints" xml:space="preserve">
+    <value>(31.0) Does [the Household Head, you, this Household Member] consent to the capture of fingerprints?*</value>
+  </data>
+  <data name="HeadConsentNoteFacial" xml:space="preserve">
+    <value>(30.0) Does [the Household Head, you, this Household Member] consent to the capture of a biometric photograph?*</value>
+  </data>
+  <data name="SupConsentNoteFacial" xml:space="preserve">
+    <value>(1.1) Does [the Household Head, you, this Household Member] consent to the capture of a biometric photograph?*</value>
+  </data>
+  <data name="HouseholdMemberConsentNoteFacial" xml:space="preserve">
+    <value>(24.0) Does [the Household Head, you, this Household Member] consent to the capture of a biometric photograph?*</value>
+  </data>
+  <data name="MainApplicantConsentReasons" xml:space="preserve">
+    <value>(1.2) Reasons for not consenting to provide biometric data?*</value>
+  </data>
+  <data name="MemberConsentReasons" xml:space="preserve">
+    <value>(26.0) Reasons for not consenting to provide biometric data?*</value>
+  </data>
+  <data name="HeadConsentReasons" xml:space="preserve">
+    <value>(32.0) Reasons for not consenting to provide biometric data?*</value>
+  </data>
+  <data name="SupMainApplicantConsentReasons" xml:space="preserve">
+    <value>(1.1) Reasons for not consenting to provide biometric data?*</value>
+  </data>
+  <data name="HeadConsentReasonsOther" xml:space="preserve">
+    <value>(32.1) If other, describe?*</value>
+  </data>
+  <data name="SupMainApplicantConsentReasonsOther" xml:space="preserve">
+    <value>(1.2) If other, describe?*</value>
+  </data>
+  <data name="MainIncomeSource" xml:space="preserve">
+    <value>(28.0) What is the main source of income of this household from the items selected above (select only one) ?</value>
+  </data>
+  <data name="MainDayToDayPhoneNumber" xml:space="preserve">
+    <value>(27.3) What phone number is mainly used for these purchases/transactions?</value>
+  </data>
+  <data name="MainDayToDayPhoneNumberSupervisor" xml:space="preserve">
+    <value>(30.3.1) What phone number is mainly used for these purchases/transactions?</value>
+  </data>
+  <data name="DayToDayPhoneNumberPurchases" xml:space="preserve">
+    <value>(27.2) Does any member of your household use mobile money for day-to-day purchases?</value>
+  </data>
+  <data name="DayToDayPhoneNumberPurchasesSupervisor" xml:space="preserve">
+    <value>(30.3) Does any member of your household use mobile money for day-to-day purchases?</value>
+  </data>
+  <data name="HumaniterianAidPhoneNumber" xml:space="preserve">
+    <value>(27.1) What phone number was used to receive digital payments?</value>
+  </data>
+  <data name="HumaniterianAid" xml:space="preserve">
+    <value>(27.0) Did your household receive humanitarian aid or public safety net/social assistance payments by mobile money transfer? </value>
+  </data>
+  <data name="HumaniterianAidSupervisor" xml:space="preserve">
+    <value>(30.2) Did your household receive humanitarian aid or public safety net/social assistance payments by mobile money transfer? </value>
+  </data>
+  <data name="SupMainIncomeSource" xml:space="preserve">
+    <value>(32.0) What is the main source of income of this household from the items selected in above (select only one) ?</value>
+  </data>
+  <data name="MaritalStatus" xml:space="preserve">
+    <value>(13.0) Marital Status*</value>
+  </data>
+  <data name="MaritalStatusHead" xml:space="preserve">
+    <value>(16.0) Household Head's Marital Status*</value>
+  </data>
+  <data name="MaritalStatusId" xml:space="preserve">
+    <value>Marital Status </value>
+  </data>
+  <data name="MarkedAwaitingReview" xml:space="preserve">
+    <value>The Household has been Marked as Awaiting Review. This is will need Supervisor Approval once more</value>
+  </data>
+  <data name="MarkedReadyToSync" xml:space="preserve">
+    <value>The Household will be Marked as Complete and Ready for Sync.</value>
+  </data>
+  <data name="MasterRecords" xml:space="preserve">
+    <value>Sorry, USR APP master records could not be downloaded.</value>
+  </data>
+  <data name="MemberCanRead" xml:space="preserve">
+    <value>(15.0)  Can the Household Head / you / this household member read in any language?*</value>
+  </data>
+  <data name="MemberCanReadHead" xml:space="preserve">
+    <value>(18.0)  Can the Household Head / you / this household member read in any language?*</value>
+  </data>
+  <data name="MemberCanWrite" xml:space="preserve">
+    <value>(16.0)  Can [the Household Head, you, this Household Member] write in any language?*</value>
+  </data>
+  <data name="MemberCanWriteHead" xml:space="preserve">
+    <value>(19.0)  Can [the Household Head, you, this Household Member] write in any language?*</value>
+  </data>
+  <data name="MemberDetailsDeleted" xml:space="preserve">
+    <value>Member details have been successfully deleted</value>
+  </data>
+  <data name="MemberFirstName" xml:space="preserve">
+    <value>Member FirstName</value>
+  </data>
+  <data name="MemberFullName" xml:space="preserve">
+    <value>HM(1b) Member's Full Name</value>
+  </data>
+  <data name="MemberGender" xml:space="preserve">
+    <value>(11.0) Member’s Sex*</value>
+  </data>
+  <data name="MemberHeadGender" xml:space="preserve">
+    <value>(14.0) Household Head's Sex*</value>
+  </data>
+  <data name="MemberIdentityNumber" xml:space="preserve">
+    <value>(HM07) Unique ID Number</value>
+  </data>
+  <data name="MemberLastName1" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="MemberMotherFirstName" xml:space="preserve">
+    <value>(9.1) Member Mother's First Name *</value>
+  </data>
+  <data name="MemberHeadMotherFirstName" xml:space="preserve">
+    <value>(12.1) Household Head Mother's First Name *</value>
+  </data>
+  <data name="MemberMotherFourthName" xml:space="preserve">
+    <value>(9.4) Member Mother's Fourth Name *</value>
+  </data>
+  <data name="MemberHeadMotherFourthName" xml:space="preserve">
+    <value>(12.4) Household Head Mother's Fourth Name *</value>
+  </data>
+  <data name="MemberMotherLastName" xml:space="preserve">
+    <value>(9.3) Member Mother's Third Name *</value>
+  </data>
+  <data name="MemberHeadMotherLastName" xml:space="preserve">
+    <value>(12.3) Household Head Mother's Third Name *</value>
+  </data>
+  <data name="MemberMotherMiddleName" xml:space="preserve">
+    <value>(9.2) Member Mother's Second Name *</value>
+  </data>
+  <data name="MemberHeadMotherMiddleName" xml:space="preserve">
+    <value>(12.2) Household Head Mother's Second Name *</value>
+  </data>
+  <data name="MemberNominatedAsAlternateHead" xml:space="preserve">
+    <value>(8.0) Is this member nominated as the alternate household head?</value>
+  </data>
+  <data name="DeclinedRespondentName" xml:space="preserve">
+    <value>(9.0) Is this member nominated as the alternate household head? *</value>
+  </data>
+  <data name="RoasterMemberNominatedAsAlternateHead" xml:space="preserve">
+    <value>(6.0) Is this member nominated as the alternate household head? *</value>
+  </data>
+  <data name="MemberOtherRelationship" xml:space="preserve">
+    <value>(8.1) Other Relationship, Specify</value>
+  </data>
+  <data name="RoasterMemberOtherRelationship" xml:space="preserve">
+    <value>(5.1) Other Relationship, Specify</value>
+  </data>
+  <data name="MemberRegistration" xml:space="preserve">
+    <value>Household Member Registration</value>
+  </data>
+  <data name="MemberRelationship" xml:space="preserve">
+    <value>(8.0)  Member Relationship to the head of the household*</value>
+  </data>
+  <data name="RosterMemberRelationship" xml:space="preserve">
+    <value>(5.0)  Member Relationship </value>
+  </data>
+  <data name="MembersCountAlert" xml:space="preserve">
+    <value>The {membersCount} Filled Household Members  are not equal to {Household.NumberOfHouseholdMembers} members indicated on the Household Registration.</value>
+  </data>
+  <data name="MemberSerialNumber" xml:space="preserve">
+    <value>(HM01) Member Serial Number</value>
+  </data>
+  <data name="MemberTypeofIdenitification" xml:space="preserve">
+    <value>(2.0) Unique ID Type of [the Household Head, you, this Household Member]</value>
+  </data>
+  <data name="MiddleName" xml:space="preserve">
+    <value>(7.0) Household Head's Second Name *</value>
+  </data>
+  <data name="SupMiddleName" xml:space="preserve">
+    <value>(7.0) Household Head's Second Name *</value>
+  </data>
+  <data name="MiddleNameHomePage" xml:space="preserve">
+    <value>(2.0) Household Head's Second Name *</value>
+  </data>
+  <data name="RespondentMiddleName" xml:space="preserve">
+    <value>(3.0) Respondent's  Middle Name *</value>
+  </data>
+  <data name="MissingBluetoothFolder" xml:space="preserve">
+    <value>Missing Bluetooth In Bound Folder</value>
+  </data>
+  <data name="MissingBluetoothFolderDescription" xml:space="preserve">
+    <value>Uh Oh, The Bluetooth In Bound Folder with the shared Household Data coult not be found. Kindly Try again later</value>
+  </data>
+  <data name="MissingDevice" xml:space="preserve">
+    <value>The Device Details could not be found. Kindly Ensure that you have been assigned to a Registered Device</value>
+  </data>
+  <data name="MissingEnumeratorDevice" xml:space="preserve">
+    <value>Missing Enumerator Device Details</value>
+  </data>
+  <data name="MissingEnumeratorDeviceDescription" xml:space="preserve">
+    <value>The Enumerator details could not be found in your list of Enumerators.Kindly ensure that your have been assigned to the Enumerator and try again later.</value>
+  </data>
+  <data name="MissingFile" xml:space="preserve">
+    <value>Missing File With Household Data</value>
+  </data>
+  <data name="MissingFileDescription" xml:space="preserve">
+    <value>Uh Oh, It looks like you don't have the required file format with Data.Kindly ensure that you have received the Data shared by the Enumerator. Kindly Try again Later</value>
+  </data>
+  <data name="MissingRegistrationCentre" xml:space="preserve">
+    <value>Sorry, The assigned registration point could not be found on the list of active registration points.Kindly try again or contact your supervisor</value>
+  </data>
+  <data name="MissingRegistrationPeriod" xml:space="preserve">
+    <value>The Registration Centre Assigned does not have an active registration Period. Kindly ensure that the Registration Centre Assigned has an active registration period and try again.</value>
+  </data>
+  <data name="MissingSupervisor" xml:space="preserve">
+    <value>You have not been assigned to a Supervisor. Kindly Ensure that you have been assigned to a Supervisor.</value>
+  </data>
+  <data name="MissingSupervisorDetails" xml:space="preserve">
+    <value>Missing Supervisor Details</value>
+  </data>
+  <data name="MissingSupervisorDetailsDescription" xml:space="preserve">
+    <value>Your Supervisor details could not be found. Kindly ensure that you have been assigned to a Supervisor</value>
+  </data>
+  <data name="MobileNumber" xml:space="preserve">
+    <value>Mobile Phone Number...</value>
+  </data>
+  <data name="MobilePhoneEmptyDescription" xml:space="preserve">
+    <value> Enter "0000000000" if none</value>
+  </data>
+  <data name="MobilePhoneNo" xml:space="preserve">
+    <value>Mobile Phone No : </value>
+  </data>
+  <data name="MoLSA" xml:space="preserve">
+    <value>Ministry of Labour and Social Affairs(MoLSA)</value>
+  </data>
+  <data name="MonthMainActivity" xml:space="preserve">
+    <value>(22.1)  In this main job, which of the following types of employment did [the Household Head, you, this Household Member] have? (Select only one)</value>
+  </data>
+  <data name="MonthMainActivitySupervisor" xml:space="preserve">
+    <value>(22.2)  In this main job, which of the following types of employment did [the Household Head, you, this Household Member] have? (Select only one)</value>
+  </data>
+  <data name="MonthMainActivityHead" xml:space="preserve">
+    <value>(25.1)  In this main job, which of the following types of employment did [the Household Head, you, this Household Member] have? (Select only one)</value>
+  </data>
+  <data name="MonthofBirth" xml:space="preserve">
+    <value>(12.3) Month of Birth  *</value>
+  </data>
+  <data name="MonthofBirthHead" xml:space="preserve">
+    <value>(15.4) Household Head's Month of Birth  *</value>
+  </data>
+  <data name="MonthsRequired" xml:space="preserve">
+    <value>The Number of Months Required cannot exceed 12 Months in a Year</value>
+  </data>
+  <data name="MonthsWorked" xml:space="preserve">
+    <value>(4.6) FOR PERSONS WHO WORKED IN THE LAST 12 MONTHS: How many months did you work?*</value>
+  </data>
+  <data name="MotherFirstName" xml:space="preserve">
+    <value>(1.9)  Mother First Name *</value>
+  </data>
+  <data name="MotherFourthName" xml:space="preserve">
+    <value>(1.12) Mother Fourth Name *</value>
+  </data>
+  <data name="MotherLastName" xml:space="preserve">
+    <value>(1.11)  Mother Last Name *</value>
+  </data>
+  <data name="MotherMiddleName" xml:space="preserve">
+    <value>(1.10) Mother Middle Name *</value>
+  </data>
+  <data name="MotherSerialNumber" xml:space="preserve">
+    <value>(10.1) If mother resides in the household, pick her name from the list of members</value>
+  </data>
+  <data name="MustApproveRecords" xml:space="preserve">
+    <value>Please confirm that the household data captured by the Enumerator is correct</value>
+  </data>
+  <data name="MustRejectRecords" xml:space="preserve">
+    <value>The Supervisor must reject the captured household details</value>
+  </data>
+  <data name="MyProfile" xml:space="preserve">
+    <value>My Profile</value>
+  </data>
+  <data name="MyRegistration" xml:space="preserve">
+    <value>My Registration</value>
+  </data>
+  <data name="MyRegistrations" xml:space="preserve">
+    <value>My Registrations</value>
+  </data>
+  <data name="MyTeamMembers" xml:space="preserve">
+    <value>My Team Members</value>
+  </data>
+  <data name="NameofDevice" xml:space="preserve">
+    <value>Device Name</value>
+  </data>
+  <data name="NationalIdNumber" xml:space="preserve">
+    <value>(1.5) National ID number  *</value>
+  </data>
+  <data name="NationalIdNumberRespondent" xml:space="preserve">
+    <value>(1.1) National ID number  *</value>
+  </data>
+  <data name="MemberNationalIdNumber" xml:space="preserve">
+    <value>(2.1) National ID number  *</value>
+  </data>
+  <data name="New" xml:space="preserve">
+    <value>+ New Registration</value>
+  </data>
+  <data name="NewMember" xml:space="preserve">
+    <value>+ New Member</value>
+  </data>
+  <data name="NewPin" xml:space="preserve">
+    <value>Enter New Pin</value>
+  </data>
+  <data name="NoApprovedRegistrationUploaded" xml:space="preserve">
+    <value>No Approved Household Registration Data uploaded to the server.</value>
+  </data>
+  <data name="NoAvaillableData" xml:space="preserve">
+    <value>No Availlable Data for Supervisory Review</value>
+  </data>
+  <data name="NoAvaillableDataDescription" xml:space="preserve">
+    <value>There are no Household records ready for Supervisory review. Kindly ensure you have already Registered households before sharing with the Supervisor</value>
+  </data>
+  <data name="NoDatatoShare" xml:space="preserve">
+    <value>No Households Records to be Shared</value>
+  </data>
+  <data name="NoDataUploaded" xml:space="preserve">
+    <value>No Data Uploaded!</value>
+  </data>
+  <data name="NonAgricultureLandUnitofMeasure" xml:space="preserve">
+    <value>(4.7)  In what units is the area reported?*</value>
+  </data>
+  <data name="NotConsentingReasons" xml:space="preserve">
+    <value>(1.1) Reasons for not consenting to provide biometric data ?*</value>
+  </data>
+  <data name="Notes" xml:space="preserve">
+    <value>Notes*</value>
+  </data>
+  <data name="NoVerificationVisitsDataUploaded" xml:space="preserve">
+    <value>No VerificationVisits Data Uploaded!</value>
+  </data>
+  <data name="NoVerificationVisitsDataUploadedAlert" xml:space="preserve">
+    <value>No Household Verification Visits Data uploaded to the server.</value>
+  </data>
+  <data name="NumberofChildrenDied" xml:space="preserve">
+    <value>(10.1) If yes, how many children under the age of 5 died during the last two years, including children who died at birth?</value>
+  </data>
+  <data name="SupNumberofChildrenDied" xml:space="preserve">
+    <value>(11.1) If yes, how many children under the age of 5 died during the last two years, including children who died at birth?</value>
+  </data>
+  <data name="NumberofHouseholdMembers" xml:space="preserve">
+    <value>(9.0) How many Members are there in the Household? *</value>
+  </data>
+  <data name="SupNumberofHouseholdMembers" xml:space="preserve">
+    <value>(10.0) How many Members are there in the Household? *</value>
+  </data>
+  <data name="NumberofHouseholdMembersHomePage" xml:space="preserve">
+    <value>(12.0) How many Members are there in the Household? *</value>
+  </data>
+  <data name="NumberofHouseholdMembersHelp" xml:space="preserve">
+    <value>Household members must have been part of the household for 6 months or more out of the year (Integer Datatype) Max number 25</value>
+  </data>
+  <data name="NumberofRooms" xml:space="preserve">
+    <value>(25.0) How many rooms are there in your dwelling that are used exclusively for sleeping by your household members ?*</value>
+  </data>
+  <data name="SupNumberofRooms" xml:space="preserve">
+    <value>(29.0) How many rooms are there in your dwelling that are used exclusively for sleeping by your household members ?*</value>
+  </data>
+  <data name="NumberofWomenWhoDied" xml:space="preserve">
+    <value>(11.1 If yes, how many women died during childbirth?</value>
+  </data>
+  <data name="SupNumberofWomenWhoDied" xml:space="preserve">
+    <value>(12.1 If yes, how many women died during childbirth?</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>You are currently Offline</value>
+  </data>
+  <data name="OfflineHeader" xml:space="preserve">
+    <value>OFFLINE</value>
+  </data>
+  <data name="OfflineText" xml:space="preserve">
+    <value>It looks like you are offline. \n Please check your internet connection and try again.</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="OldPin" xml:space="preserve">
+    <value>Enter Old Pin</value>
+  </data>
+  <data name="OneHouseholdHeadAlert" xml:space="preserve">
+    <value>Only one household head can be allowed per household. Ensure you only have one household member has the Household Head</value>
+  </data>
+  <data name="OperationDeclined" xml:space="preserve">
+    <value>Operation Declined!</value>
+  </data>
+  <data name="OperationSuccessful" xml:space="preserve">
+    <value>Operation Successful!</value>
+  </data>
+  <data name="OperationSuccessfull" xml:space="preserve">
+    <value>Operation Successful!</value>
+  </data>
+  <data name="OrderHouseholdMembers" xml:space="preserve">
+    <value>Please fill in the Household Member details starting from the Oldest residence members in the family</value>
+  </data>
+  <data name="OriginDistrictId" xml:space="preserve">
+    <value>(15.4) If yes, which district did you live in prior to your relocation?</value>
+  </data>
+  <data name="SupOriginDistrictId" xml:space="preserve">
+    <value>(15.3) If yes, which district did you live in prior to your relocation?</value>
+  </data>
+  <data name="SupOriginStateId" xml:space="preserve">
+    <value>(15.2)  If yes, which state did you live in prior to your relocation?</value>
+  </data>
+  <data name="OtherCOnsentReasons" xml:space="preserve">
+    <value>(1.2) If Other Please, Specify*</value>
+  </data>
+  <data name="OtherFloor" xml:space="preserve">
+    <value>(27.1) Other type of floor material*</value>
+  </data>
+  <data name="SupOtherFloor" xml:space="preserve">
+    <value>(27.1) Other type of floor material*</value>
+  </data>
+  <data name="OtherIdentityType" xml:space="preserve">
+    <value>(HM07e) Other ID Type</value>
+  </data>
+  <data name="OtherIncomeSource" xml:space="preserve">
+    <value>(26.1) Other sources of income</value>
+  </data>
+  <data name="SupOtherIncomeSource" xml:space="preserve">
+    <value>(30.1) Other sources of income</value>
+  </data>
+  <data name="OtherMainSourceOfCookingEnergy" xml:space="preserve">
+    <value>(23.1) Other source of energy for cooking, specify *</value>
+  </data>
+  <data name="SupOtherMainSourceOfCookingEnergy" xml:space="preserve">
+    <value>(24.1) Other source of energy for cooking, specify *</value>
+  </data>
+  <data name="OtherMainSourceOfElectricity" xml:space="preserve">
+    <value>(21.1) Other source of electricity, Specify*</value>
+  </data>
+  <data name="SupOtherMainSourceOfElectricity" xml:space="preserve">
+    <value>(22.1) Other source of electricity, Specify*</value>
+  </data>
+  <data name="OtherMainSourceOfWater" xml:space="preserve">
+    <value>(18.1) Other source of drinking water*</value>
+  </data>
+  <data name="SupOtherMainSourceOfWater" xml:space="preserve">
+    <value>(19.1) Other source of drinking water*</value>
+  </data>
+  <data name="OtherNames" xml:space="preserve">
+    <value>(9.0) Household Head's  Fourth Name*</value>
+  </data>
+  <data name="SupOtherNames" xml:space="preserve">
+    <value>(9.0) Household Head's  Fourth Name*</value>
+  </data>
+  <data name="RespondentsOtherNames" xml:space="preserve">
+    <value>(5.0) Respondent's  Fourth Name*</value>
+  </data>
+  <data name="RespondentsOtherNamesHomePage" xml:space="preserve">
+    <value>(10.0) Respondent's  Fourth Name*</value>
+  </data>
+  <data name="OtherNamesHomePage" xml:space="preserve">
+    <value>(4.0) Household Head's  Fourth Name*</value>
+  </data>
+  <data name="OtherPhoneNumber" xml:space="preserve">
+    <value>(9.1) Who owns the other phone number?  </value>
+  </data>
+  <data name="OtherPhoneNumberRespondent" xml:space="preserve">
+    <value>(8.1) Who owns the other phone number?  </value>
+  </data>
+  <data name="OtherPhoneNumberHousehold" xml:space="preserve">
+    <value>(8.2) Who owns the other phone number?  </value>
+  </data>
+  <data name="SupOtherPhoneNumber" xml:space="preserve">
+    <value>(14.1) Who owns the other phone number?</value>
+  </data>
+  <data name="HouseholdAlternatePhoneNumber" xml:space="preserve">
+    <value>(8.0) Is there another phone number where the household can be reached?  </value>
+  </data>
+  <data name="OtherRefugeeCountry" xml:space="preserve">
+    <value>(15.15) Other country of origin</value>
+  </data>
+  <data name="SupOtherRefugeeCountry" xml:space="preserve">
+    <value>(16.9) Other country of origin</value>
+  </data>
+  <data name="OtherRelationship" xml:space="preserve">
+    <value>(6.1)  Describe other Relationship of the applicant to the Household  *</value>
+  </data>
+  <data name="SupOtherRelationship" xml:space="preserve">
+    <value>(10.2)  Describe other Relationship of the applicant to the Household  *</value>
+  </data>
+  <data name="OtherReturneeCountry" xml:space="preserve">
+    <value>(15.12) Specify other country household is returning from</value>
+  </data>
+  <data name="SupOtherReturneeCountry" xml:space="preserve">
+    <value>(16.6) Specify other country household is returning from</value>
+  </data>
+  <data name="OtherRoof" xml:space="preserve">
+    <value>(26.1) Other type of roof material *</value>
+  </data>
+  <data name="SupOtherRoof" xml:space="preserve">
+    <value>(26.1) Other type of roof material *</value>
+  </data>
+  <data name="OtherTenureStatus" xml:space="preserve">
+    <value>Other, Specify*</value>
+  </data>
+  <data name="OtherToiletFacility" xml:space="preserve">
+    <value>(24.1) Other type of toilet facility ?*</value>
+  </data>
+  <data name="SupOtherToiletFacility" xml:space="preserve">
+    <value>(25.1) Other type of toilet facility ?*</value>
+  </data>
+  <data name="OtherTypeOfHouse" xml:space="preserve">
+    <value>(16.1) Other type of Home, Specify*</value>
+  </data>
+  <data name="SupOtherTypeOfHouse" xml:space="preserve">
+    <value>(17.1) Other type of Home, Specify*</value>
+  </data>
+  <data name="OtherTypeOfSector" xml:space="preserve">
+    <value>(22.2.1) Please  specify the other service activities*</value>
+  </data>
+  <data name="OtherTypeStatusOfLand" xml:space="preserve">
+    <value>(HH46) Other tenure status for land</value>
+  </data>
+  <data name="OtherUniqueType" xml:space="preserve">
+    <value>(AP1a) Other Unique ID Type </value>
+  </data>
+  <data name="SupOtherWalls" xml:space="preserve">
+    <value>(28.1) Other type of wall material*</value>
+  </data>
+  <data name="OtherWalls" xml:space="preserve">
+    <value>(28.1) Other type of wall material*</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>Page</value>
+  </data>
+  <data name="PairedDevicedescription" xml:space="preserve">
+    <value>Paired Device Information</value>
+  </data>
+  <data name="PairedDevices" xml:space="preserve">
+    <value>Paired Devices</value>
+  </data>
+  <data name="PairedInformation" xml:space="preserve">
+    <value>Paired Device Information</value>
+  </data>
+  <data name="Parentsvalidations" xml:space="preserve">
+    <value>Sorry, You cannot have more than two Parent (Father or Mother).Kindly check member relationship</value>
+  </data>
+  <data name="PassportNumber" xml:space="preserve">
+    <value>(1.1) Passport number *</value>
+  </data>
+  <data name="RespondentPassportNumber" xml:space="preserve">
+    <value>(1.1) Passport number *</value>
+  </data>
+  <data name="MemberPassportNumber" xml:space="preserve">
+    <value>(2.2) Passport number *</value>
+  </data>
+  <data name="PasswordRecoveryInstructions" xml:space="preserve">
+    <value>Password Recovery Instructions</value>
+  </data>
+  <data name="PendingReviewList" xml:space="preserve">
+    <value>Pending Review List</value>
+  </data>
+  <data name="PendingReviews" xml:space="preserve">
+    <value> Pending Reviews</value>
+  </data>
+  <data name="PendingVerificationVisits" xml:space="preserve">
+    <value>Households Verification Visits</value>
+  </data>
+  <data name="PhoneNumberOwnership" xml:space="preserve">
+    <value>(8.0) Who owns the main phone number? *</value>
+  </data>
+  <data name="PhoneNumberOwnershipRespondent" xml:space="preserve">
+    <value>(7.0) Who owns the main phone number? *</value>
+  </data>
+  <data name="HouseholdPhoneNumberOwnership" xml:space="preserve">
+    <value>(7.1) Who owns the main phone number? *</value>
+  </data>
+  <data name="SupPhoneNumberOwnership" xml:space="preserve">
+    <value>(7.2) Who owns the main phone number? *</value>
+  </data>
+  <data name="SupPhoneNumberAlternateOwnership" xml:space="preserve">
+    <value>(8.2) Who owns the other phone number?</value>
+  </data>
+  <data name="PleaseConfirm" xml:space="preserve">
+    <value>Please Confirm!</value>
+  </data>
+  <data name="PleaseTryAgain" xml:space="preserve">
+    <value>Please Try Again!!</value>
+  </data>
+  <data name="PrimarySchoolNearbyId" xml:space="preserve">
+    <value>(37.0) How long does it take to walk to the nearest primary school (non-Qur’anic) from your place of residence?  [select only one] ?*</value>
+  </data>
+  <data name="SupPrimarySchoolNearbyId" xml:space="preserve">
+    <value>(43.0) How long does it take to walk to the nearest primary school (non-Qur’anic) from your place of residence?  [select only one] ?*</value>
+  </data>
+  <data name="Proceed" xml:space="preserve">
+    <value>Proceed</value>
+  </data>
+  <data name="ProcessedShareData" xml:space="preserve">
+    <value>Process Shared Data</value>
+  </data>
+  <data name="ProfileName" xml:space="preserve">
+    <value> User Profile</value>
+  </data>
+  <data name="QuaranicPrimarySchool" xml:space="preserve">
+    <value>(38.0) Is there a primary Qur’anic school located within a 30-minute walk?*</value>
+  </data>
+  <data name="SupQuaranicPrimarySchool" xml:space="preserve">
+    <value>(44.0) Is there a primary Qur’anic school located within a 30-minute walk?*</value>
+  </data>
+  <data name="ReassignAssignEnumerator" xml:space="preserve">
+    <value>Assign Enumerator</value>
+  </data>
+  <data name="ReassignedVerificationVisits" xml:space="preserve">
+    <value>Assigned Verification Visits</value>
+  </data>
+  <data name="ReassignEnumerator" xml:space="preserve">
+    <value>Reasign the Household to one of the following Enumerators(Swich Selected Enumerator)</value>
+  </data>
+  <data name="ReassignmentEnumerators" xml:space="preserve">
+    <value>Reassignment Enumerators</value>
+  </data>
+  <data name="ReceiveData" xml:space="preserve">
+    <value>Receive Data</value>
+  </data>
+  <data name="ReceivedVaccine" xml:space="preserve">
+    <value>(18.0) Has [the Household Head, you, this Household Member] ever received vaccination?*</value>
+  </data>
+  <data name="ReceivedVaccineHead" xml:space="preserve">
+    <value>(21.0) Has [the Household Head, you, this Household Member] ever received vaccination?*</value>
+  </data>
+  <data name="RecoverPinName" xml:space="preserve">
+    <value>Recover PIN</value>
+  </data>
+  <data name="RefugeeCountryId" xml:space="preserve">
+    <value>(15.14) If yes, what is the household's country of origin?</value>
+  </data>
+  <data name="SupRefugeeCountryId" xml:space="preserve">
+    <value>(16.8) If yes, what is the household's country of origin?</value>
+  </data>
+  <data name="RegionName" xml:space="preserve">
+    <value>(1.5) Household Location -Region </value>
+  </data>
+  <data name="RegisteredHouseholds" xml:space="preserve">
+    <value>Registered Households</value>
+  </data>
+  <data name="RegistrationApprovals" xml:space="preserve">
+    <value>Registration Rejection</value>
+  </data>
+  <data name="RegistrationCentre" xml:space="preserve">
+    <value>(1.12) Registration Centre</value>
+  </data>
+  <data name="RegistrationCentrePlaceholder" xml:space="preserve">
+    <value>Select Registration Centre</value>
+  </data>
+  <data name="RegistrationPendingReviews" xml:space="preserve">
+    <value>Registration Pending Reviews</value>
+  </data>
+  <data name="RegistrationPeriod" xml:space="preserve">
+    <value>(1.3) Registration Period</value>
+  </data>
+  <data name="RegistrationPeriodHolder" xml:space="preserve">
+    <value>Select Registration Period</value>
+  </data>
+  <data name="RegistrationsComplete" xml:space="preserve">
+    <value>Complete Household Registrations </value>
+  </data>
+  <data name="RegistrationsOngoing" xml:space="preserve">
+    <value>Ongoing Household Registrations </value>
+  </data>
+  <data name="RegistrationsPendingReviews" xml:space="preserve">
+    <value>Registrations Pending Reviews</value>
+  </data>
+  <data name="RegistrationUpdates" xml:space="preserve">
+    <value>Household Registration Updates</value>
+  </data>
+  <data name="RegistrationVerificationVisits" xml:space="preserve">
+    <value>Verification Visits Households</value>
+  </data>
+  <data name="RegPendingQA" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="RegPendingReviews" xml:space="preserve">
+    <value>Registration Pending Reviews</value>
+  </data>
+  <data name="RejectComments" xml:space="preserve">
+    <value>Approval Comments is Required</value>
+  </data>
+  <data name="RejectedHousehold" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="RejectedHouseholds" xml:space="preserve">
+    <value>Rejected  Households</value>
+  </data>
+  <data name="RejectedHouseholRegistrations" xml:space="preserve">
+    <value>Rejected Household Registrations</value>
+  </data>
+  <data name="RejectedRegistration" xml:space="preserve">
+    <value>Rejected Household Registration</value>
+  </data>
+  <data name="RejectedRegistrationUpdates" xml:space="preserve">
+    <value>Rejected Registration Updates</value>
+  </data>
+  <data name="RejectedVerificationVisits" xml:space="preserve">
+    <value>Rejected Verification Visits</value>
+  </data>
+  <data name="RejectHousehold" xml:space="preserve">
+    <value>Reject Household</value>
+  </data>
+  <data name="RejectHouseholdRegistration" xml:space="preserve">
+    <value>Reject Household Registration</value>
+  </data>
+  <data name="ResetPassword" xml:space="preserve">
+    <value>Reset Pin</value>
+  </data>
+  <data name="ResidentialPeriod" xml:space="preserve">
+    <value>(6.1) If Yes, how long has the household been a resident in this Community/Village ? </value>
+  </data>
+  <data name="IsNomadicHousehold" xml:space="preserve">
+    <value>(6.2) If no, is the household nomadic/pastoralist? </value>
+  </data>
+  <data name="SupIsNomadicHousehold" xml:space="preserve">
+    <value>(6.2) If no, is the household nomadic/pastoralist? </value>
+  </data>
+  <data name="IsNomadicHouseholdLocatedTogether" xml:space="preserve">
+    <value>(6.3) If yes, are ALL the adults in the household currently located together here? Answer no if some adult household members and the children are currently in the Community/Village where the household normally resides</value>
+  </data>
+  <data name="SupIsNomadicHouseholdLocatedTogether" xml:space="preserve">
+    <value>(6.3) If yes, are ALL the adults in the household currently located together here? Answer no if some adult household members and the children are currently in the Community/Village where the household normally resides</value>
+  </data>
+  <data name="SupResidentialPeriod" xml:space="preserve">
+    <value>(6.1) If Yes, how long has the household been a resident in this Community/Village ? </value>
+  </data>
+  <data name="ResidentialPeriodHelp" xml:space="preserve">
+    <value>Applicable to community selected in 12.1</value>
+  </data>
+  <data name="ResidesinCommunity" xml:space="preserve">
+    <value>(6.0) Does your household usually/permanently reside in this Community/Village?</value>
+  </data>
+  <data name="SupResidesinCommunity" xml:space="preserve">
+    <value>(5.0) Does your household usually/permanently reside in this Community/Village?</value>
+  </data>
+  <data name="ReturneeCountryId" xml:space="preserve">
+    <value>(15.8.5) Which country did you return from? (select only one)</value>
+  </data>
+  <data name="SupReturneeCountryId" xml:space="preserve">
+    <value>(16.5) Which country did you return from? (select only one)</value>
+  </data>
+  <data name="ReturneeDistrictId" xml:space="preserve">
+    <value>(15.8.4) Which district did you return from? </value>
+  </data>
+  <data name="SupReturneeDistrictId" xml:space="preserve">
+    <value>(16.4) Which district did you return from? </value>
+  </data>
+  <data name="ReturneeFromId" xml:space="preserve">
+    <value>(15.8.1) If yes, did your household return from within Somalia or from outside Somalia?</value>
+  </data>
+  <data name="SupReturneeFromId" xml:space="preserve">
+    <value>(16.2) If yes, did your household return from within Somalia or from outside Somalia?</value>
+  </data>
+  <data name="ReturneeRegion" xml:space="preserve">
+    <value>(15.8.3) Which region did you return from?</value>
+  </data>
+  <data name="ReturneeStateId" xml:space="preserve">
+    <value>(15.8.2) Which state did you return from? </value>
+  </data>
+  <data name="SupReturneeStateId" xml:space="preserve">
+    <value>(16.3) Which state did you return from? </value>
+  </data>
+  <data name="ReviewedHuseholdRegistrationUpdates" xml:space="preserve">
+    <value>Reviewed Registration Updates</value>
+  </data>
+  <data name="ReviewedRegistration" xml:space="preserve">
+    <value>Reviewed Household Registrations</value>
+  </data>
+  <data name="ReviewedVerificationVisits" xml:space="preserve">
+    <value>Reviewed Verification Visits</value>
+  </data>
+  <data name="ReviewHouseholdRegistration" xml:space="preserve">
+    <value>Review Household Registration</value>
+  </data>
+  <data name="RolesMismatch" xml:space="preserve">
+    <value>Sorry, You are only allowed to have either Enumerator Role or Supervisor Role to access the USR App. Kindly contact your supervisor to assign you a Valid Role.</value>
+  </data>
+  <data name="RostaFirstName" xml:space="preserve">
+    <value>(3.0) Member First Name</value>
+  </data>
+  <data name="TreeFirstName" xml:space="preserve">
+    <value>(1.0) Member First Name</value>
+  </data>
+  <data name="TreeMiddleName" xml:space="preserve">
+    <value>(2.0) Member Middle Name</value>
+  </data>
+  <data name="TreeLastName" xml:space="preserve">
+    <value>(3.0) Member Last Name</value>
+  </data>
+  <data name="TreeFourthName" xml:space="preserve">
+    <value>(4.0) Member Fourth Name</value>
+  </data>
+  <data name="RostaFourthName" xml:space="preserve">
+    <value>(6.0) Member Fourth Name</value>
+  </data>
+  <data name="RostaSecondName" xml:space="preserve">
+    <value>(4.0) Member Second Name</value>
+  </data>
+  <data name="RostaThirdName" xml:space="preserve">
+    <value>(5.0) Member Third Name</value>
+  </data>
+  <data name="SameDrySeasonSourceofDrinkingWater" xml:space="preserve">
+    <value>(20.1) What is your household's main source of drinking water in the dry season?</value>
+  </data>
+  <data name="SupSameDrySeasonSourceofDrinkingWater" xml:space="preserve">
+    <value>(20.1) What is your household's main source of drinking water in the dry season?</value>
+  </data>
+  <data name="SaveConfirmation" xml:space="preserve">
+    <value>Save Confirmation</value>
+  </data>
+  <data name="SaveHousehold" xml:space="preserve">
+    <value>Save Updated HouseHold Details</value>
+  </data>
+  <data name="SaveHouseholdMember" xml:space="preserve">
+    <value>Save Household Member</value>
+  </data>
+  <data name="SavingLocally" xml:space="preserve">
+    <value>Saving to Database Locally ..</value>
+  </data>
+  <data name="ScanDevices" xml:space="preserve">
+    <value>Scan Availlable Devices</value>
+  </data>
+  <data name="ScannedPairedDevices" xml:space="preserve">
+    <value>Scan Paired Devices</value>
+  </data>
+  <data name="ScanningDevices" xml:space="preserve">
+    <value>Please wait.....Scanning all availlable devices</value>
+  </data>
+  <data name="SearchHousehold" xml:space="preserve">
+    <value>Search Household</value>
+  </data>
+  <data name="SearchHouseholdMember" xml:space="preserve">
+    <value>Search Households Members</value>
+  </data>
+  <data name="SearchHouseholds" xml:space="preserve">
+    <value>Search Households</value>
+  </data>
+  <data name="SearchHouseholdsMembers" xml:space="preserve">
+    <value>Search Households Members</value>
+  </data>
+  <data name="SearchVerificationVisitsHouseholds" xml:space="preserve">
+    <value>Search Verification Visits Households</value>
+  </data>
+  <data name="SecondName" xml:space="preserve">
+    <value>(1.9) Applicant's  Second Name*</value>
+  </data>
+  <data name="Section4bChildMortality" xml:space="preserve">
+    <value>Section 4b: Mortality</value>
+  </data>
+  <data name="SectorId" xml:space="preserve">
+    <value>(22.2)  In what sector did [the Household Head, you, this Household Member] work during last 7 days in the main activity?*</value>
+  </data>
+  <data name="SectorIdSupervisor" xml:space="preserve">
+    <value>(22.3)  In what sector did [the Household Head, you, this Household Member] work during last 7 days in the main activity?*</value>
+  </data>
+  <data name="SectorIdHead" xml:space="preserve">
+    <value>(25.2)  In what sector did [the Household Head, you, this Household Member] work during last 7 days in the main activity?*</value>
+  </data>
+  <data name="Select" xml:space="preserve">
+    <value>Select</value>
+  </data>
+  <data name="SelectSerialNumber" xml:space="preserve">
+    <value>You can only select one Serial Number</value>
+  </data>
+  <data name="SentToEnumerators" xml:space="preserve">
+    <value>Data Exchange</value>
+  </data>
+  <data name="SerialNo" xml:space="preserve">
+    <value>Member No</value>
+  </data>
+  <data name="SerialNumber" xml:space="preserve">
+    <value>(1.0)  Member Reference Number</value>
+  </data>
+  <data name="SerialNumberPlaceholder" xml:space="preserve">
+    <value>Enter Serial Number</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="SettingupLocally" xml:space="preserve">
+    <value>Setting up locally...</value>
+  </data>
+  <data name="ShareAllData" xml:space="preserve">
+    <value>Share Data</value>
+  </data>
+  <data name="ShareData" xml:space="preserve">
+    <value>Share Household Data</value>
+  </data>
+  <data name="ShareDataOnline" xml:space="preserve">
+    <value>SHARE DATA ONLINE </value>
+  </data>
+  <data name="ShareDataViaBluetooth" xml:space="preserve">
+    <value>Share Data Via Bluetooth</value>
+  </data>
+  <data name="ShareRecordswithEnumerator" xml:space="preserve">
+    <value>Share Records with Enumerator</value>
+  </data>
+  <data name="ShareRecordswithSupervisor" xml:space="preserve">
+    <value>Share Records with Supervisor</value>
+  </data>
+  <data name="ShareRegistrationData" xml:space="preserve">
+    <value>Share Registration Data</value>
+  </data>
+  <data name="SigninError" xml:space="preserve">
+    <value>Sign In Error</value>
+  </data>
+  <data name="SigninInformation" xml:space="preserve">
+    <value>Sign in Information</value>
+  </data>
+  <data name="SigninInformationText" xml:space="preserve">
+    <value>We do need your PIN,Provide your correct PIN</value>
+  </data>
+  <data name="SimSerialNumber" xml:space="preserve">
+    <value>Sim Serial Number</value>
+  </data>
+  <data name="SoftwareVersion" xml:space="preserve">
+    <value>Software Version</value>
+  </data>
+  <data name="Sorry" xml:space="preserve">
+    <value>Sorry</value>
+  </data>
+  <data name="SourcesofIncome" xml:space="preserve">
+    <value>Section 7. Sources of Income</value>
+  </data>
+  <data name="SRN" xml:space="preserve">
+    <value>SRN...</value>
+  </data>
+  <data name="State" xml:space="preserve">
+    <value>(1.0) Household location - State</value>
+  </data>
+  <data name="Region" xml:space="preserve">
+    <value>(2.0) Household location - Region</value>
+  </data>
+  <data name="StateHomePage" xml:space="preserve">
+    <value>(8.0) Household location - State</value>
+  </data>
+  <data name="IdentityTypeHomePage" xml:space="preserve">
+    <value>(7.0) Household's Head Unique ID Type</value>
+  </data>
+  <data name="SupStateHomePage" xml:space="preserve">
+    <value>(1.0) Household location - State</value>
+  </data>
+  <data name="Statistics" xml:space="preserve">
+    <value>My Statistics</value>
+  </data>
+  <data name="Success" xml:space="preserve">
+    <value>Success!</value>
+  </data>
+  <data name="SupApplicationData" xml:space="preserve">
+    <value>Section 1: Respondent Data</value>
+  </data>
+  <data name="SupervisorAssignedDevice" xml:space="preserve">
+    <value>Your Assigned Supervisor is missing Registered Device. Kindly ensure that the Supervisor is assigned to a Registered Device for ease of Bluetooth Data Exchange and Try again later</value>
+  </data>
+  <data name="SupervisorBluetoothAddress" xml:space="preserve">
+    <value>Wrong Supervisor Device, Bluetooth Address Mismatch</value>
+  </data>
+  <data name="SupervisorBluetoothAddressDescription" xml:space="preserve">
+    <value>The data cannot be shared with the selected device,the device bluetooth address doess not match with your Supervisor bluetooth address. Ensure that you are sharing data to your correct Supervisor Device</value>
+  </data>
+  <data name="SupervisorComments" xml:space="preserve">
+    <value>Supervisor Comments</value>
+  </data>
+  <data name="SupervisorConfirmed" xml:space="preserve">
+    <value>Confirmation by the Supervisor is required</value>
+  </data>
+  <data name="SupervisorConfirmsData" xml:space="preserve">
+    <value>I confirm that I have reviewed the data submitted by the enumerator and its accurate</value>
+  </data>
+  <data name="SupervisorDetails" xml:space="preserve">
+    <value>Missing Supervisor Device Details</value>
+  </data>
+  <data name="SupervisorDetailsDescription" xml:space="preserve">
+    <value>Your Supervisor device details could not be found. Kindly ensure that your supervisor has been assigned to a device that should be used to receive data</value>
+  </data>
+  <data name="SupervisorDevice" xml:space="preserve">
+    <value>Missing Supervisor Device Details</value>
+  </data>
+  <data name="SupervisorDeviceDescription" xml:space="preserve">
+    <value>There was an Error connecting with the Supervisor Registered device.Your Supervisor Registered Device could not be found on the list of Registered Devices. Kindly Ensure that the Supervisor Device is Registered and Syncronized with your device.</value>
+  </data>
+  <data name="SupervisorMembersDevices" xml:space="preserve">
+    <value>Enumerator Devices Assigned to you could not be found. Kindly Ensure that you have been assigned to at least One Enumerator with a Registered Device</value>
+  </data>
+  <data name="SupervisorName" xml:space="preserve">
+    <value>Supervisor Full Name</value>
+  </data>
+  <data name="SupervisorProfile" xml:space="preserve">
+    <value>Supervisor</value>
+  </data>
+  <data name="SupervisorRejectConfirmation" xml:space="preserve">
+    <value>I confirm that I have reviewed the data submitted by the enumerator and it needs to be corrected due to the following reason(s)</value>
+  </data>
+  <data name="SupervisorShareRecords" xml:space="preserve">
+    <value>Share Records with Supervisor</value>
+  </data>
+  <data name="SurveyConsented" xml:space="preserve">
+    <value>Survey Consented</value>
+  </data>
+  <data name="SurveyConsentedPlaceHolder" xml:space="preserve">
+    <value>Select Survey Consented</value>
+  </data>
+  <data name="SurveyLocation" xml:space="preserve">
+    <value>(1.12) Survey Location</value>
+  </data>
+  <data name="SurveyLocationPlaceHolder" xml:space="preserve">
+    <value>Enter SurveyLocation</value>
+  </data>
+  <data name="SurveyTime" xml:space="preserve">
+    <value>(1.11) Survey Date</value>
+  </data>
+  <data name="SyncComplete" xml:space="preserve">
+    <value>Sync Complete</value>
+  </data>
+  <data name="Syncdata" xml:space="preserve">
+    <value>Sync Data</value>
+  </data>
+  <data name="SyncFailed" xml:space="preserve">
+    <value>Sync Failed</value>
+  </data>
+  <data name="SyncFailedAlert" xml:space="preserve">
+    <value>Uh Oh, It looks like you have gone offline. \n +Please check your Internet connection and try again.</value>
+  </data>
+  <data name="SyncFailedDescription" xml:space="preserve">
+    <value>The Sync failed. Please try again later.</value>
+  </data>
+  <data name="Syncronizewithserver" xml:space="preserve">
+    <value>Synchronize with Server</value>
+  </data>
+  <data name="SyncWithSupervisor" xml:space="preserve">
+    <value>Data Exchange</value>
+  </data>
+  <data name="HouseholdTelephoneNumber" xml:space="preserve">
+    <value>(7.0) Main Phone Number for the Household *</value>
+  </data>
+  <data name="TelephoneNumberHomePage" xml:space="preserve">
+    <value>(6.0) Main Phone Number *</value>
+  </data>
+  <data name="TelephoneNumber" xml:space="preserve">
+    <value>(12.0) Main Phone Number *</value>
+  </data>
+  <data name="SupTelephoneNumber" xml:space="preserve">
+    <value>(7.0) Main Phone Number *</value>
+  </data>
+  <data name="RespondentTelephoneNumber" xml:space="preserve">
+    <value>(6.0) Respondent Main Phone Number *</value>
+  </data>
+  <data name="TelephoneNumberPlaceholder" xml:space="preserve">
+    <value>Enter Telephone Number</value>
+  </data>
+  <data name="TelNumber" xml:space="preserve">
+    <value>Telephone Number</value>
+  </data>
+  <data name="Testing" xml:space="preserve">
+    <value>Okey</value>
+    <comment>Okey</comment>
+  </data>
+  <data name="ThirdName" xml:space="preserve">
+    <value>(1.8) Applicant's Third Name*</value>
+  </data>
+  <data name="IsHouseholdHeadRespondent" xml:space="preserve">
+    <value>(28.0) Is the respondent the household head?</value>
+  </data>
+  <data name="IsHouseholdMemberRespondent" xml:space="preserve">
+    <value>(1.0) Is the  member household respondent?</value>
+  </data>
+  <data name="ToiletSharedId" xml:space="preserve">
+    <value>(24.2) Is your toilet facility shared by other households?*</value>
+  </data>
+  <data name="SupToiletSharedId" xml:space="preserve">
+    <value>(25.2) Is your toilet facility shared by other households?*</value>
+  </data>
+  <data name="TotalCenters" xml:space="preserve">
+    <value>Total Centers</value>
+  </data>
+  <data name="TotalHousehold" xml:space="preserve">
+    <value>Total Households Records</value>
+  </data>
+  <data name="Totalhouseholdmembers" xml:space="preserve">
+    <value>Total Household Members</value>
+  </data>
+  <data name="TotalNonAgriculturalPlotArea" xml:space="preserve">
+    <value>(4.6)  What is the area of the plot? If more than one plot, then indicate the total area of all plots*</value>
+  </data>
+  <data name="NumberofPlots" xml:space="preserve">
+    <value>(30.1)  How many plots of land used for agriculture does the household have access to?*</value>
+  </data>
+  <data name="SupNumberofPlots" xml:space="preserve">
+    <value>(35.1)  How many plots of land used for agriculture does the household have access to?*</value>
+  </data>
+  <data name="TotalPlotArea" xml:space="preserve">
+    <value>(30.2)  What is the area of the agricultural land plot?*</value>
+  </data>
+  <data name="SupTotalPlotArea" xml:space="preserve">
+    <value>(35.2)  What is the area of the agricultural land plot?*</value>
+  </data>
+  <data name="TotalProgrammes" xml:space="preserve">
+    <value>Total Programmes</value>
+  </data>
+  <data name="Town" xml:space="preserve">
+    <value>Town</value>
+  </data>
+  <data name="TypeOfDisability" xml:space="preserve">
+    <value>(20.1) Does/do [the Household Head, you, this Household Member] have significant difficulty doing... [Select all that apply)</value>
+  </data>
+  <data name="TypeOfDisabilityHead" xml:space="preserve">
+    <value>(20.1) Does/do [the Household Head, you, this Household Member] have significant difficulty doing... [Select all that apply)</value>
+  </data>
+  <data name="TypeofFloorId" xml:space="preserve">
+    <value>(27.0) What type of material is the FLOOR of the household dwelling made of? (select only one)</value>
+  </data>
+  <data name="SupTypeofFloorId" xml:space="preserve">
+    <value>(27.0) What type of material is the FLOOR of the household dwelling made of? (select only one)</value>
+  </data>
+  <data name="TypeofRoofId" xml:space="preserve">
+    <value>(26.0) What type of material is the ROOF of the household dwelling made of? (select only one) </value>
+  </data>
+  <data name="SupTypeofRoofId" xml:space="preserve">
+    <value>(26.0) What type of material is the ROOF of the household dwelling made of ? (select only one) </value>
+  </data>
+  <data name="TypeofRoomId" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="TypeofWalls" xml:space="preserve">
+    <value>(28.0) What type of material are the WALLS of the household dwelling made of? (select only one)</value>
+  </data>
+  <data name="SupTypeofWalls" xml:space="preserve">
+    <value>(28.0) What type of material are the WALLS of the household dwelling made of? (select only one)</value>
+  </data>
+  <data name="TypesofLivestocks" xml:space="preserve">
+    <value>(35.0) Does  any member of your household currently own or raise any livestock or poultry?  </value>
+  </data>
+  <data name="SupTypesofLivestocks" xml:space="preserve">
+    <value>(40.0) Does  any member of your household currently own or raise any livestock or poultry?  </value>
+  </data>
+  <data name="UnableSignin" xml:space="preserve">
+    <value>Unable to Sign in</value>
+  </data>
+  <data name="UnableSigninRegistrationCentre" xml:space="preserve">
+    <value>Unable to Sign in.  Even though we were able to Log you In, It seems that your enumerator device could not be found .</value>
+  </data>
+  <data name="UnabletoLogout" xml:space="preserve">
+    <value>Unable to Log Out</value>
+  </data>
+  <data name="UnabletoSigninDevice" xml:space="preserve">
+    <value>The Device being used is not registered. Kindly use registered device and try again.Your device Information is</value>
+  </data>
+  <data name="UnabletoSync" xml:space="preserve">
+    <value>Unable to Sync</value>
+  </data>
+  <data name="UnavaillablePairedDevices" xml:space="preserve">
+    <value>UnAvaillable Paired Devices</value>
+  </data>
+  <data name="UnavaillablePairedDevicesDescription" xml:space="preserve">
+    <value>You don't have any Paired Supervisor/Enumerator Device to share Household Data. Kindly Pair with the devices to share data</value>
+  </data>
+  <data name="UnifiedSingleRegistry" xml:space="preserve">
+    <value>Unified Single Registry</value>
+  </data>
+  <data name="UniqueIdentifiers" xml:space="preserve">
+    <value>Universal Unique Identifiers(UUD)</value>
+  </data>
+  <data name="UniqueIdentifiersdescription" xml:space="preserve">
+    <value>There was an Issue connecting with the Supervisor Registered device Bluetooth Address.Kindly ensure that the Supervisor Bluetooth has been SWITCHED ON and Try Again Later.</value>
+  </data>
+  <data name="UniqueMemberIdenityNumber" xml:space="preserve">
+    <value>Identity Number belongs to another member in your household.\n</value>
+  </data>
+  <data name="UniqueMemberSerialNumber" xml:space="preserve">
+    <value>Serial Number belongs to another member in your household.\n</value>
+  </data>
+  <data name="UpdateNumberofHouseholdMembers" xml:space="preserve">
+    <value>(AP15) How many Members are there in the Household? *</value>
+  </data>
+  <data name="UpdateSettings" xml:space="preserve">
+    <value>UPDATE APP SETTINGS</value>
+  </data>
+  <data name="UpdatingDatabase" xml:space="preserve">
+    <value>Updating local database...</value>
+  </data>
+  <data name="UploadAllHouseholdData" xml:space="preserve">
+    <value>UPLOAD APPROVED HOUSEHOLDS</value>
+  </data>
+  <data name="UploadAllVerificationVisits" xml:space="preserve">
+    <value>UPLOAD HOUSEHOLD VERIFICATION VISITS</value>
+  </data>
+  <data name="UploadComplete" xml:space="preserve">
+    <value>Upload Complete</value>
+  </data>
+  <data name="UploadDownloadData" xml:space="preserve">
+    <value>Upload/Download USR Data</value>
+  </data>
+  <data name="UploadDownloadfromServer" xml:space="preserve">
+    <value>Upload/Download from Server</value>
+  </data>
+  <data name="UploadHouseholdRegistrationUpdates" xml:space="preserve">
+    <value>UPLOAD HOUSEHOLD RECERTIFICATIONS</value>
+  </data>
+  <data name="UploadingAllVerificationVisits" xml:space="preserve">
+    <value>Uploading Household Verification Visits Data</value>
+  </data>
+  <data name="UploadingHouseholdRegistration" xml:space="preserve">
+    <value>Uploading Household Registration Data</value>
+  </data>
+  <data name="UploadVerificationVisits" xml:space="preserve">
+    <value>Upload Verification Visits Household Data</value>
+  </data>
+  <data name="UserName" xml:space="preserve">
+    <value>User Name : </value>
+  </data>
+  <data name="UserNamePlaceholder" xml:space="preserve">
+    <value>Enter UserName</value>
+  </data>
+  <data name="Validating" xml:space="preserve">
+    <value>Validating ....!!!!!!</value>
+  </data>
+  <data name="VerifcationVisitsRejected" xml:space="preserve">
+    <value>The  Household Verification Visit has been Marked as Rejected. This is not Ready to Sync untill it is Approved</value>
+  </data>
+  <data name="VerifcationVisitsWillBeRejected" xml:space="preserve">
+    <value>The Household Verification Visit will be Marked as Rejected. This will not be Sync untill Approved</value>
+  </data>
+  <data name="VerificationsVisitsnotInitiated" xml:space="preserve">
+    <value>Verifications Visits Upload not Initiated</value>
+  </data>
+  <data name="VerificationsVisitsnotInitiatedAlert" xml:space="preserve">
+    <value>No Approved Household Verification Visits Data found that is ready to be Uploaded.Kindly ensure all the Records has been Confirmed by the Household Head and Approved by the Supervisor</value>
+  </data>
+  <data name="VerificationVisits" xml:space="preserve">
+    <value>Verification Visits</value>
+  </data>
+  <data name="VerificationVisitsApprovals" xml:space="preserve">
+    <value>Verification Visits Approvals</value>
+  </data>
+  <data name="VerificationVisitsComplete" xml:space="preserve">
+    <value>The Verification Visits Household has been Marked as Complete. This is Now Ready to Sync</value>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="ViewInterviews" xml:space="preserve">
+    <value>View Collected Interviews</value>
+  </data>
+  <data name="ViewRegistrations" xml:space="preserve">
+    <value>View Registrations</value>
+  </data>
+  <data name="Village" xml:space="preserve">
+    <value>Village</value>
+  </data>
+  <data name="VillageId" xml:space="preserve">
+    <value>(1.15) Village Name</value>
+  </data>
+  <data name="WaterSourceId" xml:space="preserve">
+    <value>(18.0) What is the main source of drinking water for the household in the rainy season?*</value>
+  </data>
+  <data name="SupWaterSourceId" xml:space="preserve">
+    <value>(19.0) What is the main source of drinking water for the household in the rainy season?*</value>
+  </data>
+  <data name="WaterSourceTimeDuringDrySeason" xml:space="preserve">
+    <value>(HH22a)  How long does it take to walk (one way) to the main source of drinking water from this dwelling during dry season?</value>
+  </data>
+  <data name="SupWaterSourceTimeDuringDrySeason" xml:space="preserve">
+    <value>(21.0)  How long does it take to walk (one way) to the main source of drinking water from this dwelling during dry season?</value>
+  </data>
+  <data name="WaterSourceTimeId" xml:space="preserve">
+    <value>(19.0)  How long in (Minutes) does it take to go there, get water and come back during the rainy season?</value>
+  </data>
+  <data name="SupWaterSourceTimeId" xml:space="preserve">
+    <value>(19.1)  How long in (Minutes) does it take to go there, get water and come back during the rainy season?</value>
+  </data>
+  <data name="WillbeMarkedAwaitingReview" xml:space="preserve">
+    <value>The Household will be Marked as Awaiting Review. This will require supervisor approval once more</value>
+  </data>
+  <data name="WomanDiedDuringCHildBirth" xml:space="preserve">
+    <value>(11.0) Over the last two years, has any woman who was a member of this household died during the process of giving birth to a child?</value>
+  </data>
+  <data name="SupWomanDiedDuringCHildBirth" xml:space="preserve">
+    <value>(12.0) Over the last two years, has any woman who was a member of this household died during the process of giving birth to a child?</value>
+  </data>
+  <data name="WorkedinHouseholdActivities" xml:space="preserve">
+    <value>(22.4) Thinking about all the products [the household head, you, this member] worked on household farming, raising livestock, fishing or forestry activities are they intended.?*</value>
+  </data>
+  <data name="WorkedinHouseholdActivitiesSupervisor" xml:space="preserve">
+    <value>(22.5) Thinking about all the products [the household head, you, this member] worked on household farming, raising livestock, fishing or forestry activities are they intended.?*</value>
+  </data>
+  <data name="WorkedinHouseholdActivitiesHead" xml:space="preserve">
+    <value>(25.4) Thinking about all the products [the household head, you, this member] worked on household farming, raising livestock, fishing or forestry activities are they intended. ?*</value>
+  </data>
+  <data name="Working" xml:space="preserve">
+    <value>Working.......</value>
+  </data>
+  <data name="YearMainActivityId" xml:space="preserve">
+    <value>(4.5)  What was main activity in last 12 months?*</value>
+  </data>
+  <data name="YourTeam" xml:space="preserve">
+    <value>Your Team Members</value>
+  </data>
+  <data name="Section2AHouseholdRostaHelp" xml:space="preserve">
+    <value>The data in this section needs to be provided for each member of the household, numbered serially, beginning with the Head of Household (HoH).</value>
+  </data>
+  <data name="HouseholdRosterConfirm" xml:space="preserve">
+    <value>(HM06) Here is the list of all the members of this household [read out the names]. Are there any other members for this household?</value>
+  </data>
+  <data name="Section2AHouseholdRosterHelp" xml:space="preserve">
+    <value>The data in this section needs to be provided for each member of the household, numbered serially, beginning with the Head of Household (HoH).</value>
+  </data>
+  <data name="AddNewMember" xml:space="preserve">
+    <value>+ New member</value>
+  </data>
+  <data name="HouseholdMemberDetailTitle" xml:space="preserve">
+    <value>Household Members Registration Detail</value>
+  </data>
+  <data name="Section2BHouseholdMemberData" xml:space="preserve">
+    <value>Section 2B: Household member data</value>
+  </data>
+  <data name="Section2BHouseholdMemberDataHelp" xml:space="preserve">
+    <value>This data in this section needs to be provided for each member of the household listed in the roster from 2a.</value>
+  </data>
+  <data name="Section2BHouseholdMemberDataHelp2" xml:space="preserve">
+    <value>You are required to save all the Household member details before saving</value>
+  </data>
+  <data name="DrySeasonSourceofDrinkingWater" xml:space="preserve">
+    <value>(20.0) In the dry season, is the household's main source of drinking water the same as the main source in the rainy season?</value>
+  </data>
+  <data name="SupDrySeasonSourceofDrinkingWater" xml:space="preserve">
+    <value>(20.0) In the dry season, is the household's main source of drinking water the same as the main source in the rainy season?</value>
+  </data>
+  <data name="OtherDrySeasonSourceOfWater" xml:space="preserve">
+    <value>(20.2)Other source of drinking water, Specify</value>
+  </data>
+  <data name="SupOtherDrySeasonSourceOfWater" xml:space="preserve">
+    <value>(20.2)Other source of drinking water, Specify</value>
+  </data>
+  <data name="DrySeasonSourceofDrinkingWaterDistance" xml:space="preserve">
+    <value>(20.3) How long in (Minutes) does it take to go there, get water and come back during the dry season?</value>
+  </data>
+  <data name="Cattle" xml:space="preserve">
+    <value>Cattle</value>
+  </data>
+  <data name="GoatsSheep" xml:space="preserve">
+    <value>(HH52) Goats or Sheep</value>
+  </data>
+  <data name="Chickens" xml:space="preserve">
+    <value>Chickens</value>
+  </data>
+  <data name="Horses" xml:space="preserve">
+    <value>Horses</value>
+  </data>
+  <data name="Camels" xml:space="preserve">
+    <value>Camels</value>
+  </data>
+  <data name="Donkeys" xml:space="preserve">
+    <value>Donkeys</value>
+  </data>
+  <data name="Definitions" xml:space="preserve">
+    <value>BASIC Concepts and Definitions</value>
+  </data>
+  <data name="Household" xml:space="preserve">
+    <value>Household</value>
+  </data>
+  <data name="HouseholdDefinition" xml:space="preserve">
+    <value>Corresponds to a person or a group of persons (either related or not) who habitually live under the same roof—whether fully or partially occupied- and cook and eat from the same pot. One household might consist of one or more families. As defined by the MoLSA, a household might either be:</value>
+  </data>
+  <data name="SingleHousehold" xml:space="preserve">
+    <value>single-person household</value>
+  </data>
+  <data name="SingleHouseholdDefinition" xml:space="preserve">
+    <value>in which case a person lives on their own and makes provision for his /her food and other essentials or</value>
+  </data>
+  <data name="MultiPersonHousehold" xml:space="preserve">
+    <value>multi-person household</value>
+  </data>
+  <data name="MultiPersonHouseholdDefinition" xml:space="preserve">
+    <value> a group of people who make common provisions for food and other household essentials and have no place of residence elsewhere. In principle, a household combines a group of persons ‘who live and eat together’.</value>
+  </data>
+  <data name="RefugeeDefinition" xml:space="preserve">
+    <value>a refugee is an individual who has departed from their country of usual residence due to conflict, violence, human rights violations, natural or man-made disaster (e.g., drought, famine, or evictions) and who now lives in Somalia and is unable to return to its country of usual residence</value>
+  </data>
+  <data name="Refugee" xml:space="preserve">
+    <value>Refugee</value>
+  </data>
+  <data name="Returnee" xml:space="preserve">
+    <value>Returnee</value>
+  </data>
+  <data name="ReturneeDefinition" xml:space="preserve">
+    <value>A returnee is an individual who voluntarily or involuntarily returns to their original community after a protracted forced displacement (of more than 1 year). Returnees may be individuals who have decided to go back to their previous homes or those who are settling in camps designated for IDP camps.</value>
+  </data>
+  <data name="ChronicIllness" xml:space="preserve">
+    <value>Chronic Illness</value>
+  </data>
+  <data name="HouseholdHead" xml:space="preserve">
+    <value>Household Head</value>
+  </data>
+  <data name="HouseholdHeadDefinition" xml:space="preserve">
+    <value> Refers to the person regarded as the head of the household by its other members and who normally cares for the children/dependents. 
+ The household head: Is the primary income earner or food provider OR    
+ Is the owner of income generating assets for the household AND    
+ Lives in the household most of the year.  </value>
+  </data>
+  <data name="HHMembers" xml:space="preserve">
+    <value>Members of the household are all residents</value>
+  </data>
+  <data name="HHMembersDefinition" xml:space="preserve">
+    <value>during at least 3 of the last 12 months preceding the survey, except for temporary occupants, visitors and domestic employees who work on schedule. They ‘live and eat together’ and consider the household's living space as their usual residence.</value>
+  </data>
+  <data name="Applicant" xml:space="preserve">
+    <value>Applicant:</value>
+  </data>
+  <data name="MemberSerialNo" xml:space="preserve">
+    <value>Member Serial number:</value>
+  </data>
+  <data name="MemberSerialNoDefinition" xml:space="preserve">
+    <value>Unique serial number to identify each individual in a household.</value>
+  </data>
+  <data name="IsMotherHeadResidentHelp" xml:space="preserve">
+    <value>If the Mother resides with the HH, Pick mother Name from the household roster</value>
+  </data>
+  <data name="IsHeadMotherResidentHelp" xml:space="preserve">
+    <value>If the Mother resides with the HH, Pick mother Name from the household roster provided in Section 2a.</value>
+  </data>
+  <data name="IsMotherNotResidentHelp" xml:space="preserve">
+    <value>If member is HH head and mother does not reside in HH</value>
+  </data>
+  <data name="FatherSerialNumber" xml:space="preserve">
+    <value>(11.1) If father resides in the household, what is his serial number?  </value>
+  </data>
+  <data name="FatherSerialNumberHelp" xml:space="preserve">
+    <value>Pick father from the household roster provided in Section 2a.</value>
+  </data>
+  <data name="MemberPhoneNumber" xml:space="preserve">
+    <value>(7.0) Member Phone Number</value>
+  </data>
+  <data name="TrackingNumber" xml:space="preserve">
+    <value>Household Tracking No</value>
+  </data>
+  <data name="IdentityPhotoHomePage" xml:space="preserve">
+    <value>(13.0) Household Head Identity Photo</value>
+  </data>
+  <data name="SupMainApplicantConsentNote" xml:space="preserve">
+    <value>(1.0) Did the respondent consent to provide Biometric Data?*</value>
+  </data>
+  <data name="NationalIdNumberHomePage" xml:space="preserve">
+    <value>(7.1) Household Head National ID number  *</value>
+  </data>
+  <data name="SupNationalIdNumberHomePage" xml:space="preserve">
+    <value>(2.1) National ID number *</value>
+  </data>
+  <data name="SupPassportNumberHomePage" xml:space="preserve">
+    <value>(2.1) Passport Number  *</value>
+  </data>
+  <data name="SupDrivingLicenseHomePage" xml:space="preserve">
+    <value>(2.1) Driver’s license number *</value>
+  </data>
+  <data name="SupBirthCertificateHomePage" xml:space="preserve">
+    <value>(2.1) Birth certificate number*</value>
+  </data>
+  <data name="SupIsApplicantHouseholdMember" xml:space="preserve">
+    <value>(10.0)  Is Respondent a Member of the Household? *</value>
+  </data>
+  <data name="WhatareSourceOfIncome" xml:space="preserve">
+    <value>(26.0)  What are the sources of Income for this Household (Mark all that apply, at least 1 must be selected) *</value>
+  </data>
+  <data name="SupWhatareSourceOfIncome" xml:space="preserve">
+    <value>(30.0)  What are the sources of Income for this Household (Mark all that apply, at least 1 must be selected) *</value>
+  </data>
+  <data name="IsFatherHeadResidentHelp" xml:space="preserve">
+    <value>If the Father resides with the HH, Pick Father Name from the household roster</value>
+  </data>
+  <data name="OriginRegion" xml:space="preserve">
+    <value>(15.3)  If yes, which region did you live in prior to your relocation?</value>
+  </data>
+  <data name="OriginStateId" xml:space="preserve">
+    <value>(15.2)  If yes, which state did you live in prior to your relocation?</value>
+  </data>
+  <data name="MainApplicantConsentReasonsOther" xml:space="preserve">
+    <value>(1.3) If other, describe?*</value>
+  </data>
+  <data name="MemberConsentReasonsOther" xml:space="preserve">
+    <value>(26.1) If other, describe?*</value>
+  </data>
+  <data name="REGISTRATION.CONSENT" xml:space="preserve">
+    <value>The USR is a nationwide registry of households that collects information about you and your household's size, socio-economic situation, in order to help assessing your household  eligibility for services and social assistance when social programs are designed and funded.  The data collected includes biographical data, education, health, employment, income, housing, assets, and access to services.
+
+The Federal Government of Somalia and its partners will manage the data, and it may be shared with other governmental and non-governmental agencies for specific purposes as follows:
+• Collection and registration of household data
+• Evaluation of eligibility and provision of services and social assistance
+• Household data verification or data updating
+• Handling of questions or complaints related to registration, benefits, or related issues
+• Monitoring and evaluation of programmes and services
+• Compliance with established  legal or regulatory obligations.
+
+If you have any questions or concerns about your data, you can request a copy, correction, or deletion anytime. However, if you refuse to provide consent or withdraw consent, it may result in benefit interruptions and/or your household may not be considered for enrolment in social assistance, if the data is essential for service and/or assistance provision. 
+
+All such requests may be directed to the toll-free phone number 2668 or the following email address info@usr.gov.so]
+
+
+Consent Statement
+
+I certify to have read and understood the information contained in this document, Privacy Notice and Consent Statement for Household Registration. I confirm that I have received and understood all requested explanations.
+I further declare that the information provided by me in the common registration form is true, correct, and complete to the best of my knowledge and belief. I confirm that I have the consent of all household members, and therefore I am fully authorized to:
+a) Provide the personal data required to fill in the form at registration on their behalf, and
+b) give the Ministry of Labour and Social Affairs, its representatives, agents, and other governmental and non-governmental agencies that are currently participating or going to participate in the Unified Social Registry (USR) my consent to use the data reported in the registration form for the purpose of administering social programs, delivering the benefits and services they provide, and monitoring and evaluating the performance of these programs, in line with the descriptions in the privacy notice provided to me.
+
+I agree that my data, collected will be processed for the purposes and in the manner described in this document.</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="TakePhotoInstruction" xml:space="preserve">
+    <value>Please take a photo of the entire household dwelling strucutre from the outside. If the houseohld lives in a room or apartment, please take a photo of the front entrance of the individual room or apartment. GPS Location will be captured with the photo.*</value>
+  </data>
+  <data name="National ID" xml:space="preserve">
+    <value>National ID</value>
+  </data>
+  <data name="Passport" xml:space="preserve">
+    <value>Passport</value>
+  </data>
+  <data name="DL" xml:space="preserve">
+    <value>Driver’s License</value>
+  </data>
+  <data name="BirthCertificate" xml:space="preserve">
+    <value>Birth certificate</value>
+  </data>
+  <data name="NONE" xml:space="preserve">
+    <value>None of the Above</value>
+  </data>
+  <data name="NationalIDRegistrationCertificate" xml:space="preserve">
+    <value>National ID Registration Certificate</value>
+  </data>
+  <data name="Married" xml:space="preserve">
+    <value>Married</value>
+  </data>
+  <data name="Single" xml:space="preserve">
+    <value>Never married (single)</value>
+  </data>
+  <data name="Divorced" xml:space="preserve">
+    <value>Divorced</value>
+  </data>
+  <data name="Separated" xml:space="preserve">
+    <value>Separated</value>
+  </data>
+  <data name="Sale" xml:space="preserve">
+    <value>Only for sale</value>
+  </data>
+  <data name="MainlyForSale" xml:space="preserve">
+    <value>Mainly for sale</value>
+  </data>
+  <data name="HouseholdUse" xml:space="preserve">
+    <value>Mainly for household use</value>
+  </data>
+  <data name="OnlyHouseholdUse" xml:space="preserve">
+    <value>Only for household use</value>
+  </data>
+  <data name="Forestry" xml:space="preserve">
+    <value>Forestry</value>
+  </data>
+  <data name="Crops" xml:space="preserve">
+    <value>Crops</value>
+  </data>
+  <data name="Fishing/Hunting" xml:space="preserve">
+    <value>Fishing/Hunting</value>
+  </data>
+  <data name="Livestock" xml:space="preserve">
+    <value>Livestock (including Poultry)</value>
+  </data>
+  <data name="Employee" xml:space="preserve">
+    <value>Worked as an employee for someone else</value>
+  </data>
+  <data name="OwnBusiness" xml:space="preserve">
+    <value>Worked in own business or farming activity</value>
+  </data>
+  <data name="FamilyMemberBusiness" xml:space="preserve">
+    <value>Worked in a business or farm operated by a household or family member</value>
+  </data>
+  <data name="ApprenticeshipTraining" xml:space="preserve">
+    <value>Worked as an apprentice, trainee, intern</value>
+  </data>
+  <data name="HelpingFamilyMemberWorkingForSomeone" xml:space="preserve">
+    <value>Helped a family member who works for someone else</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="NOALIVE" xml:space="preserve">
+    <value>No,alive</value>
+  </data>
+  <data name="NODECEASED" xml:space="preserve">
+    <value>No,deceased</value>
+  </data>
+  <data name="NODONTKNOW" xml:space="preserve">
+    <value>No,don't know if alive</value>
+  </data>
+  <data name="Male" xml:space="preserve">
+    <value>Male</value>
+  </data>
+  <data name="Female" xml:space="preserve">
+    <value>Female</value>
+  </data>
+  <data name="Self" xml:space="preserve">
+    <value>Self (i.e. household head)</value>
+  </data>
+  <data name="Wife or husband" xml:space="preserve">
+    <value>Wife or husband</value>
+  </data>
+  <data name="Son or daughter" xml:space="preserve">
+    <value>Son or daughter (include adopted)</value>
+  </data>
+  <data name="Grandson or granddaughter" xml:space="preserve">
+    <value>Grandson or granddaughter</value>
+  </data>
+  <data name="Niece or nephew" xml:space="preserve">
+    <value>Niece or nephew</value>
+  </data>
+  <data name="Father or mother" xml:space="preserve">
+    <value>Father or mother</value>
+  </data>
+  <data name="Brother or sister" xml:space="preserve">
+    <value>Brother or sister</value>
+  </data>
+  <data name="Son or daughter in law" xml:space="preserve">
+    <value>Son or daughter in law</value>
+  </data>
+  <data name="Brother or sister in law" xml:space="preserve">
+    <value>Brother or sister in law</value>
+  </data>
+  <data name="Grandfather or grandmother" xml:space="preserve">
+    <value>Grandfather or grandmother</value>
+  </data>
+  <data name="Father or mother in law" xml:space="preserve">
+    <value>Father or mother in law</value>
+  </data>
+  <data name="Servant" xml:space="preserve">
+    <value>Servant or servant's relative</value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>Other (specify)</value>
+  </data>
+  <data name="OtherIDP" xml:space="preserve">
+    <value>(15.6.1) Other (specify)</value>
+  </data>
+  <data name="StepMotherFather" xml:space="preserve">
+    <value>Step-Mother/Step-Father</value>
+  </data>
+  <data name="StepSisterBrother" xml:space="preserve">
+    <value>Step-Sister/Step-Bother</value>
+  </data>
+  <data name="StepSonDaughter" xml:space="preserve">
+    <value>Step Son/Step daughter</value>
+  </data>
+  <data name="PrivacyConcerns" xml:space="preserve">
+    <value>Privacy Concerns</value>
+  </data>
+  <data name="SecurityRisk" xml:space="preserve">
+    <value>Security Risk</value>
+  </data>
+  <data name="Others" xml:space="preserve">
+    <value>Others</value>
+  </data>
+  <data name="YESQURANIC" xml:space="preserve">
+    <value>Yes,Quranic</value>
+  </data>
+  <data name="YESBOTH" xml:space="preserve">
+    <value>Yes, Both Quaranic and Non-Quaranic</value>
+  </data>
+  <data name="YesNonQuranic" xml:space="preserve">
+    <value>Yes, Non-Quranic</value>
+  </data>
+  <data name="PreSchool" xml:space="preserve">
+    <value>Pre-school</value>
+  </data>
+  <data name="LowerPrimary" xml:space="preserve">
+    <value>Lower primary (class 1 - 5)</value>
+  </data>
+  <data name="Secondary" xml:space="preserve">
+    <value>Secondary (class 9 - 12)</value>
+  </data>
+  <data name="OtherPostSecondary" xml:space="preserve">
+    <value>Other post secondary (university first degree, masters, Phd)</value>
+  </data>
+  <data name="UpperPrimary" xml:space="preserve">
+    <value>Upper primary (class 6 - 8)</value>
+  </data>
+  <data name="PostSecondaryTechnical" xml:space="preserve">
+    <value>Post secondary technical education</value>
+  </data>
+  <data name="WalkingDisability" xml:space="preserve">
+    <value>Significant difficulty walking or climbing steps</value>
+  </data>
+  <data name="SeeingDisability" xml:space="preserve">
+    <value>Significant difficulty seeing (even with glasses)</value>
+  </data>
+  <data name="HearingDisability" xml:space="preserve">
+    <value>Significant difficulty hearing (even with hearing aid)</value>
+  </data>
+  <data name="RememberingDisability" xml:space="preserve">
+    <value>Significant difficulty remembering or concentrating </value>
+  </data>
+  <data name="SelfcareDisability" xml:space="preserve">
+    <value>Significant difficulty with self care (such as dressing or washing) </value>
+  </data>
+  <data name="Communicating" xml:space="preserve">
+    <value>Significant difficulty communicating (speaking, understanding others, or being understood by them)</value>
+  </data>
+  <data name="InsideSomalia" xml:space="preserve">
+    <value>Inside Somalia</value>
+  </data>
+  <data name="OutsideSomalia" xml:space="preserve">
+    <value>Outside Somalia</value>
+  </data>
+  <data name="Villa" xml:space="preserve">
+    <value>Villa (bangalow)</value>
+  </data>
+  <data name="Apartment" xml:space="preserve">
+    <value>Apartment</value>
+  </data>
+  <data name="Room" xml:space="preserve">
+    <value>Room</value>
+  </data>
+  <data name="PartOfEstablishmentBusiness" xml:space="preserve">
+    <value>Part of an establishment or business</value>
+  </data>
+  <data name="Tent" xml:space="preserve">
+    <value>Tent</value>
+  </data>
+  <data name="ImprovisedHome" xml:space="preserve">
+    <value>Improvised home other than a tent</value>
+  </data>
+  <data name="Homeless" xml:space="preserve">
+    <value>Homeless (stay/sleep outside)</value>
+  </data>
+  <data name="Own" xml:space="preserve">
+    <value>Own</value>
+  </data>
+  <data name="Rent" xml:space="preserve">
+    <value>Rent</value>
+  </data>
+  <data name="StayAuthorized" xml:space="preserve">
+    <value>Stay for free, authorized (i.e. with permission of owner)</value>
+  </data>
+  <data name="StayUnAuthorized" xml:space="preserve">
+    <value>Stay for free, not authorized (i.e. without permission of owner)</value>
+  </data>
+  <data name="Monthly" xml:space="preserve">
+    <value>Monthly</value>
+  </data>
+  <data name="Once in 2-4 months" xml:space="preserve">
+    <value>Once in 2-4 months</value>
+  </data>
+  <data name="Twice a year" xml:space="preserve">
+    <value>Twice a year</value>
+  </data>
+  <data name="Once a year" xml:space="preserve">
+    <value>Once a year</value>
+  </data>
+  <data name="Less than once a year" xml:space="preserve">
+    <value>Less than once a year</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Never</value>
+  </data>
+  <data name="LessThan30Minutes" xml:space="preserve">
+    <value>Less than 30 minutes</value>
+  </data>
+  <data name="30Minutes1Hour" xml:space="preserve">
+    <value>30 minutes to 1 hour</value>
+  </data>
+  <data name="MoreThan1Hour" xml:space="preserve">
+    <value>More than 1 but less than 2 hour</value>
+  </data>
+  <data name="MoreThan4hours" xml:space="preserve">
+    <value>More than 4 hours</value>
+  </data>
+  <data name="4Hours" xml:space="preserve">
+    <value>2 to 4 hours</value>
+  </data>
+  <data name="Air conditioner" xml:space="preserve">
+    <value>Air conditioner</value>
+  </data>
+  <data name="Car" xml:space="preserve">
+    <value>Private Car</value>
+  </data>
+  <data name="MotorcycleScooter" xml:space="preserve">
+    <value>Motorcycle or scooter</value>
+  </data>
+  <data name="Truck" xml:space="preserve">
+    <value>Truck</value>
+  </data>
+  <data name="Tractor" xml:space="preserve">
+    <value>Tractor, other motorized agricultural equipment</value>
+  </data>
+  <data name="Boat with a motor" xml:space="preserve">
+    <value>Boat with a motor</value>
+  </data>
+  <data name="Non-motorized boat" xml:space="preserve">
+    <value>Non-motorized boat</value>
+  </data>
+  <data name="Refrigerator" xml:space="preserve">
+    <value>Refrigerator</value>
+  </data>
+  <data name="WashingMachine" xml:space="preserve">
+    <value>Washing machine</value>
+  </data>
+  <data name="SmartPhone" xml:space="preserve">
+    <value>Smart Phone</value>
+  </data>
+  <data name="ElectricStove" xml:space="preserve">
+    <value>Electric Stove</value>
+  </data>
+  <data name="GasStove" xml:space="preserve">
+    <value>Cylinder Gas Stove</value>
+  </data>
+  <data name="TV" xml:space="preserve">
+    <value>TV</value>
+  </data>
+  <data name="ComputerEquipment" xml:space="preserve">
+    <value>Computer, laptop, tablet</value>
+  </data>
+  <data name="Cupboard" xml:space="preserve">
+    <value>Cupboard/wardrobe</value>
+  </data>
+  <data name="Generator" xml:space="preserve">
+    <value>Generator</value>
+  </data>
+  <data name="SolarPanel" xml:space="preserve">
+    <value>Solar panel</value>
+  </data>
+  <data name="Mini-bus" xml:space="preserve">
+    <value>Mini-bus</value>
+  </data>
+  <data name="WaterPump" xml:space="preserve">
+    <value>Water Pump</value>
+  </data>
+  <data name="CellularPhone" xml:space="preserve">
+    <value>Cellular phone without internet</value>
+  </data>
+  <data name="GoatsSheeps" xml:space="preserve">
+    <value>Goats or sheep</value>
+  </data>
+  <data name="Wage/salary labor" xml:space="preserve">
+    <value>Wage/salary labor</value>
+  </data>
+  <data name="Remittances" xml:space="preserve">
+    <value>Remittances(international transfers)</value>
+  </data>
+  <data name="Remittances from within the country" xml:space="preserve">
+    <value>Remittances from within the country</value>
+  </data>
+  <data name="MoneyInKindSupport" xml:space="preserve">
+    <value>Money or in-kind support from individuals in the family / community (other than remittances)</value>
+  </data>
+  <data name="SavingOtherInvestments" xml:space="preserve">
+    <value>Savings other investments</value>
+  </data>
+  <data name="RevenuesFromSales" xml:space="preserve">
+    <value>Revenues from sales of assets</value>
+  </data>
+  <data name="Small family business" xml:space="preserve">
+    <value>Small family business</value>
+  </data>
+  <data name="AgricultureFishing" xml:space="preserve">
+    <value>Agriculture, fishing, hunting and animal husbandry</value>
+  </data>
+  <data name="PublicSafety" xml:space="preserve">
+    <value>Public safety net/social assistance</value>
+  </data>
+  <data name="FormalPension" xml:space="preserve">
+    <value>Formal pension</value>
+  </data>
+  <data name="HumanitarianAid" xml:space="preserve">
+    <value>Humanitarian aid</value>
+  </data>
+  <data name="Charity" xml:space="preserve">
+    <value>Charity (Zakat, Sadaqa)</value>
+  </data>
+  <data name="Stones" xml:space="preserve">
+    <value>Stones</value>
+  </data>
+  <data name="Cement" xml:space="preserve">
+    <value>Cement Bricks</value>
+  </data>
+  <data name="MudAndWood" xml:space="preserve">
+    <value>Mud and Wood</value>
+  </data>
+  <data name="BakedBricks" xml:space="preserve">
+    <value>Baked Bricks</value>
+  </data>
+  <data name="Wood" xml:space="preserve">
+    <value>Wood</value>
+  </data>
+  <data name="IronSheet" xml:space="preserve">
+    <value>Iron sheet</value>
+  </data>
+  <data name="Grass" xml:space="preserve">
+    <value>Grass</value>
+  </data>
+  <data name="Cement/Concrete" xml:space="preserve">
+    <value>Cement/Concrete</value>
+  </data>
+  <data name="Tiles (ceramic)" xml:space="preserve">
+    <value>Tiles (ceramic)</value>
+  </data>
+  <data name="Mud/Sand" xml:space="preserve">
+    <value>Mud/Sand</value>
+  </data>
+  <data name="MetalSheets" xml:space="preserve">
+    <value>Metal Sheets</value>
+  </data>
+  <data name="Tiles" xml:space="preserve">
+    <value>Tiles</value>
+  </data>
+  <data name="Plastic" xml:space="preserve">
+    <value>Plastic bag/sheet</value>
+  </data>
+  <data name="Concrete" xml:space="preserve">
+    <value>Concrete</value>
+  </data>
+  <data name="FlushedToPipedSewerSystem" xml:space="preserve">
+    <value>Flushed to piped sewer system / septic tank / pit latrine</value>
+  </data>
+  <data name=" FlushElsewhere" xml:space="preserve">
+    <value>Flush to elsewhere</value>
+  </data>
+  <data name="VentilatedPitLatrine" xml:space="preserve">
+    <value>Ventilated Improved Pit Latrine (VIP)</value>
+  </data>
+  <data name="OpenPitLatrine" xml:space="preserve">
+    <value>Open pit latrine (without slab)</value>
+  </data>
+  <data name="DryCompost" xml:space="preserve">
+    <value>Dry compost/Enviroloo (compost toilet)</value>
+  </data>
+  <data name="Bucket" xml:space="preserve">
+    <value>Bucket</value>
+  </data>
+  <data name="NoToilet" xml:space="preserve">
+    <value>No toilet /bush /field</value>
+  </data>
+  <data name="Electricity" xml:space="preserve">
+    <value>Electricity</value>
+  </data>
+  <data name="Solar" xml:space="preserve">
+    <value>Solar</value>
+  </data>
+  <data name="Kerosene" xml:space="preserve">
+    <value>Kerosene</value>
+  </data>
+  <data name="Firewood" xml:space="preserve">
+    <value>Firewood</value>
+  </data>
+  <data name="Gas" xml:space="preserve">
+    <value>Gas</value>
+  </data>
+  <data name="FarmResiduals" xml:space="preserve">
+    <value>Farm Residuals</value>
+  </data>
+  <data name="AnimalDung" xml:space="preserve">
+    <value>Animal dung</value>
+  </data>
+  <data name="Charcoal" xml:space="preserve">
+    <value>Charcoal</value>
+  </data>
+  <data name="Torch" xml:space="preserve">
+    <value>Torch (flashlight)</value>
+  </data>
+  <data name="Candles" xml:space="preserve">
+    <value>Candles</value>
+  </data>
+  <data name="NoElectricity" xml:space="preserve">
+    <value>No electricity</value>
+  </data>
+  <data name="GridConnectionFromPrivateCompany" xml:space="preserve">
+    <value>Grid connection from private company</value>
+  </data>
+  <data name="SolaHomeSystem" xml:space="preserve">
+    <value>Solar home system</value>
+  </data>
+  <data name="RechargeableBattery" xml:space="preserve">
+    <value>Rechargeable battery</value>
+  </data>
+  <data name="Less than 30 mins" xml:space="preserve">
+    <value>Less than 30 mins</value>
+  </data>
+  <data name="30 mins to 1 hour" xml:space="preserve">
+    <value>30 mins to 1 hour</value>
+  </data>
+  <data name="more than 2 hours" xml:space="preserve">
+    <value>More than 2 hours</value>
+  </data>
+  <data name="1hour2hours" xml:space="preserve">
+    <value>1 hour to 2 hours</value>
+  </data>
+  <data name="PipedWaterHome" xml:space="preserve">
+    <value>Piped water into dwelling</value>
+  </data>
+  <data name="PipedWaterCompound" xml:space="preserve">
+    <value>Piped water to yard/plot</value>
+  </data>
+  <data name="Public tap" xml:space="preserve">
+    <value>Public tap/standpipe</value>
+  </data>
+  <data name="Tubewell / borehole" xml:space="preserve">
+    <value>Tubewell / borehole</value>
+  </data>
+  <data name="Protected dug well" xml:space="preserve">
+    <value>Protected dug well</value>
+  </data>
+  <data name="UnprotectedDugWell" xml:space="preserve">
+    <value>Unprotected dug well</value>
+  </data>
+  <data name="Water catchment" xml:space="preserve">
+    <value>Water catchment</value>
+  </data>
+  <data name="Rainwater collection" xml:space="preserve">
+    <value>Rainwater collection</value>
+  </data>
+  <data name="CartWithSmallTank" xml:space="preserve">
+    <value>Cart with small tank/drum</value>
+  </data>
+  <data name="Tanker-truck" xml:space="preserve">
+    <value>Tanker-truck</value>
+  </data>
+  <data name="Surface water" xml:space="preserve">
+    <value>Surface water (river, dam, lake, pond, stream, canal, irrigation channels)</value>
+  </data>
+  <data name="Protected spring" xml:space="preserve">
+    <value>Protected spring</value>
+  </data>
+  <data name="Bottled water" xml:space="preserve">
+    <value>Bottled water</value>
+  </data>
+  <data name="UnProtectedSpring" xml:space="preserve">
+    <value>Unprotected spring</value>
+  </data>
+  <data name="Agriculture" xml:space="preserve">
+    <value>Agriculture, Forestry, Fishing</value>
+  </data>
+  <data name="Mining" xml:space="preserve">
+    <value>Mining and quarrying</value>
+  </data>
+  <data name="Manufacturing" xml:space="preserve">
+    <value>Manufacturing</value>
+  </data>
+  <data name="Electricity, gas, steam and air" xml:space="preserve">
+    <value> Electricity, gas, steam and air</value>
+  </data>
+  <data name="Water supply" xml:space="preserve">
+    <value>Water supply and waste</value>
+  </data>
+  <data name="Construction" xml:space="preserve">
+    <value>Construction</value>
+  </data>
+  <data name="Wholesale " xml:space="preserve">
+    <value>Wholesale and retail trade and repair of motor vehicles</value>
+  </data>
+  <data name="Transportation" xml:space="preserve">
+    <value>Transportation and storage</value>
+  </data>
+  <data name="Accommodation" xml:space="preserve">
+    <value> Accommodation and food service</value>
+  </data>
+  <data name="Information" xml:space="preserve">
+    <value> Information and communication</value>
+  </data>
+  <data name="Financial" xml:space="preserve">
+    <value>Financial and insurances</value>
+  </data>
+  <data name="RealEstate" xml:space="preserve">
+    <value>Real estate</value>
+  </data>
+  <data name="ProffessionalScientificTechnical" xml:space="preserve">
+    <value>Professional, scientific, technical activities</value>
+  </data>
+  <data name="AdministrativeSupport" xml:space="preserve">
+    <value> Administrative and support service activities</value>
+  </data>
+  <data name="PublicAdministration" xml:space="preserve">
+    <value>Public administration and defense / security</value>
+  </data>
+  <data name="Education" xml:space="preserve">
+    <value>Education</value>
+  </data>
+  <data name="HumanHealth" xml:space="preserve">
+    <value> Human health and social work</value>
+  </data>
+  <data name="ArtsEntertainment" xml:space="preserve">
+    <value>Arts, entertainment and recreation</value>
+  </data>
+  <data name="WorkAsEmployers" xml:space="preserve">
+    <value>Household work as employers and for own use</value>
+  </data>
+  <data name="ExtraTerritorialOrganizations" xml:space="preserve">
+    <value>Activities for extraterritorial organizations.</value>
+  </data>
+  <data name="ApplicantOwned" xml:space="preserve">
+    <value>Owned by the Household Head</value>
+  </data>
+  <data name="MemberOwned" xml:space="preserve">
+    <value>Owned by another member of the household</value>
+  </data>
+  <data name="OutsidePersonOwned" xml:space="preserve">
+    <value>Owned by a person outside the household</value>
+  </data>
+  <data name="OneToThreeMonths" xml:space="preserve">
+    <value>One to three months</value>
+  </data>
+  <data name="ThreeToSixMonths" xml:space="preserve">
+    <value>Three to six months</value>
+  </data>
+  <data name="SixMonthsTo12Months" xml:space="preserve">
+    <value>Six months to 12 months</value>
+  </data>
+  <data name="Over12months" xml:space="preserve">
+    <value>Over 12 months</value>
+  </data>
+  <data name="FingerPrintCaptureWaiting" xml:space="preserve">
+    <value>Processing Captured User Fingerprint, Please Wait.........</value>
+  </data>
+  <data name="FingerPrintCaptureWaiting1" xml:space="preserve">
+    <value>Processing Captured User Fingerprint, Please Wait.........</value>
+  </data>
+  <data name="deceased" xml:space="preserve">
+    <value>No, deceased</value>
+  </data>
+  <data name="DK" xml:space="preserve">
+    <value>No, don’t know if alive</value>
+  </data>
+  <data name="1" xml:space="preserve">
+    <value>January</value>
+  </data>
+  <data name="2" xml:space="preserve">
+    <value>February</value>
+  </data>
+  <data name="3" xml:space="preserve">
+    <value>March</value>
+  </data>
+  <data name="4" xml:space="preserve">
+    <value>April</value>
+  </data>
+  <data name="5" xml:space="preserve">
+    <value>May</value>
+  </data>
+  <data name="6" xml:space="preserve">
+    <value>June</value>
+  </data>
+  <data name="7" xml:space="preserve">
+    <value>July</value>
+  </data>
+  <data name="8" xml:space="preserve">
+    <value>August</value>
+  </data>
+  <data name="9" xml:space="preserve">
+    <value>September</value>
+  </data>
+  <data name="10" xml:space="preserve">
+    <value>October</value>
+  </data>
+  <data name="11" xml:space="preserve">
+    <value>November</value>
+  </data>
+  <data name="12" xml:space="preserve">
+    <value>December</value>
+  </data>
+  <data name="0" xml:space="preserve">
+    <value>Don't Know</value>
+  </data>
+  <data name="Fingerprint" xml:space="preserve">
+    <value>Fingerprint</value>
+  </data>
+  <data name="AssignDevices" xml:space="preserve">
+    <value>📱Assigned Device? Tap to assign</value>
+  </data>
+  <data name="PINPlaceHolder" xml:space="preserve">
+    <value>PIN</value>
+  </data>
+  <data name="ChangeLanguage" xml:space="preserve">
+    <value>Change Language</value>
+  </data>
+  <data name="EnumerationArea" xml:space="preserve">
+    <value>Enumeration Area</value>
+  </data>
+  <data name="HouseholdAnalysis" xml:space="preserve">
+    <value>Household Registrations Analysis</value>
+  </data>
+  <data name="DeviceHouseholdStatistics" xml:space="preserve">
+    <value>Device Households Statistics Overview</value>
+  </data>
+  <data name="IncompleteRegistrations" xml:space="preserve">
+    <value>Incomplete Registrations</value>
+  </data>
+  <data name="CompleteRegistrations" xml:space="preserve">
+    <value>Complete Registrations</value>
+  </data>
+  <data name="RejectedRegistrations" xml:space="preserve">
+    <value>Rejected Registrations</value>
+  </data>
+  <data name="DeclinedRegistrations" xml:space="preserve">
+    <value>Declined Registrations</value>
+  </data>
+  <data name="TotalPopulation" xml:space="preserve">
+    <value>Total Population</value>
+  </data>
+  <data name="TotalHouseholds" xml:space="preserve">
+    <value>Total Households</value>
+  </data>
+  <data name="ApprovedRegistrations" xml:space="preserve">
+    <value>Approved Registrations</value>
+  </data>
+  <data name="HouseholdMetrics" xml:space="preserve">
+    <value>Household Registration Metrics</value>
+  </data>
+  <data name="TotalRegistrationMetric" xml:space="preserve">
+    <value>🔢 Total Registrations:</value>
+  </data>
+  <data name="AverageSizemetric" xml:space="preserve">
+    <value>👨‍👩‍👧‍👦 Avg Household Size:</value>
+  </data>
+  <data name="TotalPopulationmetric" xml:space="preserve">
+    <value>📶 Total Popuation:</value>
+  </data>
+  <data name="DeclinedRegistrationsMetric" xml:space="preserve">
+    <value>📶 Declined Registrations:</value>
+  </data>
+  <data name="HouseholdStructurePhoto" xml:space="preserve">
+    <value>Household Structure Photo</value>
+  </data>
+  <data name="SupHouseholdStructurePhoto" xml:space="preserve">
+    <value>(9.0) Household Structure Photo</value>
+  </data>
+  <data name="SupHouseholdTrackingPhoto" xml:space="preserve">
+    <value>(47.0) Household Number Photo</value>
+  </data>
+  <data name="FamilyTreeNotes" xml:space="preserve">
+    <value>📌 Notes:  
+MA = Male Adult,  MC = Male Child,  FA = Female Adult,  FC = Female Child.
+(1) To add a node, drag the node from the side of the canvas and drop it on the existing node.
+(2) To add an orphan relationship, drag the node from the side panel and drop it directly onto the canvas.
+(3) To remove a node, Tap on the node you wish to remove. Select Delete/Remove Node from the pop-up options.
+(4) To edit a Node, Tap on the node. Choose Edit from the pop-up options.</value>
+  </data>
+  <data name="ResetFamilyTree" xml:space="preserve">
+    <value>🔄 Reset Family Tree</value>
+  </data>
+  <data name="NextSection" xml:space="preserve">
+    <value>➡️ Next</value>
+  </data>
+  <data name="EnumeratorShadowing" xml:space="preserve">
+    <value>Enumerator Shadowing</value>
+  </data>
+  <data name="HouseholdsApprovals" xml:space="preserve">
+    <value>Household Approvals</value>
+  </data>
+  <data name="EnumeratorAreaClosure" xml:space="preserve">
+    <value>Enumeration Area Closure</value>
+  </data>
+  <data name="ResetPin" xml:space="preserve">
+    <value>Reset Pin</value>
+  </data>
+  <data name="FingerPrintEnrolment" xml:space="preserve">
+    <value>FingerPrint Enrolment</value>
+  </data>
+  <data name="IncompleteHouseholdRegistrations" xml:space="preserve">
+    <value>INCOMPLETE HOUSEHOLD REGISTRATIONS</value>
+  </data>
+  <data name="RejectedIncorrectHouseholdRegistrations" xml:space="preserve">
+    <value>REJECTED INCORRECT HOUSEHOLD REGISTRATIONS</value>
+  </data>
+  <data name="RejectedIncompleteHouseholds" xml:space="preserve">
+    <value>REJECTED INCOMPLETE HOUSEHOLD REGISTRATIONS</value>
+  </data>
+  <data name="CompleteHouseholdsRegistrations" xml:space="preserve">
+    <value>COMPLETE HOUSEHOLD REGISTRATIONS</value>
+  </data>
+  <data name="DeclinedHouseholds" xml:space="preserve">
+    <value>Declined Household Registrations</value>
+  </data>
+  <data name="HouseholdRegistrations" xml:space="preserve">
+    <value>Household Registrations</value>
+  </data>
+  <data name="IncorrectHouseholds" xml:space="preserve">
+    <value>Incorrect Households Registrations</value>
+  </data>
+  <data name="NoIncorrectRejectedHouseholds" xml:space="preserve">
+    <value>NO INCORRECT REJECTED HOUSHEOLD REGISTRATIONS FOUND</value>
+  </data>
+  <data name="IncompleteHouseholdsRegistrations" xml:space="preserve">
+    <value>Incomplete Households Registrations</value>
+  </data>
+  <data name="NoIncompleteRejectedHouseholds" xml:space="preserve">
+    <value>NO INCOMPLETE REJECTED HOUSHEOLD REGISTRATIONS FOUND</value>
+  </data>
+  <data name="LinkDeviceWithUser" xml:space="preserve">
+    <value>Link Device with User</value>
+  </data>
+  <data name="PermissionDenied" xml:space="preserve">
+    <value>Permission Denied</value>
+  </data>
+  <data name="CameraPermissionRequired" xml:space="preserve">
+    <value>Camera permission is required to scan QR codes.</value>
+  </data>
+  <data name="NoQRCodeDetected" xml:space="preserve">
+    <value>No QR code detected. Please try again.</value>
+  </data>
+  <data name="InvalidQRCode" xml:space="preserve">
+    <value>Invalid QR code format. Please scan a valid QR code.</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="GridFirstName" xml:space="preserve">
+    <value>First Name</value>
+  </data>
+  <data name="GridUserName" xml:space="preserve">
+    <value>User Name</value>
+  </data>
+  <data name="GridMiddleName" xml:space="preserve">
+    <value>Middle Name</value>
+  </data>
+  <data name="GridLastName" xml:space="preserve">
+    <value>Last Name</value>
+  </data>
+  <data name="GridFourthName" xml:space="preserve">
+    <value>Fourth Name</value>
+  </data>
+  <data name="GridPhoneNumber" xml:space="preserve">
+    <value>Phone Number</value>
+  </data>
+  <data name="GridAddress" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="GridIDNumber" xml:space="preserve">
+    <value>ID Number</value>
+  </data>
+  <data name="GridCommunityName" xml:space="preserve">
+    <value>Community Name</value>
+  </data>
+  <data name="RandomQuestionNote" xml:space="preserve">
+    <value>The random questions should be completed by asking the respondent, not from memory. This note should be added on the mobile app.</value>
+  </data>
+  <data name="ConfirmHouseholdDetail" xml:space="preserve">
+    <value>Confirm Household Details</value>
+  </data>
+  <data name="HouseholdConfirmations" xml:space="preserve">
+    <value>Household Confirmation</value>
+  </data>
+  <data name="GoHome" xml:space="preserve">
+    <value>+ Go Home</value>
+  </data>
+  <data name="TaptoEditMemberDetails" xml:space="preserve">
+    <value>📌 Tap the ✏️ edit icon on a member to view or update their details.</value>
+  </data>
+  <data name="GridSex" xml:space="preserve">
+    <value>Sex</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>⬅️ Previous</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="RegistrationConfirmation" xml:space="preserve">
+    <value>Household Registration Confirmation</value>
+  </data>
+  <data name="SurveyInformation" xml:space="preserve">
+    <value>SURVEY INFORMATION</value>
+  </data>
+  <data name="TakePhotoTrackingNumber" xml:space="preserve">
+    <value>Please take a photo of Household Tracking Number Slip</value>
+  </data>
+  <data name="EnumerationAreaClosingForm" xml:space="preserve">
+    <value>Enumeration Area Closing Form</value>
+  </data>
+  <data name="NewShadowing" xml:space="preserve">
+    <value>+ New Shadowing</value>
+  </data>
+  <data name="SearchShadowing" xml:space="preserve">
+    <value>Search Enumerator Shadowing Here...</value>
+  </data>
+  <data name="NoShadowingFound" xml:space="preserve">
+    <value>NO ENUMERATOR SHADOWING  FOUND</value>
+  </data>
+  <data name="SelectOption" xml:space="preserve">
+    <value>Select Option</value>
+  </data>
+  <data name="ShadowingDate" xml:space="preserve">
+    <value>Shadowing Date</value>
+  </data>
+  <data name="ScanEnumertaorregistrationForm" xml:space="preserve">
+    <value>Scan Enumerator Registration Form</value>
+  </data>
+  <data name="TapToViewHousehold" xml:space="preserve">
+    <value>📌 Tap the 👁️ eye icon to view household details.</value>
+  </data>
+  <data name="ApprovedHouseholds" xml:space="preserve">
+    <value>APPROVED  HOUSEHOLD  REGISTRATIONS</value>
+  </data>
+  <data name="HouseholdFamilyTree" xml:space="preserve">
+    <value>🌳 Household Family Tree</value>
+  </data>
+  <data name="SupervisorTreeNotes" xml:space="preserve">
+    <value>📌 Notes: This is the family tree  of the Household. Confirm all the Member Details</value>
+  </data>
+  <data name="RandomResponses" xml:space="preserve">
+    <value>Random Survey Reponses</value>
+  </data>
+  <data name="EnumeratorRandomSurvey" xml:space="preserve">
+    <value>Enumerator Random Survey Responses</value>
+  </data>
+  <data name="GridEnumeratorName" xml:space="preserve">
+    <value>Enumerator Name</value>
+  </data>
+  <data name="SupRandomResponses" xml:space="preserve">
+    <value>Random Survey Responses</value>
+  </data>
+  <data name="SupHouseholdFamilyTree" xml:space="preserve">
+    <value>🌳 Household Family Tree</value>
+  </data>
+  <data name="PotentialDuplicate" xml:space="preserve">
+    <value>⚠️ Potential duplicate household members detected!</value>
+  </data>
+  <data name="AutomaticRejection" xml:space="preserve">
+    <value>⚠️ Automatic Rejection. The enumerator has failed ALL random questions for this record!</value>
+  </data>
+  <data name="ReviewPossibleDuplicates" xml:space="preserve">
+    <value>Please review the Households Members for any Possible Duplicates</value>
+  </data>
+  <data name="HouseholdsReviewed" xml:space="preserve">
+    <value>📋 Household Registrations to be Reviewed</value>
+  </data>
+  <data name="ReviewedHouseholds" xml:space="preserve">
+    <value>📋 Reviewed Households Registrations</value>
+  </data>
+  <data name="RejectionReasons" xml:space="preserve">
+    <value>Please select the Reasons for Household Rejection</value>
+  </data>
+  <data name="SoftwareBuild" xml:space="preserve">
+    <value>Software Build</value>
+  </data>
+  <data name="HouseholdRegistrationQRInstructions" xml:space="preserve">
+    <value>📘 Note for Enumerators;
+        The form is sectioned based on CRF sections;
+        🟢 Green = Data Provided;
+        ⚪ Grey = Data not provided;
+        🟠 Orange = Declined Registration;
+        ✔️ Ensure all sections are filled in.The QR CODE shown below should be scanned by the Supervisor for Shadowing.</value>
+  </data>
+  <data name="HouseholdInformation" xml:space="preserve">
+    <value>HOUSEHOLD INFORMATION</value>
+  </data>
+  <data name="DisplacementHomePage" xml:space="preserve">
+    <value>DISPLACEMENT</value>
+  </data>
+  <data name="SourceOfIncomeHomePage" xml:space="preserve">
+    <value>HOUSEHOLD SOURCES OF INCOME</value>
+  </data>
+  <data name="AccessServicesHomePage" xml:space="preserve">
+    <value>ACCESS SERVICES</value>
+  </data>
+  <data name="DeclinedRegistrationsHomePage" xml:space="preserve">
+    <value>Declined Registrations</value>
+  </data>
+  <data name="RejectionReasonsHomePage" xml:space="preserve">
+    <value>REJECTION REASONS</value>
+  </data>
+  <data name="QRCodeEnumeratorInstructions" xml:space="preserve">
+    <value>The QR CODE should be presented to the Supervisor for Shadowing</value>
+  </data>
+  <data name="HouseholdHeadinformation" xml:space="preserve">
+    <value>HOUSEHOLD HEAD  INFORMATION </value>
+  </data>
+  <data name="CaptureFacialFeatures" xml:space="preserve">
+    <value>Capture Facial Features Photo</value>
+  </data>
+  <data name="TapButtonToTakePhoto" xml:space="preserve">
+    <value>Tap the button above to take a photo.</value>
+  </data>
+  <data name="MissingFingerPrints" xml:space="preserve">
+    <value>Please provide a reason for missing fingerprint:</value>
+  </data>
+  <data name="ConsentAccepted" xml:space="preserve">
+    <value>CONSENT ACCEPTED</value>
+  </data>
+  <data name="DeclinedConsent" xml:space="preserve">
+    <value>DECLINED CONSENT/UNREACHABLE</value>
+  </data>
+  <data name="MainPhoneNumberSameAsAlternate" xml:space="preserve">
+    <value>The Main Phone Number cannot be the same as Alternate Phone Number</value>
+  </data>
+  <data name="FingerPrintReasons" xml:space="preserve">
+    <value>Please Indicate reasons why some member fingerprints are missing</value>
+  </data>
+  <data name="HouseholdHeadAgeLimit" xml:space="preserve">
+    <value>Household Member with less than 15 Years of age cannot have National ID Number as the Identification Document</value>
+  </data>
+  <data name="PassportNumberAlphabet" xml:space="preserve">
+    <value>Passport Number must start with an alphabet</value>
+  </data>
+  <data name="PassportDigitsLength" xml:space="preserve">
+    <value>Passport Number must be 9 characters</value>
+  </data>
+  <data name="NationalIdNumberLength" xml:space="preserve">
+    <value>National Id Number must be between 11-14 characters</value>
+  </data>
+  <data name="FinishedAddingMembers" xml:space="preserve">
+    <value>Have you finished adding all household members?</value>
+  </data>
+  <data name="ProceedDisplacement" xml:space="preserve">
+    <value>Yes, proceed to Displacement</value>
+  </data>
+  <data name="AddMoreMembers" xml:space="preserve">
+    <value>No, add more members</value>
+  </data>
+  <data name="TakeIdentityPhoto" xml:space="preserve">
+    <value>Please Capture/Take Identity Photo</value>
+  </data>
+  <data name="AlternatePhoneNumberLength" xml:space="preserve">
+    <value>Alternate Phone Number should be at least 9 digits. Please provide a valid Phone Number</value>
+  </data>
+  <data name="MobilePhoneNumberLength" xml:space="preserve">
+    <value>Mobile Phone Number should be at least 9 digits. Please provide a valid Phone Number</value>
+  </data>
+  <data name="MemberPhoto" xml:space="preserve">
+    <value>Household Member Photo</value>
+  </data>
+  <data name="SupMemberIdentityPhoto" xml:space="preserve">
+    <value>(2.2) Member Identity Photo</value>
+  </data>
+  <data name="FingerPrintIntialization" xml:space="preserve">
+    <value>Please Wait, Fingerprint Initialization Loading.........</value>
+  </data>
+  <data name="PressFinger" xml:space="preserve">
+    <value>Press Finger on the  Capture Area</value>
+  </data>
+  <data name="MissingFinger" xml:space="preserve">
+    <value>Missing Finger</value>
+  </data>
+  <data name="IssueGettingFinger" xml:space="preserve">
+    <value>There was an issue  getting the finger, Please try again</value>
+  </data>
+  <data name="FatalError" xml:space="preserve">
+    <value>Fatal Error</value>
+  </data>
+  <data name="InitializationError" xml:space="preserve">
+    <value>Initialization Error</value>
+  </data>
+  <data name="MaximumAllowedChildren" xml:space="preserve">
+    <value>The Maximum allowed number of children is 24.The maximum number of Members in a household is 25 Members</value>
+  </data>
+  <data name="MaximumWomenNumber" xml:space="preserve">
+    <value>The Maximum allowed number of women is 24.The maximum number of Members in a household is 25 Members</value>
+  </data>
+  <data name="MissingEnumeratorArea" xml:space="preserve">
+    <value>Missing Enumeration Area. Please Ensure you are assigned the correct Enumeration Area</value>
+  </data>
+  <data name="MissingregistrationPlan" xml:space="preserve">
+    <value>Missing Active Registration Plan . Please Ensure you are assigned the correct Registration Plan</value>
+  </data>
+  <data name="LocationError" xml:space="preserve">
+    <value>Location Error</value>
+  </data>
+  <data name="UnabletoFetchLocations" xml:space="preserve">
+    <value>Unable to fetch location. Ensure location services are enabled.</value>
+  </data>
+  <data name="NumberofHouseholdNumbers" xml:space="preserve">
+    <value>Number of Household Members cannot exceed 25 Household Members</value>
+  </data>
+  <data name="UniqueQRCodePerHousehold" xml:space="preserve">
+    <value>This QR code is unique per household and should be scanned by the supervisor for shadowing.</value>
+  </data>
+  <data name="RegistrationFormQRCode" xml:space="preserve">
+    <value>📄 Household Registration Form QR Code</value>
+  </data>
+  <data name="RepresentativeProvidedInformation" xml:space="preserve">
+    <value>(1.0) The household representative consented to provide information?</value>
+  </data>
+  <data name="HouseholdDoesNotConsent" xml:space="preserve">
+    <value>(1.1) If household did not consent to provide data, what is the reason?</value>
+  </data>
+  <data name="GPSDetecting" xml:space="preserve">
+    <value>Detecting GPS Coordinates..</value>
+  </data>
+  <data name="Lefthand" xml:space="preserve">
+    <value>Left hand</value>
+  </data>
+  <data name="Righthand" xml:space="preserve">
+    <value>Right hand</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="InterviewConductedDoorStep" xml:space="preserve">
+    <value>(2.0) The interview is being conducted at the doorstep of house or inside the house?(The interview should not be taking place elsewhere)</value>
+  </data>
+  <data name="EnumeratorIntroduceHimself" xml:space="preserve">
+    <value>(3.0) Did enumerator introduce him/herself by name and identify themselves?</value>
+  </data>
+  <data name="EnumeratorExplainObjective" xml:space="preserve">
+    <value>(4.0) Did the enumerator adequately explain the objective of the visit?</value>
+  </data>
+  <data name="AllowedRepresentativetoAskQuestions" xml:space="preserve">
+    <value>(5.0) Did the enumerator allow the household representative and other household members to ask questions?</value>
+  </data>
+  <data name="EnumeratorAnsweredQuestionsWell" xml:space="preserve">
+    <value>(5.1) If the household representative or another household member asked questions,  did the enumerator answer any such questions well?</value>
+  </data>
+  <data name="AppliedCorrectDefinationofHousehold" xml:space="preserve">
+    <value>(6.0) Did enumerator apply the correct definition of household before starting the survey (i.e. people that cook and eat from the same pot and usually reside together)?</value>
+  </data>
+  <data name="AdultRespondent" xml:space="preserve">
+    <value>(7.0) Was the respondent an adult (i.e. aged 15 years or older)? The respondent must be an adult.</value>
+  </data>
+  <data name="RespondmemberHousehold" xml:space="preserve">
+    <value>(8.0) Is the respondent a member of the household? The respondent must be a member of the household (except for Child-headed Households)</value>
+  </data>
+  <data name="AskedRespondentIdentitificationDocument" xml:space="preserve">
+    <value>(9.0) Did the enumerator ask the household respondent and members to provide any available identification documents?</value>
+  </data>
+  <data name="RespondentProvidedIDs" xml:space="preserve">
+    <value>(10.0) If the respondent provided IDs for household members, did enumerator copy information directly from the ID documents? </value>
+  </data>
+  <data name="EnumeratorAskedAllQuestions" xml:space="preserve">
+    <value>(11.0) Did enumerator ask all the questions in the form?</value>
+  </data>
+  <data name="MakeMobileAppPhoneNumberEffort" xml:space="preserve">
+    <value>(12.0) Did enumerator make an effort to get mobile phone number of the household member(s)?</value>
+  </data>
+  <data name="EnuemratorAskedLeadingQuestions" xml:space="preserve">
+    <value>(13.0) Did enumerator ask leading questions?</value>
+  </data>
+  <data name="EnumeratorWasPermittedtoEnterDwelling" xml:space="preserve">
+    <value>(14.0) If the Enumerator was permitted to enter the household dwelling, did he/she verify household assets?</value>
+  </data>
+  <data name="EnumeratorRemainPleasant" xml:space="preserve">
+    <value>(15.0) Did enumerator remain pleasant and professional throughout the interview?</value>
+  </data>
+  <data name="RespondentAppearUnComfortable" xml:space="preserve">
+    <value>(16.0) Was there a time when respondent did not appear comfortable during the interview?</value>
+  </data>
+  <data name="ReasonsWhyUnconfortable" xml:space="preserve">
+    <value>(16.1) If yes, what do you think the reason was?</value>
+  </data>
+  <data name="ReadBiometricInformedConsentScript" xml:space="preserve">
+    <value>(17.0) Did the Enumerator read the biometrics informed consent script for every household member for which photos and fingerprints were collected?</value>
+  </data>
+  <data name="EnumeratorProvidedReceipt" xml:space="preserve">
+    <value>(18.0) Did enumerator provide a receipt to the respondent?</value>
+  </data>
+  <data name="SatisfiedWithdataCollection" xml:space="preserve">
+    <value>(19.0) Are you satisfied with the quality of data collection?</value>
+  </data>
+  <data name="TimeTakenForInterView" xml:space="preserve">
+    <value>(20.0) How much time was taken to conduct the interview (Minutes) ?</value>
+  </data>
+  <data name="ExplainedAnotherEnumeratorVisit" xml:space="preserve">
+    <value>(21.0) Did the Enumerator explain that the household might receive a visit from another Enumerator who will carry out the same process in order to ensure the quality of the data?</value>
+  </data>
+  <data name="EnumeratorAssessement" xml:space="preserve">
+    <value>(22.0) What was the assessment of enumerator for this interview?</value>
+  </data>
+  <data name="ShadowingSupervisorComments" xml:space="preserve">
+    <value>(23.0) Comments</value>
+  </data>
+  <data name="VeryPoor" xml:space="preserve">
+    <value>Very Poor</value>
+  </data>
+  <data name="Poor" xml:space="preserve">
+    <value>Poor</value>
+  </data>
+  <data name="Adequate" xml:space="preserve">
+    <value>Adequate</value>
+  </data>
+  <data name="Good" xml:space="preserve">
+    <value>Good</value>
+  </data>
+  <data name="Excellent" xml:space="preserve">
+    <value>Excellent</value>
+  </data>
+  <data name="DistrictNameHomepage" xml:space="preserve">
+    <value>(9.0) Household location – District</value>
+  </data>
+  <data name="SupDistrictNameHomepage" xml:space="preserve">
+    <value>(2.0) Household location – District</value>
+  </data>
+  <data name="ProfileSupervisorName" xml:space="preserve">
+    <value>Supervisor Name:</value>
+  </data>
+  <data name="SupervisorPhoneNumber" xml:space="preserve">
+    <value>Supervisor Phone No:</value>
+  </data>
+  <data name="EnumerationAreaName" xml:space="preserve">
+    <value>Enumeration Area Name:</value>
+  </data>
+  <data name="HouseholdsPendingreviews" xml:space="preserve">
+    <value>Households Pending Reviews:</value>
+  </data>
+  <data name="EnumeratorHouseholdsPendingReviews" xml:space="preserve">
+    <value>Enumerator Households Pending Reviews</value>
+  </data>
+  <data name="SynchronizeEnumerator" xml:space="preserve">
+    <value>Synchronize Data with Enumerator</value>
+  </data>
+  <data name="RegistrationSupervisorDevice" xml:space="preserve">
+    <value>This page allows you to share your registration data with a supervisor device. Please ensure that the supervisor device is paired with your device.</value>
+  </data>
+  <data name="DeclinedHouseholdRegistration" xml:space="preserve">
+    <value>Declined Household Registrations</value>
+  </data>
+  <data name="DeclinedHouseholdRegistrations" xml:space="preserve">
+    <value>NO DECLINED HOUSEHOLD REGISTRATIONS FOUND</value>
+  </data>
+  <data name="DeclinedFirstName" xml:space="preserve">
+    <value>(1.0) First Name</value>
+  </data>
+  <data name="DeclinedMiddleName" xml:space="preserve">
+    <value>(2.0) Middle Name</value>
+  </data>
+  <data name="DeclinedLastName" xml:space="preserve">
+    <value>(3.0) Last Name</value>
+  </data>
+  <data name="DeclinedFourthName" xml:space="preserve">
+    <value>(4.0) Fourth Name</value>
+  </data>
+  <data name="DeclinedAddress" xml:space="preserve">
+    <value>(5.0) Address</value>
+  </data>
+  <data name="DeclinedNumber" xml:space="preserve">
+    <value>(6.0) Phone Number</value>
+  </data>
+  <data name="GridNumberMembers" xml:space="preserve">
+    <value>(7.0) Number of Members</value>
+  </data>
+  <data name="DeclinedMembers" xml:space="preserve">
+    <value>(7.0) Number of Members</value>
+  </data>
+  <data name="DeclinedCommunityName" xml:space="preserve">
+    <value>(8.0) Community Name</value>
+  </data>
+  <data name="ApprovedDeclinedRegistrations" xml:space="preserve">
+    <value>Approved Declined Registrations</value>
+  </data>
+  <data name="CompleteHouseholdRegistration" xml:space="preserve">
+    <value>COMPLETE HOUSHEOLD REGISTRATIONS WAS NOT FOUND</value>
+  </data>
+  <data name="ConfirmConsentNote" xml:space="preserve">
+    <value>Confirm Consent Note</value>
+  </data>
+  <data name="ConsentNoteRegistration" xml:space="preserve">
+    <value>Household Registration Consent Note</value>
+  </data>
+  <data name="SavedDeclinedHousehold" xml:space="preserve">
+    <value>Save Declined Household</value>
+  </data>
+  <data name="DeleteDeclinedHousehold" xml:space="preserve">
+    <value>Delete Declined Household</value>
+  </data>
+  <data name="EnrollFingerPrints" xml:space="preserve">
+    <value>Enroll FingerPrints</value>
+  </data>
+  <data name="MC" xml:space="preserve">
+    <value>👦 MC</value>
+  </data>
+  <data name="MA" xml:space="preserve">
+    <value>👦 MA</value>
+  </data>
+  <data name="FA" xml:space="preserve">
+    <value>👩 FA</value>
+  </data>
+  <data name="FC" xml:space="preserve">
+    <value>👩 FC</value>
+  </data>
+  <data name="CaptureIdentityPhoto" xml:space="preserve">
+    <value>Take Identity Document Photo</value>
+  </data>
+  <data name="EnumerationClosureAreaName" xml:space="preserve">
+    <value>(1.0) Enumeration Area Name</value>
+  </data>
+  <data name="EstimatedPopulation" xml:space="preserve">
+    <value>(2.0) Estimated No. of Households </value>
+  </data>
+  <data name="EstimatedPopulationPercentage" xml:space="preserve">
+    <value>(3.0) Estimated Household Percentage  (%)</value>
+  </data>
+  <data name="SurveyedPopulation" xml:space="preserve">
+    <value>(4.0)Surveyed Household Population</value>
+  </data>
+  <data name="EAClosureSupervisorName" xml:space="preserve">
+    <value>(5.0) Supervisor Name</value>
+  </data>
+  <data name="VillageHeadFirstName" xml:space="preserve">
+    <value>(6.0) First Name Village Committee Head or Senior Member</value>
+  </data>
+  <data name="VillageHeadSecondName" xml:space="preserve">
+    <value>(7.0) Second Name Village Commitee Head Or Senior Member</value>
+  </data>
+  <data name="VillageHeadThirdName" xml:space="preserve">
+    <value>(8.0) Third Name Committee head or Senior Member</value>
+  </data>
+  <data name="VillageHeadFourthName" xml:space="preserve">
+    <value>(9.0) Fourth Name Village Committee Head or Senior Member</value>
+  </data>
+  <data name="VillageHeadNationalIdNumber" xml:space="preserve">
+    <value>(10.0) National ID Number</value>
+  </data>
+  <data name="VillageHeadPhoneNumber" xml:space="preserve">
+    <value>(11.0) Phone Number</value>
+  </data>
+  <data name="HouseholdRespondentAgeValidation" xml:space="preserve">
+    <value>Household Respondent cannot be less than 15 Years of Age. Ensure that the Household Respondent is Above 14 Years of Age</value>
+  </data>
+  <data name="HouseholdFamilyTreeTitle" xml:space="preserve">
+    <value>Household Family Tree</value>
+  </data>
+  <data name="EnumeratorDataSyncInstructions" xml:space="preserve">
+    <value>📋 Enumerator – How to Sync Data with Supervisor (Hotspot):
+✓ Ensure the Supervisor Hotspot has been turned on.
+✓ Connect your device to the Supervisor’s Hotspot Wi-Fi network.
+✓ Open the app and go to Data Sync.
+✓ Tap 'Sync Data via Wifi-Hotspot button below' to exchange Data with Supervisor'.
+✓ Wait until the sync finishes.
+✓ Your Completed and Declined records will be sent to the Supervisor
+✓ Any Rejected records from the Supervisor will be pulled into your device.</value>
+  </data>
+  <data name="EnterNumberofYearsTip" xml:space="preserve">
+    <value>Enter number of years</value>
+  </data>
+  <data name="Pitlatrinewithslab" xml:space="preserve">
+    <value>Pit latrine with slab</value>
+  </data>
+  <data name="Guardian" xml:space="preserve">
+    <value>Guardian</value>
+  </data>
+  <data name="SupervisorHumaniterianAidPhoneNumber" xml:space="preserve">
+    <value>(30.2.1) What phone number was used to receive digital payments?</value>
+  </data>
+</root>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Required Meta Tags -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Title -->
+    <title>USR - MOLSA </title>
+
+    <!-- Font Stylesheet Links Start  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+    <!-- Font Stylesheet Links End  -->
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href=./assets/css/core-styles.css>
+</head>
+
+<body>
+
+    <main class="page-wrap">
+        <header class="header-cta">
+            <a href="#" class="header-cta-back">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M9.60935 13.724L5.21869 9.33329H16V6.66662H5.21869L9.60935 2.27596L7.72402 0.390625L0.114685 7.99996L7.72402 15.6093L9.60935 13.724Z" fill="currentColor" />
+                </svg>
+            </a>
+
+            <a href="#" class="header-cta-close">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M1.6866 16L8 9.6866L14.3134 16L16 14.3134L9.6866 8L16 1.6866L14.3134 0L8 6.3134L1.6866 0L0 1.6866L6.3134 8L0 14.3134L1.6866 16Z" fill="currentColor" />
+                </svg>
+            </a>
+        </header>
+
+        <section class="page-content">
+            <header class="page-content-header">
+                <h1 class="page-content-header-title">Scan Pre-Checks</h1>
+            </header>
+
+            <div class="page-content-body">
+                <div class="form-elements">
+                    <div class="form-select">
+                        <label for="hands-check">Do you have both hands</label>
+                        <div class="custom-select">
+                            <select name="hands-check" id="hands-check">
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                            </select>
+                        </div>
+                        <span class="helper-text">
+                            <span class="helper-text-icon">
+                                <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="7" cy="7" r="6" fill="#3640F5" />
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M7.0415 8.07045C8.30145 7.81135 9.20629 6.70314 9.20817 5.41683C9.20817 3.92345 7.99321 2.7085 6.49984 2.7085C5.00646 2.7085 3.7915 3.92345 3.7915 5.41683H4.87484C4.87484 4.52091 5.60392 3.79183 6.49984 3.79183C7.39575 3.79183 8.12484 4.52091 8.12484 5.41683C8.12484 6.31275 7.39575 7.04183 6.49984 7.04183H5.95817V8.66683H7.0415V8.07045ZM5.95817 9.75016H7.04151V10.8335H5.95817V9.75016Z" fill="#F7F9FA" />
+                                </svg>
+                            </span>
+                            Indicate if you are missing and arm
+                        </span>
+                    </div>
+
+                    <div class="form-select">
+                        <label for="fingers-check">Do you have any missing fingers?</label>
+                        <div class="custom-select">
+                            <select name="fingers-check" id="fingers-check">
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-radio-collection">
+
+                        <span class="form-radio-collection-title">Select which fingers are missing</span>
+
+                        <div class="form-radio-collection-list">
+                            <div class="form-radio">
+                                <label for="thumb-finger" class="form-radio-label">
+                                    <input type="radio" id="thumb-finger" name="missing-fingers" checked="checked" class="form-radio-input">
+                                    <span class="form-radio-label-text">Thumb finger</span>
+                                </label>
+                            </div>
+
+                            <div class="form-radio">
+                                <label for="index-finger" class="form-radio-label">
+                                    <input type="radio" id="index-finger" name="missing-fingers" class="form-radio-input">
+                                    <span class="form-radio-label-text">Index finger</span>
+                                </label>
+                            </div>
+
+                            <div class="form-radio">
+                                <label for="middle-finger" class="form-radio-label">
+                                    <input type="radio" id="middle-finger" name="missing-fingers" class="form-radio-input">
+                                    <span class="form-radio-label-text">Middle finger</span>
+                                </label>
+                            </div>
+
+                            <div class="form-radio">
+                                <label for="ring-finger" class="form-radio-label">
+                                    <input type="radio" id="ring-finger" name="missing-fingers" class="form-radio-input">
+                                    <span class="form-radio-label-text">Ring finger</span>
+                                </label>
+                            </div>
+
+                            <div class="form-radio">
+                                <label for="pinky-finger" class="form-radio-label">
+                                    <input type="radio" id="pinky-finger" name="missing-fingers" class="form-radio-input">
+                                    <span class="form-radio-label-text">Pinky finger</span>
+                                </label>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <div class="page-footer">
+            <a href="#" class="btn-cta">Start Scanning</a>
+            <div class="divider-list">
+                <span class="divider-list-item">Somali Govt</span>
+                <span class="divider-list-item">USR MIS</span>
+            </div>
+        </div>
+    </main>
+
+</body>
+
+</html>

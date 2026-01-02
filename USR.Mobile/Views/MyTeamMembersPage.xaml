@@ -1,0 +1,180 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage Padding="10"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="USR.Mobile.Views.MyTeamMembersPage"
+             xmlns:resource="clr-namespace:USR.Mobile.Translations"
+             Title="{x:Static resource:AppResources.MyTeamMembers}">
+    <ContentPage.Content>
+        <ScrollView >
+            <VerticalStackLayout Spacing="5">
+                <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" 
+                 VerticalOptions="Center"
+                 HorizontalOptions="Center"
+                 HeightRequest="30"  
+                 Scale="2.0" />
+                <CollectionView 
+                ItemsSource="{Binding AllEnumerators,Mode=TwoWay}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <ScrollView >
+                                <VerticalStackLayout Spacing="10" Margin="5,5,5,5">
+                                    <Frame Padding="3" Margin="4"  BackgroundColor="#EEEEEE" HasShadow="True">
+                                        <StackLayout >
+                                            <VerticalStackLayout Margin="5,2,2,2">
+                                                <Label 
+                                                Text="{Binding FullName}"
+                                                FontSize="Medium"
+                                                Margin="4"
+                                                Padding="3"
+                                                FontAttributes="Bold"
+                                                TextColor="Black"/>
+                                                <StackLayout  Margin="0,2,2,2" Orientation="Horizontal">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="*" />
+                                                        </Grid.ColumnDefinitions>
+                                                    </Grid>
+                                                    <StackLayout Grid.Column="0"   VerticalOptions="Start" HeightRequest="30">
+                                                        <Label 
+                                                                Text="{x:Static resource:AppResources.UserName}"
+                                                                 FontAttributes="Bold"
+                                                                  FontSize="12"
+                                                                 TextColor="Black"
+                                                                 HorizontalOptions="StartAndExpand"
+                                                                 Margin="5,0,0,5"/>
+                                                    </StackLayout>
+                                                    <StackLayout Grid.Column="1"  Orientation="Horizontal"  HorizontalOptions="FillAndExpand" VerticalOptions="Start"  HeightRequest="30" >
+                                                        <Label  
+                                                                 FlexLayout.AlignSelf="Stretch"  
+                                                                 Margin="1, 0, 0, 1"
+                                                                FontSize="12"
+                                                                FontAttributes="Bold"
+                                                                HorizontalOptions="StartAndExpand"
+                                                                 Text="{Binding UserName}"
+                                                                 TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}"/>
+                                                    </StackLayout>
+                                                </StackLayout>
+                                                <StackLayout  Margin="0,2,2,2" Orientation="Horizontal">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="*" />
+                                                        </Grid.ColumnDefinitions>
+
+                                                    </Grid>
+                                                    <StackLayout Grid.Column="0"   VerticalOptions="Start" HeightRequest="30">
+                                                        <Label 
+                                                                           Text="{x:Static resource:AppResources.EmailAddress}"
+                                                                             FontAttributes="Bold"
+                                                                             TextColor="Black"
+                                                                              FontSize="12"
+                                                                             HorizontalOptions="StartAndExpand"
+                                                                             Margin="1,0,0,1"/>
+                                                    </StackLayout>
+                                                    <StackLayout Grid.Column="1"  Orientation="Horizontal"  HorizontalOptions="FillAndExpand" VerticalOptions="Start"  HeightRequest="30" >
+                                                        <Label  
+                                                                             FlexLayout.AlignSelf="Stretch"  
+                                                                             Margin="5, 0, 0, 5"
+                                                                             FontSize="12"
+                                                                             FontAttributes="Bold"
+                                                                             HorizontalOptions="StartAndExpand"
+                                                                             Text="{Binding Email}"
+                                                                             TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}"/>
+                                                    </StackLayout>
+                                                </StackLayout>
+                                                <StackLayout Margin="0,2,2,2" Orientation="Horizontal">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="*" />
+                                                        </Grid.ColumnDefinitions>
+
+                                                    </Grid>
+                                                    <StackLayout Grid.Column="0"   VerticalOptions="Start" HeightRequest="30">
+                                                        <Label 
+                                                               Text="{x:Static resource:AppResources.MobilePhoneNo}"
+                                                                 FontAttributes="Bold"
+                                                                 TextColor="Black"
+                                                                  FontSize="12"
+                                                                 HorizontalOptions="StartAndExpand"
+                                                                 Margin="1,0,0,1"/>
+                                                    </StackLayout>
+                                                    <StackLayout Grid.Column="1"  Orientation="Horizontal"  HorizontalOptions="FillAndExpand" VerticalOptions="Start"  HeightRequest="20" >
+                                                        <Label  
+                                                                     FlexLayout.AlignSelf="Stretch"  
+                                                                     Margin="5, 0, 0, 5"
+                                                                    FontSize="12"
+                                                                   FontAttributes="Bold"
+                                                                 HorizontalOptions="StartAndExpand"
+                                                                 Text="{Binding PhoneNumber}"
+                                                                 TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}"/>
+                                                    </StackLayout>
+                                                </StackLayout>
+                                                <StackLayout Margin="0,2,2,2" Orientation="Horizontal">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="*" />
+                                                        </Grid.ColumnDefinitions>
+                                                    </Grid>
+                                                    <StackLayout Grid.Column="0"   VerticalOptions="Start" HeightRequest="30">
+                                                        <Label 
+                                                                 Text="{x:Static resource:AppResources.HouseholdsPendingreviews}"
+                                                                 FontAttributes="Bold"
+                                                                 TextColor="Black"
+                                                                  FontSize="12"
+                                                                 HorizontalOptions="StartAndExpand"
+                                                                 Margin="1,0,0,1"/>
+                                                    </StackLayout>
+                                                    <StackLayout Grid.Column="1"  Orientation="Horizontal"  HorizontalOptions="FillAndExpand" VerticalOptions="Start"  HeightRequest="20" >
+                                                        <Label  
+                                                                     FlexLayout.AlignSelf="Stretch"  
+                                                                     Margin="5, 0, 0, 5"
+                                                                    FontSize="12"
+                                                                   FontAttributes="Bold"
+                                                                 HorizontalOptions="StartAndExpand"
+                                                                 Text="{Binding TotalHouseholds}"
+                                                                 TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}"/>
+                                                    </StackLayout>
+                                                    </StackLayout>
+                                                <StackLayout Margin="0,2,2,2" Orientation="Horizontal">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="*" />
+                                                        </Grid.ColumnDefinitions>
+                                                    </Grid>
+                                                    <StackLayout Grid.Column="0"   VerticalOptions="Start" HeightRequest="30">
+                                                        <Label 
+                                                      Text="Last Synced Date:"
+                                                      FontAttributes="Bold"
+                                                      TextColor="Black"
+                                                      FontSize="12"
+                                                      HorizontalOptions="StartAndExpand"
+                                                      Margin="1,0,0,1"/>        
+                                                    </StackLayout>
+                                                    <StackLayout Grid.Column="1"  Orientation="Horizontal"  HorizontalOptions="FillAndExpand" VerticalOptions="Start"  HeightRequest="20" >
+                                                      <Label  
+                                                      FlexLayout.AlignSelf="Stretch"  
+                                                      Margin="5, 0, 0, 5"
+                                                      FontSize="12"
+                                                      FontAttributes="Bold"
+                                                      HorizontalOptions="StartAndExpand"
+                                                      Text="{Binding LastDataSyncDate}"
+                                                      TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}"/>         
+                                                    </StackLayout>
+                                                </StackLayout>
+                                            </VerticalStackLayout>
+                                        </StackLayout>
+                                    </Frame>
+                                </VerticalStackLayout>
+                            </ScrollView>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

@@ -1,0 +1,39 @@
+﻿@model USR.Business.Models.SystemCodeDetail
+
+@{
+    ViewData["Title"] = "Edit";
+}
+<div class="card">
+    <div class="card-body">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="row row-cols-1 row-cols-md-3">
+                <div class="form-group col">
+                    <label asp-for="SystemCodeId" class="control-label"></label>
+                    <select asp-for="SystemCodeId" class="form-control filter-list form-select" asp-items="ViewBag.SystemCodeId"></select>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="Code" class="control-label"></label>
+                    <input asp-for="Code" class="form-control" />
+                    <span asp-validation-for="Code" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="Description" class="control-label"></label>
+                    <input asp-for="Description" class="form-control" />
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="OrderNo" class="control-label"></label>
+                    <input asp-for="OrderNo" class="form-control" autocomplete="off" />
+                    <span asp-validation-for="OrderNo" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group col">
+                <a asp-action="Index" class="btn btn-white pull-left fs-7 lh-20 me-3"><i class="fa fa-chevron-circle-left"></i> @Localizer["Back"]</a>
+               <button type="submit" class="btn btn-primary pull-right fs-7 lh-20"> Save</button>
+            </div>
+        </form>
+    </div>
+</div>

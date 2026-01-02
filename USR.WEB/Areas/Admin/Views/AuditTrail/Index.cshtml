@@ -1,0 +1,123 @@
+﻿@model USR.ViewModels.AuditTrailListViewModel
+@inject IViewLocalizer Localizer
+@{
+    ViewData["Title"] = "Audit Trail";
+}
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form asp-action="Index" class="form-paginated">
+            <div class="row row-cols-1 row-cols-md-4">
+                <div class="form-group col">
+                    <label asp-for="UserId" class="control-label">@Localizer["User"]</label>
+                    <select asp-for="UserId" class="form-control form-select filter-list" asp-items="ViewBag.UserId">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="ChangeType" class="control-label"></label>
+                    <select asp-for="ChangeType" class="form-control form-select" asp-items="ViewBag.ChangeType">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="PageSize" class="form-label text-gray-800 fs-7 fw-medium lh-20 mb-2"></label>
+                    <select class="form-select form-control" asp-items="@ViewBag.PageSize" asp-for="PageSize">
+                    </select>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="TableName" class="control-label"></label>
+                    <select asp-for="TableName" class="form-control form-select filter-list" asp-items="ViewBag.TableName">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="StartDate" class="control-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-regular fa-calendar"></i>
+                        </span>
+                        <input class="form-control date-picker" asp-for="StartDate" />
+                    </div>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="EndDate" class="control-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-regular fa-calendar"></i>
+                        </span>
+                        <input class="form-control date-picker" asp-for="EndDate" />
+                    </div>
+                </div>
+                <partial name="Common/_FilterButtons" />
+            </div>
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.AuditTrail.User.UserName)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            Name
+                        </th>
+
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.AuditTrail.ChangeType)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.AuditTrail.TableName)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.AuditTrail.Date)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col"></th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.AuditTrails)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.User.UserName)
+                            </td>
+                            <td class="fit">
+                                @Html.DisplayFor(modelItem => item.User.DisplayName)
+                            </td>
+
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ChangeType)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.TableName)
+                            </td>
+
+                            <td>
+                                @Html.DisplayFor(modelItem => item.DateNow.ToString("dd/MM/yyyy"))
+                            </td>
+                            <td>
+                                <a asp-action="Details" class="fa fa-eye" asp-route-id="@item.Id"></a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12">
+                    Page @(Model.AuditTrails.PageCount < Model.AuditTrails.PageNumber ? 0 : Model.AuditTrails.PageNumber) of @Model.AuditTrails.PageCount, Showing @(((Model.AuditTrails.PageNumber - 1) * Model.AuditTrails.PageSize) + @Model.AuditTrails.Count) of @Model.AuditTrails.TotalItemCount
+
+                    <div class="pull-right">
+                        @Html.PagedListPager(Model.AuditTrails, page => Url.Action("Index", new { page = page }))
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report ScriptLanguage="CSharp" ReportInfo.Created="07/30/2021 07:45:01" ReportInfo.Modified="07/30/2021 07:45:37" ReportInfo.CreatorVersion="2021.3.0.0">
+  <Styles Name="Gray">
+    <Style Name="Title" Font="Arial, 12pt, style=Bold"/>
+    <Style Name="Header" Fill.Color="Gainsboro" Font="Arial, 10pt, style=Bold"/>
+    <Style Name="Group" Font="Arial, 10pt, style=Bold"/>
+    <Style Name="Data" Font="Arial, 10pt"/>
+    <Style Name="Footer" Fill.Color="Gainsboro" Font="Arial, 10pt"/>
+    <Style Name="EvenRows" Fill.Color="WhiteSmoke" Font="Arial, 10pt"/>
+  </Styles>
+  <Dictionary>
+    <PostgresDataConnection Name="Connection" ConnectionString="rijcmlqTL7WjK+rZi8N9Ib7LbkXFcn4MHPWpefGtiyniG6sKAf7KsOroWoAp/LLgsN6OeBPsZrxSuDPt1Qwr3ih3tz365USFrGrMukMJQhwHvv0oVVxirFjVOUv7p6mwRqAKu73">
+      <TableDataSource Name="public_system_code_details" DataType="System.Int32" Enabled="true" TableName="public.&quot;system_code_details&quot;">
+        <Column Name="id" DataType="System.Int32"/>
+        <Column Name="system_code_id" DataType="System.Int32"/>
+        <Column Name="code" DataType="System.String"/>
+        <Column Name="description" DataType="System.String"/>
+        <Column Name="order_no" DataType="System.Int32"/>
+      </TableDataSource>
+    </PostgresDataConnection>
+  </Dictionary>
+  <ReportPage Name="Page1" Watermark.Font="Arial, 60pt">
+    <ReportTitleBand Name="ReportTitle1" Width="718.2" Height="37.8">
+      <TextObject Name="Text1" Width="718.2" Height="37.8" Dock="Fill" Text="public_system_code_details" HorzAlign="Center" VertAlign="Center" Font="Arial, 12pt, style=Bold" Style="Title"/>
+    </ReportTitleBand>
+    <PageHeaderBand Name="PageHeader1" Top="41.8" Width="718.2" Height="28.35">
+      <TextObject Name="Text3" Width="151.2" Height="18.9" Fill.Color="Gainsboro" Text="id" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text5" Left="151.2" Width="141.75" Height="18.9" Fill.Color="Gainsboro" Text="system_code_id" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text7" Left="292.95" Width="141.75" Height="18.9" Fill.Color="Gainsboro" Text="code" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text9" Left="434.7" Width="141.75" Height="18.9" Fill.Color="Gainsboro" Text="description" Font="Arial, 10pt, style=Bold" Style="Header"/>
+      <TextObject Name="Text11" Left="576.45" Width="141.75" Height="18.9" Fill.Color="Gainsboro" Text="order_no" Font="Arial, 10pt, style=Bold" Style="Header"/>
+    </PageHeaderBand>
+    <DataBand Name="Data1" Top="74.15" Width="718.2" Height="18.9" EvenStyle="EvenRows" DataSource="public_system_code_details">
+      <TextObject Name="Text2" Width="151.2" Height="18.9" Text="[public_system_code_details.id]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text4" Left="151.2" Width="141.75" Height="18.9" Text="[public_system_code_details.system_code_id]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text6" Left="292.95" Width="141.75" Height="18.9" Text="[public_system_code_details.code]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text8" Left="434.7" Width="141.75" Height="18.9" Text="[public_system_code_details.description]" Font="Arial, 10pt" Style="Data"/>
+      <TextObject Name="Text10" Left="576.45" Width="141.75" Height="18.9" Text="[public_system_code_details.order_no]" Font="Arial, 10pt" Style="Data"/>
+    </DataBand>
+    <PageFooterBand Name="PageFooter1" Top="97.05" Width="718.2" Height="18.9">
+      <TextObject Name="Text12" Width="718.2" Height="18.9" Dock="Fill" Fill.Color="Gainsboro" Text="[PageN]" HorzAlign="Right" Font="Arial, 10pt" Style="Footer"/>
+    </PageFooterBand>
+  </ReportPage>
+</Report>

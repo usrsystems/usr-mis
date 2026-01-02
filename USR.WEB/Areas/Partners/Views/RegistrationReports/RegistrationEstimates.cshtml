@@ -1,0 +1,164 @@
+﻿@model USR.ViewModels.Reports.RegistrationEstimatesViewModel
+@{
+    ViewData["Title"] = "Registration Estimates";
+}
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form asp-action="RegistrationEstimates" class="form-paginated">
+            <partial name="Common/_ExportButtons"></partial>
+            <input type="hidden" id="option" asp-for="ExportOption" value="List">
+            <div class="row row-cols-1 row-cols-md-4">
+                <div class="col form-group">
+                    <label asp-for="RegistrationPlanId" class="control-label"></label>
+                    <select asp-for="RegistrationPlanId" class="form-control  filter-list  form-select get-centres" asp-items="ViewBag.RegistrationPlanId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="RegistrationPlanId" class="text-danger"></span>
+                </div>
+
+                <div class="col form-group">
+                    <label asp-for="RegistrationCentreId" class="control-label"></label>
+                    <select asp-for="RegistrationCentreId" class="form-control form-select filter-list" asp-items="ViewBag.RegistrationCentreId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="RegistrationCentreId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="StateId" class="control-label"></label>
+                    <select asp-for="StateId" class="form-control form-select get-regions filter-list" asp-items="ViewBag.StateId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="StateId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="RegionId" class="control-label"></label>
+                    <select asp-for="RegionId" class="form-control form-select get-districts filter-list" asp-items="ViewBag.RegionId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="RegionId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="DistrictId" class="control-label"></label>
+                    <select asp-for="DistrictId" class="form-control form-select get-centres filter-list" asp-items="ViewBag.DistrictId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="DistrictId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="PageSize" class="control-label"></label>
+                    <select asp-for="PageSize" class="form-control form-select" asp-items="ViewBag.PageSize">
+                    </select>
+                </div>
+                <partial name="Common/_FilterButtons" />
+            </div>
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.RegistrationCentreId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.RegistrationPlanId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.StateId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.DistrictId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.CommunityId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.EstimatedHouseholds)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.RegisteredHouseholds)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.ThirdPartyVerified)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.RegistrationPercentage)
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.RegistrationEstimates)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(model => item.EnumerationArea)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.RegistrationPlan)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.State)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.District)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.Community)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.EstimatedHouseholds)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.RegisteredHouseholds)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.ThirdPartyVerified)
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <span class="me-2">@item.RegistrationPercentage%</span>
+                                    <div class="progress" style="width: 100%; height: 20px;">
+                                        @if (item.RegistrationPercentage >= 80)
+                                        {
+                                            <div class="progress-bar bg-success" role="progressbar" style="width: @item.RegistrationPercentage%" aria-valuenow="@item.RegistrationPercentage" aria-valuemin="0" aria-valuemax="100"></div>
+                                        }
+                                        else if (item.RegistrationPercentage >= 50)
+                                        {
+                                            <div class="progress-bar bg-warning" role="progressbar" style="width: @item.RegistrationPercentage%" aria-valuenow="@item.RegistrationPercentage" aria-valuemin="0" aria-valuemax="100"></div>
+                                        }
+                                        else
+                                        {
+                                            <div class="progress-bar bg-danger" role="progressbar" style="width: @item.RegistrationPercentage%" aria-valuenow="@item.RegistrationPercentage" aria-valuemin="0" aria-valuemax="100"></div>
+                                        }
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    @if (!Model.RegistrationEstimates.Any())
+                    {
+                        <tr>
+                            <td class="dataTables_empty" colspan="15">No data found.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer px-6 py-3 bg-white">
+            <div class="data-table-card-table-pagination">
+                <div class="row">
+                    <div class="col-md-12">
+                        Page @(Model.RegistrationEstimates.PageCount < Model.RegistrationEstimates.PageNumber ? 0 : Model.RegistrationEstimates.PageNumber) of @Model.RegistrationEstimates.PageCount, Showing @(((Model.RegistrationEstimates.PageNumber - 1) * Model.RegistrationEstimates.PageSize) + @Model.RegistrationEstimates.Count) of @Model.RegistrationEstimates.TotalItemCount
+                        @Html.PagedListPager(Model.RegistrationEstimates, page => Url.Action("RegistrationEstimates", new { page = page }))
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="d-flex flex-row justify-content-between align-items-center">
+    <partial name="Common/_BackToList"></partial>
+</div>

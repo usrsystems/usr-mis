@@ -1,0 +1,46 @@
+@model ReportGenerateViewModel<USR.ViewModels.Reports.DeviceListViewModel>
+
+@{
+    Layout = "_LayoutExport";
+}
+<table class="table table-striped table-bordered table-responsive">
+    <thead class="table-light fs-7 lh-18 border-gray-300">
+        <tr>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">Serial Number</th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">Device Name</th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">Is Device Active </th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">First Name</th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">Last Name</th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">ID Number</th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">Phone Number</th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">Longitude</th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">Latitude</th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">Altitude</th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">Accuracy</th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">Is Online</th>
+            <th class="text-dark fw-medium bg-gray-300" scope="col">Time</th>
+        </tr>
+    </thead>
+    <tbody class="fs-7 lh-20">
+        @foreach (var item in Model.Model.LatestDevicePositionsList)
+        {
+            <tr>
+                @*  <td>@item.Id</td> *@
+                <td class="text-break">@item.SerialNumber</td>
+                <td class="text-break">@item.DeviceName</td>
+                <td class="text-break">@(item.IsActiveDevice ? "Yes" : "No")</td>
+                <td class="text-break">@item.FirstName</td>
+                <td class="text-break">@item.LastName</td>
+                <td class="text-break">@item.IdNumber</td>
+                <td class="text-break">@item.PhoneNumber</td>
+                <td class="text-break">@item.Longitude</td>
+                <td class="text-break">@item.Latitude</td>
+                <td class="text-break">@item.Altitude</td>
+                <td class="text-break">@item.Accuracy</td>
+                <td class="text-break">@(item.IsOnline ? "Yes" : "No")</td>
+                <td class="text-break">@item.DeviceTime.ToString("yyyy-MM-dd HH:mm:ss")</td>
+
+            </tr>
+        }
+    </tbody>
+</table>

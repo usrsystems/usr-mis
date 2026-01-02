@@ -1,0 +1,236 @@
+﻿@model USR.Business.Models.EnumerationAreasView
+
+@{
+    ViewData["Title"] = $"Enumeration Area Details";
+    ViewData["Subtitle"] = $"Registration Plan: {ViewBag.RegistrationPlanName}";
+    Layout = "_Layout";
+    var partnerType = User.GetPartnerType();
+    string SecurityStatusColorCode(string description)
+    {
+        if (description == "Cleared") return "text-bg-success";
+        else if (description == "Check Before Visiting") return "text-bg-warning";
+        else return "text-bg-danger";
+    }
+    string StatusColorCode (string status)
+    {
+        if (status == "Open") return "text-bg-success";
+        else if (status == "Closed") return "text-bg-danger";
+        else return "text-bg-warning";
+    }
+    string CommunityStatusColorCode(string status)
+    {
+        if (status == "Active") return "text-bg-success";
+        else return "text-bg-danger";
+    }
+    var userProfile = User.FindFirst("UserProfile").Value;
+}
+
+<table class="table table-bordered table-striped">
+    <tbody>
+        <tr>
+            <th>
+                State
+            </th>
+            <td>
+                @Model.State
+            </td>
+            <th>
+                Region
+            </th>
+            <td>
+                @Model.Region
+            </td>
+        </tr>
+        <tr>
+            <th>
+                District
+            </th>
+            <td>
+                @Model.District
+            </td>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <td>
+                @Html.DisplayFor(model => model.Name)
+            </td>
+        </tr>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <td>
+                <span class="badge rounded-pill @StatusColorCode(Model.Status)">
+                    @Model.Status
+                </span>
+            </td>
+            <th>
+                @Html.DisplayNameFor(model => model.EstimatedPopulation)
+            </th>
+            <td>
+                @Html.DisplayFor(model => model.EstimatedPopulation)
+            </td>
+        </tr>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.ProposedNoOfDataCollectionTeams)
+            </th>
+            <td>
+                @Html.DisplayFor(model => model.ProposedNoOfDataCollectionTeams)
+            </td>
+            <th>
+                @Html.DisplayNameFor(model => model.NoOfCommunities)
+            </th>
+            <td>
+                @Html.DisplayFor(model => model.NoOfCommunities)
+            </td>
+        </tr>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.NoOfDataCollectionTeams)
+            </th>
+            <td>
+                @Html.DisplayFor(model => model.NoOfDataCollectionTeams)
+            </td>
+            <th>
+                @Html.DisplayNameFor(model => model.NoOfQualityAssuranceTeams)
+            </th>
+            <td>
+                @Html.DisplayFor(model => model.NoOfQualityAssuranceTeams)
+            </td>
+        </tr>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.StartDate)
+            </th>
+            <td>
+                @Model.StartDate?.ToString("dd/MM/yyyy")
+            </td>
+            <th>
+                @Html.DisplayNameFor(model => model.EndDate)
+            </th>
+            <td>
+                @Model.EndDate?.ToString("dd/MM/yyyy")
+            </td>
+        </tr>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Partner)
+            </th>
+            <td>
+                @Html.DisplayFor(model => model.Partner)
+            </td>
+            <th>
+                @Html.DisplayNameFor(model => model.QAPartner)
+            </th>
+            <td>
+                @Html.DisplayFor(model => model.QAPartner)
+            </td>
+        </tr>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.OutreachStartDate)
+            </th>
+            <td>
+                @Model.OutreachStartDate?.ToString("dd/MM/yyyy")
+            </td>
+            <th>
+                @Html.DisplayNameFor(model => model.OutreachEndDate)
+            </th>
+            <td>
+                @Model.OutreachEndDate?.ToString("dd/MM/yyyy")
+            </td>
+        </tr>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.QAStartDate)
+            </th>
+            <td>
+                @Model.QAStartDate?.ToString("dd/MM/yyyy")
+            </td>
+            <th>
+                @Html.DisplayNameFor(model => model.QAEndDate)
+            </th>
+            <td>
+                @Model.QAEndDate?.ToString("dd/MM/yyyy")
+            </td>
+        </tr>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.SecurityStatus)
+            </th>
+            <td>
+                <span class="badge rounded-pill @SecurityStatusColorCode(Model.SecurityStatus)">
+                    @Model.SecurityStatus
+                </span>
+            </td>
+        </tr>
+    </tbody>
+</table>
+<div class="d-flex flex-row justify-content-between align-items-center">
+    <h5 class="mt-2 mb-2">Enumeration Area Communities</h5>
+    @if (userProfile.Contains("ENUMERATION AREAS:MODIFIER"))
+    {
+        <a asp-action="AddEnumerationAreaCommunities" asp-route-id="@Model.EnumerationAreaId" class="btn btn-primary modal-link"><i class="fa fa-plus"></i> Add Communities</a>
+    } 
+</div>
+<div class="data-table-card card overflow-hidden mt-4">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table id="table-filter" class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Communities.FirstOrDefault().ClusterCommunity.Community.Name)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Communities.FirstOrDefault().Status)
+                        </th>
+                        @* <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            Actions
+                        </th> *@
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @if (Model.Communities != null && Model.Communities.Any())
+                    {
+                        @foreach (var item in Model.Communities)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.ClusterCommunity.Community.Name)
+                                </td>
+                                <td>
+                                    <span class="badge rounded-pill @CommunityStatusColorCode(item.Status.Description)">
+                                        @Html.DisplayFor(modelItem => item.Status.Description)
+                                    </span>
+                                </td>
+                                @* <td class="text-center">
+                                    <div class="dropdown min-h-0">
+                                        <button class="btn btn-text btn-text-warning fs-5" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-arrow-down-square"></i></button>
+                                        <div class="dropdown-menu shadow-sm border-gray-300 py-0 mt-2">
+                                            <ul class="list-group list-group-flush">
+                                                <li>
+                                                    <a asp-action="EditEnumerationAreaCommunity" class="dropdown-item modal-link" asp-route-id="@item.Id">
+                                                        <i class="fa fa-edit"></i> Edit
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </td> *@
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="3" class="text-center">No communities found for this enumeration area.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<a asp-action="Index" asp-route-id="@Model.RegistrationPlanDistrictId" class="btn btn-default"><i class="fa fa-arrow-circle-left"></i> Back to Enumeration Areas</a>

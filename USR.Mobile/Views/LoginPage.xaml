@@ -1,0 +1,139 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage Padding="10"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="USR.Mobile.Views.LoginPage"
+             xmlns:resource="clr-namespace:USR.Mobile.Translations" 
+            Title="{x:Static resource:AppResources.ApplicationTitle}" 
+            Shell.NavBarIsVisible="False"
+            BackgroundColor="{AppThemeBinding Dark=White,Light={StaticResource White}}"
+            xmlns:helpers="clr-namespace:USR.Mobile.Helpers"
+            xmlns:sf="http://schemas.syncfusion.com/maui/toolkit">
+    <ContentPage.Resources />
+    <ContentPage.Content >
+        <ScrollView>
+            <Grid HorizontalOptions="Fill" VerticalOptions="Fill">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Image Grid.Row="0" 
+                   Margin="0,20,0,10"  
+                   Source="logo.png" 
+                   Aspect="AspectFit"  
+                   HeightRequest="130" 
+                   WidthRequest="150"/>
+                <Border Grid.Row="1" Margin="5">
+                    <Border.Stroke>
+                        <LinearGradientBrush EndPoint="0,1">
+                            <GradientStop Color="Orange" Offset="0.2"/>
+                            <GradientStop Color="Brown" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </Border.Stroke>
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="30"/>
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Padding="20" Spacing="15">
+                        <Label 
+                        Text="{Binding [ApplicationTitle], Source={x:Static helpers:LocalizationResourceManager.Instance}}"
+                        FontSize="24" 
+                        FontAttributes="Bold" 
+                        TextColor="#1C375C" 
+                        HorizontalOptions="Center"/>
+                        <Border Stroke="DarkGray" StrokeThickness="1" BackgroundColor="Green" Padding="5" Margin="5" StrokeShape="RoundRectangle 5">
+                            <Label 
+                        FontAttributes="Bold"
+                        TextColor="{AppThemeBinding Dark=Black, Light={StaticResource Gray}}"
+                        FontSize="18"
+                        HorizontalTextAlignment="Center"
+                        Text="PRODUCTION REGISTRATION APP" />
+                        </Border>
+                        <Label
+                          Text="{Binding [AssignDevices], Source={x:Static helpers:LocalizationResourceManager.Instance}}"
+                          Style="{x:StaticResource BolHalfMediumStyle}"
+                          HorizontalOptions="Center"
+                          TextColor="#007AFF"
+                          FontSize="16"
+                          Padding="10"
+                          FontAttributes="Bold">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnAssignLabelTapped" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <VerticalStackLayout Padding="0" Margin="0">
+                            <Label  FontAttributes="Bold" 
+                            Text="{Binding AppVersion}" 
+                            FontSize="18" Padding="3" 
+                            TextColor="{StaticResource Orange}" />
+                            <sf:SfTextInputLayout 
+                            Hint="{Binding [LoginUserNamePlaceholder], Source={x:Static helpers:LocalizationResourceManager.Instance}}"
+                            ContainerType="Outlined" 
+                            OutlineCornerRadius="8">
+                                <Entry Placeholder="{Binding [LoginUserNamePlaceholder], Source={x:Static helpers:LocalizationResourceManager.Instance}}" 
+                               Keyboard="Numeric" 
+                               Text="{Binding UserNameId}" />
+                            </sf:SfTextInputLayout>
+
+                            <sf:SfTextInputLayout 
+                            Hint="{Binding [PINPlaceHolder], Source={x:Static helpers:LocalizationResourceManager.Instance}}" 
+                            ContainerType="Outlined" 
+                            OutlineCornerRadius="8" 
+                            EnablePasswordVisibilityToggle="True">
+                                <Entry Placeholder="Password" Text="{Binding Pin}" IsPassword="True"/>
+                            </sf:SfTextInputLayout>
+                        </VerticalStackLayout>
+
+                        <ActivityIndicator Scale="1.5" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+
+                        <HorizontalStackLayout Spacing="40" HorizontalOptions="Center" Margin="10,10,10,20">
+                            <Button 
+                            Command="{Binding LoginCommand}" 
+                            Text="{Binding [LoginButtonName], Source={x:Static helpers:LocalizationResourceManager.Instance}}"
+                            BackgroundColor="{x:StaticResource SomaliaOrange}" 
+                            CornerRadius="20"
+                            WidthRequest="200" />
+                            <Button 
+                            Text="{x:Static resource:AppResources.Fingerprint}" 
+                            Command="{Binding BiometricLoginCommand}"
+                            BackgroundColor="{x:StaticResource Orange}" 
+                            TextColor="White" 
+                            CornerRadius="20"
+                            WidthRequest="200" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+                <Grid Grid.Row="2" 
+                  Padding="15" 
+                  RowDefinitions="Auto"
+                  ColumnDefinitions="Auto,*,Auto"
+                  ColumnSpacing="20"
+                  HorizontalOptions="Fill" 
+                  HeightRequest="50">
+                    <Label Grid.Column="0" 
+                   Text="{Binding [ChangeLanguage], Source={x:Static helpers:LocalizationResourceManager.Instance}}"
+                   FontSize="16" 
+                   FontAttributes="Bold" 
+                   TextColor="#1C375C" 
+                   VerticalOptions="Center" 
+                   HorizontalOptions="Start" />
+                    <Switch x:Name="LanguageSwitch"
+                    Grid.Column="1"
+                    Toggled="OnLanguageSwitchToggled"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center" />
+                    <HorizontalStackLayout Grid.Column="2" Spacing="10" VerticalOptions="Center">
+                        <HorizontalStackLayout Spacing="5" VerticalOptions="Center">
+                            <Image Source="ukflag.png" WidthRequest="20" HeightRequest="14" />
+                            <Label Text="English" VerticalOptions="Center" FontSize="14" TextColor="#1C375C" />
+                        </HorizontalStackLayout>
+                        <HorizontalStackLayout Spacing="5" VerticalOptions="Center">
+                            <Image Source="somaliaflag.png" WidthRequest="20" HeightRequest="14" />
+                            <Label Text="Somalia" VerticalOptions="Center" FontSize="14" TextColor="#1C375C" />
+                        </HorizontalStackLayout>
+                    </HorizontalStackLayout>
+                </Grid>
+            </Grid>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

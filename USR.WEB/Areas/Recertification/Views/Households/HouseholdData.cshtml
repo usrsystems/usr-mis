@@ -1,0 +1,828 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@using Newtonsoft.Json
+@model USR.ViewModels.Registration.CreateHouseholdDataViewModel
+@inject IViewLocalizer Localizer
+
+<partial name="_Menu" />
+
+<div class="row">
+
+    <form asp-action="HouseholdData" enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="col-md-12">
+            <h2 class="lbl-title">
+                @Localizer["Displacement"]
+            </h2>
+            <hr />
+        </div>
+
+        <div class="form-group col-md-4 required">
+            <label asp-for="IsIdpHouseholdId" class="control-label"></label>
+            <select asp-for="IsIdpHouseholdId" class="form-control form-select" asp-items="ViewBag.IsIdpHouseholdId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="IsIdpHouseholdId" class="text-danger"></span>
+        </div>
+        <div class="form-group col-md-4 required is-idp">
+            <label asp-for="OriginStateId" class="control-label get-state-districts"></label>
+            <select asp-for="OriginStateId" class="form-control get-relocation-districts form-select" asp-items="ViewBag.OriginStateId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="OriginStateId" class="text-danger"></span>
+        </div>
+        <div class="form-group col-md-4 required is-idp">
+            <label asp-for="OriginDistrictId" class="control-label"></label>
+            <select asp-for="OriginDistrictId" class="form-control form-select" asp-items="ViewBag.OriginDistrictId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="OriginDistrictId" class="text-danger"></span>
+        </div>
+        <div class="form-group col-md-4 required is-idp">
+            <label asp-for="IsLivingInIdpCampId" class="control-label"></label>
+            <select asp-for="IsLivingInIdpCampId" class="form-control form-select" asp-items="ViewBag.IsLivingInIdpCampId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="IsLivingInIdpCampId" class="text-danger"></span>
+        </div>
+        <div class="form-group col-md-4 required IdpCampId is-idp">
+            <label asp-for="IdpCampId" class="control-label"></label>
+            <select asp-for="IdpCampId" class="form-control form-select" asp-items="ViewBag.IdpCampId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="IdpCampId" class="text-danger"></span>
+        </div>
+
+        <div class="IsNonIdpLivingAroundCampId form-group col-md-12 required">
+            <label asp-for="IsNonIdpLivingAroundCampId" class="control-label"></label>
+            <select asp-for="IsNonIdpLivingAroundCampId" class="form-control form-select" asp-items="ViewBag.IsNonIdpLivingAroundCampId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="IsNonIdpLivingAroundCampId" class="text-danger"></span>
+        </div>
+        <div class="form-group col-md-4 required">
+            <label asp-for="IsHouseholdReturneeId" class="control-label"></label>
+            <select asp-for="IsHouseholdReturneeId" class="form-control form-select" asp-items="ViewBag.IsHouseholdReturneeId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="IsHouseholdReturneeId" class="text-danger"></span>
+        </div>
+
+        <div class="form-group col-md-4 required returnee">
+            <label asp-for="ReturneeFromId" class="control-label"></label>
+            <select asp-for="ReturneeFromId" class="form-control form-select" asp-items="ViewBag.ReturneeFromId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="ReturneeFromId" class="text-danger"></span>
+        </div>
+
+
+        <div class="form-group col-md-4 required returnee inside">
+            <label asp-for="ReturneeStateId" class="control-label"></label>
+            <select asp-for="ReturneeStateId" class="form-control get-returnee-districts form-select" asp-items="ViewBag.ReturneeStateId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="ReturneeStateId" class="text-danger"></span>
+        </div>
+
+        <div class="form-group col-md-4 required returnee inside">
+            <label asp-for="ReturneeDistrictId" class="control-label"></label>
+            <select asp-for="ReturneeDistrictId" class="form-control form-select" asp-items="ViewBag.ReturneeDistrictId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="ReturneeDistrictId" class="text-danger"></span>
+        </div>
+
+        <div class="form-group col-md-4 required returnee outside">
+            <label asp-for="ReturneeCountryId" class="control-label"></label>
+            <select asp-for="ReturneeCountryId" class="form-control form-select" asp-items="ViewBag.ReturneeCountryId">
+                <option value="">Select</option>
+            </select>
+            <div class="other-cont">
+                <label>Specify</label>
+                <input asp-for="OtherReturneeCountry" class="form-control-other" />
+            </div>
+            <span asp-validation-for="ReturneeCountryId" class="text-danger"></span>
+        </div>
+
+        <div class="form-group col-md-4 required">
+            <label asp-for="IsRefugeeId" class="control-label"></label>
+            <select asp-for="IsRefugeeId" class="form-control form-select" asp-items="ViewBag.IsRefugeeId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="IsRefugeeId" class="text-danger"></span>
+        </div>
+        <div class="form-group col-md-4 required IsRefugeeId">
+            <label asp-for="RefugeeCountryId" class="control-label"></label>
+            <select asp-for="RefugeeCountryId" class="form-control form-select" asp-items="ViewBag.RefugeeCountryId">
+                <option value="">Select</option>
+            </select>
+            <div class="other-cont">
+                <label>Specify</label>
+                <input asp-for="OtherReturneeCountry" class="form-control-other" />
+            </div>
+            <span asp-validation-for="RefugeeCountryId" class="text-danger"></span>
+        </div>
+
+
+        <div class="form-group col-md-4 required">
+            <label asp-for="ChangeLivingArrangementId" class="control-label"></label>
+            <select asp-for="ChangeLivingArrangementId" class="form-control  with-other" asp-items="ViewBag.ChangeLivingArrangementId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="ChangeLivingArrangementId" class="text-danger"></span>
+        </div>
+        <div class="form-group col-md-4 arrangement-option">
+            <label asp-for="MonthsAway"></label>
+            <select asp-for="MonthsAway" class="form-control multiple required" asp-items="ViewBag.MonthsAway">
+            </select>
+            <span asp-validation-for="MonthsAway" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-12">
+            <h2 class="lbl-title">
+                @Localizer["Housing"]
+            </h2>
+            <hr />
+        </div>
+
+        <div class="form-group col-md-4 required">
+            <label asp-for="HouseTypeId" class="control-label"></label>
+            <select asp-for="HouseTypeId" class="form-control with-other" asp-items="ViewBag.HouseTypeId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="HouseTypeId" class="text-danger"></span>
+            <div class="other-cont">
+                <label>Specify</label>
+                <input asp-for="HouseTypeOther" class="form-control-other" />
+            </div>
+        </div>
+        <div class="form-group col-md-4 required">
+            <label asp-for="HouseOwnershipId" class="control-label"></label>
+            <select asp-for="HouseOwnershipId" class="form-control with-other" asp-items="ViewBag.HouseOwnershipId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="HouseOwnershipId" class="text-danger"></span>
+            <div class="other-cont">
+                <label>Specify</label>
+                <input asp-for="HouseOwnershipOther" class="form-control-other" />
+            </div>
+        </div>
+
+
+        <div class="IsNomadHouseholdId form-group col-md-4 required">
+            <label asp-for="IsNomadHouseholdId" class="control-label"></label>
+            <select asp-for="IsNomadHouseholdId" class="form-control form-select" asp-items="ViewBag.IsNomadHouseholdId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="IsNomadHouseholdId" class="text-danger"></span>
+        </div>
+        <div class="form-group col-md-4 required">
+            <label asp-for="WaterSourceId" class="control-label"></label>
+            <select asp-for="WaterSourceId" class="form-control  with-other" asp-items="ViewBag.WaterSourceId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="WaterSourceId" class="text-danger"></span>
+            <div class="other-cont">
+                <label>Specify</label>
+                <input asp-for="WaterSourceOther" class="form-control-other" />
+            </div>
+        </div>
+        <div class="WaterSourceTimeId form-group col-md-4 required">
+            <label asp-for="WaterSourceTimeId" class="control-label"></label>
+            <select asp-for="WaterSourceTimeId" class="form-control form-select" asp-items="ViewBag.WaterSourceTimeId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="WaterSourceTimeId" class="text-danger"></span>
+        </div>
+        <div class="form-group col-md-4 required">
+            <label asp-for="ElectricitySourceId" class="control-label"></label>
+            <select asp-for="ElectricitySourceId" class="form-control with-other" asp-items="ViewBag.ElectricitySourceId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="ElectricitySourceId" class="text-danger"></span>
+            <div class="other-cont">
+                <label>Specify</label>
+                <input asp-for="ElectricitySourceOther" class="form-control-other" />
+            </div>
+        </div>
+        <div class="form-group col-md-4 required">
+            <label asp-for="EnergySourceId" class="control-label"></label>
+            <select asp-for="EnergySourceId" class="form-control with-other" asp-items="ViewBag.EnergySourceId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="EnergySourceId" class="text-danger"></span>
+            <div class="other-cont">
+                <label>Specify</label>
+                <input asp-for="EnergySourceOther" class="form-control-other" />
+            </div>
+        </div>
+
+        <div class="form-group col-md-4 required">
+            <label asp-for="HasToiletFacilityId" class="control-label"></label>
+            <select asp-for="HasToiletFacilityId" class="form-control form-select" asp-items="ViewBag.HasToiletFacilityId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="HasToiletFacilityId" class="text-danger"></span>
+
+        </div>
+        <div class="form-group col-md-4 toilet-facility required">
+            <label asp-for="ToiletId" class="control-label"></label>
+            <select asp-for="ToiletId" class="form-control with-other" asp-items="ViewBag.ToiletId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="ToiletId" class="text-danger"></span>
+            <div class="other-cont">
+                <label>Specify</label>
+                <input asp-for="ToiletOther" class="form-control-other" />
+            </div>
+        </div>
+        <div class="form-group col-md-4 toilet-facility required">
+            <label asp-for="IsToiletFacilitySharedOtherId" class="control-label"></label>
+            <select asp-for="IsToiletFacilitySharedOtherId" class="form-control with-other" asp-items="ViewBag.IsToiletFacilitySharedOtherId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="IsToiletFacilitySharedOther" class="text-danger"></span>
+        </div>
+        <div class="ToiletFacilityShared form-group col-md-4 required">
+            <label asp-for="ToiletFacilitySharedBy" class="control-label"></label>
+            <input asp-for="ToiletFacilitySharedBy" min="0" class="form-control required" />
+            <span asp-validation-for="ToiletFacilitySharedBy" class="text-danger"></span>
+        </div>
+        <div class="form-group col-md-4 required">
+            <label asp-for="NumberOfRooms" class="control-label"></label>
+            <input asp-for="NumberOfRooms" min="0" class="form-control required" />
+            <span asp-validation-for="NumberOfRooms" class="text-danger"></span>
+        </div>
+        <div class="form-group col-md-4 roof-material required">
+            <label asp-for="RoofMaterialId" class="control-label"></label>
+            <select asp-for="RoofMaterialId" class="form-control with-other" asp-items="ViewBag.RoofMaterialId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="RoofMaterialId" class="text-danger"></span>
+            <div class="other-cont">
+                <label>Specify</label>
+                <input asp-for="RoofOther" class="form-control-other" />
+            </div>
+        </div>
+
+        <div class="form-group col-md-4 floor-material required">
+            <label asp-for="FloorMaterialId" class="control-label"></label>
+            <select asp-for="FloorMaterialId" class="form-control with-other" asp-items="ViewBag.FloorMaterialId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="FloorMaterialId" class="text-danger"></span>
+            <div class="other-cont">
+                <label>Specify</label>
+                <input asp-for="FloorOther" class="form-control-other" />
+            </div>
+        </div>
+        <div class="col-md-12">
+            <hr />
+            <h2 class="lbl-title">@Html.DisplayNameFor(model => model.SourcesofIncome) </h2>
+            <hr />
+        </div>
+        <div class="row">
+            <div class="form-group col-md-4 required">
+                <label asp-for="SourcesOfIncomeId" class="control-label"></label>
+                <select asp-for="SourcesOfIncomeIds" class="form-control multiple required" asp-items="ViewBag.SourcesOfIncomeIds">
+                </select>
+                <div class="other-cont income">
+                    <label>Specify</label>
+                    <input asp-for="OtherIncomeSources" class="form-control-other required" />
+                </div>
+                <span asp-validation-for="SourcesOfIncomeIds" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-4 required">
+                <label asp-for="MainIncomeSourceId" class="control-label"></label>
+                <select asp-for="MainIncomeSourceId" class="form-control form-select required" asp-items="ViewBag.MainIncomeSourceId">
+                    <option value="">Select</option>
+                </select>
+                <span asp-validation-for="MainIncomeSourceId" class="text-danger"></span>
+            </div>
+
+
+            <div class="form-group col-md-4 required">
+                <label asp-for="HeadOnLivestockMonthsAway" class="control-label"></label>
+                <select asp-for="HeadOnLivestockMonthsAway" class="form-control form-select required" asp-items="ViewBag.HeadOnLivestockMonthsAway">
+                </select>
+                <span asp-validation-for="HeadOnLivestockMonthsAway" class="text-danger"></span>
+            </div>
+
+            <div class="form-group col-md-4 required">
+                <label asp-for="AnyMemberFishId" class="control-label"></label>
+                <select asp-for="AnyMemberFishId" class="form-control form-select required" asp-items="ViewBag.AnyMemberFishId">
+                </select>
+                <span asp-validation-for="AnyMemberFishId" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-md-12">
+            <hr />
+            <h2 class="lbl-title">@Html.DisplayNameFor(model => model.Section4) </h2>
+            <hr />
+        </div>
+        <div class="form-group col-md-5 required">
+            <label asp-for="HasLandAccessId" class="control-label"></label>
+            <select asp-for="HasLandAccessId" class="form-control form-select required" asp-items="ViewBag.HasLandAccessId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="HasLandAccessId" class="text-danger"></span>
+
+        </div>
+        <div class="form-group col-md-4 required land-access">
+            <label asp-for="TotalPlotsArea" class="control-label"></label>
+            <input asp-for="TotalPlotsArea" class="form-control required" />
+            <span asp-validation-for="TotalPlotsArea" class="text-danger"></span>
+        </div>
+        <div class="form-group col-md-2 required land-access">
+            <label asp-for="UnitOfMeasureId" class="control-label"></label>
+            <select asp-for="UnitOfMeasureId" class="form-control form-select required" asp-items="ViewBag.UnitOfMeasureId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="LandOwnershipId" class="text-danger"></span>
+        </div>
+        <div class="form-group col-md-6 required land-access">
+            <label asp-for="LandOwnershipId" class="control-label"></label>
+            <select asp-for="LandOwnershipId" class="form-control required with-other" asp-items="ViewBag.LandOwnershipId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="LandOwnershipId" class="text-danger"></span>
+            <div class="other-cont">
+                <label>Specify</label>
+                <input asp-for="LandOwnershipOther" class="form-control-other" />
+            </div>
+        </div>
+        <div class="form-group col-md-6 required">
+            <label asp-for="HasNonAgriculturalLandId" class="control-label"></label>
+            <select asp-for="HasNonAgriculturalLandId" class="form-control form-select required" asp-items="ViewBag.HasNonAgriculturalLandId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="HasNonAgriculturalLandId" class="text-danger"></span>
+        </div>
+        <div class="form-group col-md-5 required non-agri-land-access">
+            <label asp-for="NonAgriculturalLandTotalPlotsArea" class="control-label"></label>
+            <input asp-for="NonAgriculturalLandTotalPlotsArea" class="form-control required" />
+            <span asp-validation-for="NonAgriculturalLandTotalPlotsArea" class="text-danger"></span>
+        </div>
+        <div class="form-group col-md-1 required non-agri-land-access">
+            <label asp-for="NonAgriculturalLandUnitOfMeasureId" class="control-label"></label>
+            <select asp-for="NonAgriculturalLandUnitOfMeasureId" class="form-control form-select required" asp-items="ViewBag.NonAgriculturalLandUnitOfMeasureId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="NonAgriculturalLandUnitOfMeasureId" class="text-danger"></span>
+        </div>
+        <div class="form-group col-md-6 required">
+            <label asp-for="HasRealEstateId" class="control-label"></label>
+            <select asp-for="HasRealEstateId" class="form-control form-select required" asp-items="ViewBag.HasRealEstateId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="HasRealEstateId" class="text-danger"></span>
+        </div>
+        <div class="form-group col-md-6 required">
+            <label asp-for="HouseHoldRaiseLivestockId" class="control-label"></label>
+            <select asp-for="HouseHoldRaiseLivestockId" class="form-control form-select required" asp-items="ViewBag.HouseHoldRaiseLivestockId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="HouseHoldRaiseLivestockId" class="text-danger"></span>
+        </div>
+        <div class="clearfix"></div>
+        <div class="form-group col-md-12">
+            <div class="row">
+                <div class="raiseLivestock col-md-6">
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <tr>
+                                <td class="half">
+                                    <strong>
+                                        @Localizer["Type of livestock"]
+                                    </strong>
+                                </td>
+                                <td><strong>@Localizer["Number"]</strong></td>
+                            </tr>
+                            @{var count = 0;}
+                            @foreach (var item in Model.LiveStock)
+                            {
+                                <tr>
+                                    <td> @Localizer[Html.ValueFor(model => item.Description)] </td>
+                                    <td>
+                                        <input type="number" class="form-control required" name="Assets[@count].AssetNumber" value="@Model.Assets.FirstOrDefault(i=>i.AssetId==item.Id)?.AssetNumber" min="0">
+                                        <input type="hidden" name="Assets[@count].AssetId" value="@item.Id" />
+                                        <input type="hidden" name="Assets[@count].AssetTypeId" value="19" />
+                                    </td>
+                                </tr>
+                                count++;
+                            }
+                        </table>
+                    </div>
+
+                </div>
+                <div class="col-md-6">
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <tr>
+                                <td class="half">
+                                    <strong>
+                                        @Localizer["Durable goods type"]
+                                    </strong>
+                                </td>
+                                <td><strong>@Localizer["Number"]</strong></td>
+                            </tr>
+
+                            @foreach (var item in Model.DurableGoods)
+                            {
+                                <tr>
+                                    <td> @Localizer[Html.ValueFor(model => item.Description)] </td>
+                                    <td>
+                                        <input type="number" class="form-control required" name="Assets[@count].AssetNumber" value="@Model.Assets.FirstOrDefault(i=>i.AssetId==item.Id)?.AssetNumber" min="0">
+                                        <input type="hidden" name="Assets[@count].AssetId" value="@item.Id" />
+                                        <input type="hidden" name="Assets[@count].AssetTypeId" value="20" />
+                                    </td>
+                                </tr>
+                                count++;
+                            }
+                        </table>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-12">
+            <hr />
+            <h2 class="lbl-title">
+                @*@Html.DisplayNameFor(model => model.Section9)*@
+                @Localizer["Access to services"]
+            </h2>
+            <hr />
+        </div>
+        <div class="form-group col-md-4 required">
+            <label asp-for="PrimarySchoolNearbyId" class="control-label"></label>
+            <select asp-for="PrimarySchoolNearbyId" class="form-control form-select" asp-items="ViewBag.PrimarySchoolNearbyId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="PrimarySchoolNearbyId" class="text-danger"></span>
+        </div>
+        <div class="form-group col-md-4 required">
+            <label asp-for="QuranicSchoolNearById" class="control-label"></label>
+            <select asp-for="QuranicSchoolNearById" class="form-control form-select" asp-items="ViewBag.QuranicSchoolNearById">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="QuranicSchoolNearById" class="text-danger"></span>
+        </div>
+        <div class="form-group col-md-4 required">
+            <label asp-for="HealthFacilityTravelTimeId" class="control-label"></label>
+            <select asp-for="HealthFacilityTravelTimeId" class="form-control form-select" asp-items="ViewBag.HealthFacilityTravelTimeId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="HealthFacilityTravelTimeId" class="text-danger"></span>
+        </div>
+        <div class="form-group col-md-4 required">
+            <label asp-for="HealthFacilityDistance" class="control-label"></label>
+            <input asp-for="HealthFacilityDistance" class="form-control required" />
+            <span asp-validation-for="HealthFacilityDistance" class="text-danger"></span>
+        </div>
+        <div class="form-group col-md-4 required ClinicFrequencyId">
+            <label asp-for="ClinicFrequencyId" class="control-label"></label>
+            <select asp-for="ClinicFrequencyId" class="form-control form-select" asp-items="ViewBag.ClinicFrequencyId">
+                <option value="">Select</option>
+            </select>
+            <span asp-validation-for="ClinicFrequencyId" class="text-danger"></span>
+        </div>
+
+
+        <div class="form-group col-md-12">
+            <hr />
+            <partial name="Common/_NextFooter" />
+        </div>
+    </form>
+</div>
+
+
+
+@section scripts{
+    <script type="text/javascript" src="~/js/bootstrap-multiselect.js"></script>
+    <link rel="stylesheet" href="~/css/bootstrap-multiselect.css" type="text/css" />
+
+    <script>$(document).ready(function () {
+
+            $('form').on('submit', function (e) {
+
+                if ($('#filecontrol').val().length == 0) {
+                    $('.form-error').fadeIn();
+                    failed = true;
+                }
+
+                var failed = false;
+                if (($('#filecontrol').val().length !== 0
+                    && $('#filecontrol').val().toLowerCase().indexOf(".pdf") < 0
+                    && $('#filecontrol').val().toLowerCase().indexOf(".jpg") < 0
+                    && $('#filecontrol').val().toLowerCase().indexOf(".jpeg") < 0
+                    && $('#filecontrol').val().toLowerCase().indexOf(".png") < 0
+                )) {
+                    $('.form-error').fadeIn();
+                    failed = true;
+                } else {
+                    $('.form-error').fadeOut();
+                }
+
+                if (failed === true) {
+                    e.preventDefault();
+                    $('.btn-success').removeProp('disabled').show();
+                    $('.ajax-loader-next').hide();
+                    return false;
+                }
+
+            });
+
+
+            $('.arrangement-option .form-control').removeClass('required');
+            $(".multiple").multiselect({
+                templates: {
+                    button: '<button type="button" class="multiselect dropdown-toggle btn btn-primary" data-bs-toggle="dropdown" aria-expanded="false"><span class="multiselect-selected-text"></span></button>',
+                },
+            });
+            //$('.IsNomadHouseholdId').hide();
+            // $('#IsNomadHouseholdId').removeClass('required');
+
+            if ($('#ChangeLivingArrangementId').val() != '5') {
+                $('.arrangement-option').hide();
+            }
+            if ($('#IsToiletFacilitySharedOtherId').val() != '5') {
+                $('.ToiletFacilityShared').hide();
+            }
+            if ($('#HouseHoldRaiseLivestockId').val() != '5') {
+                $('.raiseLivestock').hide();
+            }
+            configureIdpHousehold();
+
+            $('.form-control-other').each(function () {
+                if ($(this).val() === '') {
+                    $(this).prop('disabled', 'disabled').parent().hide();
+                    $(this).parent().hide();
+                }
+            });
+            //
+            function configureIdpHousehold() {
+
+                if ($('#IsIdpHouseholdId').find('option:selected').text() === 'Yes') {
+                    //$('.IsNomadHouseholdId').show();
+                    $('#IsNonIdpLivingAroundCampId').prop('disabled', 'disabled').parent().hide();
+                    $('.IsNonIdpLivingAroundCampId .form-group').removeClass('required');
+
+                    $('#IsNomadHouseholdId').removeClass('required');
+
+                    $('#IsNomadHouseholdId').prop('disabled', 'disabled').parent().hide();
+                    $('.is-idp').addClass('required');
+
+
+                    $('.is-idp .form-control').prop('disabled', false).parent().show();
+                    $('.is-idp').addClass('required');
+
+                } else {
+                    $('#IsNonIdpLivingAroundCampId').prop('disabled', false).parent().show();
+                    $('.IsNonIdpLivingAroundCampId .form-group').addClass('required');
+
+
+                    $('#IsNomadHouseholdId').prop('disabled', false).parent().show();
+                    $('#IsNomadHouseholdId').addClass('required');
+
+                    $('.is-idp .form-control').prop('disabled', 'disabled').parent().hide();
+                    $('.is-idp').removeClass('required');
+                }
+
+            }
+            $('#IsIdpHouseholdId').off('change').on('change',
+                configureIdpHousehold);
+
+
+            $('#HasLandAccessId').off('change').on('change',
+                function () {
+                    if ($('#HasLandAccessId').val() === '6') { // No
+                        $('.land-access .form-control').prop('disabled', 'disabled').parent().hide();
+                        $('.land-access .form-group').removeClass('required');
+                    } else {
+                        $('.land-access .form-control').prop("disabled", false).parent().show();
+                        $('.land-access .form-group').addClass('required');
+                    }
+                });
+            $('#HasLandAccessId').trigger('change');
+            $('#HouseHoldRaiseLivestockId').off('change').on('change',
+                function () {
+                    if ($(this).val() === '5') {
+
+                        $('.raiseLivestock').show();
+                        // $('.arrangement-option .form-control').prop('disabled', false).parent().show();
+                    } else {
+                        $('.raiseLivestock').hide();
+
+                        //$('.arrangement-option .form-control').prop('disabled', 'disabled').parent().hide();
+
+
+                    }
+
+                });
+            $('#HouseHoldRaiseLivestockId').trigger('change');
+            $('#IsLivingInIdpCampId').off('change').on('change',
+                function () {
+                    if ($(this).find('option:selected').text() === 'Yes') {
+                        $('.IdpCampId .form-control').prop("disabled", false).parent().show();
+                        $('.IdpCampId').addClass('required');
+
+                    } else {
+                        $('.IdpCampId .form-control').prop('disabled', 'disabled').parent().hide();
+                        $('.IdpCampId').removeClass('required');
+                    }
+
+                });
+            $('#IsLivingInIdpCampId').trigger('change');
+
+            $('#IsHouseholdReturneeId').off('change').on('change',
+                function () {
+                    if ($(this).find('option:selected').text() === 'Yes') {
+                        $('.returnee .form-control').prop("disabled", false).parent().show();
+                        $('.returnee').addClass('required');
+
+                    } else {
+                        $('.returnee .form-control').prop('disabled', 'disabled').parent().hide();
+                        $('.returnee').removeClass('required');
+                    }
+
+                });
+            $('#IsHouseholdReturneeId').trigger('change');
+
+            $('#IsRefugeeId').off('change').on('change',
+                function () {
+                    if ($(this).find('option:selected').text() === 'Yes') {
+                        $('.IsRefugeeId .form-control').prop("disabled", false).parent().show();
+                        $('.IsRefugeeId').addClass('required');
+
+                    } else {
+                        $('.IsRefugeeId .form-control').prop('disabled', 'disabled').parent().hide();
+                        $('.IsRefugeeId').removeClass('required');
+                    }
+
+                });
+            $('#IsRefugeeId').trigger('change');
+
+
+            $('#ReturneeFromId').off('change').on('change',
+                function () {
+                    if ($(this).find('option:selected').text().indexOf('Inside') > -1) {
+                        $('.inside .form-control').prop("disabled", false).parent().show();
+                        $('.inside').addClass('required');
+
+                        $('.outside .form-control').prop('disabled', 'disabled').parent().hide();
+                        $('.outside').removeClass('required');
+
+                    } else {
+                        $('.inside .form-control').prop('disabled', 'disabled').parent().hide();
+                        $('.inside').removeClass('required');
+
+                        $('.outside .form-control').prop("disabled", false).parent().show();
+                        $('.outside').addClass('required');
+                    }
+
+                });
+            $('#ReturneeFromId').trigger('change');
+            $('#ChangeLivingArrangementId').off('change').on('change',
+                function () {
+                    if ($(this).val() === '5') {
+                        $('.arrangement-option .form-control').addClass('required');
+                        $('.arrangement-option').show();
+                    } else {
+                        $('.arrangement-option').hide();
+                        //$('.arrangement-option .form-control').prop('disabled', 'disabled').parent().hide();
+                        $('.arrangement-option .form-control').removeClass('required');
+
+                    }
+
+                });
+            $('#ChangeLivingArrangementId').trigger('change');
+            $('#IsToiletFacilitySharedOtherId').off('change').on('change',
+                function () {
+                    if ($(this).val() === '5') {
+                        $('.ToiletFacilityShared .form-control').addClass('required');
+                        $('.ToiletFacilityShared').show();
+                    } else {
+                        $('.ToiletFacilityShared').hide();
+                        $('.ToiletFacilityShared .form-control').val(0);
+                        //$('.arrangement-option .form-control').prop('disabled', 'disabled').parent().hide();
+                        $('.ToiletFacilityShared .form-control').removeClass('required');
+
+                    }
+
+                });
+            $('#IsToiletFacilitySharedOtherId').trigger('change');
+            $('#HasNonAgriculturalLandId').off('change').on('change',
+                function () {
+                    if ($('#HasNonAgriculturalLandId').val() === '6') { // No
+                        $('.non-agri-land-access .form-control').prop('disabled', 'disabled').parent().hide();
+                        $('.non-agri-land-access .form-group').removeClass('required');
+                    } else {
+                        $('.non-agri-land-access .form-control').prop("disabled", false).parent().show();
+                        $('.non-agri-land-access .form-group').addClass('required');
+                    }
+                });
+            $('#HasNonAgriculturalLandId').trigger('change');
+            $('#HasToiletFacilityId').off('change').on('change',
+                function () {
+                    if ($('#HasToiletFacilityId').val() === '6') { // No
+                        $('.toilet-facility .form-control').prop('disabled', 'disabled').parent().hide();
+                        $('.toilet-facility.form-group').removeClass('required');
+                    } else {
+                        $('.toilet-facility .form-control').prop("disabled", false).parent().show();
+                        $('.toilet-facility.form-group').addClass('required');
+                    }
+                });
+            $('#HasToiletFacilityId').trigger('change');
+            $('#HealthFacilityDistance').off('change').on('change',
+                function () {
+                    if ($('#HealthFacilityDistance').val() < 5) { // No
+                        $('.ClinicFrequencyId .form-control').prop('disabled', 'disabled').parent().hide();
+                        $('.ClinicFrequencyId.form-group').removeClass('required');
+                    } else {
+                        $('.ClinicFrequencyId .form-control').prop("disabled", false).parent().show();
+                        $('.ClinicFrequencyId.form-group').addClass('required');
+                    }
+                });
+            $('#HealthFacilityDistance').trigger('change');
+
+
+            $(document).on("change", ".get-relocation-districts",
+                function (e) {
+                    var working = "<span id ='spin' ><i class='fa fa-spinner fa-spin fa-3x fa-fw'></i></span>";
+                    $("#OriginDistrictId").html("");
+                    $("#OriginDistrictId").append("<option value=''> Select </option>");
+                    if ($(this).val() !== "") {
+                        $(this).parent().append(working);
+                        $.ajax({
+                            url: "/Data/GetDistrictsByState/" + $(this).val() + "/" + $('#UserAccessLevel').val(),
+                            dataType: "json",
+                            crossDomain: true,
+                            success: function (json) {
+                                var data = json;
+                                $(data).map(function () {
+                                    $("#OriginDistrictId").append($('<option></option>').val(this.id).html(this.name));
+                                });
+                            },
+                            error: function (xhr, ajaxOptions, thrownError) {
+                            },
+                            complete: function () {
+                                $("#spin").remove();
+                            }
+                        });
+                    }
+                });
+            $(document).on("change", ".get-returnee-districts",
+                function (e) {
+                    var working = "<span id ='spin' ><i class='fa fa-spinner fa-spin fa-3x fa-fw'></i></span>";
+                    $("#ReturneeDistrictId").html("");
+                    $("#ReturneeDistrictId").append("<option value=''> Select </option>");
+                    if ($(this).val() !== "") {
+                        $(this).parent().append(working);
+                        $.ajax({
+                            url: "/Data/GetDistrictsByState/" + $(this).val() + "/" + $('#UserAccessLevel').val(),
+                            dataType: "json",
+                            crossDomain: true,
+                            success: function (json) {
+                                var data = json;
+                                $(data).map(function () {
+                                    $("#ReturneeDistrictId").append($('<option></option>').val(this.id).html(this.name));
+                                });
+                            },
+                            error: function (xhr, ajaxOptions, thrownError) {
+                            },
+                            complete: function () {
+                                $("#spin").remove();
+                            }
+                        });
+                    }
+                });
+            $('#SourcesOfIncomeIds').on('change', function () {
+                // Clear the previous options in singleSelect
+                $('#MainIncomeSourceId').empty();
+                $('#MainIncomeSourceId').append($('<option>', {
+                    value: '',
+                    text: 'Select'
+                }));
+                // Iterate through each selected option in multiple select elements
+                $('#SourcesOfIncomeIds option:selected').each(function () {
+                    // Append selected options to singleSelect
+                    if ($(this).text().indexOf("Other") < 0) { // Other not selected
+                        $('#MainIncomeSourceId').append($('<option>', {
+                            value: $(this).val(),
+                            text: $(this).text()
+                        }));
+                        $('.other-cont.income').hide();
+                        $('#OtherIncomeSources').prop('disabled', 'disabled').parent().hide();
+                    } else {
+                        $('.other-cont.income').show();
+                        $('#OtherIncomeSources').prop('disabled', false).parent().show();
+                    }
+
+                });
+            });
+        });</script>
+}

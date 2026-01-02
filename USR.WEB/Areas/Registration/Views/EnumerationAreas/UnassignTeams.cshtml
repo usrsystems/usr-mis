@@ -1,0 +1,116 @@
+﻿@* @model USR.ViewModels.Registration.EnumerationAreaTeamsVm
+@{
+    Layout = "_LayoutPopupBig";
+    var teamType = Model.TeamType == "QualityAssurance" ? "Quality Assurance" : "Data Collection";
+    ViewData["Title"] = $"Enumeration Area {teamType} Teams";
+}
+
+<form method="post" asp-action="UnassignTeamsFromEnumerationArea" asp-route-id="@Model.EnumerationArea.Id" asp-route-TeamType="@Model.TeamType">
+    <div class="card-header bg-white">
+        <h6 class="m-0">Assigned @teamType Teams</h6>
+        <div class="d-flex flex-row align-items-center justify-content-between mb-3">
+            <div class="text-muted">
+                <span id="SelectedRecordsNumber">0</span> record(s) selected
+            </div>
+            <button type="submit" class="btn btn-danger" id="SubmitSelectedRecords">Unassign Selected Teams</button>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table id="table-filter" class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            <div class="form-check ms-1">
+                                <input type="checkbox" name="SelectAll" class="form-check-input" value="" />
+                            </div>
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.AssignedEnumerationTeams.FirstOrDefault().TeamName)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            No of Members
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            Supervisor
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            Outreach Officer
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            Members
+                        </th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @if (Model.AssignedEnumerationTeams != null && Model.AssignedEnumerationTeams.Any())
+                    {
+                        foreach (var team in Model.AssignedEnumerationTeams)
+                        {
+                            var enumeratorNames = team.Members?
+                            .Where(member => member.EnumeratorId != null && member.Enumerator.UserType.Code != "Supervisors")
+                            .Select(member => member.Enumerator.FullName)
+                            .ToList() ?? new List<string>();
+                            var outreachIds = team.Members?
+                            .Where(member => member.Enumerator == null)
+                            .Select(member => member.ApplicationUserId)
+                            .ToList() ?? new List<string>();
+                            var outreachOfficerName = "";
+                            try
+                            {
+                                var filteredOfficers = (IEnumerable<dynamic>)ViewBag.OutreachOfficers;
+                                var selectedOfficer = filteredOfficers
+                                .FirstOrDefault(officer => outreachIds.Contains(officer.id));
+                                outreachOfficerName = selectedOfficer != null ? selectedOfficer.outreachDisplayName : "";
+                            }
+                            catch (Exception ex)
+                            {
+                                outreachOfficerName = "";
+                            }
+                            <tr>
+                                <td>
+                                    <div class="form-check">
+                                        <input type="checkbox" name="SelectedRecordIds" class="form-check-input" value="@team.Id" />
+                                    </div>
+                                </td>
+                                <td>@Html.DisplayFor(item => team.TeamName)</td>
+                                <td>@team.Members.Count()</td>
+                                <td>@(team.Members?.Where(i => i.Enumerator != null && i.Enumerator.UserType.Code == "Supervisors").Select(i => i.Enumerator.FullName).FirstOrDefault() ?? "N/A")</td>
+                                <td>@outreachOfficerName</td>
+                                <td>
+                                    @Html.DropDownList("SelectedEnumerator_" + team, new SelectList(enumeratorNames), "View  Enumerators", new { @class = "form-control" })
+                                </td>
+                                <td class="text-center">
+                                    <div class="dropdown min-h-0">
+                                        <button class="btn btn-text btn-text-warning fs-5" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-arrow-down-square"></i></button>
+                                        <div class="dropdown-menu shadow-sm border-gray-300 py-0 mt-2">
+                                            <ul class="list-group list-group-flush">
+                                                <li>
+                                                    <a asp-controller="EnumerationAreas"
+                                                       asp-action="Teams"
+                                                       asp-route-id="@Model.EnumerationArea.Id"
+                                                       asp-route-extraId="@team.Id"
+                                                       class="dropdown-item">
+                                                        <i class="fa fa-list"></i> Unassign Team
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a asp-action="Members" class="dropdown-item" asp-route-id="@team.Id"><i class="fa fa-edit"></i> Members</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr><td colspan="7" class="text-center">No teams assigned.</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</form> *@

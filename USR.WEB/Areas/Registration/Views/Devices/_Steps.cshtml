@@ -1,0 +1,78 @@
+﻿@model int?
+@{
+	var cspNonce = ViewContext.HttpContext.Items["Nonce"]?.ToString();
+}
+@if (Model == null)
+{
+    <div class="form-wizard">
+        <div class="row">
+            <div class="col-md-12">
+                <ul class="nav   nav-justified steps  nav-fill">
+                    <li class="nav-link">
+                        <a class="step" href="#" data-toggle="tab">
+                            <span class="number">1</span>
+                            <span class="desc">
+                                <i class="fa fa-check"></i>Import file
+                            </span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a class="step" href="#" data-toggle="tab">
+                            <span class="number">2</span>
+                            <span class="desc">
+                                <i class="fa fa-check"></i> Validate File
+                            </span>
+                        </a>
+                    </li>
+                    @* <li class="nav-link">
+                        <a class="step" href="#" data-toggle="tab">
+                            <span class="number">4</span>
+                            <span class="desc">
+                                <i class="fa fa-check"></i> Review
+                            </span>
+                        </a>
+                    </li> *@
+                </ul>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="form-wizard">
+        <div class="row">
+            <div class="col-md-12">
+                <ul class="nav   nav-justified steps  nav-fill">
+
+                    <li class="nav-link">
+                        <a class="step" asp-Action="Import" asp-route-Id="@Model" data-toggle="tab">
+                            <span class="number">1</span>
+                            <span class="desc">
+                                <i class="fa fa-check"></i>Import file
+                            </span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a class="step" asp-Action="Validate" asp-route-Id="@Model" data-toggle="tab">
+                            <span class="number">2</span>
+                            <span class="desc">
+                                <i class="fa fa-check"></i> Validate File
+                            </span>
+                        </a>
+                    </li>
+                    @* <li class="nav-link">
+                        <a class="step" asp-Action="Review" asp-route-Id="@Model" data-toggle="tab">
+                            <span class="number">4</span>
+                            <span class="desc">
+                                <i class="fa fa-check"></i> Review
+                            </span>
+                        </a>
+                    </li> *@
+                </ul>
+            </div>
+        </div>
+    </div>
+}
+<div class="progress progress-striped active progress-reverse" id="bar" role="progressbar">
+    <div class="progress-bar progress-bar-themed" style="width: 0%;" nonce="@cspNonce"></div>
+</div>

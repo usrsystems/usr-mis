@@ -1,0 +1,64 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+@{
+    var returnUrl = string.IsNullOrEmpty(Context.Request.Path) ? "~/" : $"~{Context.Request.Path.Value}";
+}
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@Localizer["Unified Social Registry - Somalia"]</title>
+
+    <!-- favicon icon -->
+    <link rel="shortcut icon" href="~/front/img/somalia-logo.png" />
+
+    <!-- stylesheets -->
+    <!-- Vendors' Stylesheet Start -->
+    <link rel="stylesheet" href="~/front/vendor/fontawesome-free-6.5.2-web/css/all.min.css">
+    <link rel="stylesheet" href="~/front/vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="~/front/vendor/swiper/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="~/front/vendor/selectize.js/dist/css/selectize.bootstrap5.css" />
+    <link rel="stylesheet" href="~/front/vendor/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="~/front/vendor/dropzone/dist/basic.css">
+    <link rel="stylesheet" href="~/front/vendor/dropzone/dist/dropzone.css">
+    <link rel="stylesheet" href="~/css/custom.css">
+    <!-- Vendors' Stylesheet End -->
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;1,400;1,500;1,600&display=swap" rel="stylesheet"> <!-- old -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+
+    <!-- USR's Bootstrap Theme Stylesheet -->
+    <link rel="stylesheet" href="~/front/assets/css/core-styles.css">
+    <link rel="stylesheet" href="~/front/css/new-theme.css">
+    <!-- Color Mode  -->
+    <script type="module" src="~/front/assets/js/color-modes.js"></script>
+</head>
+
+<body>
+    <div class="ajax-loader" id="loading-spinner">
+        <img src="~/images/ajax-loader.gif">
+    </div>
+    <!--page start-->
+    <main class="page-wrapper">
+        @RenderBody()
+    </main>
+
+    <!-- Vendors' JS Script Start -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="~/front/vendor/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/front/vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="~/front/vendor/selectize.js/dist/js/selectize.min.js"></script>
+    <script src="~/front/vendor/smooth-scrollbar/dist/smooth-scrollbar.js"></script>
+    <script src="~/front/vendor/flatpickr/dist/flatpickr.min.js"></script>
+    <script src="~/front/vendor/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/front/vendor/jquery-validation/dist/additional-methods.min.js"></script>
+    <script src="~/front/vendor/intl-tel-input/build/js/intlTelInput.min.js"></script>
+    <script src="~/front/vendor/intl-tel-input/build/js/utils.js"></script>
+    <script src="~/front/vendor/dropzone/dist/dropzone-min.js"></script>
+    <script src="~/front/assets/js/usr.js"></script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,131 @@
+﻿
+@model USR.ViewModels.Registration.HouseholdsListViewModel
+
+<div class="row">
+    <div class="col-md-12">
+        <form asp-action="Index" class="form-paginated">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="row row-cols-1 row-cols-md-4">
+                <div class="form-group col">
+                    <label asp-for="PartnerId" class="control-label"></label>
+                    <select asp-for="PartnerId" class="form-control filter-list form-select get-registrationplans" asp-items="ViewBag.PartnerId"></select>
+                    <span asp-validation-for="PartnerId" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="RegistrationPlanIds" class="control-label"></label>
+                    <select asp-for="RegistrationPlanIds" class="form-control filter-list form-select get-plan-states" asp-items="ViewBag.RegistrationPlanId"></select>
+                    <span asp-validation-for="RegistrationPlanIds" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="StateIds" class="control-label"></label>
+                    <select asp-for="StateIds" class="form-control filter-list form-select get-plan-districts" asp-items="ViewBag.StateId"></select>
+                    <span asp-validation-for="StateIds" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="DistrictIds" class="control-label"></label>
+                    <select asp-for="DistrictIds" class="form-control filter-list form-select get-enumeration-areas" asp-items="ViewBag.DistrictId"></select>
+                    <span asp-validation-for="DistrictIds" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="EnumerationAreaIds" class="control-label"></label>
+                    <select asp-for="EnumerationAreaIds" class="form-control filter-list form-select get-enumerators-without-devices" asp-items="ViewBag.EnumerationAreaId"></select>
+                    <span asp-validation-for="EnumerationAreaIds" class="text-danger"></span>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="EnumeratorId" class="control-label"></label>
+                    <select asp-for="EnumeratorId" class="form-control filter-list form-select" asp-items="ViewBag.EnumeratorId"></select>
+                    <span asp-validation-for="EnumeratorId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="SupervisorId" class="control-label"></label>
+                    <select asp-for="SupervisorId" class="form-control filter-list form-select get-enumerators" asp-items="ViewBag.SupervisorId"></select>
+                    <span asp-validation-for="SupervisorId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="EnumeratorId" class="control-label"></label>
+                    <select asp-for="EnumeratorId" class="form-control filter-list form-select form-select" asp-items="ViewBag.EnumeratorId"></select>
+                    <span asp-validation-for="EnumeratorId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="Srn" class="control-label"></label>
+                    <input asp-for="Srn" class="form-control">
+                </div>
+                <div class="col form-group">
+                    <label asp-for="WelfareScore" class="control-label"></label>
+                    <input asp-for="WelfareScore" class="form-control">
+                </div>
+
+                <div class="col form-group">
+                    <label asp-for="ReportTypeId" class="control-label"></label>
+                    <select asp-for="ReportTypeId" class="form-control form-select" asp-items="ViewBag.ReportTypeId"></select>
+                </div>
+                <div class="col form-group group-by">
+                    <label asp-for="GroupBy" class="control-label"></label>
+                    <select asp-for="GroupBy" class="form-control form-select" asp-items="ViewBag.GroupBy">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="col form-group data-type">
+                    <label asp-for="DataTypeId" class="control-label"></label>
+                    <select asp-for="DataTypeId" class="form-control form-select" asp-items="ViewBag.DataTypeId">
+                    </select>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="CommunityIds" class="control-label"></label>
+                    <select asp-for="CommunityIds" multiple class="form-control form-select multiple " id="CommunityId" asp-items="ViewBag.CommunityId">
+                    </select>
+                </div>
+                
+                <div class="col form-group">
+                    <label asp-for="StatusId" class="control-label"></label>
+                    <select asp-for="StatusId" class="form-control form-select" asp-items="ViewBag.StatusId">
+                        <option value="">All</option>
+                    </select>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="StartDate" class="control-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-regular fa-calendar"></i>
+                        </span>
+                        <input asp-for="StartDate" type="text" autocomplete="off" class="form-control dob-txt no-typing date-picker" />
+                    </div>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="EndDate" class="control-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-regular fa-calendar"></i>
+                        </span>
+                        <input asp-for="EndDate" type="text" autocomplete="off" class="form-control dob-txt no-typing date-picker" />
+                    </div>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="PageSize" class="control-label"></label>
+                    <select asp-for="PageSize" class="form-control form-select" asp-items="ViewBag.PageSize">
+                    </select>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="Page" class="control-label"></label>
+                    <input asp-for="Page" class="form-control form-select" id="pagination-page" value="1">
+                </div>
+                <partial name="Common/_FilterButtons" />
+                <input type="hidden" name="Page" id="pagination-page" value="1" />
+            </div>
+        </form>
+    </div>
+</div>
+
+@section scripts {
+
+    <script type="text/javascript" src="~/js/bootstrap-multiselect.js"></script>
+    <link rel="stylesheet" href="~/css/bootstrap-multiselect.css" type="text/css" />
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $(".multiple").multiselect({
+                templates: {
+                    button: '<button type="button" class="multiselect dropdown-toggle btn btn-primary" data-bs-toggle="dropdown" aria-expanded="false"><span class="multiselect-selected-text"></span></button>',
+                },
+            });
+        });</script>
+}

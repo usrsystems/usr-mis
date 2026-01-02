@@ -1,0 +1,43 @@
+﻿@model USR.ViewModels.Registration.AddEnumerationAreaCommunity
+@{
+    Layout = "_LayoutPopupBig";
+    ViewData["Title"] = "Add Communities to Enumeration Area";
+}
+<form method="post" asp-route-id="@Model.EnumerationAreaId">
+    <div class="modal-body">
+        <div class="row row-cols-1 row-cols-md-3">
+            <div class="form-group col required">
+                <label asp-for="ClusterCommunityIds" class="control-label"></label>
+                <select asp-for="ClusterCommunityIds" multiple class="form-control form-select multiple" asp-items="ViewBag.ClusterCommunityIds"></select>
+                    <span asp-validation-for="ClusterCommunityIds" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <div class="d-flex justify-content-between align-items-center " style="width: 100%;">
+            <a asp-controller="EnumerationAreas" asp-action="Details" asp-route-id="@Model.EnumerationAreaId" class="btn btn-default btn-white">
+                <i class="fa fa-step-backward"></i> Back to Enumeration Area
+            </a>
+            <button type="submit" id="buttonSave" class="btn btn-primary fs-7 lh-20">
+                <i class="fa fa-paper-plane"></i>
+                Save
+            </button>
+        </div>
+    </div>
+</form>
+
+@section scripts {
+
+    <script type="text/javascript" src="~/js/bootstrap-multiselect.js"></script>
+    <link rel="stylesheet" href="~/css/bootstrap-multiselect.css" type="text/css" />
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $(".multiple").multiselect({
+                templates: {
+                    button: '<button type="button" class="multiselect dropdown-toggle btn btn-primary" data-bs-toggle="dropdown" aria-expanded="false"><span class="multiselect-selected-text"></span></button>',
+                },
+                nonSelectedText: "None Selected"
+            });
+        });
+    </script>
+}

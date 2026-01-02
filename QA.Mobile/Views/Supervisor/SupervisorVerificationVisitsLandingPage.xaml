@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QA.Mobile.Views.Supervisor.SupervisorVerificationVisitsLandingPage"
+             Title="Supervisor Verification Visits"
+            xmlns:resource="clr-namespace:QA.Mobile.Translations">
+    <ScrollView>
+
+        <VerticalStackLayout Margin="5,5,5,5">
+            <StackLayout Grid.Row="0" Grid.Column="0" HorizontalOptions="FillAndExpand" Padding="20" Margin="5,30,5,30">
+                <Grid >
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Row="0"
+             Grid.Column="0"
+             Margin="5"
+             Text="DOWNLOADED CLEAN LIST"
+             TextColor="White"
+             FontAttributes="Bold"
+             BackgroundColor="{StaticResource SomaliaBlue}"
+             HeightRequest="70"
+              Command="{Binding LoadCleanListVerificationsCommand}"
+             BorderWidth="0">
+                    </Button>
+                    <Label  Grid.Row="0" Grid.Column="1"
+                   FontSize="20"
+                   TextColor="White"
+                   HorizontalOptions="EndAndExpand"
+                   HeightRequest="70"
+                   Padding="20"
+                   FontAttributes="Bold"></Label>
+                </Grid>
+            </StackLayout>
+            <StackLayout Grid.Row="1" HorizontalOptions="FillAndExpand" Padding="20" Margin="5,30,5,30">
+                <Grid >
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button  Margin="5" Text="REASSIGNED VERIFICATIONS VISITS"
+                             Command="{Binding LoadReassignedVerificationsCommand}"
+          BackgroundColor="{StaticResource SomaliaOrange}"
+          FontAttributes="Bold" TextColor="White"
+          BorderColor="Silver"
+          HeightRequest="70"
+          BorderWidth="0">
+                    </Button>
+                    <Label 
+            Grid.Row="0" Grid.Column="1"
+            FontSize="20"
+           TextColor="White"
+            HorizontalOptions="EndAndExpand"
+            HeightRequest="70"
+            Padding="20"
+            FontAttributes="Bold"></Label>
+                </Grid>
+            </StackLayout>
+
+            <StackLayout  Grid.Row="2" HorizontalOptions="FillAndExpand" Padding="20" Margin="5,30,5,30">
+                <Grid >
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button   
+              Margin="5"
+             Text="VERIFICATIONS VISITS  PENDING REVIEWS"
+             BackgroundColor="{StaticResource SomaliaBlue}"
+             FontAttributes="Bold"
+                        Command="{Binding LoadPendingVerificationsVisitsCommand}"
+             TextColor="White"
+             BorderColor="Silver"
+             HeightRequest="70"
+             BorderWidth="0">
+                    </Button>
+                    <Label Grid.Row="0" Grid.Column="1"
+              FontSize="20"
+              TextColor="White"
+              HorizontalOptions="EndAndExpand"
+              HeightRequest="70"
+              Padding="20"
+              FontAttributes="Bold"></Label>
+                </Grid>
+            </StackLayout>
+
+            <StackLayout  Grid.Row="3" HorizontalOptions="FillAndExpand" Padding="20" Margin="5,30,5,30">
+                <Grid >
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button   
+              Margin="5"
+             Text="REJECTED VERIFICATIONS VISITS"
+             BackgroundColor="{StaticResource SomaliaBlue}"
+             FontAttributes="Bold"
+             TextColor="White"
+             BorderColor="Silver"
+                        Command="{Binding LoadRejectedVerificationsVisitsCommand}"
+             HeightRequest="70"
+             BorderWidth="0">
+                    </Button>
+                    <Label Grid.Row="0" Grid.Column="1"
+              FontSize="20"
+              TextColor="White"
+              HorizontalOptions="EndAndExpand"
+              HeightRequest="70"
+              Padding="20"
+              FontAttributes="Bold"></Label>
+                </Grid>
+            </StackLayout>
+
+            <StackLayout  Grid.Row="4" HorizontalOptions="FillAndExpand" Padding="20" Margin="5,30,5,30">
+                <Grid >
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button   
+            Margin="5"
+           Text="APPROVED VERIFICATIONS VISITS"
+           BackgroundColor="{StaticResource SomaliaBlue}"
+         Command="{Binding LoadApprovedVerificationsVisitsCommand}"
+           FontAttributes="Bold"
+           TextColor="White"
+           BorderColor="Silver"
+           HeightRequest="70"
+           BorderWidth="0">
+                    </Button>
+                    <Label Grid.Row="0" Grid.Column="1"
+            FontSize="20"
+            TextColor="White"
+            HorizontalOptions="EndAndExpand"
+            HeightRequest="70"
+            Padding="20"
+            FontAttributes="Bold"></Label>
+                </Grid>
+            </StackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

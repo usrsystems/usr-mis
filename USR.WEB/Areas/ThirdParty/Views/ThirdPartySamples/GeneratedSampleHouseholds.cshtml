@@ -1,0 +1,156 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@using X.Web.PagedList;
+@model USR.ViewModels.ThirdParty.ThirdPartyViewModel
+@inject IViewLocalizer Localizer
+
+@{
+    ViewData["Title"] = "Generated Sample Households";
+    ViewData["Subtitle"] = Model.ThirdPartySampleHeader != null ? $"Enumeration Area: {Model.ThirdPartySampleHeader.EnumerationArea.Name}" : "";
+    var userProfile = User.FindFirst("UserProfile").Value;
+}
+<div class="col-md-12">
+    <div class="card">
+        <div class="card-body p-3">
+            <form asp-action="GeneratedSampleHouseholds" class="form-paginated filter-form row">
+                <input type="hidden" asp-for="Id" />
+                <div asp-validation-summary="All" class="text-danger mt-2 mb-2"></div>
+                <div class="row">
+                    <div class="col-md-3 form-group">
+                        <label asp-for="Srn" class="control-label"></label>
+                        <input asp-for="Srn" class="form-control" />
+                        <span asp-validation-for="Srn" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <label asp-for="PhoneNumber" class="control-label"></label>
+                        <input asp-for="PhoneNumber" class="form-control" />
+                        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <label asp-for="CommunityId" class="control-label"></label>
+                        <select asp-for="CommunityId" class="form-select" asp-items="ViewBag.CommunityId">
+                            <option value="">None Selected</option>
+                        </select>
+                        <span asp-validation-for="CommunityId" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <label asp-for="PageSize" class="control-label"></label>
+                        <select asp-for="PageSize" class="form-control" asp-items="ViewBag.PageSize">
+                        </select>
+                        <span asp-validation-for="PageSize" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-2 form-group">
+                    <partial name="Common/_FilterButtons" />
+                </div>
+                <input type="hidden" name="Page" id="pagination-page" value="1" />
+            </form>
+        </div>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body p-3">
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-3">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Srn)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ApplicantFullName)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.PhoneNumber)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ThirdPartyHousehold.Address)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.StateId)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.RegionId)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.DistrictId)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.CommunityId)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.StatusId)
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.ThirdPartySampleHouseholds)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Srn)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ApplicantFullName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.PhoneNumber)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Address)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.State)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Region)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.District)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Community)
+                            </td>
+                            <td>
+                                @if (item.Status == "Registered" || item.Status == "Supervision")
+                                {
+                                    <span class="badge rounded-pill text-bg-success">
+                                        @Html.DisplayFor(modelItem => item.Status)
+                                    </span>
+                                }
+                                else if (item.Status == "Declined")
+                                {
+                                    <span class="badge rounded-pill text-bg-danger">
+                                        @Html.DisplayFor(modelItem => item.Status)
+                                    </span>
+                                }
+                                else if (item.Status == "Generated")
+                                {
+                                    <span class="badge rounded-pill text-bg-warning">
+                                        @Html.DisplayFor(modelItem => item.Status)
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge rounded-pill text-bg-secondary">
+                                        @Html.DisplayFor(modelItem => item.Status)
+                                    </span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<div class="card-footer px-6 py-3 bg-white">
+    <div class="data-table-card-table-pagination">
+        <div class="row">
+            <div class="col-md-12">
+                Page @(Model.ThirdPartySampleHouseholds.PageCount < Model.ThirdPartySampleHouseholds.PageNumber ? 0 : Model.ThirdPartySampleHouseholds.PageNumber) of @Model.ThirdPartySampleHouseholds.PageCount, Showing @(((Model.ThirdPartySampleHouseholds.PageNumber - 1) * Model.ThirdPartySampleHouseholds.PageSize) + @Model.ThirdPartySampleHouseholds.Count) of @Model.ThirdPartySampleHouseholds.TotalItemCount
+                @Html.PagedListPager(Model.ThirdPartySampleHouseholds, page => Url.Action("GeneratedSampleHouseholds", new { id = Model.Id, page = page }))
+            </div>
+        </div>
+    </div>
+</div>
+<a asp-action="Index" asp-route-id="@Model.ThirdPartySampleHeader.Id" class="btn btn-default"><i class="fa fa-arrow-circle-left"></i> Back to Generated Samples</a>

@@ -1,0 +1,40 @@
+﻿@model SmsTemplate
+
+@{
+    ViewBag.Title = "Sms Details";
+    Layout = "_Layout";
+}
+
+<div class="card">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-12">
+                <table class="table table-bordered">
+                    <tbody>
+                        <tr>
+                            <th>@Html.DisplayNameFor(model => model.Id)</th>
+                            <td>@Html.DisplayFor(model => model.Id)</td>
+                        </tr>
+                        <tr>
+                            <th>@Html.DisplayNameFor(model => model.Code)</th>
+                            <td>@Html.DisplayFor(model => model.Code)</td>
+                        </tr>
+                        <tr>
+                            <th>@Html.DisplayNameFor(model => model.CategoryId)</th>
+                            <td>@Html.DisplayFor(model => model.Category.Description)</td>
+                        </tr>
+                        <tr>
+                            <th>@Html.DisplayNameFor(model => model.Template)</th>
+                            <td>@Html.DisplayFor(model => model.Template)</td>
+                        </tr>
+                        <tr>
+                            <th>@Html.DisplayNameFor(model => model.PlaceholderKeys)</th>
+                            <td>@Html.DisplayFor(model => model.PlaceholderKeys)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+

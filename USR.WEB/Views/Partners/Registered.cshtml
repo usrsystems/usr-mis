@@ -1,0 +1,35 @@
+﻿@inject IViewLocalizer Localizer
+
+@{
+    Layout = "_LayoutPublic";
+    ViewData["Title"] = "Partner Registered";
+
+}
+<div class="container">
+    <div class="card o-hidden border-0 shadow-lg my-5 p-10">
+        <div class="card-body p-10">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="p-5">
+                        <h4>Partner registration request received.</h4>
+                        <br>
+                        <p>Your registration request has been received and is being processed.</p>
+                        <br>
+                        <p>You will receive an email once the process is complete.</p>
+                        <hr>
+                        <div class="container mt-4">
+                            <footer class="bg-light text-center py-3">
+                                <p class="mb-0">Thank You,</p>
+                                <p class="mb-0">Ministry of Labour and Social Affairs (MOLSA)</p>
+                                <p class="mb-0">Kind Regards,</p>
+                            </footer>
+                        </div>
+                        <div class="text-center">
+                            <a class="small" asp-area="Identity" asp-page="/Account/Login">Already have an account? Login!</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

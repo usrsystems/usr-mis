@@ -1,0 +1,65 @@
+﻿<div class="hidden div-hidden">
+    <link rel="shortcut icon" href="~/front/img/somalia-logo.png" />
+    <link rel="stylesheet" href="~/front/vendor/fontawesome-free-6.5.2-web/css/all.min.css">
+    <link rel="stylesheet" href="~/front/vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="~/front/vendor/swiper/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="~/front/vendor/selectize.js/dist/css/selectize.bootstrap5.css" />
+    <link rel="stylesheet" href="~/front/vendor/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="~/front/vendor/dropzone/dist/basic.css">
+    <link rel="stylesheet" href="~/front/vendor/dropzone/dist/dropzone.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;1,400;1,500;1,600&display=swap" rel="stylesheet"> <!-- old -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/front/css/core-styles.css">
+    <script type="module" src="~/front/assets/js/color-modes.js"></script>
+</div>
+<div class="modal-dialog" style="max-width: 65%;margin:auto" role="document">
+    <div class="modal-content">
+        <div class="modal-header bg-success d-flex justify-content-between">
+            <h4 class="modal-title" id="myModal-label">@ViewBag.Title</h4>
+            <button type="button" class="btn-close bg-light-subtle rounded-circle me-1" aria-label="Close" onclick="window.location.reload()"></button>
+        </div>
+        <div class="modal-body">
+            @RenderBody()
+        </div>
+        @if (ViewBag.ShowFooter != null)
+        {
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default pull-right" data-bs-dismiss="modal">Close</button>
+            </div>
+        }
+    </div>
+</div>
+
+@RenderSection("footer", required: false)
+<script src="~/admin/vendors/moment/min/moment.min.js"></script>
+<script type="text/javascript" src="~/lib/jquery/jquery.min.js"></script>
+<script type="text/javascript" src="~/front/vendor/flatpickr/dist/flatpickr.min.js"></script>
+<script src="~/js/select2.min.js"></script>
+<script src="~/js/main.popup.js"></script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+<script src="~/front/assets/js/main.js" asp-append-version="true"></script>
+<script src="~/front/assets/js/rowSelect.js" asp-append-version="true"></script>
+<script type="text/javascript">
+      $(function() {
+      $(".date-picker").flatpickr({
+          allowInput: true,
+          format: 'YYYY/MM/DD',
+          useCurrent: false
+      });
+      var today = new Date().toISOString().split('T')[0];
+      $('.date-future').flatpickr({
+          format: 'YYYY/MM/DD',
+          useCurrent: false,
+          minDate: today
+      });
+      $('.date-past').flatpickr({
+          format: 'YYYY/MM/DD',
+            useCurrent: false,
+            maxDate: today
+        });
+    });
+</script>
+
+@RenderSection("scripts", required: false)

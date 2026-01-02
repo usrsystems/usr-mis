@@ -1,0 +1,111 @@
+﻿@{
+    var returnUrl = string.IsNullOrEmpty(Context.Request.Path) ? "~/" : $"~{Context.Request.Path.Value}";
+}
+<header class="page-header position-fixed end-0 top-0 bottom-0 position-xl-relative z-1">
+    <div class="container-xl h-100">
+        <div class="d-flex flex-wrap flex-column flex-xl-row align-items-xl-center justify-content-xl-between pt-6 pb-2">
+            <div class="page-header__logo col-md-3 mb-2 mb-md-0 d-none d-xl-block">
+                <a href="/" class="d-inline-flex">
+                    <img src="~/assets/imgs/design-assets/usr-logo.svg" alt="USR">
+                </a>
+            </div>
+            <ul class="page-header__nav nav flex-column flex-xl-row col-12 col-md-auto mb-2 justify-content-center mb-md-0 text-center text-xl-start">
+                <li class="lnk-home"><a class="nav-link lh-24" asp-area="" asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="lnk-dashboards"><a class="nav-link lh-24" asp-area="" asp-controller="Dashboards" asp-action="Index" asp-route-id="">Dashboards</a></li>
+                @* <li class="lnk-reports"><a class="nav-link lh-24" asp-area="" asp-controller="Reports" asp-action="Index">Reports</a></li> *@
+                <li class="lnk-partners"><a class="nav-link lh-24" asp-area="" asp-controller="Partners" asp-action="Register">Partners</a></li>
+                <li class="lnk-complaints"><a class="nav-link lh-24" asp-area="" asp-controller="Grievances" asp-action="Index">Complaints</a></li>
+
+            </ul>
+            <div class="page-header__cta d-grid d-xl-flex align-items-center justify-content-xl-end flex-xl-row col-xl-3 mt-6 mt-xl-0">
+
+                @if (User?.Identity?.IsAuthenticated == false)
+                {
+                    <a href="~/identity/account/login" class="btn btn-primary">Login</a>
+                }
+                else
+                {
+                    <a href="~/admin" class="btn btn-primary">Portal</a>
+                }
+                <div class="dropdown">
+                    <button class="languages-selector btn btn-white d-flex align-items-center fs-7 lh-24 dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="btn-icon-flags rounded-circle overflow-hidden text-gray-800 lh-1 me-2">
+                            <img src="~/front/assets/imgs/content-images/australia-flag-square-medium.jpg" alt="English Language">
+                        </span>
+                        <span class="btn-text fw-medium pe-1 text-gray-900">En</span>
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a href="~/home/SetLanguage?culture=en&returnUrl=@returnUrl" class="dropdown-menu-action d-flex align-items-center text-gray-800">
+                                <span class="me-2 btn-icon-flags rounded-circle overflow-hidden">
+                                    <img src="~/front/assets/imgs/content-images/australia-flag-square-medium.jpg" alt="English Language">
+                                </span>
+                                <span class="fw-medium fs-7 lh-20">En</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="~/home/SetLanguage?culture=ar&returnUrl=@returnUrl" class="dropdown-menu-action d-flex align-items-center text-gray-800">
+                                <span class="me-2 btn-icon-flags rounded-circle overflow-hidden">
+                                    <img src="~/front/assets/imgs/content-images/somalia-flag-square-medium.jpg" alt="English Language">
+                                </span>
+                                <span class="fw-medium fs-7 lh-20">So</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="dropdown d-grid d-xl-block">
+                    <button class="btn btn-outline-gray-400 text-gray-800 dropdown-toggle d-flex align-items-center justify-content-center" id="color-mode-theme" type="button" aria-expanded="false" data-bs-toggle="dropdown" data-bs-display="static" aria-label="Toggle theme (auto)">
+                        <span id="color-mode-theme-text">Toggle theme</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="color-mode-theme-text">
+                        <li>
+                            <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light" aria-pressed="false">
+                                <span class="me-3 fs-6 color-mode-theme-item-icon">
+                                    <i class="bi bi-brightness-high"></i>
+                                </span>
+                                <span class="fw-medium fs-7 lh-20 color-mode-theme-item-text">Light</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark" aria-pressed="false">
+                                <span class="me-3 fs-6 color-mode-theme-item-icon">
+                                    <i class="bi bi-moon"></i>
+                                </span>
+                                <span class="fw-medium fs-7 lh-20 color-mode-theme-item-text">Dark</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="auto" aria-pressed="true">
+                                <span class="me-3 fs-6 color-mode-theme-item-icon">
+                                    <i class="bi bi-laptop"></i>
+                                </span>
+                                <span class="fw-medium fs-7 lh-20 color-mode-theme-item-text">Auto</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<header class="page-header-mobile d-xl-none ">
+    <div class="container">
+        <div class="d-flex pt-6 pb-2 align-items-center">
+            <div class="page-header-mobile__logo">
+                <a href="#" class="d-inline-flex">
+                    <img src="~/assets/imgs/design-assets/usr-logo.svg" alt="USR">
+                </a>
+            </div>
+
+            <div class="page-header-mobile__nav-toggle ms-auto">
+                <button class="side-menu-close bg-transparent fs-3 text-white" type="button">
+                    <i class="bi bi-x"></i>
+                </button>
+                <button class="side-menu-open bg-transparent fs-3 text-white" type="button">
+                    <i class="bi bi-justify"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>

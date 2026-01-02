@@ -1,0 +1,16 @@
+﻿@page
+@model AccessDeniedModel
+@{
+    ViewData["Title"] = "Access denied";
+}
+
+<section class="d-flex" style="height:100vh;">
+    <div class="card col-11 col-md-10 m-auto p-10">
+        <div class="card-body">
+            <header class="text-center">
+                <h1 class="text-danger">@ViewData["Title"]</h1>
+                <p class="text-danger">You do not have access to this resource.</p>
+            </header>
+        </div>
+    </div>
+</section>

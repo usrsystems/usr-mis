@@ -1,0 +1,64 @@
+﻿
+@model USR.ViewModels.Registration.HouseholdsListViewModel
+@{
+
+}
+<partial name="_Form" />
+<input type="hidden" value="@ViewBag.Data" id="data" />
+<div id="wdr-component"></div>
+<strong><p class="total"></p></strong>
+@section scripts{
+    <script type="text/javascript">
+
+        var state = $("#StateId option:selected").text();
+        var region = $("#RegionId option:selected").text();
+        var district = $("#DistrictId option:selected").text();
+
+        var str = $("#ReportTypeId option:selected").text();
+
+        str += 'Registration Report';
+
+        if (state !== 'All')
+            str += ' : ' + state;
+        if (region !== 'All')
+            str += '/' + region;
+        if (district !== 'All')
+            str += '/' + district;
+
+        jsonData = JSON.parse($('#data').val());
+        var pivot = new WebDataRocks({
+            container: "#wdr-component",
+            toolbar: true,
+            height: 600,
+            report: {
+                dataSource: {
+                    data: jsonData
+                },
+                options: {
+                    grid: {
+                        title: str,
+                        showGrandTotals: "off",
+                        showTotals: "off",
+                        type: "flat"
+                    }
+                }
+            }
+        });
+        pivot.on("reportcomplete", function () {
+            var rowCount = pivot.getReport().dataSource.data.length;
+            $('.total').text('No. of Records: ' + rowCount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","));
+        });
+        function setOption(option, value) {
+            webdatarocks.setOptions({
+                grid: {
+                    [option]: value
+                }
+            });
+            webdatarocks.refresh();
+        }
+
+
+
+    </script>
+
+}

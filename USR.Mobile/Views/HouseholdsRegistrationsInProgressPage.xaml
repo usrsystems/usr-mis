@@ -1,0 +1,143 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="USR.Mobile.Views.HouseholdsRegistrationsInProgressPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:m="clr-namespace:USR.Mobile.Database"
+    xmlns:resource="clr-namespace:USR.Mobile.Translations"
+    xmlns:sf="http://schemas.syncfusion.com/maui/toolkit"
+    xmlns:vm="clr-namespace:USR.Mobile.ViewModels"
+    Title="Registrations In Progress"
+    x:DataType="vm:HouseholdsRegistrationsInProgressPageViewModel">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Command="{Binding LoadNewHouseHoldCommand}" Text="{x:Static resource:AppResources.New}" />
+    </ContentPage.ToolbarItems>
+    <ContentPage.Content>
+        <ScrollView>
+            <VerticalStackLayout>
+                <sf:SfTextInputLayout
+                    ContainerType="Outlined"
+                    Hint="Search Household"
+                    OutlineCornerRadius="8">
+                    <SearchBar
+                        x:Name="searchBar"
+                        Placeholder="Search Household Here..."
+                        SearchCommand="{Binding OngoingSearchCommand}"
+                        Text="{Binding FilterOngoingParameter, Mode=TwoWay}" />
+                </sf:SfTextInputLayout>
+                <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" 
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                HeightRequest="30"  
+                Scale="2.0" />
+                <Grid>
+                    <VerticalStackLayout>
+                        <Label 
+                        Text="📌 Tap the ✏️ edit icon to view or update household details." 
+                        TextColor="DarkRed" 
+                        FontAttributes="Bold" 
+                        IsVisible="{Binding HasInProgressHouseholds}"
+                        FontSize="14" 
+                        Padding="10,5" />
+                        <CollectionView
+                        Margin="1"
+                        EmptyView="NO HOUSEHOLD REGISTRATIONS IN PROGRESS FOUND"
+                        ItemsSource="{Binding AllInProgressHouseholds, Mode=TwoWay}"
+                        RemainingItemsThreshold="20"
+                        SelectedItem="{Binding SelectedRegistration, Mode=TwoWay}"
+                        SelectionMode="Single">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="m:Registration">
+                                    <SwipeView>
+                                        <VerticalStackLayout>
+                                            <Border
+                                        Margin="5"
+                                        Padding="5"
+                                        BackgroundColor="#EEEEEE"
+                                        StrokeShape="RoundRectangle 10,10,10,10">   
+                                                <VerticalStackLayout Margin="1">    
+                                                    <!-- Edit Icon -->
+                                                    <HorizontalStackLayout HorizontalOptions="End">
+                                                        <ImageButton
+                                            Source="edit_icon.png"
+                                            BackgroundColor="Transparent"
+                                            CornerRadius="25"
+                                            HorizontalOptions="End"
+                                            MinimumHeightRequest="5"
+                                            MinimumWidthRequest="5"
+                                            VerticalOptions="Start" />
+                                                    </HorizontalStackLayout>
+                                                    <Grid
+                                        Margin="2"
+                                        Padding="2"
+                                        ColumnSpacing="30"
+                                        RowSpacing="10">
+
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="Auto" />
+                                                        </Grid.RowDefinitions>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="*" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <!-- Row 0 -->
+                                                        <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="2">
+                                                            <Label FontAttributes="Bold" FontSize="13" Text="{x:Static resource:AppResources.GridFirstName}" />
+                                                            <Label FontSize="14" Text="{Binding HouseholdHead.FirstName}" />
+                                                        </VerticalStackLayout>
+
+                                                        <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="2">
+                                                            <Label FontAttributes="Bold" FontSize="13" Text="{x:Static resource:AppResources.GridMiddleName}" />
+                                                            <Label FontSize="14" Text="{Binding HouseholdHead.MiddleName}" />
+                                                        </VerticalStackLayout>
+
+                                                        <!-- Row 1 -->
+                                                        <VerticalStackLayout Grid.Row="1" Grid.Column="0" Spacing="2">
+                                                            <Label FontAttributes="Bold" FontSize="13" Text="{x:Static resource:AppResources.GridLastName}" />
+                                                            <Label FontSize="14" Text="{Binding HouseholdHead.LastName}" />
+                                                        </VerticalStackLayout>
+
+                                                        <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="2">
+                                                            <Label FontAttributes="Bold" FontSize="13" Text="{x:Static resource:AppResources.GridFourthName}" />
+                                                            <Label FontSize="14" Text="{Binding HouseholdHead.OtherNames}" />
+                                                        </VerticalStackLayout>
+
+                                                        <!-- Row 2 -->
+                                                        <VerticalStackLayout Grid.Row="2" Grid.Column="0" Spacing="2">
+                                                            <Label FontAttributes="Bold" FontSize="13" Text="{x:Static resource:AppResources.GridPhoneNumber}" />
+                                                            <Label FontSize="14" Text="{Binding HouseholdHead.PhoneNumber}" />
+                                                        </VerticalStackLayout>
+
+                                                        <VerticalStackLayout Grid.Row="2" Grid.Column="1" Spacing="2">
+                                                            <Label FontAttributes="Bold" FontSize="13" Text="{x:Static resource:AppResources.GridAddress}" />
+                                                            <Label FontSize="14" Text="{Binding Address}" />
+                                                        </VerticalStackLayout>
+
+                                                        <!-- Row 3 -->
+                                                        <VerticalStackLayout Grid.Row="3" Grid.Column="0" Spacing="2">
+                                                            <Label FontAttributes="Bold" FontSize="13" Text="{x:Static resource:AppResources.GridIDNumber}" />
+                                                            <Label FontSize="14" Text="{Binding HouseholdHead.IdentityNumber}" />
+                                                        </VerticalStackLayout>
+
+                                                        <VerticalStackLayout Grid.Row="3" Grid.Column="1" Spacing="2">
+                                                            <Label FontAttributes="Bold" FontSize="13" Text="{x:Static resource:AppResources.GridCommunityName}" />
+                                                            <Label FontSize="14" Text="{Binding Community.Name}" />
+                                                        </VerticalStackLayout>
+                                                    </Grid>
+                                                </VerticalStackLayout>
+                                            </Border>
+                                        </VerticalStackLayout>
+                                    </SwipeView>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Grid>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

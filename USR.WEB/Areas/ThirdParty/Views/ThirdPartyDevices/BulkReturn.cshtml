@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "Bulk Return Devices";
+}
+<div class="card">
+    <div class="card-body">
+        <partial name="Common/_BackToList"></partial>
+        <form asp-action="BulkReturn" class="form-paginated" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="row row-cols-1 row-cols-md-3">
+                <div class="form-group col">
+                    @* <label asp-for="File" class="control-label"></label>
+                    <input asp-for="Name" class="form-control" /> *@
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

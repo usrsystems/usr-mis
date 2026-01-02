@@ -1,0 +1,745 @@
+﻿@model USR.ViewModels.Registration.HouseholdDetailViewModel
+@inject IViewLocalizer Localizer
+@inject IHtmlLocalizer<SampleResources> HtmlLocalizer
+@{
+    ViewData["Title"] = "Household Details";
+    Layout = "_LayoutExport";
+}
+<style>
+    .table-bordered th, .table-bordered td {
+        padding: 5px;
+    }
+</style>
+
+<table class="table table-striped table-bordered">
+    <tr>
+        <td>
+            <p>
+                <strong>@Html.DisplayNameFor(model => model.Household.MembersCount):</strong>
+                @Html.DisplayFor(model => model.Household.MembersCount)
+            </p>
+        </td>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.Household.StatusId):</strong>
+            @Html.DisplayFor(model => model.Household.Status.Description)
+        </td>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.Household.RespondentFingerPrintConsentId):</strong>
+            @Html.DisplayFor(model => model.Household.RespondentFingerPrintConsent.Description)
+        </td>
+    </tr>
+    <tr>
+        <td>
+            Welfare Score :
+            @if (!Model.WelfareScore.Equals(0d))
+            {
+                @Html.DisplayFor(model => model.WelfareScore)
+            }
+            else
+            {
+                <i>Pending</i>
+            }
+        </td>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.Household.EnumeratorId):</strong>
+            @Html.DisplayFor(model => model.Household.Enumerator.FullName)
+        </td>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.Household.SupervisorId):</strong>
+            @Html.DisplayFor(model => model.Household.Supervisor.FullName)
+        </td>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.Household.SurveyConsentedId):</strong>
+            @Html.DisplayFor(model => model.Household.SurveyConsented.Description)
+        </td>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.Household.SurveyDate):</strong>
+            @Html.DisplayFor(model => model.Household.SurveyDate)
+        </td>
+    </tr>
+</table>
+<h2 class="lbl-title">@Html.DisplayNameFor(model => model.Section1)</h2>
+
+
+<table class="table table-striped table-bordered">
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.Household.Srn):</strong>
+            @Html.DisplayFor(model => model.Household.Srn)
+        </td>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.Household.IdentityNumber):</strong>
+            @Html.DisplayFor(model => model.Household.IdentityNumber)
+        </td>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.Household.IdentityTypeId):</strong>
+            @Html.DisplayFor(model => model.Household.IdentityType.Description)
+        </td>
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.Household.ApplicantFullName):</strong>
+                @Html.DisplayFor(model => model.Household.ApplicantFullName)
+        </td>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.Household.IsApplicantHeadId):</strong>
+                @Html.DisplayFor(model => model.Household.IsApplicantHead.Description)
+        </td>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.Household.PhoneNumber):</strong>
+                @Html.DisplayFor(model => model.Household.PhoneNumber)
+        </td>
+
+    </tr>
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.Household.Address):</strong>
+                @Html.DisplayFor(model => model.Household.Address)
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.Household.District.Region.StateId):</strong>
+                @Html.DisplayFor(model => model.Household.District.Region.State.Name)
+        </td>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.Household.DistrictId):</strong>
+                @Html.DisplayFor(model => model.Household.District.Name)
+        </td>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.Household.CommunityId):</strong>
+                @Html.DisplayFor(model => model.Household.Community.Name)
+        </td>
+    </tr>
+</table>
+<h2 class="lbl-title">@Html.DisplayNameFor(model => model.Section2) </h2>
+
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Member.SerialNumber)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.IdentityNumber)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.IdentityTypeId)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.MemberFullName)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.DateOfBirth)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.Age)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.RelationshipId)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.IsMotherResidentId)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.MotherSerialNumber)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.IsFatherResidentId)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.FatherSerialNumber)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.MaritalStatusId)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.IsPregnantId)</th>
+        </tr>
+    </thead>
+    @foreach (var item in Model.Members)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.SerialNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.IdentityNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.IdentityType.Description)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.MemberFullName)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.DateOfBirth)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Age)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Relationship.Description)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.IsMotherResident.Description)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.MotherSerialNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.IsFatherResident.Description)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.FatherSerialNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.MaritalStatus.Description)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.IsPregnant.Description)
+            </td>
+        </tr>
+    }
+</table>
+<h2 class="lbl-title">@Html.DisplayNameFor(model => model.Section3)</h2>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Member.SerialNumber)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.MemberFullName)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.MemberCanReadId)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.MemberCanWriteId)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.HasAttendedSchoolId)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.CurrentSchoolLevelId)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.HasAttendedSchoolId)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.HighestSchoolLevelId)</th>
+        </tr>
+    </thead>
+    @foreach (var item in Model.Members)
+    {
+        <tr>
+            <td>
+
+                @Html.DisplayFor(model => item.SerialNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.MemberFullName)
+            </td>
+            <td>
+
+                @Html.DisplayFor(model => item.MemberCanRead.Description)
+            </td>
+            <td>
+
+                @Html.DisplayFor(model => item.MemberCanWrite.Description)
+            </td>
+            <td>
+
+                @Html.DisplayFor(model => item.HasAttendedSchool.Description)
+            </td>
+            <td>
+
+                @Html.DisplayFor(model => item.CurrentSchoolLevel.Description)
+            </td>
+            <td>
+
+                @Html.DisplayFor(model => item.HasAttendedSchool.Description)
+            </td>
+            <td>
+
+                @Html.DisplayFor(model => item.HighestSchoolLevel.Description)
+            </td>
+
+        </tr>
+    }
+</table>
+<h2 class="lbl-title">@Html.DisplayNameFor(model => model.Section4)</h2>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.MemberSerialNumber)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.MemberFullName)</th>
+            <th colspan="2">@Html.DisplayNameFor(model => model.ChildUnder5)</th>
+            <th>@Html.DisplayNameFor(model => model.ChildUnder5PW)</th>
+            <th>@Html.DisplayNameFor(model => model.Lactating)</th>
+            <th colspan="3">@Html.DisplayNameFor(model => model.ForAll)</th>
+        </tr>
+        <tr>
+            <td><strong>@Html.DisplayNameFor(model => model.Member.SerialNumber)</strong></td>
+            <td><strong>@Html.DisplayNameFor(model => model.Member.MemberFullName)</strong></td>
+            <td><strong>@Html.DisplayNameFor(model => model.Member.IsMalnutritionedId)</strong></td>
+            <td><strong>@Html.DisplayNameFor(model => model.Member.HasReceivedTreatmentId)</strong></td>
+            <td><strong>@Html.DisplayNameFor(model => model.Member.HasReceivedVaccineId)</strong></td>
+            <td><strong>@Html.DisplayNameFor(model => model.Member.HasReceivedPreNatalCareId)</strong></td>
+            <td><strong>@Html.DisplayNameFor(model => model.Member.HasChronicIllnessId)</strong></td>
+            <td><strong>@Html.DisplayNameFor(model => model.Member.HasHealthInsuranceId)</strong></td>
+        </tr>
+    </thead>
+    @foreach (var item in Model.Members)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.SerialNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.MemberFullName)
+            </td>
+            <td>
+
+                @Html.DisplayFor(model => item.IsMalnutritioned.Description)
+            </td>
+            <td>
+
+                @Html.DisplayFor(model => item.HasReceivedTreatment.Description)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.HasReceivedVaccine.Description)
+            </td>
+            <td>
+
+                @Html.DisplayFor(model => item.HasReceivedPreNatalCare.Description)
+            </td>
+            <td>
+
+                @Html.DisplayFor(model => item.HasChronicIllness.Description)
+            </td>
+            <td>
+
+                @Html.DisplayFor(model => item.HasHealthInsurance.Description)
+            </td>
+
+        </tr>
+    }
+</table>
+
+<h2 class="lbl-title">@Html.DisplayNameFor(model => model.Section5)</h2>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Member.SerialNumber)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.MemberFullName)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.HasWorkedInMonthId)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.MonthMainActivityId)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.SectorId)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.IsJobSearchingId)</th>
+        </tr>
+    </thead>
+    @foreach (var item in Model.Members)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.SerialNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.MemberFullName)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.HasWorkedInMonth.Description)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.MonthMainActivity.Description)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Sector.Description)
+                @Html.DisplayFor(model => item.SectorOther)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.IsJobSearching.Description)
+            </td>
+        </tr>
+    }
+</table>
+
+<h2 class="lbl-title">@Html.DisplayNameFor(model => model.Section6)</h2>
+@if (Model.HouseholdCharacteristic != null)
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered">
+
+            <tr>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.HouseTypeId)</strong>
+                </td>
+                <td>
+
+                    @Html.ValueFor(model => model.HouseholdCharacteristic.HouseType.Description)
+                    @Html.DisplayFor(model => model.HouseholdCharacteristic.HouseTypeOther)
+                </td>
+
+            </tr>
+            <tr>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.HouseOwnershipId)</strong>
+                </td>
+                <td>
+                    @Html.ValueFor(model => model.HouseholdCharacteristic.HouseOwnership.Description)
+                    @Html.ValueFor(model => model.HouseholdCharacteristic.HouseOwnershipOther)
+                </td>
+
+            </tr>
+            <tr>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.IsIdpHouseholdId)</strong>
+                </td>
+                <td>
+
+                    @Html.ValueFor(model => model.HouseholdCharacteristic.IsIdpHousehold.Description)
+                </td>
+
+            </tr>
+            <tr>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.IsLivingInIdpCampId)</strong>
+                </td>
+                <td>
+
+                    @Html.ValueFor(model => model.HouseholdCharacteristic.IsLivingInIdpCamp.Description)
+                </td>
+
+            </tr>
+            <tr>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.IsHouseholdReturneeId)</strong>
+                </td>
+                <td>
+                    @Html.DisplayFor(model => model.HouseholdCharacteristic.IsHouseholdReturnee.Description)
+                </td>
+
+            </tr>
+            <tr>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.WaterSourceId)</strong>
+                </td>
+                <td>
+                    @Html.DisplayFor(model => model.HouseholdCharacteristic.WaterSource.Description)
+                    @Html.DisplayFor(model => model.HouseholdCharacteristic.WaterSourceOther)
+                </td>
+
+            </tr>
+            <tr>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.ElectricitySourceId)</strong>
+                </td>
+                <td>
+
+                    @Html.ValueFor(model => model.HouseholdCharacteristic.ElectricitySource.Description)
+                    @Html.DisplayFor(model => model.HouseholdCharacteristic.ElectricitySourceOther)
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.EnergySourceId)</strong>
+                </td>
+                <td>
+                    @Html.ValueFor(model => model.HouseholdCharacteristic.EnergySource.Description)
+                    @Html.DisplayFor(model => model.HouseholdCharacteristic.EnergySourceOther)
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.ToiletId)</strong>
+                </td>
+                <td>
+                    @if (Model.HouseholdCharacteristic.Toilet != null)
+                    {
+                        @Html.ValueFor(model => model.HouseholdCharacteristic.Toilet.Description)
+                        @Html.ValueFor(model => model.HouseholdCharacteristic.ToiletOther)
+                    }
+
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.NumberOfRooms)</strong>
+                </td>
+                <td>
+                    @Html.ValueFor(model => model.HouseholdCharacteristic.NumberOfRooms)
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.RoofMaterialId)</strong>
+                </td>
+                <td>
+                    @if (Model.HouseholdCharacteristic.RoofMaterial != null)
+                    {
+                        @Html.ValueFor(model => model.HouseholdCharacteristic.RoofMaterial.Description)
+                        @Html.ValueFor(model => model.HouseholdCharacteristic.RoofOther)
+                    }
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.FloorMaterialId)</strong>
+                </td>
+                <td>
+                    @if (Model.HouseholdCharacteristic.FloorMaterial != null)
+                    {
+                        @Html.ValueFor(model => model.HouseholdCharacteristic.FloorMaterial.Description)
+                        @Html.ValueFor(model => model.HouseholdCharacteristic.FloorOther)
+                    }
+                </td>
+            </tr>
+        </table>
+    </div>
+
+}
+
+<h2 class="lbl-title">@Html.DisplayNameFor(model => model.Section7)</h2>
+
+<table class="table table-striped table-bordered">
+
+    <tr>
+        <td>
+            <ul>
+                @foreach (var item in Model.Incomes)
+                {
+                    <li>  @Html.ValueFor(model => item.IncomeType.Description)</li>
+                }
+            </ul>
+        </td>
+    </tr>
+</table>
+
+<h2 class="lbl-title">@Html.DisplayNameFor(model => model.Section8) </h2>
+
+<table class="table table-striped table-bordered">
+
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.HasLandAccessId)</strong>
+        </td>
+        <td>
+           @Html.ValueFor(model => model.HouseholdCharacteristic.HasLandAccess.Description)
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.TotalPlotsArea)</strong>
+        </td>
+        <td>
+            @Html.DisplayFor(model => model.HouseholdCharacteristic.TotalPlotsArea)
+            @if (Model.HouseholdCharacteristic.UnitOfMeasure != null)
+            {
+                @Html.ValueFor(model => model.HouseholdCharacteristic.UnitOfMeasure.Description)
+            }
+
+        </td>
+    </tr>
+
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.LandOwnershipId)</strong>
+        </td>
+        <td>
+            @if (Model.HouseholdCharacteristic.LandOwnership != null)
+            {
+                @Html.ValueFor(model => model.HouseholdCharacteristic.LandOwnership.Description)
+                @Html.DisplayFor(model => model.HouseholdCharacteristic.LandOwnershipOther)
+            }
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.HasNonAgriculturalLandId)</strong>
+        </td>
+        <td>
+           @Html.ValueFor(model => model.HouseholdCharacteristic.HasNonAgriculturalLand.Description)
+        </td>
+    </tr>
+    @if (Model.HouseholdCharacteristic.NonAgriculturalLandUnitOfMeasure != null)
+    {
+        <tr>
+            <td>
+                <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.NonAgriculturalLandTotalPlotsArea)</strong>
+            </td>
+            <td>
+                @Html.DisplayFor(model => model.HouseholdCharacteristic.NonAgriculturalLandTotalPlotsArea)
+                @if (Model.HouseholdCharacteristic.UnitOfMeasure != null)
+                {
+                    @Localizer[Html.ValueFor(model => model.HouseholdCharacteristic.NonAgriculturalLandUnitOfMeasure.Description)]
+                }
+            </td>
+        </tr>
+    }
+
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.HasRealEstateId)</strong>
+        </td>
+        <td>
+            @Localizer[Html.ValueFor(model => model.HouseholdCharacteristic.HasRealEstate.Description)]
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => model.HouseholdCharacteristic.HouseHoldRaiseLivestockId)</strong>
+        </td>
+        <td>
+            @if (Model.HouseholdCharacteristic.HouseHoldRaiseLivestockId != null)
+            {
+                @Localizer[Html.ValueFor(model => model.HouseholdCharacteristic.HouseHoldRaiseLivestock.Description)]
+            }
+        </td>
+    </tr>
+
+    <tr>
+
+        <td>
+            <strong>
+                @Html.DisplayNameFor(model => model.LiveStock)
+            </strong>
+        </td>
+        <td>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <tr>
+                        <th>
+                            <strong>
+                                Type of livestock
+                            </strong>
+                        </th>
+                        <th><strong>Number</strong></th>
+                    </tr>
+                    @foreach (var item in Model.Assets.Where(i => i.AssetType.Code == "Livestock"))
+                    {
+                        <tr>
+                            <td>@Html.ValueFor(model => item.Asset.Description)</td>
+                            <td>@Html.DisplayFor(model => item.AssetNumber)</td>
+                        </tr>
+                    }
+                </table>
+            </div>
+      </td>
+
+    <tr>
+        <td>
+            <strong>  @Html.DisplayNameFor(model => model.DurableGoods)</strong>
+        </td>
+        <td>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <tr>
+                        <th>
+                            <strong>Durable goods type</strong>
+                        </th>
+                        <th><strong>Number</strong></th>
+                    </tr>
+                    @foreach (var item in Model.Assets.Where(i => i.AssetType.Code == "Durable"))
+                    {
+                        <tr>
+                            <td>
+                                @Html.ValueFor(model => item.Asset.Description)
+                            </td>
+                            <td>@Html.DisplayFor(model => item.AssetNumber)</td>
+                        </tr>
+                    }
+                </table>
+            </div>
+            </td>
+    </tr>
+</table>
+
+<h2 class="lbl-title">@Html.DisplayNameFor(model => model.Section9)</h2>
+@if (Model.Service != null)
+{
+
+    <table class="table table-striped table-bordered">
+
+        <tr>
+            <td>
+                <strong>@Html.DisplayNameFor(model => model.Service.PrimarySchoolNearbyId)</strong>
+            </td>
+            <td>
+
+              @Html.ValueFor(model => model.Service.PrimarySchoolNearby.Description)
+
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <strong>@Html.DisplayNameFor(model => model.Service.QuranicSchoolNearById)</strong>
+            </td>
+            <td>
+                @if (Model.Service.QuranicSchoolNearById != null)
+                {
+                   @Html.ValueFor(model => model.Service.QuranicSchoolNearBy.Description)
+                }
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <strong>@Html.DisplayNameFor(model => model.Service.HealthFacilityTravelTimeId)</strong>
+            </td>
+            <td>
+                @if (Model.Service.HealthFacilityTravelTimeId != null)
+                {
+                   @Html.ValueFor(model => model.Service.HealthFacilityTravelTime.Description)
+                }
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <strong>@Html.DisplayNameFor(model => model.Service.HealthFacilityDistance)</strong>
+            </td>
+            <td>
+                @if (Model.Service.HealthFacilityDistance != null)
+                {
+                    @Html.ValueFor(model => model.Service.HealthFacilityDistance)
+                }
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <strong>@Html.DisplayNameFor(model => model.Service.ClinicFrequencyId)</strong>
+            </td>
+            <td>
+                @if (Model.Service.ClinicFrequency != null)
+                {
+                    @Html.ValueFor(model => model.Service.ClinicFrequency.Description)
+                }
+            </td>
+        </tr>
+
+    </table>
+
+}
+<h2 class="lbl-title"> HOUSEHOLD MEMBERS</h2>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Member.SerialNumber)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Member.IdentityNumber)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Member.MemberFullName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Member.SexId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Member.DateOfBirth)
+            </th>
+
+            <th>
+                @Html.DisplayNameFor(model => model.Member.MaritalStatus)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Member.RelationshipId)
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Members)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.SerialNumber)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.IdentityNumber)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MemberFullName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Sex.Description)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DateOfBirth)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MaritalStatus.Description)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Relationship.Description)
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

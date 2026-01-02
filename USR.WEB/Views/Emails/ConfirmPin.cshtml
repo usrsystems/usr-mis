@@ -1,0 +1,38 @@
+﻿
+@model USR.ViewModels.Emails.ConfirmPinEmail
+
+@{
+}
+
+<p>
+    Dear @Model.FirstName,
+</p>
+
+<p>
+    Welcome to @Model.PortalName. Your @Model.UserGroup Account  has been created.
+</p>
+
+<p>
+    The following are your credentials
+    <br />
+    UserName: <strong> @Model.UserName</strong>
+    <br />
+    PIN : <strong>@Model.Pin</strong>
+</p>
+<br />
+@if (!string.IsNullOrEmpty(Model.QrCodeContentId))
+{
+    <img src="cid:@Model.QrCodeContentId" alt="QR Code" />
+}
+else
+{
+    <p>QR Code could not be generated.</p>
+}
+       
+<p>
+    Please note that this PIN should be kept a Secret.
+</p>
+
+<p>
+    <a href="@Configuration["HostingSettings:SystemLink"]/mobileapp/"> Click Here to download the Mobile Application</a>
+</p>

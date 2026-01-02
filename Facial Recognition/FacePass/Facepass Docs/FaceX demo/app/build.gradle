@@ -1,0 +1,76 @@
+import java.text.SimpleDateFormat
+
+plugins {
+    id 'com.android.application'
+    id 'org.greenrobot.greendao'
+}
+
+android {
+    namespace 'com.hf.facex'
+    compileSdk 30
+
+    buildFeatures {
+        viewBinding = true
+    }
+
+    defaultConfig {
+        applicationId "com.hf.facex"
+        minSdk 24
+        //do not use target version>30 and running at version>(android 11) device
+        targetSdk 30
+        versionCode 3
+        versionName "v1.0.2"
+        ndk {
+            abiFilters  "arm64-v8a"
+        }
+    }
+
+    // 自定义APK文件名
+    android.applicationVariants.all { variant ->
+        variant.outputs.all {
+            outputFileName = "facex(nodoorled)_${versionName}_${releaseTime()}.apk"
+        }
+    }
+
+    greendao {
+        schemaVersion 1
+        daoPackage 'com.hf.facex.greendao.gen'
+        targetGenDir 'src/main/java'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    sourceSets {
+        main {
+            jniLibs.srcDir 'libs'
+        }
+    }
+
+    lintOptions {
+        abortOnError false
+    }
+}
+
+//获取时间
+static def releaseTime() {
+    return new SimpleDateFormat("yyyy-MM-dd-HH-mm", Locale.CHINA).format(new Date())
+}
+
+
+dependencies {
+    api fileTree(include: ['*.aar','*.jar'], dir: 'libs')
+    implementation 'androidx.appcompat:appcompat:1.1.0'
+    implementation 'androidx.recyclerview:recyclerview:1.1.0'
+    //permission
+    implementation 'com.github.getActivity:XXPermissions:20.0'
+    //db
+    implementation 'org.greenrobot:greendao:3.3.0'
+    implementation 'io.github.yuweiguocn:GreenDaoUpgradeHelper:v2.2.1'
+
+    implementation 'com.github.li-xiaojun:XPopup:2.10.0'
+}

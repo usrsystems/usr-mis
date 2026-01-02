@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="USR.Mobile.Views.HouseholdApprovalFeedbackPage"
+             xmlns:converters="clr-namespace:USR.Mobile.Converters"
+             xmlns:resource="clr-namespace:USR.Mobile.Translations"
+             xmlns:sf="http://schemas.syncfusion.com/maui/toolkit"
+             Title="Household Approval Feedback">
+    <ContentPage.Content>
+        <ScrollView >
+            <VerticalStackLayout Margin="8,0,0,8" Spacing="10">
+                <Label 
+                    Text="Household Rejection Reasons"
+                    Style="{StaticResource BodyStyle}"
+                    HorizontalOptions="Center"
+                    Margin="5,0,0,5"/>
+                <CollectionView
+                x:Name="RejectionReasons"
+                Margin="8,0,0,8"
+                BackgroundColor="White"
+                HeightRequest="500"
+                ItemsSource="{Binding LoadedRejectionReasonsOptions, Mode=TwoWay}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnSpacing="4" Padding="5">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <VerticalStackLayout Grid.Column="0"
+                                     Padding="5"
+                                     VerticalOptions="Center">
+                              <Label Text="{Binding RejectionReason.Description, Mode=TwoWay}"
+                               FontSize="15"
+                               TextColor="Black"
+                               VerticalOptions="Center" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1"
+                                     Padding="5"
+                                     VerticalOptions="Center">
+                                    <sf:SfTextInputLayout Hint="Select Reasons"
+                                          ContainerType="Outlined"
+                                          HeightRequest="80">
+                                        <Picker ItemsSource="{Binding LoadedRejectionReasons, Mode=TwoWay}"
+                                        ItemDisplayBinding="{Binding Description}"
+                                        SelectedItem="{Binding SelectedReason, Mode=TwoWay}"
+                                        FontSize="Small"
+                                        WidthRequest="160"
+                                        Margin="6,4,0,6" />
+                                    </sf:SfTextInputLayout>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Button
+                 Margin="10,0,0,10"
+                 HeightRequest="50"
+                 WidthRequest="400"
+                 IsEnabled="{Binding IsNotBusy}"
+                 Text="Save Rejection Comments" 
+                 CornerRadius="10"
+                 Command="{Binding RejectHouseholdCommand}"
+                 BackgroundColor="{StaticResource KenyaRed}">
+                </Button>
+                <ActivityIndicator IsRunning="{Binding IsBusy}" StyleClass="quarter" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

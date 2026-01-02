@@ -1,0 +1,64 @@
+﻿@model USR.Business.Models.EnumerationTeam
+
+@{
+    ViewBag.Title = $"Team \"{Model.TeamName}\"";
+}
+
+<ul class="nav nav-tabs mb-4">
+    <li class="nav-item">
+        <a class="nav-link active" aria-current="page">Details</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" asp-action="Members" asp-route-id="@Model.Id">Members</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" asp-action="AddMembers" asp-route-id="@Model.Id">Partner Members</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" asp-action="PastMembers" asp-route-id="@Model.Id">Past Members</a>
+    </li>
+</ul>
+
+<div class="col-md-12">
+    <table class="table table-bordered table-striped table-hover">
+        <tbody>
+            <tr>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => model.TeamName)</strong>
+                </td>
+                <td>@Html.DisplayFor(model => model.TeamName)</td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => model.Partner)</strong>
+                </td>
+                <td>@Html.DisplayFor(model => model.Partner.PartnerName)</td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => model.CreatedOn)</strong>
+                </td>
+                <td>@Html.DisplayFor(model => model.CreatedOn)</td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => model.CreatedBy)</strong>
+                </td>
+                <td>@Html.DisplayFor(model => model.CreatedBy.DisplayName)</td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => model.ModifiedOn)</strong>
+                </td>
+                <td>@Html.DisplayFor(model => model.ModifiedOn)</td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>@Html.DisplayNameFor(model => model.ModifiedBy)</strong>
+                </td>
+                <td>@Html.DisplayFor(model => model.ModifiedBy.DisplayName)</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<partial name="Common/_BackToList"></partial>

@@ -1,0 +1,84 @@
+﻿@model USR.ViewModels.Updates.ChangeActionViewModel
+
+@{
+    ViewBag.Title = $"Reject  Change #{Model.Id}";
+    Layout = "_LayoutPopup";
+}
+
+<div class="modal-body">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th> <strong>Change Details</strong></th>
+                            <th> <strong>Original Record</strong></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        @if (Model.Change.ChangeType.Code == "PermanentAddress")
+                        {
+                            <tr>
+                                <td><strong> @Html.DisplayNameFor(model => Model.Change.Community.District.Region.StateId)</strong></td>
+                                <td><span>@Html.DisplayFor(model => Model.Change.Community.District.Region.State.Name) </span></td>
+                                <td><span>@Html.DisplayFor(model => Model.ChangeHistory.Community.District.Region.State.Name) </span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>@Html.DisplayNameFor(model => Model.Change.Community.District.RegionId)</strong></td>
+                                <td><span>@Html.DisplayFor(model => Model.Change.Community.District.Region.Name) </span></td>
+                                <td><span>@Html.DisplayFor(model => Model.ChangeHistory.Community.District.Region.Name) </span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>@Html.DisplayNameFor(model => Model.Change.Community.DistrictId)</strong></td>
+                                <td><span>@Html.DisplayFor(model => Model.Change.Community.District.Name) </span></td>
+                                <td><span>@Html.DisplayFor(model => Model.ChangeHistory.Community.District.Name) </span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>@Html.DisplayNameFor(model => Model.Change.CommunityId)</strong></td>
+                                <td><span>@Html.DisplayFor(model => Model.Change.Community.Name) </span></td>
+                                <td><span>@Html.DisplayFor(model => Model.ChangeHistory.Community.Name) </span></td>
+                            </tr>
+                        }
+                        @if (Model.Change.ChangeType.Code == "PhoneNumber")
+                        {
+                            <tr>
+                                <th><strong>@Html.DisplayNameFor(model => Model.Change.PhoneNumber)</strong></th>
+                                <td><span>@Html.DisplayFor(model => Model.Change.PhoneNumber) </span></td>
+                                <td><span>@Html.DisplayFor(model => Model.ChangeHistory.PhoneNumber) </span></td>
+                            </tr>
+
+                        }
+
+
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+    </div>
+    <hr />
+    <form enctype="multipart/form-data" asp-action="Reject">
+        <div class="modal-body">
+            <div class="row">
+                <div class="col-md-12 form-group required">
+                    <label asp-for="Notes" class="control-label"></label>
+                    <textarea asp-for="Notes" class="form-control required"></textarea>
+                    <span asp-validation-for="Notes" class="text-danger"></span>
+                </div>
+                <div class="col-md-12">
+                    <input type="hidden" asp-for="Id" />
+                </div>
+            </div>
+        </div>
+        <button type="submit" class="btn pull-right btn-warning btn-icon fw-bold text-uppercase ls-1">
+            <span class="btn-icon-el me-2">
+                <i class="bi bi-save"></i>
+            </span>
+            Reject
+        </button>
+    </form>
+</div>

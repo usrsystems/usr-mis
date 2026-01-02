@@ -1,0 +1,260 @@
+﻿@model USR.ViewModels.Dashboards.HouseholdsDashboardsViewModel
+
+@{ ViewData["Title"] = "Education"; }
+
+<div id="container">
+    <div class="row">
+        <div class="col-md-12">
+            <partial name="Common/_DashboardsMenu" />
+        </div>
+    </div>
+    <div class="row m-tb-30">
+        <partial name="_FilterForm"/>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card panel-primary">
+                <div class="card-body">
+                    <div class="chart col-md-12" id="enrolment">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card panel-primary">
+                <div class="card-body">
+                    <div class="chart col-md-12" id="highest-level">
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card panel-primary">
+                <div class="card-body">
+                    <div class="chart col-md-12" id="can-write">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card panel-primary">
+                <div class="card-body">
+                    <div class="chart col-md-12" id="can-read">
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+
+@section scripts
+{
+    <partial name="_HighCharts"/>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            var data = JSON.parse($('#data').val());
+            householdsChart(data);
+            function householdsChart(data) {
+                Highcharts.chart('enrolment',
+                    {
+                        chart: {
+                            type: 'column',styledMode: true,
+                        },
+                        title: {
+                            text: 'School Enrolment by Gender'
+                        },
+                        exporting: {
+                            showTable: true,
+                            title: {
+                                text: 'No.'
+                            }
+                        },
+                        xAxis: {
+                            categories: ['NEVER ENROLLED','CURRENTLY ENROLLED','ENROLLED IN THE PAST'],
+                            crosshair: true,
+                        },
+                        yAxis: {
+                            min: 0,
+                            title: {
+                                text: 'No.'
+                            }
+                        },
+                        colors: colors,
+                        tooltip: {
+                            headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
+                            pointFormat: '<tr><td style="color:{series.color};padding:0">{series.name}: </td>' +
+                                '<td style="padding:0"><b>{point.y}</b></td></tr>',
+                            footerFormat: '</table>',
+                            shared: true,
+                            useHTML: true
+                        },
+                        plotOptions: {
+                            column: {
+                                pointPadding: 0.2,
+                                borderWidth: 0
+                            }
+                        },
+                        series: data.series
+                    });
+
+
+                Highcharts.chart('highest-level', {
+                        chart: {
+                            type: 'bar'
+                        },
+                        title: {
+                            text: 'Highest Level Attained'
+                        },
+                        exporting: {
+                            showTable: true
+                        },
+                        xAxis: {
+                            categories: ['Preschool', 'Lower Primary', 'Upper Primary', 'Secondary', 'Post-Secondary'],
+                            title: {
+                                text: ''
+                            }
+                    },
+                        colors: colors,
+                        yAxis: {
+                            min: 0,
+                            title: {
+                                text: '.',
+                                align: 'high'
+                            },
+                            labels: {
+                                overflow: 'justify'
+                            }
+                        },
+                        tooltip: {
+                            valueSuffix: ''
+                        },
+                        plotOptions: {
+                            bar: {
+                                dataLabels: {
+                                    enabled: true
+                                }
+                            }
+                        },
+                        legend: {
+                            layout: 'vertical',
+                            align: 'right',
+                            verticalAlign: 'top',
+                            x: -40,
+                            y: 80,
+                            floating: true,
+                            borderWidth: 1,
+                            backgroundColor:
+                                Highcharts.defaultOptions.legend.backgroundColor || '#FFFFFF',
+                            shadow: true
+                        },
+                        credits: {
+                            enabled: false
+                        },
+                    series: data.education
+                    });
+                Highcharts.chart('can-read', {
+                    chart: {
+                        type: 'pie'
+                    },
+                    exporting: {
+                        showTable: true
+                    },
+                    title: {
+                        text: 'Can Read' 
+                    },
+                    colors: colors,
+                    tooltip: {
+                        pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>'
+                    },
+
+                    plotOptions: {
+                        pie: {
+                            allowPointSelect: true,
+                            showInLegend: true,
+                            cursor: 'pointer',
+                            dataLabels: {
+                                enabled: true,
+                                format: '<b>{point.name}</b>: {point.percentage:.1f} %',
+                                style: {
+                                    color: (Highcharts.theme && Highcharts.theme.contrastTextColor) || 'black'
+                                }
+                            }
+                        }
+                    },
+                    series: [{
+                        name: 'Total',
+                        colorByPoint: true,
+                        data: [
+                            {
+                                name: 'Yes',
+                                y: data.rs.ReadYes
+                            },
+                            {
+                                name: 'No',
+                                y: data.rs.ReadNo
+                            }
+                        ]
+                    }]
+                });
+
+                Highcharts.chart('can-write', {
+                    chart: {
+                        type: 'pie'
+                    },
+                    exporting: {
+                        showTable: true
+                    },
+                    title: {
+                        text: 'Can Write'
+                    },
+                    colors: colorsb,
+                    tooltip: {
+                        pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>'
+                    },
+
+                    plotOptions: {
+                        pie: {
+                            allowPointSelect: true,
+                            showInLegend: true,
+                            cursor: 'pointer',
+                            dataLabels: {
+                                enabled: true,
+                                format: '<b>{point.name}</b>: {point.percentage:.1f} %',
+                                style: {
+                                    color: (Highcharts.theme && Highcharts.theme.contrastTextColor) || 'black'
+                                }
+                            }
+                        }
+                    },
+                    series: [{
+                        name: 'Total',
+                        colorByPoint: true,
+                        data: [
+                            {
+                                name: 'Yes',
+                                y: data.rs.WriteYes
+                            },
+                            {
+                                name: 'No',
+                                y: data.rs.WriteNo
+                            }
+                        ]
+                    }]
+                });
+
+}
+
+
+});
+
+    </script>
+}

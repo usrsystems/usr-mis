@@ -1,0 +1,67 @@
+USE [BaxMIS]
+GO
+/****** Object:  StoredProcedure [dbo].[ApproveChangeRequest]    Script Date: 2/17/2023 16:59:11 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE OR ALTER   PROC  [dbo].[CommunityValidationSet]
+    @UserId varchar(40),
+    @StateId int,
+    @RegionId int,
+    @DistrictId int,
+    @CommunityId int,
+    @Notes varchar(500)
+AS
+BEGIN
+ DECLARE @StatusId INT,@Id INT
+ SELECT @StatusId=Id FROM SystemCodeDetailView T1 WHERE T1.ParentCode='CVS' AND T1.Code='Pending'
+ DECLARE @HhStatusId INT
+ SELECT @HhStatusId=Id FROM SystemCodeDetailView T1 WHERE T1.ParentCode='HRS' AND T1.Code='Accepted'
+ DECLARE @RecordStatusId INT
+ SELECT @RecordStatusId=Id FROM SystemCodeDetailView T1 WHERE T1.ParentCode='CVDS' AND T1.Code='Pending'
+
+
+
+INSERT INTO [dbo].[CommunityValidationHeaders]
+           ([StateId],[RegionId],[DistrictId],[CommunityId],[Notes],[StatusId],[CreatedOn],[CreatedById])
+     SELECT @StateId,@RegionId,@DistrictId,@CommunityId,@Notes,@StatusId,GETDATE(),@UserId 
+
+ SET @Id= SCOPE_IDENTITY()
+
+
+INSERT INTO [dbo].[CommunityValidationLists]
+           ([HeaderId],[Households],[Rejected],[StatusId],[CommunityId])
+     SELECT @Id,COUNT(*),0,@StatusId,t1.CommunityId
+      FROM Households t1
+      INNER JOIN GeoView t2 on t2.DistrictId=t1.DistrictId
+
+     WHERE t1.StatusId=@HhStatusId 
+     AND (t2.StateId=@StateId or @StateId is null)
+     AND (t2.RegionId=@RegionId or @RegionId is null)
+     AND (t2.DistrictId=@DistrictId or @DistrictId is null)
+     AND (t1.CommunityId=@CommunityId or @CommunityId is null)
+     GROUP BY t1.CommunityId;
+
+
+
+
+WITH x as (
+    select CommunityId,id as CommunityValidationListId  from CommunityValidationLists where HeaderId=@Id
+)
+INSERT INTO [dbo].[CommunityValidationListDetails]
+           ([HouseholdId],[CommunityValidationListId],[StatusId])
+SELECT t1.Id,x.CommunityValidationListId,@RecordStatusId FROM x
+INNER JOIN Households t1 on t1.CommunityId=x.CommunityId AND t1.StatusId=@HhStatusId
+
+
+SELECT @StatusId=Id FROM SystemCodeDetailView T1 WHERE T1.ParentCode='HRS' AND T1.Code='CV'
+
+UPDATE t2 
+Set t2.StatusId=@StatusId
+FROM CommunityValidationLists t1
+INNER JOIN Households t2 on t1.CommunityId=t1.CommunityId AND t1.StatusId=@HhStatusId
+
+SELECT COUNT(*) FROM  CommunityValidationLists WHERE HeaderId=@Id
+
+END

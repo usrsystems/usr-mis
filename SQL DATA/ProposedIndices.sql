@@ -1,0 +1,2 @@
+CREATE   NONCLUSTERED INDEX IX_CrfHouseholds_ImportId   ON  CrfHouseholds(ImportId);
+CREATE   NONCLUSTERED INDEX IX_DataValidationExceptions_CrfHouseholdMemberId_DataValidationRuleId   ON  DataValidationExceptions(CrfHouseholdMemberId) INCLUDE ( DataValidationRuleId) ;

@@ -1,0 +1,56 @@
+﻿@model USR.ViewModels.Grievances.ConsentViewModel
+
+@{
+    ViewBag.Title = $"Create Grievance";
+    Layout = "~/Views/Shared/_LayoutPopupBig.cshtml";
+}
+
+
+<form asp-action="Create" method="get" enctype="multipart/form-data">
+    <input asp-for="Id" type="hidden" />
+    <div class="modal-body">
+        <div class="row">
+            <div class="form-group col-md-12 required custom-select-wrap">
+                <label asp-for="GrievanceCommunicationModeId" class="control-label"></label>
+                <select data-custom-select asp-for="GrievanceCommunicationModeId" class="form-select form-control required" asp-items="ViewBag.GrievanceCommunicationModeId">
+                </select>
+                <span asp-validation-for="GrievanceCommunicationModeId" class="text-danger"></span>
+            </div>
+            <div class="col-md-12 consent hidden-temp">
+                <p> @Html.Raw(Model.Consent.Replace("\n", "<br>"))</p>
+               
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <div class="next">
+            <button type="button" class="btn btn-default" data-bs-dismiss="modal">Close</button>
+            <button type="submit" class="btn pull-right btn-warning btn-icon fw-bold ls-1">
+                <i class="fa-solid fa-circle-arrow-right mr-1"></i> Next
+            </button>
+        </div>
+       
+    </div>
+</form>
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        $('#GrievanceCommunicationModeId').on('change', function () {
+            var str = $("#GrievanceCommunicationModeId option:selected").text();
+           // console.log(str.indexOf("Phone"));
+            if (str.indexOf("Phone") < 0) {
+                $('.consent').slideUp();
+                $('.next').show();
+            } else {
+                $('.consent').slideDown();
+                $('.next').hide();
+               
+            }
+        });
+    });
+</script>
+<style>
+    .modal-dialog.wider {
+        max-width: 60% !important;
+    }
+</style>

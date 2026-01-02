@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto">
+
+<head>
+    <!-- Required Meta Tags -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Title -->
+    <title>USR</title>
+
+    <!-- Color Mode  -->
+    <script type="module" src="./assets/js/color-modes.js"></script>
+
+    <!-- Font Stylesheet Links Start  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+    <!-- Font Stylesheet Links End  -->
+
+    <!-- Vendors' Stylesheet Start -->
+    <link rel="stylesheet" href="./vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="./vendor/swiper/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="./vendor/selectize.js/dist/css/selectize.bootstrap5.css" />
+    <link rel="stylesheet" href="./vendor/intl-tel-input/build/css/intlTelInput.min.css" />
+    <link rel="stylesheet" href=./vendor/dropzone/dist/basic.css>
+    <link rel="stylesheet" href=./vendor/dropzone/dist/dropzone.css>
+    <!-- Vendors' Stylesheet End -->
+
+    <!-- USR's Bootstrap Theme Stylesheet -->
+    <link rel="stylesheet" href=./assets/css/core-styles.css>
+
+
+</head>
+
+<body>
+    <!-- Page Wrapper Start -->
+    <main class="page-wrapper">
+        <header class="page-header position-fixed end-0 top-0 bottom-0 position-xl-relative z-1">
+            <div class="container-xl h-100">
+                <div class="d-flex flex-wrap flex-column flex-xl-row align-items-xl-center justify-content-xl-between pt-6 pb-2">
+                    <div class="page-header__logo col-md-3 mb-2 mb-md-0 d-none d-xl-block">
+                        <a href="#" class="d-inline-flex">
+                            <img src="./assets/imgs/design-assets/usr-logo.svg" alt="USR">
+                        </a>
+                    </div>
+
+                    <ul class="page-header__nav nav flex-column flex-xl-row col-12 col-md-auto mb-2 justify-content-center mb-md-0 text-center text-xl-start">
+                        <li><a href="#" class="nav-link lh-24">Dashboards</a></li>
+                        <li><a href="#" class="nav-link lh-24">Updates</a></li>
+                        <li><a href="#" class="nav-link lh-24">Partners</a></li>
+                        <li><a href="#" class="nav-link lh-24">Complaints</a></li>
+
+                    </ul>
+
+                    <div class="page-header__cta d-grid d-xl-flex align-items-center justify-content-xl-end flex-xl-row col-xl-3 mt-6 mt-xl-0">
+                        <a href="#" class="btn btn-primary">Login</a>
+
+                        <div class="dropdown d-grid d-xl-block">
+                            <a class="btn btn-outline-gray-400 text-gray-800 dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                EN
+                            </a>
+
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">EN</a></li>
+                                <li><a class="dropdown-item" href="#">SOM</a></li>
+
+                            </ul>
+                        </div>
+
+                        <div class="dropdown d-grid d-xl-block">
+                            <button class="btn btn-outline-gray-400 text-gray-800 dropdown-toggle d-flex align-items-center justify-content-center" id="color-mode-theme" type="button" aria-expanded="false" data-bs-toggle="dropdown" data-bs-display="static" aria-label="Toggle theme (auto)">
+
+                                <span id="color-mode-theme-text">Toggle theme</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="color-mode-theme-text">
+                                <li>
+                                    <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light" aria-pressed="false">
+
+                                        Light
+
+                                    </button>
+                                </li>
+                                <li>
+                                    <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark" aria-pressed="false">
+
+                                        Dark
+
+                                    </button>
+                                </li>
+                                <li>
+                                    <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="auto" aria-pressed="true">
+
+                                        Auto
+
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <header class="page-header-mobile d-xl-none ">
+            <div class="container">
+                <div class="d-flex pt-6 pb-2 align-items-center">
+                    <div class="page-header-mobile__logo">
+                        <a href="#" class="d-inline-flex">
+                            <img src="./assets/imgs/design-assets/usr-logo.svg" alt="USR">
+                        </a>
+                    </div>
+
+                    <div class="page-header-mobile__nav-toggle ms-auto">
+                        <button class="side-menu-close bg-transparent fs-3 text-white" type="button">
+                            <i class="bi bi-x"></i>
+                        </button>
+                        <button class="side-menu-open bg-transparent fs-3 text-white" type="button">
+                            <i class="bi bi-justify"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="page-wrapper-sections">
+
+            <section class="page-feature-8 mb-16">
+                <div class="page-feature-8__header text-center pt-24 bg-gray-100 ">
+                    <h2 class="text-primary fs-6 lh-30 mb-3">Dashboards</h2>
+                    <h3 class="fs-1 lh-60 mb-6">Track Household Metrics</h3>
+                    <p class="lead text-gray-700">Track repository of households and its members in Somalia.</p>
+                </div>
+
+                <div class="page-feature-8__body">
+                    <div class="container">
+                        <figure class="page-feature-8__body__img">
+                            <img src="./assets/imgs/content-images/track-metrics-banner.jpg" alt="USR" class="img-fluid">
+                        </figure>
+
+                    </div>
+                </div>
+            </section>
+
+            <section class="page-feature-1 mb-16">
+                <div class="container">
+                    <div class="page-feature-1__body position-relative overflow-hidden rounded-4">
+                        <figure class="page-feature-1__body__img bg-img w-100 h-100 position-absolute start-0 top-0 z-1">
+                            <img src="./assets/imgs/content-images/feature-1-banner.jpg" alt="">
+                        </figure>
+
+                        <div class="page-feature-1__body__content row position-relative z-2">
+
+                            <div class="col-md-4">
+                                <a href="#" class="page-feature-1__body__content__item py-8 px-6 text-center text-white border border-white rounded-4 d-flex flex-column align-items-center h-100">
+                                    <figure class="page-feature-1__body__content__item__icon mb-3">
+                                        <img src="./assets/imgs/content-images/home-icon.svg" class="img-fluid">
+                                    </figure>
+
+                                    <div class="page-feature-1__body__content__item__text">
+                                        <p class="page-feature-1__body__content__item__text__stat fs-5 fw-bold mb-2">69551</p>
+                                        <p class="page-feature-1__body__content__item__text__info mb-0">Registered Households</p>
+                                    </div>
+
+                                </a>
+
+                            </div>
+
+                            <div class="col-md-4">
+                                <a href="#" class="page-feature-1__body__content__item py-8 px-6 text-center text-white border border-white rounded-4 d-flex flex-column align-items-center h-100">
+                                    <figure class="page-feature-1__body__content__item__icon mb-3">
+                                        <img src="./assets/imgs/content-images/briefcase-icon.svg" class="img-fluid">
+                                    </figure>
+
+                                    <div class="page-feature-1__body__content__item__text">
+                                        <p class="page-feature-1__body__content__item__text__stat fs-5 fw-bold mb-2">54</p>
+                                        <p class="page-feature-1__body__content__item__text__info mb-0">Welfare & Employment</p>
+                                    </div>
+
+                                </a>
+
+                            </div>
+
+                            <div class="col-md-4">
+                                <a href="#" class="page-feature-1__body__content__item py-8 px-6 text-center text-white border border-white rounded-4 d-flex flex-column align-items-center h-100">
+                                    <figure class="page-feature-1__body__content__item__icon mb-3">
+                                        <img src="./assets/imgs/content-images/book-open-icon.svg" class="img-fluid">
+                                    </figure>
+
+                                    <div class="page-feature-1__body__content__item__text">
+                                        <p class="page-feature-1__body__content__item__text__stat fs-5 fw-bold mb-2">30</p>
+                                        <p class="page-feature-1__body__content__item__text__info mb-0">Education and Health</p>
+                                    </div>
+
+                                </a>
+
+                            </div>
+
+                            <div class="col-md-4">
+                                <a href="#" class="page-feature-1__body__content__item py-8 px-6 text-center text-white border border-white rounded-4 d-flex flex-column align-items-center h-100">
+                                    <figure class="page-feature-1__body__content__item__icon mb-3">
+                                        <img src="./assets/imgs/content-images/unlock-icon.svg" class="img-fluid">
+                                    </figure>
+
+                                    <div class="page-feature-1__body__content__item__text">
+                                        <p class="page-feature-1__body__content__item__text__stat fs-5 fw-bold mb-2">100</p>
+                                        <p class="page-feature-1__body__content__item__text__info mb-0">Access to service</p>
+                                    </div>
+
+                                </a>
+
+                            </div>
+
+                            <div class="col-md-4">
+                                <a href="#" class="page-feature-1__body__content__item py-8 px-6 text-center text-white border border-white rounded-4 d-flex flex-column align-items-center h-100">
+                                    <figure class="page-feature-1__body__content__item__icon mb-3">
+                                        <img src="./assets/imgs/content-images/dollar-sign-icon.svg" class="img-fluid">
+                                    </figure>
+
+                                    <div class="page-feature-1__body__content__item__text">
+                                        <p class="page-feature-1__body__content__item__text__stat fs-5 fw-bold mb-2">0</p>
+                                        <p class="page-feature-1__body__content__item__text__info mb-0">Housing Asset</p>
+                                    </div>
+
+                                </a>
+
+                            </div>
+
+                            <div class="col-md-4">
+                                <a href="#" class="page-feature-1__body__content__item py-8 px-6 text-center text-white border border-white rounded-4 d-flex flex-column align-items-center h-100">
+                                    <figure class="page-feature-1__body__content__item__icon mb-3">
+                                        <img src="./assets/imgs/content-images/sad-face-icon.svg" class="img-fluid">
+                                    </figure>
+
+                                    <div class="page-feature-1__body__content__item__text">
+                                        <p class="page-feature-1__body__content__item__text__stat fs-5 fw-bold mb-2">0</p>
+                                        <p class="page-feature-1__body__content__item__text__info mb-0">Grievances</p>
+                                    </div>
+
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <footer class="page-footer">
+                <div class="container">
+                    <div class="d-flex flex-column flex-sm-row align-items-center justify-content-between py-12 border-top border-gray-300">
+                        <a href="#" class="d-inline-flex page-footer-logo">
+                            <img src="./assets/imgs/design-assets/usr-logo.svg" alt="USR">
+                        </a>
+
+                        <p class="text-gray-600 mt-12 mt-sm-0">&copy; 2024 MOLSA All Rights Reserved.</p>
+                    </div>
+                </div>
+
+            </footer>
+
+        </div>
+    </main>
+    <!-- Page Wrapper End -->
+
+    <!-- Vendors' JS Script Start -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="./vendor/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="./vendor/selectize.js/dist/js/selectize.min.js"></script>
+    <script src="./vendor/intl-tel-input/build/js/intlTelInput.min.js"></script>
+    <script src="./vendor/intl-tel-input/build/js/utils.js"></script>
+    <script src="./vendor/dropzone/dist/dropzone-min.js"></script>
+    <!-- Vendors' JS Script End -->
+
+    <!-- USR JS Script's Start -->
+    <script src="./assets/js/usr.js"></script>
+    <!-- USR JS Script's End -->
+
+</body>
+
+</html>

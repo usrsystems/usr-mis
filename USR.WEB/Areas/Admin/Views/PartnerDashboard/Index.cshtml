@@ -1,0 +1,267 @@
+﻿@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model USR.ViewModels.Dashboards.PartnerDashboardsFilterViewModel
+@{
+    ViewData["Title"] = @Localizer["Dashboard"];
+}
+
+<div class="data-tabs-content tab-content" id="dashboardTabContent">
+    <div id="atAGlanceContent">
+
+        <div class="data-cards-collection">
+
+            <div class="row mb-5 row-gap-3">
+                <div class="col-md-6 col-lg-3">
+                    <div class="data-card card h-100 border-none bg-primary">
+                        <div class="card-body p-6">
+                            <div class="data-card-header mb-5">
+                                <h3 class="data-card-header-title-icon w-100  text-white fw-semibold lh-24 fs-6 mb-0">
+                                   Approved Requests
+                                    <span class="icon-holder icon-holder-sm bg-gray-200 rounded-circle ms-auto fs-4 me-0 text-black">
+                                        <i class="fa fa-thumbs-up"></i>
+                                    </span>
+                                </h3>
+                            </div>
+                            <div class="data-card-body">
+                                <div class="stat-data">
+                                    <span class="stat-data-number text-white">
+                                        @Html.DisplayFor(modelItem => Model.SummaryData.Approved)
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="data-card card h-100 border-none bg-warning">
+                        <div class="card-body p-6">
+                            <div class="data-card-header mb-5">
+                                <h3 class="data-card-header-title-icon w-100  text-white fw-semibold lh-24 fs-6 mb-0">
+                                    Pending Requests
+                                    <span class="icon-holder icon-holder-sm bg-gray-200 rounded-circle ms-auto fs-4 me-0 text-black">
+                                        <i class="fa fa-clock"></i>
+                                    </span>
+                                </h3>
+                            </div>
+
+                            <div class="data-card-body">
+                                <div class="stat-data">
+                                    <span class="stat-data-number text-gray-900">
+                                        @Html.DisplayFor(modelItem => Model.SummaryData.Pending)
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="data-card card h-100 border-none bg-primary">
+                        <div class="card-body p-6">
+                            <div class="data-card-header mb-5">
+                                <h3 class="data-card-header-title-icon w-100  text-white fw-semibold lh-24 fs-6 mb-0">
+                                    Rejected Requests
+                                    <span class="icon-holder icon-holder-sm bg-gray-200 rounded-circle ms-auto fs-4 me-0 text-black">
+                                        <i class="fa fa-thumbs-down"></i>
+                                    </span>
+                                </h3>
+                            </div>
+
+                            <div class="data-card-body">
+                                <div class="stat-data">
+                                    <span class="stat-data-number text-white">
+                                        @Html.DisplayFor(modelItem => Model.SummaryData.Rejected)
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="data-card card h-100 border-none bg-warning">
+                        <div class="card-body p-6">
+                            <div class="data-card-header mb-5">
+                                <h3 class="data-card-header-title-icon w-100  text-white fw-semibold lh-24 fs-6 mb-0">
+                                     Data Requests
+                                    <span class="icon-holder icon-holder-sm bg-gray-200 rounded-circle ms-auto fs-4 me-0 text-black">
+                                        <i class="fa fa-hand"></i>
+                                    </span>
+                                </h3>
+                            </div>
+
+                            <div class="data-card-body">
+                                <div class="stat-data">
+                                    <span class="stat-data-number text-white">
+                                        @Html.DisplayFor(modelItem => Model.SummaryData.TotalRequests)
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-5 gap-6 mx-1">
+                <div class="data-card card h-100 col-lg">
+                    <div class="card-body p-6">
+                        <div class="data-card-header">
+                            <h3 class="data-card-header-title text-gray-900 fw-semibold lh-24 fs-6 mb-0">Data Requests</h3>
+                            </div>
+
+                        </div>
+
+                        <div class="data-card-body">
+                            <div class="chart m-6 mt-0" id="data-barchart"></div>
+                    </div>
+                </div>
+                <div class="data-card card h-100 col-lg">
+                    <div class="card-body p-6">
+                        <div class="data-card-header">
+                            <h3 class="data-card-header-title text-gray-900 fw-semibold lh-24 fs-6 mb-0">% Approvals</h3>
+                            </div>
+
+                        </div>
+
+                        <div class="data-card-body">
+                            <div class="chart m-6 mt-0" id="data-piechart"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<input type="hidden" id="max" />
+@section scripts
+{
+    <partial name="_HighCharts" />
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            max = parseInt(@Model.TotalRequests);
+             title = "Data Requests";
+
+            Highcharts.chart('data-barchart', {
+                chart: {
+                    type: 'column',styledMode: true,
+                },
+                title: {
+                    text: title,
+                     style: {
+                         fontWeight: 'bold',
+                         fontSize: '14px'
+                     }
+                },
+                colors: colorsb,
+                xAxis: {
+                    crosshair: true,
+                    categories: ['']
+                },
+                yAxis: {
+                    min: 0,
+                   // max: max,
+
+                    title: {
+                        text: 'number of data requests'
+                    },
+                    stackLabels: {
+                        enabled: true,
+                        style: {
+                            fontWeight: 'bold',
+                            color: (Highcharts.theme && Highcharts.theme.textColor) || 'gray'
+                        }
+                    }
+                },
+                legend: {
+                    align: 'center',
+                    //x: -30,
+                    verticalAlign: 'bottom',
+                    y: 5,
+                    floating: false,
+                    backgroundColor: (Highcharts.theme && Highcharts.theme.background2) || 'white',
+                    borderColor: '#CCC',
+                    borderWidth: 1,
+                    shadow: false
+                },
+                tooltip: {
+                    headerFormat: ' ',
+                    pointFormat: '<b>{series.name}</b>: {point.y}'
+                },
+                plotOptions: {
+                    column: {
+                        pointWidth: 65,
+                        cursor: 'pointer',
+                        dataLabels: {
+                            enabled: true,
+                            color: (Highcharts.theme && Highcharts.theme.dataLabelsColor) || 'gray'
+                        }
+                    }
+                },
+                series: [{
+                    name: 'Approved',
+                    data: [@Model.SummaryData.Approved]
+                }, {
+                    name: 'Rejected',
+                    data: [@Model.SummaryData.Rejected]
+                }, {
+                    name: 'Pending',
+                    data: [@Model.SummaryData.Pending]
+                },{
+                    name: 'Total',
+                    data: [@Model.SummaryData.TotalRequests]
+                }]
+            });
+
+            Highcharts.chart('data-piechart', {
+                chart: {
+                    type: 'pie'
+                },
+                title: {
+                    text: '% ' + title
+                },
+                colors: colors,
+                tooltip: {
+                    pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>'
+                },
+
+                plotOptions: {
+                    pie: {
+                        allowPointSelect: true,
+                        showInLegend: true,
+                        cursor: 'pointer',
+                        dataLabels: {
+                            enabled: true,
+                            format: '<b>{point.name}</b>: {point.percentage:.1f} %',
+                            style: {
+                                color: (Highcharts.theme && Highcharts.theme.contrastTextColor) || 'black'
+                            }
+                        }
+                    }
+                },
+                series: [{
+                    name: 'Total',
+                    colorByPoint: true,
+                    data: [
+                        {
+                            name: 'Approved',
+                            y: @Model.SummaryData.Approved
+                        },
+                        {
+                            name: 'Rejected',
+                            y: @Model.SummaryData.Rejected
+                        },
+                        {
+                            name: 'Pending',
+                            y: @Model.SummaryData.Pending
+                        }
+                    ]
+                }]
+            });
+        });
+
+
+    </script>
+}

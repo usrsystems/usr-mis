@@ -1,0 +1,69 @@
+﻿@model USR.ViewModels.ThirdParty.ThirdPartyViewModel
+@{
+    ViewBag.Title = "Create Third Party Sample";
+
+}
+<div class="card">
+    <div class="card-body">
+        <form class="form-horizontal" asp-action="Create" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="col-md-12">
+                <div class="row row-cols-1 row-cols-md-3">
+                    <div class="form-group col required">
+                        <label asp-for="Description" class="control-label"></label>
+                        <input asp-for="Description" class="form-control required" required />
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col required">
+                        <label asp-for="Percentage" class="control-label"></label>
+                        <input asp-for="Percentage" class="form-control required" required />
+                        <span asp-validation-for="Percentage" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col required">
+                        <label asp-for="PartnerId" class="control-label"></label>
+                        <select asp-for="PartnerId" class="form-control form-select required" required asp-items="ViewBag.PartnerId">
+                            <option value="">Select</option>
+                        </select>
+                        <span asp-validation-for="PartnerId" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col required">
+                        <label asp-for="StateId" class="control-label"></label>
+                        <select asp-for="StateId" class="form-control form-select get-regions required" required asp-items="ViewBag.StateId">
+                            <option value="">Select</option>
+                        </select>
+                        <span asp-validation-for="StateId" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col required">
+                        <label asp-for="RegionId" class="control-label"></label>
+                        <select asp-for="RegionId" class="form-control form-select get-districts required" required asp-items="ViewBag.RegionId">
+                            <option value="">Select</option>
+                        </select>
+                        <span asp-validation-for="RegionId" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col required">
+                        <label asp-for="DistrictId" class="control-label"></label>
+                        <select asp-for="DistrictId" class="form-control form-select get-communities required" required asp-items="ViewBag.DistrictId">
+                            <option value="">Select</option>
+                        </select>
+                        <span asp-validation-for="DistrictId" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col required">
+                        <label asp-for="CommunityId" class="control-label"></label>
+                        <select asp-for="CommunityId" class="form-control form-select" asp-items="ViewBag.CommunityId">
+                        </select>
+                        <span asp-validation-for="CommunityId" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="form-group padding-top-30">
+                        <partial name="Common/_SaveFooter" />
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+@section scripts
+{
+
+}

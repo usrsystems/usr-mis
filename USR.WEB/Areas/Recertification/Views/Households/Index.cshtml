@@ -1,0 +1,195 @@
+﻿@using X.Web.PagedList
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model USR.ViewModels.Registration.HouseholdsListViewModel
+@inject IViewLocalizer Localizer
+@{
+    ViewData["Title"] = @Localizer["Recertification"];
+    var userProfile = User.FindFirst("UserProfile").Value;
+}
+@if (userProfile.Contains("UPDATES:ENTRY"))
+{
+    @section buttons {
+    <a asp-action="Search" class="btn btn-primary">
+        <i class="fa fa-plus"></i> @Localizer["Add New"]
+    </a>
+    }
+}
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+
+        <form asp-action="Index" class="form-paginated">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="row row-cols-1 row-cols-md-4">
+                <div class="form-group col">
+                    <label asp-for="Srn" class="control-label"></label>
+                    <input asp-for="Srn" class="form-control" />
+                </div>
+                <div class="form-group col">
+                    <label asp-for="Name" class="control-label"></label>
+                    <input asp-for="Name" class="form-control" />
+                </div>
+                <div class="form-group col">
+                    <label asp-for="StateId" class="control-label"></label>
+                    <select asp-for="StateId" class="form-control form-select get-regions" asp-items="ViewBag.StateId">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="RegionId" class="control-label"></label>
+                    <select asp-for="RegionId" class="form-control form-select get-districts" asp-items="ViewBag.RegionId">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="DistrictId" class="control-label"></label>
+                    <select asp-for="DistrictId" class="form-control form-select get-centres" asp-items="ViewBag.DistrictId">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+
+                <div class="form-group col">
+                    <label asp-for="SupervisorId" class="control-label"></label>
+                    <select asp-for="SupervisorId" class="form-control filter-list form-select" asp-items="ViewBag.SupervisorId">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="EnumeratorId" class="control-label"></label>
+                    <select asp-for="EnumeratorId" class="form-control form-select" asp-items="ViewBag.EnumeratorId">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="StatusId" class="control-label"></label>
+                    <select asp-for="StatusId" class="form-control form-select" asp-items="ViewBag.StatusId">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="form-group col">
+                    <label asp-for="PageSize" class="control-label"></label>
+                    <select asp-for="PageSize" class="form-control form-select" asp-items="ViewBag.PageSize">
+                    </select>
+                </div>
+                <partial name="Common/_FilterButtons" />
+            </div>
+
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+
+    </div>
+    <div class="card-body p-0">
+
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Household.Srn)
+                        </th>
+
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Household.ApplicantFullName)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Household.IsApplicantHeadId)
+                        </th>
+
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Household.PhoneNumber)
+                        </th>
+
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Household.District.Region.StateId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Household.District.RegionId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Household.DistrictId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Household.CreatedOn)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Household.CreatedBy)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.Household.StatusId)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300 fit" scope="col">@Localizer["View"]</th>
+                        <th class="text-dark fw-medium bg-gray-300 fit" scope="col">@Localizer["Edit"]</th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.HouseholdUpdates)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(model => item.Update.Srn)
+                            </td>
+
+                            <td>
+                                @Html.DisplayFor(model => item.Update.ApplicantFullName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.Update.IsApplicantHead.Description)
+                            </td>
+
+                            <td>
+                                @Html.DisplayFor(model => item.Update.PhoneNumber)
+                            </td>
+
+                            <td>
+                                @Html.DisplayFor(model => item.Update.District.Region.State.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.Update.District.Region.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.Update.District.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.RegistrationCentre.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.CreatedOn)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.CreatedBy.DisplayName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(model => item.Status.Description)
+                            </td>
+
+                            <td class="text-center">
+                                <a asp-action="Details" class="fa fa-eye" asp-route-id="@item.Id"></a>
+                            </td>
+                            <td class="text-center">
+                                @if (item.Status.Description.Equals("Pending"))
+                                {
+                                    <a asp-action="Create" class="fa fa-pencil" asp-route-id="@item.UpdateId"></a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+
+            <div class="row">
+                <div class="col-md-12">
+                    Page @(Model.HouseholdUpdates.PageCount < Model.HouseholdUpdates.PageNumber ? 0 : Model.HouseholdUpdates.PageNumber) of @Model.HouseholdUpdates.PageCount, Showing @(((Model.HouseholdUpdates.PageNumber - 1) * Model.HouseholdUpdates.PageSize) + @Model.HouseholdUpdates.Count) of @Model.HouseholdUpdates.TotalItemCount
+
+                    @Html.PagedListPager(Model.HouseholdUpdates, page => Url.Action("Index", new { page = page }))
+
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,98 @@
+﻿@model USR.Business.Models.Grievance
+@{
+    ViewData["Title"] = "Complaints Tracker";
+    Layout = "_LayoutPublic";
+}
+
+@if (Model.GrievanceActions == null)
+{
+    <section class="page-feature-7">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-5 mx-auto">
+                    <div class="page-feature-7__header text-center py-10">
+                        <h3 class="fs-1 lh-60 mb-6">@Localizer["Track a Complaint"]</h3>
+                        <p class="lead text-gray-700">Track all your grievances below.</p>
+                        <partial name="_SubMenu"/>
+                    </div>
+                    <div class="page-feature-7__body pb-24">
+                        <form action="">
+
+                            <div class="row row-cols-1 row-cols-lg-2 gy-4">
+                                <div class="col">
+                                    <label asp-for="GrievanceNumber" class="form-label fs-7 text-gray-800">Grievance</label>
+                                    <div class="form-control-wrap">
+                                        <input asp-for="GrievanceNumber" class="form-control required" required id="grievance" placeholder="Grievance #*"  />
+                                        <span asp-validation-for="GrievanceNumber" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="js-intl-tel-wrap col">
+                                    <label asp-for="ClaimantTelephone" class="form-label fs-7 text-gray-800">Phone Number</label>
+                                    <div class="form-control-wrap">
+                                        <input asp-for="ClaimantTelephone" type="tel" class="form-control js-intl-tel" required />
+                                    </div>
+                                    <span asp-validation-for="ClaimantTelephone" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="d-grid mt-6">
+                                <button type="submit" class="btn btn-primary pull-right fs-7 lh-20">Submit</button>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+@if (Model.GrievanceActions != null)
+{
+    <section class="page-feature-5">
+        <div class="container">
+            <div class="page-feature-5__header text-center py-24">
+                <h2 class="text-primary fs-6 lh-30 mb-3">Complaints</h2>
+                <h3 class="fs-1 lh-60 mb-6">Track Complaints</h3>
+                <p class="lead text-gray-700">Track all your grievances below</p>
+                <partial name="_SubMenu"/>
+            </div>
+
+            <div class="page-feature-5__body d-flex justify-content-center pb-24">
+                <ul class="progress-step-list">
+                    @if (Model.GrievanceActions.Any())
+                    {
+                        @foreach (var item in Model.GrievanceActions)
+                        {
+                            <li class="progress-step-list-item progress-step-list-item-complete">
+                                <span class="progress-step-list-item__icon"></span>
+
+                                <div class="progress-step-list-item__text">
+                                    <p class="progress-step-list-item__text__el progress-step-list-item__text__title fw-semibold">
+                                        @Html.DisplayFor(model => item.ActionType.Description)
+                                    </p>
+                                    <p class="progress-step-list-item__text__el progress-step-list-item__text__date ">
+                                        @Html.DisplayFor(model => item.CreatedOn)
+                                    </p>
+                                </div>
+                            </li>
+                        }
+                        <li class="progress-step-list-item progress-step-list-item-complete">
+                            <span class="progress-step-list-item__icon"></span>
+                            <a asp-action="ComplaintFormPrint" asp-area="grievances" asp-controller="Grievances" class="fa fa-print" asp-route-id="@Model.Id" target="_blank"></a>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="progress-step-list-item progress-step-list-item-complete">
+                            <div class="progress-step-list-item__text">
+                                <p class="progress-step-list-item__text__el progress-step-list-item__text__title fw-semibold">
+                                    No Action Taken
+                                </p>
+                            </div>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </section>
+}

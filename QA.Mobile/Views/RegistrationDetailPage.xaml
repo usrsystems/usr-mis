@@ -1,0 +1,504 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="QA.Mobile.Views.RegistrationDetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:resource="clr-namespace:QA.Mobile.Translations"
+    xmlns:sf="http://schemas.syncfusion.com/maui/toolkit"
+    xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.MAUI.Controls"
+    Title="{x:Static resource:AppResources.Householdregistration}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Command="{Binding GoBackHomeCommand}" Text="+ Go Home" />
+    </ContentPage.ToolbarItems>
+    <ScrollView>
+        <VerticalStackLayout   Margin="8,0,0,8" Spacing="10">
+            <ActivityIndicator Margin="5" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" 
+              VerticalOptions="Center"
+              HorizontalOptions="Center"
+              HeightRequest="30"  
+              Scale="2.0" />
+            <Border  BackgroundColor="#E6F2FF"   IsVisible="{Binding IsConsentPending}"
+        Stroke="DodgerBlue"
+        StrokeThickness="1"
+        Padding="10"
+        Margin="10"
+        StrokeShape="RoundRectangle 8">
+                <Label
+         IsVisible="{Binding IsConsentPending}"
+         Text="{x:Static resource:AppResources.HouseholdRegistrationQRInstructions}"
+        FontSize="12"
+        FontAttributes="Italic"
+        TextColor="DarkSlateGray"
+        LineBreakMode="WordWrap" />
+            </Border>
+            <Grid 
+            Margin="5"
+            ColumnSpacing="10"
+            RowSpacing="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Button
+                Grid.Row="0"
+                IsVisible="{Binding IsConsentPending}"
+                Grid.Column="0"
+                Margin="5"
+                BorderWidth="0"
+                Command="{Binding EditHouseholdCommand}"
+                FontAttributes="Bold"
+                LineBreakMode="WordWrap"
+                Text="{x:Static resource:AppResources.HouseholdInformation}"
+                TextColor="White" >
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen}" />
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding IsHouseholdinformationProvided }" Value="False">
+                                    <Setter Property="BackgroundColor" Value="Gray" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+                <Button
+                Grid.Row="0"
+                Grid.Column="1"
+                Margin="5"
+                BorderColor="Silver"
+                BorderWidth="0"
+                Command="{Binding EditHouseholdMembersCommand}"
+                FontAttributes="Bold"
+                IsVisible="{Binding IsConsentPending}"
+                IsEnabled="{Binding IsConsentPending}"
+                LineBreakMode="WordWrap"
+                Text="{x:Static resource:AppResources.HouseholdMembersHomePage}"
+                TextColor="White">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen}" />
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button"
+                                    Binding="{Binding IsHouseholdMembersProvided }" Value="False">
+                                    <Setter Property="BackgroundColor" Value="Gray" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+                <Button
+                Grid.Row="1"
+                Grid.Column="0"
+                Margin="5"
+                BorderColor="Silver"
+                BorderWidth="0"
+                Command="{Binding EditHouseholdDisplacementCommand}"
+                FontAttributes="Bold"
+                IsVisible="{Binding IsConsentPending}"
+                IsEnabled="{Binding IsHouseholdDisplacementActive}"
+                LineBreakMode="WordWrap"
+                Text="{x:Static resource:AppResources.DisplacementHomePage}"
+                TextColor="White">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen}" />
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button"
+                                    Binding="{Binding IsHouseholdDisplacementProvided }" Value="False">
+                                    <Setter Property="BackgroundColor" Value="Gray" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+                <Button
+                Grid.Row="1"
+                Grid.Column="1"
+                Margin="5"
+                BorderColor="Silver"
+                BorderWidth="0"
+                Command="{Binding EditHouseholdHousingCommand}"
+                FontAttributes="Bold"
+                IsVisible="{Binding IsConsentPending}"
+                IsEnabled="{Binding IsHouseholdHousingActive}"
+                LineBreakMode="WordWrap"
+                Text="{x:Static resource:AppResources.HousingHomePage}"
+                TextColor="White">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen}" />
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button"
+                                     Binding="{Binding IsHouseholdHousingProvided }" Value="False">
+                                    <Setter Property="BackgroundColor" Value="Gray" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+                <!--  Button5 -->
+                <Button
+                Grid.Row="2"
+                Grid.Column="0"
+                Margin="5"
+                BorderWidth="0"
+                Command="{Binding EditHouseholdIncomeCommand}"
+                FontAttributes="Bold"
+                IsVisible="{Binding IsConsentPending}"
+                IsEnabled="{Binding IsHouseholdSourceOfIncomeActive}"
+                LineBreakMode="WordWrap"
+                Text="{x:Static resource:AppResources.SourceOfIncomeHomePage}"
+                TextColor="White">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen}" />
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button"
+                                     Binding="{Binding IsHouseholdSourceOfIncomeProvided }" Value="False">
+                                    <Setter Property="BackgroundColor" Value="Gray" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+                <!--  Button6 -->
+                <Button
+                Grid.Row="2"
+                Grid.Column="1"
+                Margin="5"
+                BorderColor="Silver"
+                BorderWidth="0"
+                Command="{Binding EditHouseholdAssetsCommand}"
+                FontAttributes="Bold"
+                IsVisible="{Binding IsConsentPending}"
+                IsEnabled="{Binding IsHouseholdAssetsActive}"
+                LineBreakMode="WordWrap"
+               Text="{x:Static resource:AppResources.HouseholdAssetsHomePage}"
+                TextColor="White">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen}" />
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button"
+                                     Binding="{Binding IsHouseholdAssetsProvided }" Value="False">
+                                    <Setter Property="BackgroundColor" Value="Gray" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+                <!--  Button7  -->
+                <Button
+            Grid.Row="3"
+            Grid.Column="0"
+            Margin="5"
+            BorderWidth="0"
+            Command="{Binding EditHouseholdServciesCommand}"
+            FontAttributes="Bold"
+            IsVisible="{Binding IsConsentPending}"
+            IsEnabled="{Binding IsHouseholdServiceActive}"
+            LineBreakMode="WordWrap"
+            Text="{x:Static resource:AppResources.AccessServicesHomePage}"
+            TextColor="White">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="BackgroundColor" Value="{StaticResource KenyaGreen}" />
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button"
+                                      Binding="{Binding IsHouseholdServiceProvided }" Value="False">
+                                    <Setter Property="BackgroundColor" Value="Gray" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+                <Button
+                Grid.Row="3"
+                Grid.Column="1"
+                Margin="5"
+                IsVisible="{Binding IsConsentPending}"
+                BorderWidth="0"
+                FontAttributes="Bold"
+                LineBreakMode="WordWrap"
+                Command="{Binding DeclineRegistrationCommand}"
+                Text="{x:Static resource:AppResources.DeclinedRegistrationsHomePage}"
+                TextColor="White" >
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="BackgroundColor" Value="{StaticResource SomaliaDarkOrange}" />
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button" Value="False">
+                                    <Setter Property="BackgroundColor" Value="Gray" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+                <Button
+                 IsVisible="{Binding IsRejected}"
+                 Grid.Row="4"
+                 Grid.Column="0"
+                 Margin="5"
+                 BorderWidth="0"
+                 FontAttributes="Bold"
+                 LineBreakMode="WordWrap"
+                 Command="{Binding LoadRejectionReasonsCommand}"
+                 Text="{x:Static resource:AppResources.RejectionReasonsHomePage}"
+                 TextColor="White" >
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="BackgroundColor" Value="{StaticResource WarningColor}" />
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button" Value="False">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource WarningColor}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </Grid>
+
+            <VerticalStackLayout  IsVisible="{Binding IsRejected}">
+                <Label
+                Margin="5,0,0,5"
+                Style="{StaticResource BolHalfMediumStyle}"
+                Text="{x:Static resource:AppResources.SupervisorComments}" />
+                <Label
+                Margin="10,0,0,10"
+                FlexLayout.AlignSelf="Stretch"
+                Style="{x:StaticResource BolHalfMediumStyle}"
+                Text="{Binding Household.SupervisorComments,Mode=TwoWay}"
+                TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+            </VerticalStackLayout>
+            
+            
+            <Border BackgroundColor="#E6F2FF" 
+                IsVisible="{Binding IsConsentPending}"
+                Stroke="DodgerBlue"
+                StrokeThickness="1"
+                Padding="5"
+                Margin="5"
+                StrokeShape="RoundRectangle 8">
+                <Label  Text="{x:Static resource:AppResources.QRCodeEnumeratorInstructions}"
+                Style="{StaticResource BoldParagraph}"
+                FontAttributes="Italic"
+                TextColor="DarkSlateGray" />
+            </Border>
+            <zxing:BarcodeGeneratorView IsVisible="{Binding IsConsentPending}"
+            BarcodeMargin="5" 
+            WidthRequest="300" 
+            HeightRequest="300" 
+            Value="{Binding Household.SurveyFormQRCode}"
+            Margin="3"
+            Format="QrCode"/>
+            <Label
+              Margin="5,0,0,5"
+              Style="{StaticResource BolHalfMediumStyle}"
+              Text="{x:Static resource:AppResources.TrackingNumber}" />
+            <Label
+              Margin="10,0,0,10"
+              FlexLayout.AlignSelf="Stretch"
+              Style="{x:StaticResource BolHalfMediumStyle}"
+              Text="{Binding Household.TrackingNo,Mode=TwoWay}"
+              TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+
+            <VerticalStackLayout Margin="8,0,0,8" Spacing="15">
+                <Label Style="{StaticResource SubtitleStyle}" Text="{x:Static resource:AppResources.HouseholdHeadinformation}" />
+                <Label
+                 Margin="5,0,0,5"
+                 Style="{StaticResource BolHalfMediumStyle}"
+                 Text="{x:Static resource:AppResources.FirstNameHomePage}" />
+                <Label
+                 Margin="10,0,0,10"
+                 FlexLayout.AlignSelf="Stretch"
+                  Style="{StaticResource BolHalfMediumStyle}"
+                 Text="{Binding HouseholdMember.FirstName,Mode=TwoWay}"
+                 TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+                <Label
+                 Margin="5,0,0,5"
+                 Style="{StaticResource BolHalfMediumStyle}"
+                 Text="{x:Static resource:AppResources.MiddleNameHomePage}" />
+                <Label
+                 Margin="10,0,0,10"
+                 FlexLayout.AlignSelf="Stretch"
+                 Style="{StaticResource BolHalfMediumStyle}"
+                 Text="{Binding HouseholdMember.MiddleName, Mode=TwoWay}"
+                 TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+                <Label
+                 Margin="5,0,0,5"
+                 Style="{StaticResource BolHalfMediumStyle}"
+                 Text="{x:Static resource:AppResources.LastNameHomePage}" />
+                <Label
+                 Margin="10,0,0,10"
+                 FlexLayout.AlignSelf="Stretch"
+                  Style="{StaticResource BolHalfMediumStyle}"
+                 Text="{Binding HouseholdMember.LastName, Mode=TwoWay}"
+                 TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}" />
+                <Label
+                 Margin="5,0,0,5"
+                 Style="{StaticResource BolHalfMediumStyle}"
+                 Text="{x:Static resource:AppResources.OtherNamesHomePage}" />
+                <Label
+                 Margin="10,0,0,10"
+                 FlexLayout.AlignSelf="Stretch"
+                 Style="{StaticResource BolHalfMediumStyle}"
+                 Text="{Binding HouseholdMember.OtherNames, Mode=TwoWay}"
+                 TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+
+                <Label
+                 Margin="5,0,0,5"
+                 Style="{StaticResource BolHalfMediumStyle}"
+                 Text="{x:Static resource:AppResources.IsApplicantHeadHomePage}" />
+                <Label
+                 Margin="10,0,0,10"
+                 FlexLayout.AlignSelf="Stretch"
+                  Style="{StaticResource BolHalfMediumStyle}"
+                 Text="{Binding SelectedIsApplicantHead.Description,Mode=TwoWay}"
+                 TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+
+                <Label
+                 Margin="5,0,0,5"
+                 Style="{StaticResource BolHalfMediumStyle}"
+                 Text="{x:Static resource:AppResources.TelephoneNumberHomePage}" />
+                <Label
+                 Margin="10,0,0,10"
+                 FlexLayout.AlignSelf="Stretch"
+                  Style="{StaticResource BolHalfMediumStyle}"
+                 IsEnabled="False"
+                 Text="{Binding Household.PhoneNumber, Mode=TwoWay}"
+                 TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.IdentityTypeHomePage}" />
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{x:StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedIdenityType.Description,Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.NationalIdNumberHomePage}" />
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding HouseholdMember.IdentityNumber, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.StateHomePage}" />
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedState.Name,Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.DistrictNameHomepage}" />
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                   Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedDistrict.Name,Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.CommunityHomePage}" />
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                     Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding SelectedCommunity.Name,Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.AddressHomePage}" />
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                     Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding Household.Address, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black,Light={StaticResource SomaliaBlue}}" />
+
+                <Label
+                    Margin="5,0,0,5"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{x:Static resource:AppResources.NumberofHouseholdMembersHomePage}" />
+                <Label
+                    Margin="10,0,0,10"
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    Text="{Binding Household.NumberOfHouseholdMembers,Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Dark=Black, Light={StaticResource SomaliaBlue}}" />
+            </VerticalStackLayout>
+            <VerticalStackLayout Margin="0" Padding="0">
+                <Label
+                 Margin="10"
+                Style="{StaticResource BolHalfMediumStyle}"
+                Text="{x:Static resource:AppResources.IdentityPhotoHomePage}" />
+                <Image
+                 x:Name="PhotoICC"
+                 Margin="10"
+                 Aspect="AspectFill"
+                 HeightRequest="350"
+                 Source="{Binding IdentificationImagePath}"
+                 VerticalOptions="Fill" />
+            </VerticalStackLayout>
+
+            <Grid
+            Margin="5"
+            IsVisible="{Binding IsConsentPending}"
+            ColumnSpacing="10"
+            RowSpacing="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Button
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Margin="5"
+                    IsVisible="False"
+                    BackgroundColor="{StaticResource KenyaRed}"
+                    BorderWidth="0"
+                    Command="{Binding DeleteHouseholdCommand}"
+                    HeightRequest="50"
+                    LineBreakMode="WordWrap"
+                    Text="{x:Static resource:AppResources.DeleteHousehold}" />
+                <Button
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    Margin="5"
+                    BackgroundColor="{StaticResource KenyaGreen}"
+                    BorderWidth="0"
+                    Command="{Binding CompleteHouseholdCommand}"
+                    HeightRequest="50"
+                    IsVisible="{Binding IsCompleteHousehold}"
+                    LineBreakMode="WordWrap"
+                    Text="{x:Static resource:AppResources.CompleteForm}" />
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

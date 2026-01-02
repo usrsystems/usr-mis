@@ -1,0 +1,120 @@
+﻿@model IEnumerable<USR.Business.Models.EnumerationArea>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "_Layout";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.RegistrationPlanDistrict)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Partner)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.QAPartner)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EstimatedPopulation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ProposedNoOfDataCollectionTeams)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.RegistrationClosedOn)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.RegistrationClosedBy)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.QAClosedOn)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.QAClosedBy)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ModifiedOn)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ModifiedBy)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CreatedOn)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CreatedBy)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.RegistrationPlanDistrict.Id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Partner.Address)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.QAPartner.Address)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EstimatedPopulation)
+            </td>
+            <td>
+                    @Html.DisplayFor(modelItem => item.ProposedNoOfDataCollectionTeams)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Status.Id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.RegistrationClosedOn)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.RegistrationClosedBy.Id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.QAClosedOn)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.QAClosedBy.Id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ModifiedOn)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ModifiedBy.Id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CreatedOn)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CreatedBy.Id)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,321 @@
+﻿@model USR.ViewModels.Updates.ChangeViewModel
+
+@{
+    ViewData["Title"] = "Create Update";
+}
+
+<div class="row">
+    <div class="col-md-12 ">
+        <form enctype="multipart/form-data" class="form-horizontal" asp-action="Create">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="HouseholdId" />
+            <input type="hidden" name="TypeId" value="@ViewBag.TypeId" />
+            <div class="row">
+                <div class="col-md-4 col-sm-12 col-xs-12">
+                    <div class="card card-default">
+
+                        <div class="card-body">
+                            <div class="card-heading">
+                                <h5 class="card-title">1.HOUSEHOLD SUMMARY INFORMATION</h5>
+                                <div class="clearfix"></div>
+                            </div>
+                            <div class="form-horizontal">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-striped">
+                                        <tr>
+                                            <td class="text-bold fit">@Html.DisplayNameFor(model => model.Household.Srn)</td>
+                                            <td>@Html.DisplayFor(model => model.Household.Srn)</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-bold fit">@Html.DisplayNameFor(model => model.Household.IdentityNumber)</td>
+                                            <td>@Html.DisplayFor(model => model.Household.IdentityNumber)</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-bold fit">@Html.DisplayNameFor(model => model.Household.ApplicantFullName)</td>
+                                            <td>@Html.DisplayFor(model => model.Household.ApplicantFullName)</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td class="text-bold fit">@Html.DisplayNameFor(model => model.Household.PhoneNumber)</td>
+                                            <td>@Html.DisplayFor(model => model.Household.PhoneNumber)</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-bold fit">@Html.DisplayNameFor(model => model.Household.OtherPhoneNumber)</td>
+                                            <td>@Html.DisplayFor(model => model.Household.OtherPhoneNumber)</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td class="text-bold fit">Location</td>
+                                            <td>
+                                                @Html.DisplayFor(model => model.Household.District.Region.State.Name)/
+                                                @Html.DisplayFor(model => model.Household.District.Region.Name)/
+                                                @Html.DisplayFor(model => model.Household.District.Name)/
+                                                @Html.DisplayFor(model => model.Household.Community.Name)
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8 col-sm-12 col-xs-12">
+                    <div class="card card-default">
+
+                        <div class="card-body">
+                            <div class="card-heading">
+                                <h5 class="card-title mb-0">2.REPORTER'S DETAILS</h5>
+                                <div class="clearfix"></div>
+                            </div>
+                            <div class="form-horizontal">
+                                <div class="form-group">
+
+                                    <div class="row">
+
+                                        <div class="form-group col-md-6 reporter-member">
+                                            <label asp-for="HouseholdMemberId" class=" control-label"></label>
+                                            <select asp-for="HouseholdMemberId" class="form-control form-select required" asp-items="ViewBag.HouseholdMemberId">
+                                                <option value="">Select</option>
+                                            </select>
+                                            <span asp-validation-for="HouseholdMemberId" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="form-group col-md-6 required">
+                                            <label asp-for="ReportedByName" class=" control-label"></label>
+                                            <input asp-for="ReportedByName" class="form-control required reporter-details" readonly="readonly" />
+                                            <span asp-validation-for="ReportedByName" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="ReportedByIdNo" class=" control-label"></label>
+                                            <input asp-for="ReportedByIdNo" class="form-control reporter-details" readonly="readonly" />
+                                            <span asp-validation-for="ReportedByIdNo" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="ReportedBySexId" class=" control-label"></label>
+                                            <select asp-for="ReportedBySexId" class="form-control reporter-details" asp-items="ViewBag.SexId" readonly="readonly">
+                                                <option value="">Select</option>
+                                            </select>
+                                            <span asp-validation-for="ReportedBySexId" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label asp-for="ReportedByPhone" class=" control-label"></label>
+                                            <input asp-for="ReportedByPhone" class="form-control" />
+                                            <span asp-validation-for="ReportedByPhone" class="text-danger"></span>
+                                        </div>
+                                            <div class="col form-group">
+                                            <label asp-for="StateId" class="control-label"></label>
+                                            <select asp-for="StateId" class="form-select get-regions filter-list" asp-items="ViewBag.StateId">
+                                                <option value="">Select</option>
+                                            </select>
+                                            <span asp-validation-for="StateId" class="text-danger"></span>
+                                        </div>
+                                        <div class="col form-group">
+                                            <label asp-for="RegionId" class="control-label"></label>
+                                            <select asp-for="RegionId" class="form-select get-reporterdistricts filter-list">
+                                                <option value="">Select</option>
+                                            </select>
+                                            <span asp-validation-for="RegionId" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6  col-xs-6 required">
+                                            <label asp-for="ReporterDistrictId" class="control-label"></label>
+                                            <select asp-for="ReporterDistrictId" class="form-control filter-list form-select">
+                                                <option value="">Select</option>
+                                            </select>
+                                            <span asp-validation-for="ReporterDistrictId" class="text-danger"></span>
+                                        </div>
+
+                                    </div>
+                                    <div class="row">
+                                        @if (Model.ChangeType != null)
+                                        {
+                                            <h3 class="card-title mt-4">3. @Html.DisplayFor(model => model.ChangeType.Description, new { @class = "control-label col-md-12" }) </h3>
+                                            <hr />
+                                            @if (Model.ChangeType.Code == "PhoneNumber")
+                                            {
+
+                                                <div class="form-group col-md-6">
+                                                    <label asp-for="PhoneNumber" class=" control-label"></label>
+                                                    <input asp-for="PhoneNumber" type="text" class="form-control bg-transparent" />
+                                                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                                                </div>
+                                            }
+                                            @if (Model.ChangeType.Code == "WithdrawConsent")
+                                            {
+                                                <div class="form-group col-md-12">
+                                                    <label asp-for="Reason" class=" control-label"></label>
+                                                    <textarea asp-for="Reason" type="text" class="form-control bg-transparent"></textarea>
+                                                    <span asp-validation-for="Reason" class="text-danger"></span>
+                                                </div>
+                                            }
+                                            @if (Model.ChangeType.Code == "DeceasedMember")
+                                            {
+                                                <div class="form-group col-md-6">
+                                                    <label asp-for="DeceasedMemberId" class=" control-label"></label>
+                                                    <select asp-for="DeceasedMemberId" class="form-control form-select required" asp-items="ViewBag.HouseholdMemberId">
+                                                        <option value="">Select</option>
+                                                    </select>
+                                                    <span asp-validation-for="DeceasedMemberId" class="text-danger"></span>
+                                                </div>
+                                            }
+                                            @if (Model.ChangeType.Code == "MemberUpdate")
+                                            {
+                                                <div class="form-group col-md-6">
+                                                    <label asp-for="UpdatedMemberId" class=" control-label"></label>
+                                                    <select asp-for="UpdatedMemberId" class="form-control form-select required" asp-items="ViewBag.HouseholdMemberId">
+                                                        <option value="">Select</option>
+                                                    </select>
+                                                    <span asp-validation-for="UpdatedMemberId" class="text-danger"></span>
+                                                </div>
+
+                                                <div class="form-group col-md-6">
+                                                    <label asp-for="IdentityNumber" class="control-label"></label>
+                                                    <input asp-for="IdentityNumber" class="form-control" />
+                                                    <span asp-validation-for="IdentityNumber" class="text-danger"></span>
+                                                </div>
+                                                <div class="form-group col-md-6">
+                                                    <label asp-for="IdentityTypeId" class="control-label"></label>
+                                                    <select asp-for="IdentityTypeId" class="form-control form-select" asp-items="ViewBag.IdentityTypeId">
+                                                        <option value="">Select</option>
+                                                    </select>
+                                                    <span asp-validation-for="IdentityTypeId" class="text-danger"></span>
+                                                </div>
+                                                <div class="form-group col-md-6">
+                                                    <label asp-for="OtherIdentityType" class="control-label"></label>
+                                                    <input asp-for="OtherIdentityType" class="form-control" />
+                                                    <span asp-validation-for="OtherIdentityType" class="text-danger"></span>
+                                                </div>
+                                                <div class="form-group col-md-6">
+                                                    <label asp-for="DateOfBirth" class="control-label"></label>
+                                                    <div class="input-group">
+                                                        <span class="input-group-text">
+                                                            <i class="fa-regular fa-calendar"></i>
+                                                        </span>
+                                                        <input asp-for="DateOfBirth" id="dob" type="text" autocomplete="off" class="form-control dob dob-txt required no-typing date" />
+                                                    </div>
+                                                    <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                                                </div>
+                                            }
+
+                                            @if (Model.ChangeType.Code == "PermanentAddress")
+                                            {
+
+                                                <div class="form-group col-md-3 required">
+                                                    <label asp-for="StateId" class="control-label"></label>
+                                                    <select asp-for="StateId" class="form-control get-regions required" asp-items="ViewBag.StateId">
+                                                        <option value="">All</option>
+                                                    </select>
+                                                    <span asp-validation-for="StateId" class="text-danger"></span>
+                                                </div>
+                                                <div class="form-group col-md-3 required">
+                                                    <label asp-for="RegionId" class="control-label"></label>
+                                                    <select asp-for="RegionId" class="form-control get-districts required">
+                                                        <option value="">All</option>
+                                                    </select>
+                                                    <span asp-validation-for="RegionId" class="text-danger"></span>
+                                                </div>
+                                                <div class="form-group col-md-3 required">
+                                                    <label asp-for="DistrictId" class="control-label"></label>
+                                                    <select asp-for="DistrictId" class="form-control get-communities required">
+                                                        <option value="">All</option>
+                                                    </select>
+                                                    <span asp-validation-for="DistrictId" class="text-danger"></span>
+                                                </div>
+
+                                                <div class="form-group col-md-3 required">
+                                                    <label asp-for="CommunityId" class="control-label"></label>
+                                                    <select asp-for="CommunityId" class="form-control required" asp-items="ViewBag.UpdateDistrictId">
+                                                        <option value="">All</option>
+                                                    </select>
+                                                    <span asp-validation-for="CommunityId" class="text-danger"></span>
+                                                </div>
+
+                                            }
+
+                                        }
+                                        <div class="col-md-12 form-group required">
+                                            <label asp-for="Document" class="control-label"></label>
+                                            <input type="file" class="form-control required" id="filecontrol" name="file" accept="application/pdf" required="required" />
+                                            <span asp-validation-for="Document" class="text-danger"></span>
+                                            <input type="hidden" asp-for="Document" />
+                                        </div>
+                                        <div class="col-md-12 form-group">
+                                            <label asp-for="Notes" class="control-label col-md-12"></label>
+                                            <textarea asp-for="Notes" class="form-control"></textarea>
+                                            <span asp-validation-for="Notes" class="text-danger"></span>
+                                        </div>
+                                        <div class=" col-md-12">
+                                            <div class="row">
+                                                <h3 class="card-title mt-4">4. Form Received/Acted By</h3>
+                                                <hr />
+                                            </div>
+                                        </div>
+                                        <div class="form-group col-md-6 required">
+                                            <label asp-for="ReceivedBy" class=" control-label"></label>
+                                            <input asp-for="ReceivedBy" class="form-control required" />
+                                            <span asp-validation-for="ReceivedBy" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group col-md-6 required">
+                                            <label asp-for="Designation" class=" control-label"></label>
+                                            <input asp-for="Designation" class="form-control required" />
+                                            <span asp-validation-for="Designation" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="form-group col-md-6 required">
+                                            <label asp-for="ReceivedOn" class="control-label"></label>
+                                            <input asp-for="ReceivedOn" type="text" class="form-control required no-typing bg-transparent date date-past" data-date-picker />
+                                            <span asp-validation-for="ReceivedOn" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="form-group col-md-12">
+                                                <partial name="Common/_SaveFooter" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section scripts{
+    <script type="text/javascript">$(document).ready(function () {
+            $(document).on("change",
+                "#HouseholdMemberId",
+                function (e) {
+                    if ($("#HouseholdMemberId").val() !== "") {
+
+                        $.ajax({
+                            url: "/Data/GetPersonDetails/" + $("#HouseholdMemberId").val(),
+                            dataType: "json",
+                            crossDomain: true,
+                            beforeSend: function () {
+                            },
+                            success: function (json) {
+
+                                var data = json;
+                                console.log(json);
+                                if (data != null) {
+                                    $("#ReportedByName").val(data.memberFullName);
+                                    $("#ReportedBySexId").val(data.sexId);
+                                    $("#ReportedByIdNo").val(data.identityNumber);
+                                    //$("#MobileNo1").val(data.MobileNo1);
+                                }
+                            },
+                            error: function (xhr, ajaxOptions, thrownError) {
+                            },
+                            complete: function () {
+                            }
+                        });
+
+                    }
+                });
+
+        });</script>
+}

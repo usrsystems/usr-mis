@@ -1,0 +1,76 @@
+@* @model USR.ViewModels.Registration.EnumerationAreaTeamsVm
+@{
+    Layout = "_LayoutPopupBig";
+    var teamType = Model.TeamType == "QualityAssurance" ? "Quality Assurance" : "Data Collection";
+    ViewData["Title"] = $"Unassign {teamType} Teams from Enumeration Area";
+    ViewData["Subtitle"] = $"Plan: {Model.EnumerationArea.RegistrationPlanDistrict.RegistrationPlanState.RegistrationPlan.Name}, Enumeration Area: {Model.EnumerationArea.Name}";
+}
+<div class="modal-body">
+    <form method="post" asp-action="UnassignTeamsFromEnumerationArea" asp-route-id="@Model.EnumerationArea.Id" asp-route-TeamType="@Model.TeamType">
+        <div class="mb-3">
+            <strong>Select teams to unassign:</strong>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th><input type="checkbox" name="SelectAll" class="form-check-input" value="" /></th>
+                        <th>Team Name</th>
+                        <th>No of Members</th>
+                        <th>Supervisor</th>
+                        <th>Outreach Officer</th>
+                        <th>Members</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.AssignedEnumerationTeams != null && Model.AssignedEnumerationTeams.Any())
+                    {
+                        foreach (var team in Model.AssignedEnumerationTeams)
+                        {
+                            var enumeratorNames = team.Members?
+                            .Where(member => member.EnumeratorId != null && member.Enumerator.UserType.Code != "Supervisors")
+                                .Select(member => member.Enumerator.FullName)
+                                .ToList() ?? new List<string>();
+                            var outreachIds = team.Members?
+                                .Where(member => member.Enumerator == null)
+                                .Select(member => member.ApplicationUserId)
+                                .ToList() ?? new List<string>();
+                            var outreachOfficerName = "";
+                            try
+                            {
+                                var filteredOfficers = (IEnumerable<dynamic>)ViewBag.OutreachOfficers;
+                                var selectedOfficer = filteredOfficers
+                                    .FirstOrDefault(officer => outreachIds.Contains(officer.id));
+                                outreachOfficerName = selectedOfficer != null ? selectedOfficer.outreachDisplayName : "";
+                            }
+                            catch (Exception ex)
+                            {
+                                outreachOfficerName = "";
+                            }
+                            <tr>
+                                <td>
+                                    <input type="checkbox" name="SelectedRecordIds" class="form-check-input" value="@team.Id" />
+                                </td>
+                                <td>@team.TeamName</td>
+                                <td>@team.Members.Count()</td>
+                                <td>@(team.Members?.Where(i => i.Enumerator != null && i.Enumerator.UserType.Code == "Supervisors").Select(i => i.Enumerator.FullName).FirstOrDefault() ?? "N/A")</td>
+                                <td>@outreachOfficerName</td>
+                                <td>
+                                    @Html.DropDownList("SelectedEnumerator_" + team, new SelectList(enumeratorNames), "View  Enumerators", new { @class = "form-control" })
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr><td colspan="6" class="text-center">No teams assigned.</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="d-flex justify-content-end gap-2 mt-3">
+            <button type="submit" class="btn btn-danger">Unassign Selected Teams</button>
+            <button type="button" class="btn btn-secondary" onclick="window.location.href = window.location.href">Cancel</button>
+        </div>
+    </form>
+</div> *@

@@ -1,0 +1,115 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+        x:Class="USR.Mobile.Views.HouseholdMemberFingerPrintsPage"
+        xmlns:dg="clr-namespace:Maui.DataGrid;assembly=Maui.DataGrid"
+        xmlns:resource="clr-namespace:USR.Mobile.Translations"
+        xmlns:sf="http://schemas.syncfusion.com/maui/toolkit"
+        Title="Household Member FingerPrints">
+    <ContentPage.Content>
+        <ScrollView>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <VerticalStackLayout BackgroundColor="LightGrey" Padding="5" Grid.Row="0">
+                    <sf:SfTextInputLayout 
+                    InputViewPadding="6,5,0,5"
+                    Hint="Search Household Member">
+                    <SearchBar
+                    FontSize="Medium"
+                    Text="{Binding FilterParameter, Mode=TwoWay}"
+                    Placeholder="Search Household Member"
+                    SearchCommand="{Binding FilterCommand}"
+                    BackgroundColor="White"
+                    Margin="5,0"
+                    HeightRequest="50"
+                    TextColor="Black"
+                    PlaceholderColor="Gray"/>       
+                    </sf:SfTextInputLayout>
+
+                    <Label 
+                    Text="📌 Tap the ✏️ edit register fingerprints  for all members with consent" 
+                    TextColor="DarkRed" 
+                    FontAttributes="Bold" 
+                    FontSize="14" 
+                    Padding="10,5" />
+
+                    <CollectionView
+                    ItemsSource="{Binding HouseholdMembersWithFingerPrints, Mode=TwoWay}"
+                    RemainingItemsThreshold="20"
+                    Margin="1,1,1,1"
+                    SelectedItem="{Binding SelectedFingerPrintMember,Mode=TwoWay}"
+                    SelectionMode="Single"
+                    EmptyView="NO HOUSEHOLD MEMBERS WITH ABOVE 12 YEARS OF AGE" >
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <SwipeView>
+                                    <VerticalStackLayout>
+                                        <Border Padding="5" 
+                                        Margin="5"  
+                                        BackgroundColor="#EEEEEE" 
+                                        StrokeShape="RoundRectangle 10,10,10,10">
+                                            <VerticalStackLayout  Margin="1,1,1,1" >
+                                                <HorizontalStackLayout Padding="5">
+                                                    <Label Text="{Binding SerialNumber}" FontAttributes="Bold" FontSize="16" HorizontalOptions="Start"/>
+                                                </HorizontalStackLayout>
+                                                <HorizontalStackLayout HorizontalOptions="End">
+                                                    <ImageButton
+                                                 AbsoluteLayout.LayoutBounds="1,1,AutoSize,AutoSize"
+                                                 AbsoluteLayout.LayoutFlags="PositionProportional"
+                                                 BackgroundColor="Transparent"
+                                                 CornerRadius="25"
+                                                 HorizontalOptions="End"
+                                                 MinimumHeightRequest="5"
+                                                 MinimumWidthRequest="5"
+                                                 Source="edit_icon.png"
+                                                 VerticalOptions="Start" />
+                                                </HorizontalStackLayout>
+                                                <Grid Margin="5">
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                    </Grid.RowDefinitions>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <Label Text="First Name:" FontAttributes="Bold" Grid.Column="0" Padding="3"  Grid.Row="0" HorizontalOptions="StartAndExpand" FontSize="14"  />
+                                                    <Label Text="{Binding FirstName}" Grid.Column="1" Grid.Row="0" Padding="3"  HorizontalOptions="EndAndExpand" FontSize="14" />
+
+                                                    <Label Text="Middle Name:" FontAttributes="Bold" Grid.Column="0" Padding="3" Grid.Row="1" HorizontalOptions="StartAndExpand" FontSize="14"  />
+                                                    <Label Text="{Binding MiddleName}" Grid.Column="1" Grid.Row="1" Padding="3" HorizontalOptions="EndAndExpand" FontSize="14" />
+
+                                                    <Label Text="Last Name:" FontAttributes="Bold" Grid.Column="0" Padding="3" Grid.Row="2" HorizontalOptions="StartAndExpand" FontSize="14"  />
+                                                    <Label Text="{Binding LastName}" Grid.Column="1" Padding="3" Grid.Row="2" HorizontalOptions="EndAndExpand" FontSize="14" />
+
+
+                                                    <Label Text="Fourth Name:" FontAttributes="Bold" Grid.Column="0" Padding="3" Grid.Row="3" HorizontalOptions="StartAndExpand" FontSize="14"  />
+                                                    <Label Text="{Binding OtherNames}" Padding="3" Grid.Column="1" Grid.Row="3" HorizontalOptions="EndAndExpand" FontSize="14"  />
+
+                                                    <Label Text="ID Number:" FontAttributes="Bold" Grid.Column="0" Padding="3" Grid.Row="4" HorizontalOptions="StartAndExpand" FontSize="14"  />
+                                                    <Label Text="{Binding IdentityNumber}" Padding="3" Grid.Column="1" Grid.Row="4" HorizontalOptions="EndAndExpand" FontSize="14"  />
+
+                                                    <Label Text="Sex :" FontAttributes="Bold" Grid.Column="0" Padding="3" Grid.Row="5" HorizontalOptions="StartAndExpand" FontSize="14"  />
+                                                    <Label Text="{Binding Sex.Description}" Padding="3" Grid.Column="1" Grid.Row="5" HorizontalOptions="EndAndExpand" FontSize="14"  />
+                                                </Grid>
+                                            </VerticalStackLayout>
+                                        </Border>
+                                    </VerticalStackLayout>
+                                </SwipeView>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Grid>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

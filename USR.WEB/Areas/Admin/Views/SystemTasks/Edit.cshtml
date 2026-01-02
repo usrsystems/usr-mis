@@ -1,0 +1,34 @@
+﻿@model USR.Business.Models.SystemTask
+
+@{
+    ViewData["Title"] = "Update System Task";
+}
+
+<div class="card">
+    <form asp-action="Edit" class="card-body">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="Id" />
+        <div class="row row-cols-1 row-cols-md-2">
+            <div class="form-group col">
+                <label asp-for="ParentId" class="control-label"></label>
+                <select asp-for="ParentId" class="form-control filter-list form-select" asp-items="ViewBag.ParentId">
+                    <option value="">Select</option>
+                </select>
+                <span asp-validation-for="ParentId" class="text-danger"></span>
+            </div>
+            <div class="form-group col">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group col">
+                <label asp-for="Order" class="control-label"></label>
+                <input asp-for="Order" class="form-control" />
+                <span asp-validation-for="Order" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="form-group col-md-12">
+            <partial name="Common/_SaveFooter" />
+        </div>
+    </form>
+</div>

@@ -1,0 +1,223 @@
+﻿@model  USR.ViewModels.Reports.HomeViewModel
+@{
+    ViewData["Title"] = "Home Page";
+    Layout = "_LayoutPublic";
+    ViewBag.Active = ".lnk-home";
+}
+<section class="page-hero bg-gray-300 position-relative">
+    <div class="page-hero__bg-img bg-img h-100 w-100 position-absolute start-0 top-0">
+        <img src="~/assets/imgs/content-images/dotted-bg-pattern.png" alt="">
+    </div>
+
+    <div class="page-hero__in py-16 py-lg-0">
+        <div class="container-fluid  d-flex align-items-center h-100 position-relative pe-0">
+            <div class="page-hero__in__text flex-grow-1">
+                <h1 class="mb-6">A platform for registering all vulnerable in Somali</h1>
+                <p class="text-gray-700 mb-12 text-justify">The Unified Social Registry (USR) aims to establish a repository of
+                    households and its members in Somalia.</p>
+                <a asp-area="Identity" asp-page="/Account/login" class="btn btn-lg btn-white">Login to platform</a>
+            </div>
+            <div class="page-hero__in__img bg-img flex-shrink-0 ms-5 ms-xl-10 h-100 clip-top-left d-none d-lg-block">
+                <img src="~/front/assets/imgs/recent-assets/home_page_portrait.jpg" alt="USR">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="page-feature-1 pt-24 pb-16">
+    <div class="container">
+        <div class="page-feature-1__header text-center mx-auto mb-16">
+            <h2 class="mb-5 fs-2-1">The Unified Social Registry (USR)</h2>
+            <p class="text-gray-700 mb-12">
+                The USR will enable government to support programs through simplified
+                and common registration and enrolment mechanisms.
+            </p>
+        </div>
+
+
+        <div class="page-feature-1__body position-relative overflow-hidden rounded-4">
+            <figure class="page-feature-1__body__img bg-img w-100 h-100 position-absolute start-0 top-0 z-1">
+                <img src="~/front/assets/imgs/content-images/feature-1-banner-cropped.jpg" alt="">
+            </figure>
+
+            <div class="page-feature-1__body__content d-flex flex-column flex-lg-row position-relative z-2">
+                <div class="col">
+                    <div class="page-feature-1__body__content__item py-8 px-6 text-center text-white border border-white rounded-4 d-flex flex-column align-items-center ">
+                        <figure class="page-feature-1__body__content__item__icon mb-3">
+                            <img src="~/assets/imgs/content-images/home-icon.svg" class="img-fluid">
+                        </figure>
+
+                        <div class="page-feature-1__body__content__item__text">
+                            <p class="page-feature-1__body__content__item__text__stat fs-5 fw-bold mb-2">@Html.DisplayFor(model => model.Registered)</p>
+                            <p class="page-feature-1__body__content__item__text__info mb-0">Registered Households</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col">
+                    <div class="page-feature-1__body__content__item py-8 px-6 text-center text-white border border-white rounded-4 d-flex flex-column align-items-center ">
+                        <figure class="page-feature-1__body__content__item__icon mb-3">
+                            <img src="~/assets/imgs/content-images/updates-icon.svg" class="img-fluid">
+                        </figure>
+
+                        <div class="page-feature-1__body__content__item__text">
+                            <p class="page-feature-1__body__content__item__text__stat fs-5 fw-bold mb-2">@Html.DisplayFor(model => model.Updates)</p>
+                            <p class="page-feature-1__body__content__item__text__info mb-0">Updates</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col">
+                    <div class="page-feature-1__body__content__item py-8 px-6 text-center text-white border border-white rounded-4 d-flex flex-column align-items-center ">
+                        <figure class="page-feature-1__body__content__item__icon mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="70" height="70" viewBox="0 0 16 16">
+                                <g fill="none" stroke="currentColor" stroke-width="0.5">
+                                    <circle cx="8" cy="8" r="7.5"></circle>
+                                    <line x1="4.5" y1="10.5" x2="11.5" y2="10.5"></line>
+                                    <line x1="4.5" y1="6.5" x2="6.5" y2="6.5"></line>
+                                    <line x1="9.5" y1="6.5" x2="11.5" y2="6.5"></line>
+                                </g>
+                            </svg>
+                        </figure>
+
+                        <div class="page-feature-1__body__content__item__text">
+                            <p class="page-feature-1__body__content__item__text__stat fs-5 fw-bold mb-2">@Html.DisplayFor(model => model.Complaints)</p>
+                            <p class="page-feature-1__body__content__item__text__info mb-0">Complaints Resolved</p>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+    <section class="page-feature-2 bg-info pt-16">
+        <div class="container">
+            <div class="page-feature-2__item d-flex flex-column flex-lg-row align-items-center">
+                <figure class="page-feature-2__item__img col pe-lg-8 order-2 order-lg-1 mt-16 mt-lg-0">
+                    <img src="~/assets/imgs/content-images/about-us.png" alt="About USR" class="img-fluid">
+                </figure>
+
+                <div class="page-feature-2__item__text col ps-lg-8 order-1 order-lg-2">
+                    <h2 class="page-feature-2__item__text__subtitle text-primary fs-5 fw-bold lh-30 mb-6">About Us</h2>
+                    <h3 class="page-feature-2__item__text__title display-5 fw-medium mb-6">What is USR?</h3>
+
+                    <div class="page-feature-2__item__text__content text-gray-700 text-justify">
+
+                        <p>The Unified Social Registry (USR) aims to establish a repository of households and its members in
+                            Somalia.</p>
+
+                        <p>The USR data repository will enable social programmes and interventions to determine eligibility,
+                            facilitate inclusion,
+                            and enable intra-programme coordination of benefits.</p>
+
+                        <p>The USR facilitates a common registration gateway for social protection programmes to adopt and
+                            leverage a uniformed and
+                            systematic approach.</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section class="page-feature-3 py-16 bg-white position-relative">
+        <div class="container ">
+            <div class="page-feature-3__item">
+
+                <div class="page-feature-3__item__header text-center mx-auto mb-16">
+                    <h2 class="mb-5 fs-2-1">Core Functions</h2>
+                    <p class="text-gray-700 mb-12">
+                        The USR data repository will enable social programmes and
+                        interventions to determine eligibility, facilitate inclusion,
+                        and enable intra-programme coordination of benefits.
+                    </p>
+                </div>
+
+                <div class="page-feature-3__item__body d-flex">
+                    <div class="page-feature-3__item__body__text col-lg-6 bg-primary p-5 p-sm-10 p-md-16">
+                        <ul class="list-group list-group-borderless text-white">
+                            <li class="list-group-item d-flex mb-6">
+                                <span class="icon-holder icon-holder-sm bg-white text-primary flex-shrink-0 rounded-circle me-3">
+                                    <i class="bi-check fs-4"></i>
+                                </span>
+                                <div class="flex-grow-1">
+                                    <p class="mb-0">
+                                        Gather and Maintain information on Somalia’s citizens and
+                                        households.
+                                    </p>
+                                </div>
+
+
+                            </li>
+                            <li class="list-group-item d-flex mb-6">
+                                <span class="icon-holder icon-holder-sm bg-white text-primary flex-shrink-0 rounded-circle me-3">
+                                    <i class="bi-check fs-4"></i>
+                                </span>
+
+                                <div class="flex-grow-1">
+                                    <p class="mb-0">
+                                        Facilitate a harmonised survey for the collection of data about
+                                        households’ basic information and living conditions.
+                                    </p>
+                                </div>
+
+
+                            </li>
+                            <li class="list-group-item d-flex mb-6">
+                                <span class="icon-holder icon-holder-sm bg-white text-primary flex-shrink-0 rounded-circle me-3">
+                                    <i class="bi-check fs-4"></i>
+                                </span>
+
+                                <div class="flex-grow-1">
+                                    <p class="mb-0">
+                                        Enable multiple social programmes and services to use the
+                                        collected information for their own targeting.
+                                    </p>
+                                </div>
+
+
+                            </li>
+
+                            <li class="list-group-item d-flex">
+                                <span class="icon-holder icon-holder-sm bg-white text-primary flex-shrink-0 rounded-circle me-3">
+                                    <i class="bi-check fs-4"></i>
+                                </span>
+
+                                <div class="flex-grow-1">
+                                    <p class="mb-0">
+                                        Maintain an up-to-date registry, to the extent possible, through a
+                                        two-way communication with programmes connected to
+                                        the USR.
+                                    </p>
+                                </div>
+
+
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="page-feature-3__item__body__img col-lg-6 d-none d-lg-block">
+                        <div class="bg-img h-100">
+                            <img src="~/front/assets/imgs/recent-assets/home_page_woman_and_child_pic.jpg" alt="">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>

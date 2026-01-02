@@ -1,0 +1,158 @@
+﻿@model USR.ViewModels.PerformanceTracking.EnumeratorHouseholdsMonitoringViewModel
+@{
+    ViewData["Title"] = Localizer["Enumerator Monitoring"];
+    var userProfile = User.FindFirst("UserProfile").Value;
+}
+@section buttons {
+
+    <a class="btn btn-primary" asp-action="Index" asp-area="Registration" asp-controller="ShadowingCheckList">
+        <i class="fa fa-tablet"></i> Enumerator Shadowing Checklist
+    </a>
+}
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form asp-action="EnumeratorMonitoring" class="form-paginated">
+            <div class="row row-cols-1 row-cols-md-4">
+                <div class="col form-group">
+                    <label asp-for="PartnerId" class="control-label"></label>
+                    <select asp-for="PartnerId" class="form-control form-select" asp-items="ViewBag.PartnerId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="PartnerId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="EnumeratorName" class="control-label"></label>
+                    <input asp-for="EnumeratorName" class="form-control" />
+                    <span asp-validation-for="EnumeratorName" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="EnumeratorId" class="control-label"></label>
+                    <select asp-for="EnumeratorId" class="form-control form-select" asp-items="ViewBag.EnumeratorId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="EnumeratorId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="EnumerationAreaId" class="control-label"></label>
+                    <select asp-for="EnumerationAreaId" class="form-control form-select" asp-items="ViewBag.EnumerationAreaId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="EnumerationAreaId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="PageSize" class="control-label"></label>
+                    <select asp-for="PageSize" class="form-control form-select" asp-items="ViewBag.PageSize">
+                    </select>
+                    <span asp-validation-for="PageSize" class="text-danger"></span>
+                </div>
+                <partial name="Common/_FilterButtons" />
+            </div>
+
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+
+    </div>
+    <div class="card-body p-0">
+
+        <div class="table-responsive">
+            <table class="data-table-card-table table mb-0">
+                <thead class="table-light fs-7 lh-18 border-gray-300">
+                    <tr>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.EnumeratorName)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.AppVersion)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.TotalRegisteredHouseholds)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.SurveyedYesterday)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.SurveyedToday)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.SupervisedToday)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.SubmittedToday)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.TotalSyncedRecords)
+                        </th>
+                        <th class="text-dark fw-medium bg-gray-300" scope="col">
+                            @Html.DisplayNameFor(model => model.MissingRecords)
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="fs-7 lh-20">
+                    @foreach (var item in Model.EnumeratorHouseholds)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.FullName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.AppVersion)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.TotalRegisteredHouseholds)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.SurveyedYesterday)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.SurveyedToday)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.SupervisedToday)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.SubmittedToday)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.TotalSyncedRecords)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.MissingRecords)
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+                @{
+                    var totalRegistered = @Model.EnumeratorHouseholds.Sum(x => x.TotalRegisteredHouseholds);
+                    var totalsurveyedYesterday = @Model.EnumeratorHouseholds.Sum(x => x.SurveyedYesterday);
+                    var totalsurveyedToday = @Model.EnumeratorHouseholds.Sum(x => x.SurveyedToday);
+                    var totalsupervisedToday = @Model.EnumeratorHouseholds.Sum(x => x.SupervisedToday);
+                    var totalsubmittedToday = @Model.EnumeratorHouseholds.Sum(x => x.SubmittedToday);
+                    var totalSyncedRecords = @Model.EnumeratorHouseholds.Sum(x => x.TotalSyncedRecords);
+                    var totalmissingRecords = @Model.EnumeratorHouseholds.Sum(x => x.MissingRecords);
+                }
+                <tfoot class="fw-bold fs-7 sticky-footer">
+                    <tr class="table-secondary">
+                        <td colspan="2" class="text-end">TOTALS:</td>
+                        <td>@totalRegistered</td>
+                        <td>@totalsurveyedYesterday</td>
+                        <td>@totalsurveyedToday</td>
+                        <td>@totalsupervisedToday</td>
+                        <td>@totalsubmittedToday</td>
+                        <td>@totalSyncedRecords</td>
+                        <td class="text-danger fw-bold">@totalmissingRecords</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer px-6 py-3 bg-white">
+        <div class="data-table-card-table-pagination">
+            <div class="row">
+                <div class="col-md-12">
+                    Page @(Model.EnumeratorHouseholds.PageCount < Model.EnumeratorHouseholds.PageNumber ? 0 : Model.EnumeratorHouseholds.PageNumber) of @Model.EnumeratorHouseholds.PageCount, Showing @(((Model.EnumeratorHouseholds.PageNumber - 1) * Model.EnumeratorHouseholds.PageSize) + @Model.EnumeratorHouseholds.Count) of @Model.EnumeratorHouseholds.TotalItemCount
+                    @Html.PagedListPager(Model.EnumeratorHouseholds, page => Url.Action("EnumeratorMonitoring", new { page = page }))
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

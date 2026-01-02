@@ -1,0 +1,185 @@
+﻿@model SelfRegistrationListModel
+
+@{
+    ViewBag.Title = "Service Providers";
+    Layout = "_Layout";
+    var hasAdminRole = User.IsInRole("Admin");
+    var hasPartnerRole = User.GetPartnerId() != null;
+}
+
+<ul class="nav nav-tabs mb-4">
+    <li class="nav-item">
+        <a class="nav-link" asp-area="Partners" asp-controller="Partners" asp-action="Index">Approved</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" asp-area="Admin" asp-controller="SelfRegisteredPartners" asp-action="Index">Pending</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link active" aria-current="page">Rejected</a>
+    </li>
+</ul>
+@section buttons {
+    @if (hasAdminRole && hasPartnerRole == false)
+    {
+        <a asp-area="Partners" asp-controller="Partners" asp-action="Create" class="btn btn-primary"><i class="fa fa-plus"></i>  Create Service Provider</a>
+        <a asp-area="Partners" asp-controller="Partners" asp-action="CreatePartner" class="btn btn-primary"><i class="fa fa-plus"></i>  Create Partner</a>
+    }
+}
+
+<div class="data-table-card card overflow-hidden">
+    <div class="card-header bg-white">
+        <form asp-action="Index" class="form-paginated filter-form row">
+            <div class="row row-cols-1 row-cols-md-4">
+
+                <div class="col form-group">
+                    <label asp-for="StateId" class="control-label"></label>
+                    <select asp-for="StateId" class="form-select get-regions filter-list" asp-items="ViewBag.StateId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="StateId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="RegionId" class="control-label"></label>
+                    <select asp-for="RegionId" class="form-select get-districts filter-list" asp-items="ViewBag.RegionId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="RegionId" class="text-danger"></span>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="DistrictId" class="control-label"></label>
+                    <select asp-for="DistrictId" class="form-select get-communities filter-list" asp-items="ViewBag.DistrictId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="DistrictId" class="text-danger"></span>
+                </div>
+
+                <div class="col form-group">
+                    <label asp-for="PartnerTypeId" class="control-label"></label>
+                    <select asp-for="PartnerTypeId" class="form-control form-select filter-list" asp-items="ViewBag.PartnerTypeId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="PartnerTypeId" class="text-danger"></span>
+                </div>
+
+                <div class="col form-group">
+                    <label asp-for="StartDate" class="control-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-regular fa-calendar"></i>
+                        </span>
+                        <input asp-for="StartDate" type="text" autocomplete="off" class="form-control dob-txt no-typing date-picker" />
+                    </div>
+                </div>
+                <div class="col form-group">
+                    <label asp-for="EndDate" class="control-label"></label>
+                    <div class='input-group date'>
+                        <span class="input-group-text">
+                            <i class="fa-regular fa-calendar"></i>
+                        </span>
+                        <input asp-for="EndDate" type="text" autocomplete="off" class="form-control dob-txt no-typing date-picker" />
+                    </div>
+                </div>
+
+                <div class="col form-group">
+                    <label asp-for="Email" class="control-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                </div>
+                <div class="col form-group">
+                    <label asp-for="PhoneNumber" class="control-label"></label>
+                    <input asp-for="PhoneNumber" class="form-control" />
+                </div>
+                <div class="col form-group">
+                    <label asp-for="PageSize" class="control-label"></label>
+                    <select asp-for="PageSize" class="form-control form-select" asp-items="ViewBag.PageSize">
+                    </select>
+                </div>
+            </div>
+            <partial name="Common/_FilterButtons" />
+            <input type="hidden" name="Page" id="pagination-page" value="1" />
+        </form>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <div class="table-responsive">
+                <table class="data-table-card-table table mb-0">
+                    <thead class="table-light fs-7 lh-18 border-gray-300">
+                        <tr>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.SelfRegisteredPartner.PartnerTypeId)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.SelfRegisteredPartner.PartnerName)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.SelfRegisteredPartner.FocalPersonName)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.SelfRegisteredPartner.District.Region.StateId)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.SelfRegisteredPartner.District.RegionId)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.SelfRegisteredPartner.DistrictId)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300" scope="col">
+                                @Html.DisplayNameFor(model => model.SelfRegisteredPartner.CreatedOn)
+                            </th>
+                            <th class="text-dark fw-medium bg-gray-300 fit" scope="col">
+                                View
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="fs-7 lh-20">
+                        @foreach (var item in Model.SelfRegisteredPartners)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(model => item.PartnerType.Description)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(model => item.PartnerName)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(model => item.FocalPersonName)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(model => item.District.Region.State.Name)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(model => item.District.Region.Name)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(model => item.District.Name)
+                                </td>
+
+                                <td>
+                                    @Html.DisplayFor(model => item.CreatedOn)
+                                </td>
+                                <td class="text-center">
+                                    <a asp-action="Details" class="fa fa-eye" asp-route-id="@item.Id"></a>
+                                </td>
+                            </tr>
+                        }
+                        @if (!Model.SelfRegisteredPartners.Any())
+                        {
+                            <tr>
+                                <td class="dataTables_empty" colspan="15">No data found.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="card-footer px-6 py-3 bg-white">
+    <div class="data-table-card-table-pagination">
+        <div class="row">
+            <div class="col-md-12">
+                Page @(Model.SelfRegisteredPartners.PageCount < Model.SelfRegisteredPartners.PageNumber ? 0 : Model.SelfRegisteredPartners.PageNumber) of @Model.SelfRegisteredPartners.PageCount, Showing @(((Model.SelfRegisteredPartners.PageNumber - 1) * Model.SelfRegisteredPartners.PageSize) + @Model.SelfRegisteredPartners.Count) of @Model.SelfRegisteredPartners.TotalItemCount
+                @Html.PagedListPager(Model.SelfRegisteredPartners, page => Url.Action("Index", new { page = page }))
+            </div>
+        </div>
+    </div>
+</div>

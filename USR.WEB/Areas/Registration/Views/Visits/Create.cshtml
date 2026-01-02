@@ -1,0 +1,128 @@
+﻿@model USR.Business.Models.VerificationVisit
+
+@{
+    ViewData["Title"] = "Add Verification Visit";
+}
+<div class="card">
+    <div class="card-body">
+        <div class="alert alert-info" role="alert">
+            <p>To get meaningful result:</p>
+            <ul>
+                <li>The minimum sample size should be 100</li>
+                <li>A good maximum sample size is usually around 10% of the population, as long as this does not exceed 1000.</li>
+            </ul>
+        </div>
+        <div class="alert alert-success" role="alert">
+            <span class="available-records">Available Records:</span>
+        </div>
+        <form asp-action="Create">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="row row-cols-1 row-cols-md-3">
+                <div class="form-group col-md-6 required">
+                    <label asp-for="VerificationTypeId" class="control-label"></label>
+                    <select asp-for="VerificationTypeId" class="form-control form-select get-data required" asp-items="ViewBag.VerificationTypeId">
+                    </select>
+                    <span asp-validation-for="VerificationTypeId" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-6 required">
+                    <label asp-for="RegistrationPeriodId" class="control-label"></label>
+                    <select asp-for="RegistrationPeriodId" class="form-control filter-list form-select" asp-items="ViewBag.RegistrationPeriodId">
+                        <option value="">All</option>
+                    </select>
+                </div>
+
+                <div class="form-group col-md-6 required">
+                    <label asp-for="StateId" class="control-label"></label>
+                    <select asp-for="StateId" class="form-control  get-data required get-regions" asp-items="ViewBag.StateId">
+                        <option value="">Select</option>
+                    </select>
+                    <span asp-validation-for="RegionId" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="RegionId" class="control-label"></label>
+                    <select asp-for="RegionId" class="form-control form-select get-data get-districts" asp-items="ViewBag.RegionId">
+                        <option value="">All</option>
+                    </select>
+                    <span asp-validation-for="RegionId" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="DistrictId" class="control-label"></label>
+                    <select asp-for="DistrictId" class="form-control form-select get-data" asp-items="ViewBag.DistrictId">
+                        <option value="">All</option>
+                    </select>
+                    <span asp-validation-for="DistrictId" class="text-danger"></span>
+                </div>
+
+                <div class="form-group col-md-6 sample-size  required">
+                    <label asp-for="Households" class="control-label">Sample Size</label>
+                    <input asp-for="Households" class="form-control required" />
+                    <span asp-validation-for="Households" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-12">
+                    <label asp-for="Notes" class="control-label"></label>
+                    <textarea asp-for="Notes" class="form-control"></textarea>
+                    <span asp-validation-for="Notes" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group col row">
+                <partial name="Common/_SaveFooter" />
+            </div>
+        </form>
+    </div>
+</div>
+
+@section scripts {
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#VerificationTypeId').on('change', function () {
+                var str = $("#VerificationTypeId option:selected").text();
+                if (str.indexOf("Random Households") >= 0) {
+                    $('.sample-size').removeClass('hidden');
+                    $('#SampleSize').rules('add', { required: true });
+                    $('.alert').slideDown();
+
+                } else {
+                    $('.sample-size').addClass('hidden');
+                    $('#SampleSize').rules('remove', 'required');
+                    $('.alert').slideUp();
+                }
+            });
+            $(document).on("change", ".get-data",
+                function (e) {
+                    var working = "<span id ='spin' ><i class='fa fa-spinner fa-spin fa-3x fa-fw'></i></span>";
+                    $(".available-records").html("");
+
+                    if ($(this).val() !== "") {
+                        $(this).parent().append(working);
+
+                        $.ajax({
+                            url: "/Data/GetAvailableSampleSize?stateId=" + $('#StateId').val()
+                                + '&regionId=' + $('#RegionId').val()
+                                + '&districtId=' + $('#DistrictId').val()
+                                + '&registrationPeriodId=' + $('#RegistrationPeriodId').val(),
+                            dataType: "json",
+                            crossDomain: true,
+                            success: function (json) {
+                                var data = json;
+                                var rec = '';
+                                if (data * 0.1 < 100) {
+                                    rec = data;
+                                } else {
+                                    rec = data * 0.1;
+                                    if (rec > 1000)
+                                        rec = 1000;
+                                }
+                                $(".available-records").html('Households found:' + data + '<br /> Recommended sample size: ' + rec);
+                            },
+                            error: function (xhr, ajaxOptions, thrownError) {
+                            },
+                            complete: function () {
+                                $("#spin").remove();
+                            }
+                        });
+                    }
+                });
+
+        });
+    </script>
+}

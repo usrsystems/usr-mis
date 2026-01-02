@@ -1,0 +1,38 @@
+﻿@model USR.ViewModels.Dashboards.HouseholdsDashboardsViewModel
+
+<form asp-action="Index" class="form-paginated">
+    <div class="col-md-12 ">
+        <div class="card panel-primary">
+            <div class="card-body">
+                <div class="filter-cont">
+                    <div class="row">
+                        <div class="col-md-3 form-group">
+                            <label asp-for="LayerId" class="control-label"></label>
+                            <select id="CategoryId" asp-for="Category" class="form-control form-select required" asp-items="ViewBag.Category">
+                            </select>
+                        </div>
+                        <div class="col-md-2 form-group">
+                            <label asp-for="StatusId" class="control-label"></label>
+                            <select asp-for="StatusId" class="form-control form-select" asp-items="ViewBag.StatusId">
+                                <option value="">All</option>
+                            </select>
+                        </div>
+                        @*<div class="col-md-2">
+            <label asp-for="StateId" class="control-label"></label>
+            <select asp-for="StateId" class="form-control form-select get-regions" asp-items="ViewBag.StateId">
+                <option value="">Select</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label asp-for="RegionId" class="control-label"></label>
+            <select asp-for="RegionId" class="form-control form-select get-districts" asp-items="ViewBag.RegionId">
+                <option value="">Select</option>
+            </select>
+        </div>*@
+                    <partial name="Common/_FilterButtons" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

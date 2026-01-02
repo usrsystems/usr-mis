@@ -1,0 +1,38 @@
+﻿@model USR.ViewModels.ThirdParty.CloseQAOnEnumerationAreaVm
+@{
+    var plan = Model.ThirdPartySampleHeader.EnumerationArea.RegistrationPlanDistrict.RegistrationPlanState.RegistrationPlan;
+    ViewData["Title"] = $"Close QA on EnumerationArea: {Model.ThirdPartySampleHeader.EnumerationArea.Name}?";
+    ViewData["Subtitle"] = $"Registration Plan: {plan.Name}?";
+    Layout = "_LayoutPopup";
+}
+<form method="post" asp-action="CloseQAOnEnumerationAreaConfirmed" asp-route-id="@Model.ThirdPartySampleHeader.Id">
+    @Html.AntiForgeryToken()
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <tr>
+                            <td>@Html.DisplayNameFor(modelItem => Model.NoOfSampledHouseholds)</td>
+                            <td>@Html.DisplayFor(modelItem => Model.NoOfSampledHouseholds)</td>
+                        </tr>
+                        <tr>
+                            <td>@Html.DisplayNameFor(modelItem => Model.NoOfEnumeratedHouseholds)</td>
+                            <td>@Html.DisplayFor(modelItem => Model.NoOfEnumeratedHouseholds)</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="form-group required">
+                    <div class="form-check col-md-12">
+                        <input asp-for="Close" class="form-check-input required" type="checkbox" id="closeCheckbox" />
+                        <label asp-for="Close" class="form-check-label"></label>
+                    </div>
+                    <span asp-validation-for="Close" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <partial name="Common/_SaveFooter"/>
+    </div>
+</form>

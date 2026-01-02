@@ -1,0 +1,140 @@
+﻿@model USR.ViewModels.Registration.MigrationViewModel
+
+@{
+    ViewData["Title"] = "Household Details";
+}
+
+<table class="table table-striped table-bordered">
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => Model.Household.Key):</strong>
+            @Html.DisplayFor(model => Model.Household.AccessToServicesDistanceHealthFacilityKm)
+        </td>
+        <td>
+            <strong>@Html.DisplayNameFor(model => Model.Household.HouseholdId):</strong>
+            @Html.DisplayFor(model => Model.Household.HouseholdId)
+        </td>
+        <td>
+            <strong>@Html.DisplayNameFor(model => Model.Household.Region):</strong>
+            @Html.DisplayFor(model => Model.Household.Region)
+        </td>
+        
+    </tr>
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => Model.Household.District):</strong>
+            @Html.DisplayFor(model => Model.Household.District)
+        </td>
+        <td>
+            <strong>@Html.DisplayNameFor(model => Model.Household.Village):</strong>
+            @Html.DisplayFor(model => Model.Household.Village)
+        </td>
+        <td>
+            <strong>@Html.DisplayNameFor(model => Model.Household.NoOfMembersInHH):</strong>
+            @Html.DisplayFor(model => Model.Household.NoOfMembersInHH)
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <strong>@Html.DisplayNameFor(model => Model.Household.MainMobileNo):</strong>
+            @Html.DisplayFor(model => Model.Household.MainMobileNo)
+        </td>
+        <td>
+            <strong>@Html.DisplayNameFor(model => Model.Household.ApplicantIsHead):</strong>
+            @Html.DisplayFor(model => Model.Household.ApplicantIsHead)
+        </td>
+        <td>
+            <strong>@Html.DisplayNameFor(model => Model.Household.ConsentGiven):</strong>
+            @Html.DisplayFor(model => Model.Household.ConsentGiven)
+        </td>
+    </tr>
+</table>
+
+<h2 class="lbl-title">Household Members</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Member.Id)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.MemberSerialNo)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.NationalIdNo)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.FirstMemberName)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.SecondMemberName)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.ThirdMemberName)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.Sex)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.Age)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.Lactating)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.DateOfBirth)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.Relationship)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.MotherAlive)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.MotherResidesInHH)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.SerialNumberMother)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.FatherAlive)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.FatherResidesInHH)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.SerialNumberFather)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.MaritalStatus)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.CanRead)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.CanWrite)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.Schooling)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.LevelOfSchooling)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.SchooledBefore)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.HighestEducation)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.Disability)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.ChronicIllness)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.HealthInsurance)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.Malnutrition)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.Treatment)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.Vaccination)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.PreNatalCare)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.WorkedLast7Days)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.MainActivityLast7Days)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.SectorLast7Days)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.WillingToWorkLast7Days)</th>
+            <th>@Html.DisplayNameFor(model => model.Member.Key)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Members)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Id)</td>
+                <td>@Html.DisplayFor(modelItem => item.MemberSerialNo)</td>
+                <td>@Html.DisplayFor(modelItem => item.NationalIdNo)</td>
+                <td>@Html.DisplayFor(modelItem => item.FirstMemberName)</td>
+                <td>@Html.DisplayFor(modelItem => item.SecondMemberName)</td>
+                <td>@Html.DisplayFor(modelItem => item.ThirdMemberName)</td>
+                <td>@Html.DisplayFor(modelItem => item.Sex)</td>
+                <td>@Html.DisplayFor(modelItem => item.Age)</td>
+                <td>@Html.DisplayFor(modelItem => item.Lactating)</td>
+                <td>@Html.DisplayFor(modelItem => item.DateOfBirth)</td>
+                <td>@Html.DisplayFor(modelItem => item.Relationship)</td>
+                <td>@Html.DisplayFor(modelItem => item.MotherAlive)</td>
+                <td>@Html.DisplayFor(modelItem => item.MotherResidesInHH)</td>
+                <td>@Html.DisplayFor(modelItem => item.SerialNumberMother)</td>
+                <td>@Html.DisplayFor(modelItem => item.FatherAlive)</td>
+                <td>@Html.DisplayFor(modelItem => item.FatherResidesInHH)</td>
+                <td>@Html.DisplayFor(modelItem => item.SerialNumberFather)</td>
+                <td>@Html.DisplayFor(modelItem => item.MaritalStatus)</td>
+                <td>@Html.DisplayFor(modelItem => item.CanRead)</td>
+                <td>@Html.DisplayFor(modelItem => item.CanWrite)</td>
+                <td>@Html.DisplayFor(modelItem => item.Schooling)</td>
+                <td>@Html.DisplayFor(modelItem => item.LevelOfSchooling)</td>
+                <td>@Html.DisplayFor(modelItem => item.SchooledBefore)</td>
+                <td>@Html.DisplayFor(modelItem => item.HighestEducation)</td>
+                <td>@Html.DisplayFor(modelItem => item.Disability)</td>
+                <td>@Html.DisplayFor(modelItem => item.ChronicIllness)</td>
+                <td>@Html.DisplayFor(modelItem => item.HealthInsurance)</td>
+                <td>@Html.DisplayFor(modelItem => item.Malnutrition)</td>
+                <td>@Html.DisplayFor(modelItem => item.Treatment)</td>
+                <td>@Html.DisplayFor(modelItem => item.Vaccination)</td>
+                <td>@Html.DisplayFor(modelItem => item.PreNatalCare)</td>
+                <td>@Html.DisplayFor(modelItem => item.WorkedLast7Days)</td>
+                <td>@Html.DisplayFor(modelItem => item.MainActivityLast7Days)</td>
+                <td>@Html.DisplayFor(modelItem => item.SectorLast7Days)</td>
+                <td>@Html.DisplayFor(modelItem => item.WillingToWorkLast7Days)</td>
+                <td>@Html.DisplayFor(modelItem => item.Key)</td>
+                <td></td>
+            </tr>
+        }
+    </tbody>
+</table>

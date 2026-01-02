@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="USR.Mobile.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:resource="clr-namespace:USR.Mobile.Translations"
+    Title="{x:Static resource:AppResources.Settings}" >
+    <ContentPage.Content>
+        <ScrollView Padding="0">
+            <VerticalStackLayout Padding="10" Spacing="10">
+                <StackLayout Spacing="15" VerticalOptions="Center">
+                    <Border Padding="20" HeightRequest="100" Stroke="Black" StrokeThickness="0.2" StrokeShape="RoundRectangle 10 30" BackgroundColor="White" HorizontalOptions="Center">
+                        <Image Source="molsalogo.png" HeightRequest="80" HorizontalOptions="Center" />
+                    </Border>
+                </StackLayout>
+                <Label Padding="10" HorizontalOptions="Center" FontAttributes="Bold" FontSize="22" Text="{x:Static resource:AppResources.GeneralUserProfile}" />
+                <StackLayout Spacing="5">
+                    <Label Style="{StaticResource BolHalfMedium}" Text="{x:Static resource:AppResources.LoggedIn}" />
+                    <Label HorizontalOptions="End" TextColor="{StaticResource SomaliaBlue}" Text="{Binding Enumerator.FullName}" />
+                </StackLayout>
+                <StackLayout Spacing="5">
+                    <Label Style="{StaticResource BolHalfMedium}" Text="{x:Static resource:AppResources.UserName}" />
+                    <Label HorizontalOptions="End" TextColor="{StaticResource SomaliaBlue}" Text="{Binding Enumerator.Username}" />
+                </StackLayout>
+                <StackLayout Spacing="15" Padding="5">
+                    <Label FontSize="19" FontAttributes="Bold" Text="Delete All Household Data" Style="{StaticResource TextBlueLabel}" />
+                    <Button 
+                    Command="{Binding DeleteHouseholdDataCommand}"
+                    HeightRequest="50" 
+                    BackgroundColor="{AppThemeBinding Dark=White, Light={StaticResource SomaliaOrange}}"
+                    Text="{x:Static resource:AppResources.DeleteAllHouseholdData}" 
+                    CornerRadius="8"/>
+                </StackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+
+</ContentPage>

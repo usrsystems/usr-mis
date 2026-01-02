@@ -1,0 +1,103 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage Padding="10"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QA.Mobile.Views.MyProfile"
+             xmlns:resource="clr-namespace:QA.Mobile.Translations"
+             Title="{Binding EnumeratorName}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="2" Spacing="10" Margin="2,2,2,2">
+            <Border StrokeThickness="1"
+                    Stroke="LightGray"
+                    BackgroundColor="White"
+                    Padding="10"
+                    WidthRequest="130"
+                    HeightRequest="130"
+                    StrokeShape="RoundRectangle 65,65"
+                    HorizontalOptions="Center">
+                <Image Source="profile.png"
+                       Aspect="AspectFill"
+                       HeightRequest="110"
+                       WidthRequest="110"
+                       VerticalOptions="Center"
+                       HorizontalOptions="Center"/>
+            </Border>
+
+            <Label
+               FontSize="22"
+               FontAttributes="Bold"
+               TextColor="{AppThemeBinding Light=#0066CC, Dark=White}"
+               HorizontalOptions="Center"
+               HorizontalTextAlignment="Center">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="👋 Welcome, " />
+                        <Span Text="{Binding Enumerator.FullName}" FontAttributes="Bold" TextColor="DarkOrange" />
+                        <Span Text="!" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+
+            <Border Stroke="LightGray"
+                    StrokeThickness="1"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}"
+                    StrokeShape="RoundRectangle 20,20"
+                    Padding="20">
+
+                <Grid ColumnDefinitions="Auto,*"
+                      RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                      RowSpacing="18">
+
+                    <!-- Row 0 -->
+                    <Label Grid.Row="0" Grid.Column="0" Text="{x:Static resource:AppResources.UserName}" />
+                    <Label Grid.Row="0" Grid.Column="1"
+                           Text="{Binding Enumerator.UserName}"
+                           TextColor="{AppThemeBinding Light=#0066CC, Dark=#90CAF9}"
+                           FontAttributes="Bold" />
+
+                    <!-- Row 1 -->
+                    <Label Grid.Row="1" Grid.Column="0" Text="{x:Static resource:AppResources.FullName} " />
+                    <Label Grid.Row="1" Grid.Column="1"
+                           Text="{Binding Enumerator.FullName}"
+                           TextColor="{AppThemeBinding Light=#0066CC, Dark=#90CAF9}" />
+
+                    <!-- Row 2 -->
+                    <Label Grid.Row="2" Grid.Column="0" Text="{x:Static resource:AppResources.MobilePhoneNo} " />
+                    <Label Grid.Row="2" Grid.Column="1"
+                           Text="{Binding Enumerator.PhoneNumber}"
+                           TextColor="{AppThemeBinding Light=#0066CC, Dark=#90CAF9}" />
+
+                    <!-- Row 3 -->
+                    <Label Grid.Row="3" Grid.Column="0" Text="{x:Static resource:AppResources.ProfileSupervisorName} " />
+                    <Label Grid.Row="3" Grid.Column="1"
+                           Text="{Binding EnumeratorSupervisor.FullName}"
+                           TextColor="{AppThemeBinding Light=#0066CC, Dark=#90CAF9}" />
+
+                    <!-- Row 4 -->
+                    <Label Grid.Row="4" Grid.Column="0" Text="{x:Static resource:AppResources.SupervisorPhoneNumber}" />
+                    <Label Grid.Row="4" Grid.Column="1"
+                           Text="{Binding EnumeratorSupervisor.PhoneNumber}"
+                           TextColor="{AppThemeBinding Light=#0066CC, Dark=#90CAF9}" />
+
+                    <!-- Row 6 -->
+                    <Label Grid.Row="5" Grid.Column="0" Text="{x:Static resource:AppResources.AssignedState}" />
+                    <Label Grid.Row="5" Grid.Column="1"
+                           Text="{Binding AssignedState.Name}"
+                           TextColor="{AppThemeBinding Light=#0066CC, Dark=#90CAF9}" />
+
+                    <!-- Row 7 -->
+                    <Label Grid.Row="6" Grid.Column="0" Text="{x:Static resource:AppResources.AssignedDistricts}" />
+                    <Label Grid.Row="6" Grid.Column="1"
+                           Text="{Binding AssignedDistrict.Name}"
+                           TextColor="{AppThemeBinding Light=#0066CC, Dark=#90CAF9}" />
+
+                    <Label Grid.Row="7" Grid.Column="0" Text="{x:Static resource:AppResources.EnumerationAreaName}" />
+                    <Label Grid.Row="7" Grid.Column="1" Text="{Binding Enumerator.EnumerationAreaName}"
+                        TextColor="{AppThemeBinding Light=#0066CC, Dark=#90CAF9}" />
+                </Grid>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

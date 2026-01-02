@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="QA.Mobile.Views.Supervisor.SupervisorDeclinedHouseholdRegistrationPage"
+            xmlns:sf="http://schemas.syncfusion.com/maui/toolkit"
+            xmlns:resource="clr-namespace:QA.Mobile.Translations"
+           Title="{x:Static resource:AppResources.DeclinedHouseholdRegistration}">
+    <ContentPage.Content>
+        <ScrollView>
+            <VerticalStackLayout Margin="8,0,0,8" Padding="15" Spacing="10">
+                <Label
+             Margin="5,0,0,5"
+             Style="{StaticResource BolHalfMediumStyle}"
+             Text="{x:Static resource:AppResources.DeclinedFirstName}" />
+                <sf:SfTextInputLayout IsEnabled="False" InputViewPadding="6,5,0,5">
+                    <Entry
+             FlexLayout.AlignSelf="Stretch"
+              Style="{StaticResource BolHalfMediumStyle}"
+              IsEnabled="False"
+             HeightRequest="40"
+             Text="{Binding DeclinedRegistration.FirstName, Mode=TwoWay}" />
+                </sf:SfTextInputLayout>
+                <Label
+                 Margin="5,0,0,5"
+                 Style="{StaticResource BolHalfMediumStyle}"
+                 Text="{x:Static resource:AppResources.DeclinedMiddleName}" />
+
+                <sf:SfTextInputLayout IsEnabled="False" InputViewPadding="6,5,0,5">
+                    <Entry
+                  FlexLayout.AlignSelf="Stretch"
+                  Style="{StaticResource BolHalfMediumStyle}"
+                  IsEnabled="False"
+                  HeightRequest="40"
+                  Text="{Binding DeclinedRegistration.MiddleName, Mode=TwoWay}" />
+                </sf:SfTextInputLayout>
+                <Label
+                 Margin="5,0,0,5"
+                 Style="{StaticResource BolHalfMediumStyle}"
+                 Text="{x:Static resource:AppResources.DeclinedLastName}" />
+
+                <sf:SfTextInputLayout IsEnabled="False" InputViewPadding="6,5,0,5">
+                    <Entry
+                  FlexLayout.AlignSelf="Stretch"
+                  Style="{StaticResource BolHalfMediumStyle}"
+                  IsEnabled="True"
+                  HeightRequest="40"
+                  Text="{Binding DeclinedRegistration.LastName, Mode=TwoWay}" />
+                </sf:SfTextInputLayout>
+                <Label
+                Margin="5,0,0,5"
+                Style="{StaticResource BolHalfMediumStyle}"
+                Text="{x:Static resource:AppResources.DeclinedFourthName}" />
+
+                <sf:SfTextInputLayout IsEnabled="False" InputViewPadding="6,5,0,5">
+                    <Entry
+                FlexLayout.AlignSelf="Stretch"
+                Style="{StaticResource BolHalfMediumStyle}"
+                HeightRequest="40"
+                IsEnabled="True"
+                Text="{Binding DeclinedRegistration.OtherNames, Mode=TwoWay}" />
+                </sf:SfTextInputLayout>
+                <Label
+              Margin="5,0,0,5"
+              Style="{StaticResource BolHalfMediumStyle}"
+              Text="{x:Static resource:AppResources.DeclinedAddress}" />
+
+
+                <sf:SfTextInputLayout IsEnabled="False" InputViewPadding="6,5,0,5">
+                    <Entry
+               FlexLayout.AlignSelf="Stretch"
+               Style="{StaticResource BolHalfMediumStyle}"
+               HeightRequest="40"
+               IsEnabled="True"
+               Text="{Binding DeclinedRegistration.Address, Mode=TwoWay}" />
+                </sf:SfTextInputLayout>
+
+                <Label
+              Margin="5,0,0,5"
+              Style="{StaticResource BolHalfMediumStyle}"
+              Text="{x:Static resource:AppResources.DeclinedNumber}" />
+
+                <sf:SfTextInputLayout IsEnabled="False" InputViewPadding="6,5,0,5">
+                    <Entry
+                   FlexLayout.AlignSelf="Stretch"
+                   Style="{StaticResource BolHalfMediumStyle}"
+                   HeightRequest="40"
+                   IsEnabled="True"
+                   Text="{Binding DeclinedRegistration.PhoneNumber, Mode=TwoWay}" />
+                </sf:SfTextInputLayout>
+
+                <Label
+                 Margin="5,0,0,5"
+                 Style="{StaticResource BolHalfMediumStyle}"
+                 Text="{x:Static resource:AppResources.GridNumberMembers}" />
+
+                <sf:SfTextInputLayout IsEnabled="False" InputViewPadding="6,5,0,5">
+                    <Entry
+                FlexLayout.AlignSelf="Stretch"
+                Style="{StaticResource BolHalfMediumStyle}"
+                HeightRequest="40"
+                Keyboard="Numeric"
+                IsEnabled="True"
+                Text="{Binding DeclinedRegistration.NoOfMembers, Mode=TwoWay}" />
+                </sf:SfTextInputLayout>
+
+                <Label
+               Margin="5,0,0,5"
+               Style="{StaticResource BolHalfMediumStyle}"
+               Text="{x:Static resource:AppResources.DeclinedCommunityName}" />
+
+                <sf:SfTextInputLayout IsEnabled="False" InputViewPadding="6,5,0,5">
+                    <Entry
+                    FlexLayout.AlignSelf="Stretch"
+                    Style="{StaticResource BolHalfMediumStyle}"
+                    HeightRequest="40"
+                    IsEnabled="True"
+                    Text="{Binding SelectedCommunity.Name, Mode=TwoWay}" />
+                </sf:SfTextInputLayout>
+
+
+
+                <Label
+                 Margin="5,0,0,5"
+                 Style="{StaticResource BolHalfMediumStyle}"
+                Text="{x:Static resource:AppResources.DeclinedReasons}" />
+                <sf:SfTextInputLayout IsEnabled="False" Hint="{x:Static resource:AppResources.SelectOption}" InputViewPadding="6,5,0,5">
+                 <Picker
+                  IsEnabled="False"
+                 Title="Select Reason"
+                 FlexLayout.AlignSelf="Stretch"
+                 FontSize="Small"
+                 HeightRequest="40"
+                 ItemDisplayBinding="{Binding Description}"
+                 ItemsSource="{Binding LoadedDeclinedReasons, Mode=TwoWay}"
+                 SelectedItem="{Binding SelectedDeclinedReason, Mode=TwoWay}" />
+                </sf:SfTextInputLayout>
+
+                <VerticalStackLayout StyleClass="container">
+                    <Button
+              Margin="10,10,10,10"
+              BackgroundColor="{StaticResource SomaliaBlue}"
+              Command="{Binding ApproveHouseholdCommand}"
+              CornerRadius="15"
+              IsEnabled="{Binding IsNotBusy}"
+              Text="{x:Static resource:AppResources.ApprovedDeclinedRegistrations}" />
+
+                </VerticalStackLayout>
+                <ActivityIndicator IsRunning="{Binding IsBusy}" StyleClass="quarter" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

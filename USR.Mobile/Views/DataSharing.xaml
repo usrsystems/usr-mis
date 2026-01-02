@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="USR.Mobile.Views.DataSharing"
+             xmlns:resource="clr-namespace:USR.Mobile.Translations"
+             Title="Syncronize Data with Supervisor" >
+    <ContentPage.Content>
+        <ScrollView>
+            <VerticalStackLayout Margin="5" >
+                <VerticalStackLayout Padding="10" Spacing="10">
+                    <ActivityIndicator  Scale="2.0" HeightRequest="50" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+                    <Label
+                     Text="{x:Static resource:AppResources.EnumeratorDataSyncInstructions}"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    TextColor="Gray"
+                    Margin="5,0,0,10"
+                    HorizontalTextAlignment="Start"
+                    LineBreakMode="WordWrap" />
+
+                    <Border 
+                    Stroke="{AppThemeBinding Light={StaticResource SomaliaDarkOrange}, Dark=White}"
+                    StrokeThickness="2"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource SomaliaDarkOrange}, Dark=White}"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="0"
+                    Margin="20,10">
+                        <Button  
+                        Text="📡 Sync Data via Wi-Fi Hotspot"
+                        Command="{Binding ShareDataViaHotSpotCommand}"
+                        BackgroundColor="Transparent"
+                        TextColor="{AppThemeBinding Light=White, Dark=Black}"
+                        FontAttributes="Bold"
+                        FontSize="Medium"
+                        Padding="12,8"
+                        CornerRadius="12" />
+                    </Border>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>
+  

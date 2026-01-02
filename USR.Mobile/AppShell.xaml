@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="USR.Mobile.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:USR.Mobile.Views"
+    xmlns:resource="clr-namespace:USR.Mobile.Translations"
+    xmlns:supervisor="clr-namespace:USR.Mobile.Views.Supervisor"
+    xmlns:viewModel="clr-namespace:USR.Mobile.ViewModels"
+    xmlns:helpers="clr-namespace:USR.Mobile.Helpers"
+    xmlns:main="clr-namespace:USR.Mobile"
+    Shell.FlyoutBehavior="Flyout">
+
+    <Shell.Resources>
+        <ResourceDictionary>
+            <Style x:Key="BaseStyle" TargetType="Element">
+                <Setter Property="Shell.BackgroundColor" Value="{StaticResource SomaliaOrange}" />
+                <Setter Property="Shell.ForegroundColor" Value="White" />
+                <Setter Property="Shell.TitleColor" Value="{AppThemeBinding Light='White', Dark='Black'}" />
+                <Setter Property="Shell.DisabledColor" Value="#B4FFFFFF" />
+                <Setter Property="Shell.UnselectedColor" Value="#95FFFFFF" />
+                <Setter Property="Shell.TabBarBackgroundColor" Value="{StaticResource SomaliaBlue}" />
+                <Setter Property="Shell.TabBarForegroundColor" Value="White" />
+                <Setter Property="Shell.TabBarUnselectedColor" Value="#95FFFFFF" />
+                <Setter Property="Shell.TabBarTitleColor" Value="White" />
+            </Style>
+            <Style BasedOn="{StaticResource BaseStyle}" TargetType="TabBar" />
+            <Style BasedOn="{StaticResource BaseStyle}" TargetType="Tab" />
+            <Style BasedOn="{StaticResource BaseStyle}" TargetType="FlyoutItem" />
+            <Style x:Key="AddButton" TargetType="Button">
+                <Setter Property="BorderColor" Value="{StaticResource SomaliaBlue}" />
+                <Setter Property="BackgroundColor" Value="{StaticResource SomaliaBlue}" />
+                <Setter Property="TextColor" Value="{StaticResource WhiteColor}" />
+                <Setter Property="HeightRequest" Value="40" />
+                <Setter Property="VerticalOptions" Value="EndAndExpand" />
+                <Setter Property="HorizontalOptions" Value="EndAndExpand" />
+                <Setter Property="Margin" Value="0" />
+            </Style>
+
+            <Style x:Key="ButtonBlack" TargetType="Button">
+                <Setter Property="BorderColor" Value="{StaticResource BlackColor}" />
+                <Setter Property="BackgroundColor" Value="{StaticResource BlackColor}" />
+                <Setter Property="TextColor" Value="{StaticResource WhiteColor}" />
+            </Style>
+
+            <Style x:Key="ButtonBlue" TargetType="Button">
+                <Setter Property="BorderColor" Value="{StaticResource SauBlue}" />
+                <Setter Property="BackgroundColor" Value="{StaticResource SauBlue}" />
+                <Setter Property="TextColor" Value="{StaticResource WhiteColor}" />
+            </Style>
+
+            <Style x:Key="ButtonGreen" TargetType="Button">
+                <Setter Property="BorderColor" Value="{StaticResource ButtonOrange}" />
+                <Setter Property="BackgroundColor" Value="{StaticResource ButtonOrange}" />
+                <Setter Property="TextColor" Value="{StaticResource WhiteColor}" />
+                <Setter Property="VisualStateManager.VisualStateGroups">
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="{StaticResource SomaliaBlue}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Disabled">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="#332196F3" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </Setter>
+            </Style>
+
+            <Style Class="FlyoutItemLabelStyle" TargetType="Label">
+                <Setter Property="TextColor" Value="White" />
+            </Style>
+
+            <Style
+                ApplyToDerivedTypes="True"
+                Class="FlyoutItemLayoutStyle"
+                TargetType="Layout">
+                <Setter Property="VisualStateManager.VisualStateGroups">
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="{x:OnPlatform UWP=Transparent, iOS=White}" />
+                                    <Setter TargetName="FlyoutItemLabel" Property="Label.TextColor" Value="{StaticResource KenyaGreen}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Selected">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="{StaticResource SomaliaOrange}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </Setter>
+            </Style>
+
+            <Style
+                ApplyToDerivedTypes="True"
+                Class="MenuItemLayoutStyle"
+                TargetType="Layout">
+                <Setter Property="VisualStateManager.VisualStateGroups">
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal">
+                                <VisualState.Setters>
+                                    <Setter TargetName="FlyoutItemLabel" Property="Label.TextColor" Value="{StaticResource SomaliaOrange}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </Shell.Resources>
+
+    <Shell.FlyoutHeaderTemplate>
+        <DataTemplate>
+            <Grid
+                x:Name="FlyoutHeaderTemplateGrid"
+                Margin="5"
+                Padding="20"
+                BackgroundColor="#ffffff">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Image
+                    x:Name="FlyoutHeaderTemplateGridLogo"
+                    Grid.Row="0"
+                    Source="MOLSAlogo.png" />
+                <Label
+                    x:Name="FlyoutHeaderTemplateGridLabel"
+                    Grid.Row="1"
+                    Margin="10"
+                    FontAttributes="Bold"
+                    FontSize="20"
+                    HorizontalTextAlignment="Center"
+                    Text="{Binding [ApplicationTitle], Source={x:Static helpers:LocalizationResourceManager.Instance}}" 
+                    TextColor="{StaticResource SomaliaOrange}"
+                    VerticalTextAlignment="End" />
+                <Label
+                    x:Name="FlyoutHeaderTemplateGridLabelIsEnumerator"
+                    Grid.Row="2"
+                    Margin="10,0,20,0"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    HorizontalTextAlignment="Center"
+                    IsVisible="{Binding IsEnumerator}"
+                    Text="{Binding [EnumeratorProfile], Source={x:Static helpers:LocalizationResourceManager.Instance}}" 
+                    TextColor="{StaticResource SomaliaOrange}"
+                    VerticalTextAlignment="End" />
+
+                <Label
+                    x:Name="FlyoutHeaderTemplateGridLabel3"
+                    Grid.Row="2"
+                    Margin="10,0,20,0"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    HorizontalTextAlignment="Center"
+                    IsVisible="{Binding IsSupervisor}"
+                    Text="{Binding [SupervisorProfile], Source={x:Static helpers:LocalizationResourceManager.Instance}}" 
+                    TextColor="{StaticResource SomaliaOrange}"
+                    VerticalTextAlignment="End" />
+
+                <Label
+                    x:Name="AppVersions"
+                    Grid.Row="3"
+                    Margin="10"
+                    FontAttributes="Bold"
+                    HorizontalTextAlignment="Center"
+                    Text="{Binding AppVersion}"
+                    TextColor="{x:StaticResource KenyaRed}"
+                    VerticalTextAlignment="End" />
+            </Grid>
+        </DataTemplate>
+    </Shell.FlyoutHeaderTemplate>
+
+    <FlyoutItem
+        x:Name="FlyoutItemHome"
+        Title="{Binding [Home], Source={x:Static helpers:LocalizationResourceManager.Instance}}"
+        Icon="home.png">
+        <ShellContent ContentTemplate="{DataTemplate local:HomePage}" Route="HomePage" />
+    </FlyoutItem>
+    <FlyoutItem
+        x:Name="FlyoutItemMyProfiles"
+        Title="{Binding [MyProfile], Source={x:Static helpers:LocalizationResourceManager.Instance}}"
+        Icon="user.png">
+        <ShellContent
+            Title="{Binding [MyProfile], Source={x:Static helpers:LocalizationResourceManager.Instance}}"
+            ContentTemplate="{DataTemplate local:MyProfile}"
+            Route="MyProfile" />
+    </FlyoutItem>
+    <FlyoutItem
+        x:Name="FlyoutItemComYourTeam"
+          Title="{Binding [MyTeamMembers], Source={x:Static helpers:LocalizationResourceManager.Instance}}"
+        Icon="user.png">
+        <ShellContent
+            Title="{Binding [MyTeamMembers], Source={x:Static helpers:LocalizationResourceManager.Instance}}"
+            ContentTemplate="{DataTemplate local:MyTeamMembersPage}"
+            IsVisible="{Binding IsSupervisor}"
+            Route="MyTeamMembersPage" />
+    </FlyoutItem>
+    <FlyoutItem
+        x:Name="Shadowing"
+        Title="{Binding [EnumeratorShadowing], Source={x:Static helpers:LocalizationResourceManager.Instance}}"
+        Icon="list_alt.png">
+        <ShellContent
+             Title="{Binding [EnumeratorShadowing], Source={x:Static helpers:LocalizationResourceManager.Instance}}"
+            ContentTemplate="{DataTemplate supervisor:EnumeratorShadowingRegistrationListPage}"
+             IsVisible="{Binding IsSupervisor}"
+            Route="EnumeratorShadowingRegistrationListPage" />
+    </FlyoutItem>
+
+    <FlyoutItem
+        x:Name="FlyoutItemHRegistration"
+        Title="{Binding [Householdregistration], Source={x:Static helpers:LocalizationResourceManager.Instance}}"
+        Icon="list_alt.png"
+        IsVisible="{Binding IsEnumerator}">
+        <ShellContent
+            Title="{Binding [Householdregistration], Source={x:Static helpers:LocalizationResourceManager.Instance}}"
+            ContentTemplate="{DataTemplate local:RegistrationLandingPage}"
+            IsVisible="{Binding IsEnumerator}"
+            Route="Householdregistration" />
+    </FlyoutItem>
+
+    <FlyoutItem
+        x:Name="FlyoutItemHSupervisorRegistration"
+        Title="{Binding [HouseholdsApprovals], Source={x:Static helpers:LocalizationResourceManager.Instance}}" 
+        Icon="list_alt.png"
+        IsVisible="{Binding IsSupervisor}">
+        <ShellContent
+            Title="{Binding [HouseholdsApprovals], Source={x:Static helpers:LocalizationResourceManager.Instance}}" 
+            ContentTemplate="{DataTemplate supervisor:SupervisorRegistrationLandingPage}"
+            IsVisible="{Binding IsSupervisor}"
+            Route="SupervisorRegistrationLandingPage" />
+    </FlyoutItem>
+    <FlyoutItem
+     x:Name="FlyoutItemEnumeratoAreaClosure"
+     Title="{Binding [EnumeratorAreaClosure], Source={x:Static helpers:LocalizationResourceManager.Instance}}" 
+     Icon="list_alt.png"
+     IsVisible="{Binding IsSupervisor}">
+        <ShellContent
+          Title="{Binding [EnumeratorAreaClosure], Source={x:Static helpers:LocalizationResourceManager.Instance}}" 
+         ContentTemplate="{DataTemplate supervisor:EnumerationAreaClosingFormPage}"
+         Route="EnumerationAreaClosingFormPage" />
+    </FlyoutItem>
+
+    <FlyoutItem
+        x:Name="FlyoutItemSyncEnumerator"
+        Title="{Binding [SyncWithSupervisor], Source={x:Static helpers:LocalizationResourceManager.Instance}}" 
+        Icon="sync.png"
+        IsVisible="{Binding IsEnumerator}">
+        <ShellContent
+            Title="{Binding [SyncWithSupervisor], Source={x:Static helpers:LocalizationResourceManager.Instance}}"
+            ContentTemplate="{DataTemplate local:DataSharing}"
+            Route="DataSharing" />
+    </FlyoutItem>
+    <!--<FlyoutItem
+        x:Name="FlyoutItemSettings"
+        Title="{Binding [Settings], Source={x:Static helpers:LocalizationResourceManager.Instance}}" 
+        Icon="settings.png">
+        <ShellContent
+            Title="{Binding [Settings], Source={x:Static helpers:LocalizationResourceManager.Instance}}" 
+            ContentTemplate="{DataTemplate local:SettingsPage}"
+            Icon="settings.png"
+            Route="SettingsPage" />
+    </FlyoutItem>-->
+
+    <FlyoutItem
+        x:Name="FlyoutItemResetPassword"
+        Title="{Binding [ResetPin], Source={x:Static helpers:LocalizationResourceManager.Instance}}" 
+        Icon="sign_in_alt.png">
+        <ShellContent
+           Title="{Binding [ResetPin], Source={x:Static helpers:LocalizationResourceManager.Instance}}" 
+            ContentTemplate="{DataTemplate local:ResetPasswordPage}"
+            Icon="sign_in_alt.png"
+            Route="ResetPasswordPage" />
+    </FlyoutItem>
+
+    <FlyoutItem
+        x:Name="EnumeratorFingerPrintCapturePage"
+        Title="{Binding [FingerPrintEnrolment], Source={x:Static helpers:LocalizationResourceManager.Instance}}" 
+        Icon="fingerprint_icon.png"
+        IsVisible="True">
+        <ShellContent
+          Title="{Binding [FingerPrintEnrolment], Source={x:Static helpers:LocalizationResourceManager.Instance}}" 
+            ContentTemplate="{DataTemplate local:EnumeratorFingerPrintCapturePage}"
+            Route="EnumeratorFingerPrintCapturePage" />
+    </FlyoutItem>
+
+    <FlyoutItem
+        x:Name="FlyoutItemLogOut"
+        Title="{Binding [Logout], Source={x:Static helpers:LocalizationResourceManager.Instance}}" 
+        Icon="sign_in_alt.png">
+        <ShellContent
+            Title="{Binding [Logout], Source={x:Static helpers:LocalizationResourceManager.Instance}}" 
+            ContentTemplate="{DataTemplate local:LogoutPage}"
+            Icon="sign_in_alt.png"
+            Route="LogoutPage"
+            Shell.FlyoutBehavior="Disabled"
+            Shell.NavBarIsVisible="False" />
+    </FlyoutItem>
+    <ShellContent
+        x:Name="FlyoutItemLogin"
+        ContentTemplate="{DataTemplate local:LoginPage}"
+        Route="LoginPage"
+        Shell.FlyoutBehavior="Disabled" />
+    <Shell.FlyoutFooter>
+        <Grid Padding="15" BackgroundColor="{x:StaticResource SomaliaDarkOrange}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <HorizontalStackLayout Grid.Column="0" Spacing="5" VerticalOptions="Center">
+                <Image Source="ukflag.png" WidthRequest="20" HeightRequest="14" />
+                <Label Text="English" VerticalOptions="Center" FontSize="14" TextColor="White" />
+            </HorizontalStackLayout>
+            <Switch Grid.Column="1"
+                x:Name="LanguageSwitch"
+                Toggled="OnLanguageSwitchToggled"
+                HorizontalOptions="Center"
+                VerticalOptions="Center" />
+            <HorizontalStackLayout Grid.Column="2" Spacing="5" VerticalOptions="Center">
+                <Image Source="somaliaflag.png" WidthRequest="20" HeightRequest="14" />
+                <Label Text="Somalia" VerticalOptions="Center" FontSize="14" TextColor="White" />
+            </HorizontalStackLayout>
+        </Grid>
+    </Shell.FlyoutFooter>
+
+</Shell>
+
+
+

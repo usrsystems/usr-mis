@@ -1,0 +1,58 @@
+Id,Code,Description,ParentCode,OrderNo
+2171,HouseHoldSize,Household size,PMTNATIONALMODEL,1
+2172,HeadWidowedFemale,Head = Widowed Female,PMTNATIONALMODEL,2
+2173,EducationHHheadSecodaryHigher,Education of HH head:Secodary or Higher,PMTNATIONALMODEL,3
+2174,SquaredHouseHoldSize,House hold size squared,PMTNATIONALMODEL,4
+2175,MembersWhoRead,Share of Members who can read,PMTNATIONALMODEL,5
+2176,HHHasChildren0-4YearsOld,HH has children 0-4 years old,PMTNATIONALMODEL,6
+2177,NumberOfWorkingAgeMembersNotWorking,"Number of working age members not working, studying or disabled",PMTNATIONALMODEL,7
+2178,AtLeastOneMemberOwnsBusiness,At least one HH member owns a business or own account worker,PMTNATIONALMODEL,8
+2179,AtLeastOneMemberWorksForHHBusiness,At least one HH member works for a household business,PMTNATIONALMODEL,9
+2180,AtLeastOneMemberEmployedInServices,At least one HH member employed in services,PMTNATIONALMODEL,10
+2181,UrbanArea,Urban area,PMTNATIONALMODEL,11
+2182,HHHasMembers65+,HH has members 65+ years old,PMTNATIONALMODEL,12
+2183,NomadicHousehold,Nomadic household,PMTNATIONALMODEL,13
+2184,IDPHouseholdFor5Years,IDP household (self-identified) for 5 years or less,PMTNATIONALMODEL,14
+2185,HHLivesSeprateApartment,HH lives in a separate apartment,PMTNATIONALMODEL,15
+2186,HHLivesInVilla,HH lives in a villa (separate house),PMTNATIONALMODEL,16
+2187,MembersWhoReadWrite15+,Share of members age 15 and older who can read or write,PMTNATIONALMODEL,17
+2188,HHLivesInTent,HH lives in a tent,PMTNATIONALMODEL,18
+2189,WaterPipedDwelling,Water piped into dwelling,PMTNATIONALMODEL,19
+2190,WaterPipedYard,Water piped into yard,PMTNATIONALMODEL,20
+2191,WaterBroughtInTanker,Water brought in a tanker,PMTNATIONALMODEL,21
+2192,LightingSourceElectricity,Lighting source:Electricity,PMTNATIONALMODEL,22
+2193,CookingFuelWood,Cooking fuel type:Wood,PMTNATIONALMODEL,23
+2194,CookingFuelWaste,Cooking fuel type:Waste,PMTNATIONALMODEL,24
+2195,ToiletType,"Toilet type:Open Pit, No toilet, Neighbours, Dry Compost, Other, Shared Toilet",PMTNATIONALMODEL,25
+2196,NumberOfBedRooms,Number of bedrooms in the house (excluding kitchens or bathrooms),PMTNATIONALMODEL,26
+2197,FlooringTypeMud,Flooring type: Mud,PMTNATIONALMODEL,27
+2198,RoofingTypeTile,Roofing type:Tile,PMTNATIONALMODEL,28
+2199,RoofingTypeWoodGrassPlasticOther,"Roofing type:Wood,Grass,Plastic,Other",PMTNATIONALMODEL,29
+2200,HHHAccessAgriculturalland1HactoreOrGreater,HH has access (owns or able to use) to agricultural land 1 ha or greater,PMTNATIONALMODEL,30
+2201,HHHAccessNonAgriculturalland,HH has access (owns or able to use) non-agricultural land,PMTNATIONALMODEL,31
+2202,HHHasRefrigerator,HH has a refrigerator,PMTNATIONALMODEL,32
+2203,HHHasWashingmachine,HH has a washing machine,PMTNATIONALMODEL,33
+2204,HHHasGasStove,HH has a gas stove,PMTNATIONALMODEL,34
+2205,HHHasTV,HH has a TV,PMTNATIONALMODEL,35
+2206,HHHasComputer,HH has a computer,PMTNATIONALMODEL,36
+2207,HHHasSolarPanel,HH has a solar panel,PMTNATIONALMODEL,37
+2208,HHHasGenerator,HH has a generator,PMTNATIONALMODEL,38
+2209,HHHasMotorCycle,HH has a motorcycle,PMTNATIONALMODEL,39
+2210,HHHasCar,HH has a car,PMTNATIONALMODEL,40
+2211,HHNumberOfCattleOwned,Number of cattle owned by HH,PMTNATIONALMODEL,41
+2212,HHNumberOfSheepGoatsOwned,Number of sheep and goats owned by HH,PMTNATIONALMODEL,42
+2213,PMT Constant,"PMT Constant
+",PMTNATIONALMODEL,43
+2214,HHNumberOfDonkeysOwned,Number of donkeys owned by HH,PMTNATIONALMODEL,1
+2215,Bakool,Bakool,PMTNATIONALMODEL,44
+2216,Bari,Bari,PMTNATIONALMODEL,45
+2217,Hiraan,Hiraan,PMTNATIONALMODEL,46
+2218,LowerShabelle,Lower Shabelle,PMTNATIONALMODEL,47
+2219,WoqooyiGalbeed,Woqooyi Galbeed,PMTNATIONALMODEL,48
+2220,MiddleShabelle,Middle Shabelle,PMTNATIONALMODEL,49
+2221,Mudug,Mudug,PMTNATIONALMODEL,50
+2222,Sanaag,Sanaag,PMTNATIONALMODEL,51
+2223,Sool,Sool,PMTNATIONALMODEL,52
+2224,RSquared,R-squared,PMTNATIONALMODEL,20
+2225,AdjustedRSquared,Adjusted R-squared,PMTNATIONALMODEL,21
+2226,NumberOfObservations,Number of observations,PMTNATIONALMODEL,22

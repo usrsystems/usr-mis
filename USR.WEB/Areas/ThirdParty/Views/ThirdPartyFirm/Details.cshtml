@@ -1,0 +1,193 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model USR.Business.Models.Partner
+
+@inject IViewLocalizer Localizer
+@{
+    ViewData["Title"] = "Quality Assurance Firm Details";
+
+    var userProfile = User.FindFirst("UserProfile").Value;
+    var canApprove = userProfile.Contains("QUALITY ASSURANCE FIRM:APPROVAL");
+}
+@section buttons {
+    <a asp-action="Print" asp-route-id="@Model.Id" asp-controller="Partners" class="btn  btn-success pull-right"> <i class="fa fa-print"></i>  Print </a>
+}
+<style>
+    .form-group.required .control-label:after {
+        content: " *";
+        color: red;
+    }
+</style>
+
+<div class="card">
+    <section class="card-body">
+        <div class="row row-cols-1 row-cols-md-4">
+            <div class="form-group col-md-6">
+                <label asp-for="PartnerName" class="control-label"></label>
+                <input asp-for="PartnerName" class="form-control" disabled />
+            </div>
+
+            <div class="form-group col-md-6">
+                <label asp-for="PartnerTypeId" class="control-label"></label>
+                <input asp-for="PartnerType.Description" class="form-control" disabled="disabled" />
+            </div>
+
+            <div class="form-group col-md-6">
+                <label asp-for="Address" class="control-label"></label>
+                <input asp-for="Address" class="form-control" disabled="disabled" />
+            </div>
+
+            <div class="form-group col-md-6">
+                <label asp-for="Email" class="control-label">@Localizer["Official Email"]</label>
+                <input asp-for="Email" class="form-control" type="email" disabled="disabled" />
+            </div>
+            <div class="form-group col-md-6">
+                <label asp-for="StateId" class="control-label"></label>
+                <input asp-for="District.Region.State.Name" class="form-control" disabled="disabled" />
+            </div>
+
+            <div class="form-group col-md-6">
+                <label asp-for="RegionId" class="control-label"></label>
+                <input asp-for="District.Region.Name" class="form-control" disabled="disabled" />
+            </div>
+
+            <div class="form-group col-md-6">
+                <label asp-for="DistrictId" class="control-label"></label>
+                <input asp-for="District.Name" class="form-control" disabled="disabled" />
+            </div>
+
+            <div class="form-group col-md-6">
+                <label asp-for="Telephone" class="control-label"></label>
+                <input asp-for="Telephone" class="form-control" disabled="disabled" />
+            </div>
+            <div class="form-group col-md-6">
+                <label asp-for="ContactPersonName" class="control-label"></label>
+                <input asp-for="ContactPersonName" class="form-control" disabled="disabled" />
+            </div>
+
+            <div class="form-group col-md-6">
+                <label asp-for="FocalPersonTelephone" class="control-label"></label>
+                <input asp-for="FocalPersonTelephone" class="form-control" disabled="disabled" />
+            </div>
+
+            <div class="form-group col-md-6">
+                <label asp-for="FocalPersonEmail" class="control-label">Contact Person Email</label>
+                <input asp-for="FocalPersonEmail" class="form-control" type="email" disabled="disabled" />
+            </div>
+            <div class="form-group col-md-6">
+                <label asp-for="RegistrationReasonId" class="control-label"></label>
+                <input asp-for="RegistrationReason.Description" class="form-control" disabled="disabled" />
+            </div>
+            <div class="form-group col-md-6">
+                <label asp-for="Remarks" class="control-label"></label>
+                <textarea asp-for="Remarks" class="form-control" disabled="disabled"></textarea>
+            </div>
+
+            @if (Model?.Status?.Code == "Pending" && canApprove)
+            {
+                <div class="col-md-6 pull-right">
+                    <div class="card panel-default">
+
+                        <div class="card-body">
+                            <div class="card-heading">
+                                <h3 class="card-title  ">
+                                    @Localizer["Approval"]
+                                </h3>
+                            </div>
+                            <form asp-action="Approval" enctype="multipart/form-data">
+                                <input type="hidden" asp-for="Id" value="@Model.Id" />
+                                <div class="hidden documenttype">
+                                    <h6>@Localizer["Documents"]</h6>
+                                    <hr style="margin-top:0;" />
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <div class="form-group required">
+                                                <label asp-for="DocumentTypeOne" class="control-label">@Localizer["Add document"]</label>
+                                                <select asp-for="DocumentTypeOne" class="form-control form-select" asp-items="ViewBag.DocumentTypeId">
+                                                    <option value="">@Localizer["Select"]</option>
+                                                </select>
+                                                <span asp-validation-for="DocumentTypeOne" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label asp-for="Document" class="control-label"></label>
+                                                <input type="file" id="documentOne" name="documentOne" class="form-control" />
+                                                <span id="documentTypeOneValidation" class="text-danger"></span>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-sm-6">
+                                            <div class="form-group">
+                                                <label asp-for="DocumentTypeTwo" class="control-label">@Localizer["Add another document"]</label>
+                                                <select asp-for="DocumentTypeTwo" class="form-control form-select" asp-items="ViewBag.DocumentTypeId">
+                                                    <option value="">@Localizer["Select"]</option>
+                                                </select>
+                                                <span asp-validation-for="DocumentTypeTwo" class="text-danger"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label asp-for="Document" class="control-label"></label>
+                                                <input type="file" id="documentTwo" name="documentTwo" class="form-control" />
+                                                <span id="documentTypeTwoValidation" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                                <div class="form-group padding-top-30">
+                                    <partial name="Common/_SaveFooter" />
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+</div>
+<partial name="Common/_BackToList" />
+
+@section scripts {
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#StatusId').val("");
+            $('#StatusId').on('change', function () {
+                var str = $("#StatusId option:selected").text();
+                if (str.indexOf("Approved") >= 0) {
+                    $('.documenttype').removeClass('hidden');
+                } else {
+                    $('.documenttype').addClass('hidden');
+                }
+
+                if (str.indexOf("Rejected") >= 0) {
+                    $('.other').removeClass('hidden');
+                    $('#StatusChangeRemarks').rules('add', { required: true });
+                } else {
+                    $('.other').addClass('hidden');
+                    $('#StatusChangeRemarks').rules('remove', 'required');
+                }
+            });
+
+            var documentOneName;
+            var documentTwoName;
+
+            $('#documentOne').change(function (e) {
+                documentOneName = e.target.files[0].name;
+
+                $('#documentTypeOneValidation').html("");
+                $('#documentTypeTwoValidation').html("");
+                if (documentOneName == documentTwoName) {
+                    $('#documentTypeOneValidation').html("Please select a different document.");
+                }
+            });
+
+            $('#documentTwo').change(function (e) {
+                documentTwoName = e.target.files[0].name;
+
+                $('#documentTypeOneValidation').html("");
+                $('#documentTypeTwoValidation').html("");
+                if (documentOneName == documentTwoName) {
+                    $('#documentTypeTwoValidation').html("Please select a different document.");
+                }
+            });
+        });
+    </script>
+}

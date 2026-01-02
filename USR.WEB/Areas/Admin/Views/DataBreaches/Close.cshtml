@@ -1,0 +1,68 @@
+﻿@inject IViewLocalizer Localizer
+
+@model USR.Business.Models.DataBreach
+
+@{
+    var title = @Localizer["Close Data Breach"];
+    ViewData["Title"] = @title;
+
+    var userProfile = User.FindFirst("UserProfile").Value;
+    var canClose = userProfile.Contains("DATA BREACH:CLOSE");
+    Layout = "_LayoutPopup";
+}
+
+
+<div class="form-group">
+    @if (Model?.ClosedById == null && canClose)
+    {
+
+
+        @if (string.IsNullOrEmpty(Model.ActionTaken))
+        {
+
+
+            <div class="alert alert-danger" role="alert">
+                Breach cannot be closed as <strong>actions taken to mitigate the breach</strong> are missing
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancel</button>
+            </div>
+        }
+        
+        else
+        {
+            <div class="table-responsive">
+<table class="table table-bordered">
+                <tr>
+                    <td> <strong> @Html.DisplayNameFor(modelItem => Model.Description)</strong></td>
+                    <td>
+                        @Html.DisplayFor(modelItem => Model.Description)
+                    </td>
+                </tr>
+                <tr>
+                    <td> <strong> @Html.DisplayNameFor(modelItem => Model.ActionTaken)</strong></td>
+                    <td>
+                        @Html.DisplayFor(modelItem => Model.ActionTaken)
+                    </td>
+                </tr>
+
+            </table>
+</div>
+
+            <form asp-action="Close">
+                <input type="hidden" asp-for="@Model.Id" />
+                <input type="hidden" asp-for="StatusId" />
+                <div class="form-group padding-top-30">
+                    <partial name="Common/_SaveFooterModal" />
+                </div>
+            </form>
+        }
+    }
+    else
+    {
+        <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancel</button>
+        </div>
+
+    }
+</div>

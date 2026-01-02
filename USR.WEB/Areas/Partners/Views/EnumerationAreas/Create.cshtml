@@ -1,0 +1,93 @@
+﻿@model USR.Business.Models.EnumerationArea
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "_Layout";
+}
+
+<h1>Create</h1>
+
+<h4>EnumerationArea</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="RegistrationPlanDistrictId" class="control-label"></label>
+                <select asp-for="RegistrationPlanDistrictId" class ="form-control" asp-items="ViewBag.RegistrationPlanDistrictId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="PartnerId" class="control-label"></label>
+                <select asp-for="PartnerId" class ="form-control" asp-items="ViewBag.PartnerId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="QAPartnerId" class="control-label"></label>
+                <select asp-for="QAPartnerId" class ="form-control" asp-items="ViewBag.QAPartnerId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="EstimatedPopulation" class="control-label"></label>
+                <input asp-for="EstimatedPopulation" class="form-control" />
+                <span asp-validation-for="EstimatedPopulation" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ProposedNoOfDataCollectionTeams" class="control-label"></label>
+                <input asp-for="ProposedNoOfDataCollectionTeams" class="form-control" />
+                <span asp-validation-for="ProposedNoOfDataCollectionTeams" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ProposedNoOfQATeams" class="control-label"></label>
+                <input asp-for="ProposedNoOfQATeams" class="form-control" />
+                <span asp-validation-for="ProposedNoOfQATeams" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="StatusId" class="control-label"></label>
+                <select asp-for="StatusId" class ="form-control" asp-items="ViewBag.StatusId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="RegistrationClosedOn" class="control-label"></label>
+                <input asp-for="RegistrationClosedOn" class="form-control" />
+                <span asp-validation-for="RegistrationClosedOn" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RegistrationClosedById" class="control-label"></label>
+                <select asp-for="RegistrationClosedById" class ="form-control" asp-items="ViewBag.RegistrationClosedById"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="QAClosedOn" class="control-label"></label>
+                <input asp-for="QAClosedOn" class="form-control" />
+                <span asp-validation-for="QAClosedOn" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="QAClosedById" class="control-label"></label>
+                <select asp-for="QAClosedById" class ="form-control" asp-items="ViewBag.QAClosedById"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="ModifiedOn" class="control-label"></label>
+                <input asp-for="ModifiedOn" class="form-control" />
+                <span asp-validation-for="ModifiedOn" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ModifiedById" class="control-label"></label>
+                <select asp-for="ModifiedById" class ="form-control" asp-items="ViewBag.ModifiedById"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="CreatedOn" class="control-label"></label>
+                <input asp-for="CreatedOn" class="form-control" />
+                <span asp-validation-for="CreatedOn" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CreatedById" class="control-label"></label>
+                <select asp-for="CreatedById" class ="form-control" asp-items="ViewBag.CreatedById"></select>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+

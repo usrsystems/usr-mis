@@ -1,0 +1,99 @@
+﻿@model  USR.ViewModels.Registration.HouseholdsListViewModel
+@inject IViewLocalizer Localizer
+@{
+
+}
+
+<div class="card">
+    <div class="card-body">
+        <partial name="_Form" />
+        <hr>
+        <input type="hidden" value="@ViewBag.Data" id="data" />
+        <div id="wdr-component"></div>
+    </div>
+</div>
+
+@section scripts{
+    <script type="text/javascript">
+
+        var state = $("#StateId option:selected").text();
+        var region = $("#RegionId option:selected").text();
+        var district = $("#DistrictId option:selected").text();
+
+        var str = $("#ReportTypeId option:selected").text();
+
+        str = 'Verification Report';
+
+        if (state !== 'All')
+            str += ' : ' + state;
+        if (region !== 'All')
+            str += '/' + region;
+        if (district !== 'All')
+            str += '/' + district;
+
+        jsonData = JSON.parse($('#data').val());
+        var pivot = new WebDataRocks({
+            container: "#wdr-component",
+            toolbar: true,
+            height: 600,
+            report: {
+                dataSource: {
+                    data: jsonData
+                },
+                "slice": {
+                    "rows": [{
+                        "uniqueName": "Product Information",
+                        "sort": "asc"
+                    },
+                    {
+                        "uniqueName": "Country",
+                        "filter": {
+                            "members": [
+                                "Country.Australia",
+                                "Country.Canada"
+                            ]
+                        }
+                    }
+
+
+                    ],
+                    "columns": [{
+                        "uniqueName": "Measures"
+                    }],
+                    "measures": [{
+                        "uniqueName": "Price",
+                        "aggregation": "sum"
+                    }],
+                    "expands": {
+                        "rows": [{
+                            "tuple": [
+                                "Business Type.Specialty Bike Shop"
+                            ]
+                        }]
+                    }
+                },
+                options: {
+                    grid: {
+                        title: "Verification Report",
+                        showGrandTotals: "off",
+                        showTotals: "off",
+                        type: "flat"
+                    }
+                }
+            }
+        });
+
+        function setOption(option, value) {
+            webdatarocks.setOptions({
+                grid: {
+                    [option]: value
+                }
+            });
+            webdatarocks.refresh();
+        }
+
+
+
+    </script>
+
+}

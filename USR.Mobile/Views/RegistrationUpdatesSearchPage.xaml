@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+            xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="USR.Mobile.Views.RegistrationUpdatesSearchPage"
+            xmlns:resource="clr-namespace:USR.Mobile.Translations"
+            Title="{x:Static resource:AppResources.SearchHousehold}">
+         <ContentPage.Resources />
+    <ContentPage.Content>
+        <ScrollView>
+            <VerticalStackLayout Spacing="20">
+                <SearchBar Placeholder="{x:Static resource:AppResources.SRN}"
+                  CancelButtonColor="{AppThemeBinding Dark=White,Light={StaticResource SomaliaOrange}}"
+                  PlaceholderColor="{AppThemeBinding Dark=White,Light={StaticResource SomaliaOrange}}"
+                  Text="{Binding FilterSerialNumber,Mode=TwoWay}"
+                  TextTransform="Uppercase"
+                  FontSize="Medium"/>
+
+                <SearchBar Placeholder="{x:Static resource:AppResources.MobileNumber}"
+                  CancelButtonColor="{AppThemeBinding Dark=White,Light={StaticResource SomaliaOrange}}"
+                  PlaceholderColor="{AppThemeBinding Dark=White,Light={StaticResource SomaliaOrange}}"
+                  TextColor="{AppThemeBinding Dark=White,Light={StaticResource SomaliaOrange}}"
+                  Text="{Binding FilterPhoneNumber,Mode=TwoWay}"
+                  Keyboard="Numeric"
+                  TextTransform="Uppercase"
+                  FontSize="Medium"/>
+                
+                  <VerticalStackLayout  Margin="15,5,5,15" Spacing="20">
+                    <Button 
+                    Command="{Binding SyncDownloadRegistrationUpdatesCommand}"
+                    Text="{x:Static resource:AppResources.SearchHousehold}" 
+                    BackgroundColor="{AppThemeBinding Dark=White,Light={StaticResource SomaliaOrange}}" 
+                    CornerRadius="10"/>
+                </VerticalStackLayout>
+                <ActivityIndicator Scale="2.0" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

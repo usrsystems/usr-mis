@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Required Meta Tags -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Title -->
+    <title>USR - MOLSA </title>
+
+    <!-- Font Stylesheet Links Start  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+    <!-- Font Stylesheet Links End  -->
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href=./assets/css/core-styles.css>
+
+    <!-- Color Mode  -->
+    <script type="module" src="./assets/js/color-modes.js"></script>
+</head>
+
+<body>
+    <main class="pageWrap">
+        <div class="pageWrapIn">
+            <nav class="sideMenuNav">
+                <ul class="sideMenu accordion">
+                    <li class="sideMenuItem accordionItem">
+                        <a href="#" class="sideMenuItemLink accordionHeader">
+                            <span class="sideMenuItemLinkIcon">
+                                <img src="./assets/imgs/content-images/household-registration-icon.svg" alt="">
+                            </span>
+
+                            <span class="sideMenuItemLinkText">Household Registration</span>
+                        </a>
+
+                        <ul class="sideMenuSub accordionContent">
+                            <li class="sideMenuSubItem"> <a href="applicant-member-registration.html" class="sideMenuSubItemLink">Applicant Data</a>
+                            </li>
+                            <li class="sideMenuSubItem"> <a href="#" class="sideMenuSubItemLink">Household Rosta</a>
+                            </li>
+                            <li class="sideMenuSubItem"> <a href="household-members.html" class="sideMenuSubItemLink">Household Member</a>
+                            </li>
+                            <li class="sideMenuSubItem"> <a href="household-displacement.html" class="sideMenuSubItemLink">Displacement</a>
+                            </li>
+                            <li class="sideMenuSubItem"> <a href="household-housing.html" class="sideMenuSubItemLink">Housing</a>
+                            </li>
+                            <li class="sideMenuSubItem"> <a href="source-of-income.html" class="sideMenuSubItemLink">Household Livelihood
+                                    and Sources of income</a>
+                            </li>
+                            <li class="sideMenuSubItem"> <a href="#" class="sideMenuSubItemLink">Household Assets</a>
+                            </li>
+                            <li class="sideMenuSubItem"> <a href="#" class="sideMenuSubItemLink">Access Services</a>
+                            </li>
+                            <li class="sideMenuSubItem"> <a href="#" class="sideMenuSubItemLink sideMenuSubItemLinkRed">Delete Household</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="sideMenuItem">
+                        <a href="#" class="sideMenuItemLink">
+                            <span class="sideMenuItemLinkIcon">
+                                <img src="./assets/imgs/content-images/verification-visits-icon.svg" alt="">
+                            </span>
+
+                            <span class="sideMenuItemLinkText">Verification Visits</span>
+                        </a>
+                    </li>
+                    <li class="sideMenuItem">
+                        <a href="#" class="sideMenuItemLink">
+                            <span class="sideMenuItemLinkIcon">
+                                <img src="./assets/imgs/content-images/recertification-icon.svg" alt="">
+                            </span>
+
+                            <span class="sideMenuItemLinkText">Recertification</span>
+                        </a>
+                    </li>
+                    <li class="sideMenuItem">
+                        <a href="#" class="sideMenuItemLink">
+                            <span class="sideMenuItemLinkIcon">
+                                <img src="./assets/imgs/content-images/data-exchange-icon.svg" alt="">
+                            </span>
+
+                            <span class="sideMenuItemLinkText">Data Exchange</span>
+                        </a>
+                    </li>
+                    <li class="sideMenuItem">
+                        <a href="#" class="sideMenuItemLink">
+                            <span class="sideMenuItemLinkIcon">
+                                <img src="./assets/imgs/content-images/about-usr-icon.svg" alt="">
+                            </span>
+
+                            <span class="sideMenuItemLinkText">About USR</span>
+                        </a>
+                    </li>
+                    <li class="sideMenuItem">
+                        <a href="#" class="sideMenuItemLink">
+                            <span class="sideMenuItemLinkIcon">
+                                <img src="./assets/imgs/content-images/updates-icon.svg" alt="">
+                            </span>
+
+                            <span class="sideMenuItemLinkText">Reset Pin</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+
+            <div class="pageWrapInContent">
+                <div class="topNavBar">
+                    <button class="sideNavToggle">
+                        <figure class="sideNavToggleIcon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M17 10H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M21 6H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M21 14H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M17 18H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </figure>
+                    </button>
+
+                    <button class="lightDarkToggle">
+                        <figure id="lightToDarkIcon" class="lightDarkToggleIcon" data-color-mode-theme-icon="light">
+                            <img src="./assets/imgs/content-images/light-to-dark-icon.svg" alt="USR MOLSA">
+                        </figure>
+
+                        <figure id="darkToLightIcon" class="lightDarkToggleIcon" data-color-mode-theme-icon="dark">
+                            <img src="./assets/imgs/content-images/dark-to-light-icon.svg" alt="USR MOLSA">
+                        </figure>
+                    </button>
+
+                    <button class="logOut">
+                        <figure class="logOutIcon active">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M16 17L21 12L16 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </figure>
+                    </button>
+                </div>
+
+                <div class="pageTitle">
+                    <h1 class="pageTitleText">Applicant Member Registration</h1>
+                </div>
+
+                <div class="featureSection5">
+                    <div class="featureSection5Top curvedTopVector curvedTopVectorGray">
+                        <svg width="68" height="68" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M68 0V68H0C55.5912 62.4593 66.0146 17.6296 68 0Z"></path>
+                        </svg>
+                    </div>
+
+                    <div class="featureSection5Content featureSection5ContentGray">
+                        <div class="leanInputForm">
+                            <label class="leanInputFormLabel">(HM1) Member Serial Number</label>
+
+                            <div class="leanInput">
+                                <input type="text" class="leanInputEl" value="">
+                            </div>
+
+                            <label class="leanInputFormLabel">(HM6) Member’s Unique ID Type</label>
+
+                            <div class="leanInput">
+                                <input type="text" class="leanInputEl" value="">
+                            </div>
+
+                            <label class="leanInputFormLabel">(HM7) Unique ID Number</label>
+
+                            <div class="leanInput">
+                                <input type="text" class="leanInputEl" value="">
+                            </div>
+
+                            <label class="leanInputFormLabel">(HM7) Unique ID Number</label>
+
+                            <div class="leanInput">
+                                <input type="text" class="leanInputEl" value="">
+                            </div>
+
+                            <label class="leanInputFormLabel">(HM13) Member Sex*</label>
+
+                            <div class="leanSelect">
+                                <select class="leanSelectEl">
+                                    <option value="">Select</option>
+                                    <option value="">Male</option>
+                                    <option value="">Female</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pagination">
+                        <div class="doubleCta">
+                            <button type="submit" class="doubleCtaEl">Previous</button>
+                            <button type="button" class="doubleCtaEl doubleCtaElWithBg">Next</button>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+
+
+            <nav class="bottomNavBar">
+                <div class="bottomNavBarAddRow">
+                    <a id="addItemNav" href="#" class="bottomNavBarNavItem">
+                        <svg width="48" height="49" viewBox="0 0 48 49" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="23.9422" cy="24.5" rx="23.5577" ry="24.5" fill="currentColor" />
+                            <path d="M23.0608 34.9166V26.4166H14.8877V23.5833H23.0608V15.0833H25.7851V23.5833H33.9582V26.4166H25.7851V34.9166H23.0608Z" fill="white" />
+                        </svg>
+
+                    </a>
+
+                </div>
+
+                <div class="bottomNavBarOtherRow">
+                    <a href="dashboard.html" id="homeNav" class="bottomNavBarNavItem active">
+                        <svg width="20" height="23" viewBox="0 0 20 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M2.44218 19.75H6.04795V12.25H13.2595V19.75H16.8653V8.5L9.65372 2.875L2.44218 8.5V19.75ZM2.44218 22.25C1.78112 22.25 1.21501 22.005 0.743861 21.515C0.272707 21.025 0.0375308 20.4367 0.0383321 19.75V8.5C0.0383321 8.10417 0.123668 7.72917 0.294342 7.375C0.465015 7.02083 0.700191 6.72917 0.999871 6.5L8.21141 0.875C8.43176 0.708333 8.66213 0.583333 8.90251 0.5C9.1429 0.416667 9.3933 0.375 9.65372 0.375C9.91413 0.375 10.1645 0.416667 10.4049 0.5C10.6453 0.583333 10.8757 0.708333 11.096 0.875L18.3076 6.5C18.608 6.72917 18.8436 7.02083 19.0143 7.375C19.185 7.72917 19.2699 8.10417 19.2691 8.5V19.75C19.2691 20.4375 19.0335 21.0263 18.5624 21.5163C18.0912 22.0063 17.5255 22.2508 16.8653 22.25H10.8556V14.75H8.45179V22.25H2.44218Z" fill="currentColor" />
+                        </svg>
+
+                    </a>
+
+                    <a href="#" id="notificationsNav" class="bottomNavBarNavItem">
+                        <svg width="25" height="26" viewBox="0 0 25 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4.86531 22.5L2.10089 25.375C1.72028 25.7708 1.28438 25.8596 0.793196 25.6413C0.30201 25.4229 0.0568179 25.0321 0.0576191 24.4688V5C0.0576191 4.3125 0.293196 3.72375 0.76435 3.23375C1.2355 2.74375 1.80121 2.49917 2.46147 2.5H14.6009C14.5208 2.91667 14.4807 3.33333 14.4807 3.75C14.4807 4.16667 14.5208 4.58333 14.6009 5H2.46147V20H21.6922V9.875C22.153 9.77083 22.5837 9.63 22.9843 9.4525C23.3849 9.275 23.7555 9.04083 24.0961 8.75V20C24.0961 20.6875 23.8605 21.2763 23.3894 21.7663C22.9182 22.2563 22.3525 22.5008 21.6922 22.5H4.86531ZM13.2788 17.5C13.6193 17.5 13.905 17.38 14.1357 17.14C14.3665 16.9 14.4815 16.6033 14.4807 16.25C14.4807 15.8958 14.3653 15.5987 14.1345 15.3587C13.9038 15.1187 13.6185 14.9992 13.2788 15H6.06723C5.72669 15 5.44103 15.12 5.21026 15.36C4.97949 15.6 4.86451 15.8967 4.86531 16.25C4.86531 16.6042 4.9807 16.9013 5.21147 17.1413C5.44223 17.3813 5.72749 17.5008 6.06723 17.5H13.2788ZM18.0865 13.75C18.427 13.75 18.7127 13.63 18.9434 13.39C19.1742 13.15 19.2892 12.8533 19.2884 12.5C19.2884 12.1458 19.173 11.8487 18.9422 11.6087C18.7115 11.3687 18.4262 11.2492 18.0865 11.25H6.06723C5.72669 11.25 5.44103 11.37 5.21026 11.61C4.97949 11.85 4.86451 12.1467 4.86531 12.5C4.86531 12.8542 4.9807 13.1513 5.21147 13.3913C5.44223 13.6313 5.72749 13.7508 6.06723 13.75H18.0865ZM15.6826 7.5H6.06723C5.72669 7.5 5.44103 7.62 5.21026 7.86C4.97949 8.1 4.86451 8.39667 4.86531 8.75C4.86531 9.10417 4.9807 9.40125 5.21147 9.64125C5.44223 9.88125 5.72749 10.0008 6.06723 10H19.2884V9.875C18.5472 9.70833 17.8709 9.42167 17.2595 9.015C16.6482 8.60833 16.1225 8.10333 15.6826 7.5ZM20.4903 7.5C19.4887 7.5 18.6373 7.13542 17.9362 6.40625C17.2351 5.67708 16.8845 4.79167 16.8845 3.75C16.8845 2.70833 17.2351 1.82292 17.9362 1.09375C18.6373 0.364583 19.4887 0 20.4903 0C21.4919 0 22.3433 0.364583 23.0444 1.09375C23.7455 1.82292 24.0961 2.70833 24.0961 3.75C24.0961 4.79167 23.7455 5.67708 23.0444 6.40625C22.3433 7.13542 21.4919 7.5 20.4903 7.5Z" fill="currentColor" />
+                        </svg>
+
+                    </a>
+
+                    <a href="settings.html" id="settingsNav" class="bottomNavBarNavItem">
+                        <svg width="26" height="28" viewBox="0 0 26 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M15.2884 27.3334H10.4807C10.1602 27.3334 9.88242 27.2222 9.64737 27C9.41233 26.7778 9.27344 26.5 9.23071 26.1667L8.84609 23.0667C8.56831 22.9556 8.30635 22.8222 8.06019 22.6667C7.81404 22.5111 7.57387 22.3445 7.33968 22.1667L4.55122 23.3667C4.25207 23.4778 3.95293 23.4889 3.65378 23.4C3.35464 23.3111 3.1196 23.1222 2.94866 22.8334L0.576861 18.5334C0.405921 18.2445 0.352502 17.9334 0.416605 17.6C0.480707 17.2667 0.640964 17 0.897374 16.8L3.30122 14.9C3.27985 14.7445 3.26917 14.5942 3.26917 14.4494V13.5507C3.26917 13.4058 3.27985 13.2556 3.30122 13.1L0.897374 11.2C0.640964 11 0.480707 10.7334 0.416605 10.4C0.352502 10.0667 0.405921 9.75558 0.576861 9.46669L2.94866 5.16669C3.09823 4.85558 3.32772 4.66091 3.63712 4.58269C3.94652 4.50446 4.25122 4.52135 4.55122 4.63335L7.33968 5.83335C7.57472 5.65558 7.82045 5.48891 8.07686 5.33335C8.33327 5.1778 8.58968 5.04446 8.84609 4.93335L9.23071 1.83335C9.27344 1.50002 9.41233 1.22224 9.64737 1.00002C9.88242 0.777798 10.1602 0.666687 10.4807 0.666687H15.2884C15.6089 0.666687 15.8867 0.777798 16.1217 1.00002C16.3568 1.22224 16.4957 1.50002 16.5384 1.83335L16.923 4.93335C17.2008 5.04446 17.4628 5.1778 17.7089 5.33335C17.9551 5.48891 18.1952 5.65558 18.4294 5.83335L21.2179 4.63335C21.517 4.52224 21.8162 4.51113 22.1153 4.60002C22.4145 4.68891 22.6495 4.8778 22.8205 5.16669L25.1922 9.46669C25.3632 9.75558 25.4166 10.0667 25.3525 10.4C25.2884 10.7334 25.1281 11 24.8717 11.2L22.4679 13.1C22.4893 13.2556 22.4999 13.4058 22.4999 13.5507V14.4494C22.4999 14.5942 22.4786 14.7445 22.4358 14.9L24.8397 16.8C25.0961 17 25.2563 17.2667 25.3205 17.6C25.3846 17.9334 25.3311 18.2445 25.1602 18.5334L22.7884 22.8C22.6175 23.0889 22.3769 23.2836 22.0666 23.384C21.7563 23.4845 21.4521 23.4787 21.1538 23.3667L18.4294 22.1667C18.1944 22.3445 17.9487 22.5111 17.6922 22.6667C17.4358 22.8222 17.1794 22.9556 16.923 23.0667L16.5384 26.1667C16.4957 26.5 16.3568 26.7778 16.1217 27C15.8867 27.2222 15.6089 27.3334 15.2884 27.3334ZM12.9487 18.6667C14.188 18.6667 15.2457 18.2111 16.1217 17.3C16.9978 16.3889 17.4358 15.2889 17.4358 14C17.4358 12.7111 16.9978 11.6111 16.1217 10.7C15.2457 9.78891 14.188 9.33335 12.9487 9.33335C11.688 9.33335 10.6247 9.78891 9.75891 10.7C8.8931 11.6111 8.46062 12.7111 8.46148 14C8.46148 15.2889 8.89396 16.3889 9.75891 17.3C10.6239 18.2111 11.6871 18.6667 12.9487 18.6667Z" fill="currentColor" />
+                        </svg>
+
+                    </a>
+
+                    <a href="user-profile.html" id="profileNav" class="bottomNavBarNavItem">
+                        <svg width="23" height="24" viewBox="0 0 23 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M6.42295 5.75C6.42295 4.42392 6.92947 3.15215 7.83109 2.21447C8.7327 1.27678 9.95556 0.75 11.2306 0.75C12.5057 0.75 13.7286 1.27678 14.6302 2.21447C15.5318 3.15215 16.0383 4.42392 16.0383 5.75C16.0383 7.07608 15.5318 8.34785 14.6302 9.28553C13.7286 10.2232 12.5057 10.75 11.2306 10.75C9.95556 10.75 8.7327 10.2232 7.83109 9.28553C6.92947 8.34785 6.42295 7.07608 6.42295 5.75ZM6.42295 13.25C4.8291 13.25 3.30053 13.9085 2.17351 15.0806C1.04648 16.2527 0.41333 17.8424 0.41333 19.5C0.41333 20.4946 0.793223 21.4484 1.46944 22.1517C2.14565 22.8549 3.06279 23.25 4.0191 23.25H18.4422C19.3985 23.25 20.3156 22.8549 20.9918 22.1517C21.6681 21.4484 22.0479 20.4946 22.0479 19.5C22.0479 17.8424 21.4148 16.2527 20.2878 15.0806C19.1607 13.9085 17.6322 13.25 16.0383 13.25H6.42295Z" fill="currentColor" />
+                        </svg>
+
+                    </a>
+                </div>
+            </nav>
+
+
+        </div>
+    </main>
+
+
+    <!-- USR JS Script's Start -->
+    <script src="./assets/js/usr-mobile.js"></script>
+    <!-- USR JS Script's End -->
+
+</body>
+
+</html>
